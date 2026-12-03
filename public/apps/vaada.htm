@@ -1,0 +1,842 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<script>/* כניסה למערכת: כלי שנפתח ישירות, לא מתוך הקמפוס, דורש משתמש מאושר */try{if(window.top===window.self){var a=JSON.parse(localStorage.getItem('hamama-auth')||'null');if(!a||!a.approved)location.replace('../')}}catch(e){}</script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>הכנה לוועדה – מאגר שאלות רישוי 8.1</title>
+<style>
+:root{--bg:#03110a;--bg2:#071d11;--panel:#0b2716;--panel2:#0f3320;--line:#1d4a30;--txt:#e9fff1;--mute:#9cc5ad;--acc:#39ff7a;--acc2:#ffd23f;--bad:#ff5a6a;--good:#2fdc76;--r:16px}
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:var(--bg);color:var(--txt);font-family:inherit;-webkit-tap-highlight-color:transparent}
+body{font-size:16px;line-height:1.55;overflow-x:hidden}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:var(--acc)}
+.scr{display:none;min-height:100%;padding:14px 14px 96px;max-width:980px;margin:0 auto;animation:fade .25s ease-out}
+.scr.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.top{display:flex;align-items:center;gap:10px;margin:2px 0 14px}
+.back{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-weight:700}
+.top h1,.top h2{margin:0;font-size:clamp(19px,4.6vw,26px);flex:1}
+.hero{position:relative;border-radius:22px;overflow:hidden;border:1px solid #1f6b3e;box-shadow:0 18px 50px rgba(0,255,120,.12);margin-bottom:14px}
+.hero img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover}
+.hero .cap{position:absolute;inset:auto 0 0 0;padding:14px 16px 12px;background:linear-gradient(0deg,rgba(2,14,7,.95),rgba(2,14,7,.0));}
+.hero .cap b{display:block;font-size:clamp(18px,4.2vw,24px)}
+.hero .cap span{color:var(--mute);font-size:14px}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;background:var(--panel2);border:1px solid var(--line);font-size:13px;color:var(--mute)}
+.popbar{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:4px 0 14px}
+.popbar button{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:6px 12px;font-size:14px}
+.popbar button[aria-pressed="true"]{background:linear-gradient(180deg,#1f8d4c,#12693a);border-color:var(--acc);color:#fff;box-shadow:0 0 0 2px rgba(57,255,122,.18)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.tile{position:relative;display:flex;flex-direction:column;gap:4px;align-items:flex-start;text-align:right;padding:14px 13px;border-radius:var(--r);border:1px solid var(--line);background:linear-gradient(160deg,var(--panel2),var(--panel));min-height:112px;transition:transform .15s,border-color .15s}
+.tile:active{transform:scale(.98)}
+.tile:hover,.tile:focus-visible{border-color:var(--acc)}
+.tile .ic{font-size:28px;line-height:1}
+.tile b{font-size:16px}
+.tile small{color:var(--mute);font-size:13px;line-height:1.35}
+.tile.big{grid-column:1/-1;flex-direction:row;align-items:center;min-height:84px;background:linear-gradient(120deg,#145c33,#0b2d18 70%);border-color:#2a9a58}
+.tile.big .ic{font-size:36px}
+.tile.big div{display:flex;flex-direction:column}
+.ring{position:absolute;left:12px;top:12px;font-size:12px;color:var(--acc2)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:14px;margin:10px 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:14px;padding:12px 18px;font-weight:800;background:linear-gradient(180deg,#3cf07f,#1cb85a);color:#02210f;box-shadow:0 8px 22px rgba(57,255,122,.25)}
+.btn.sec{background:var(--panel2);color:var(--txt);border:1px solid var(--line);box-shadow:none}
+.btn.warn{background:linear-gradient(180deg,#ffd84f,#e6b200);color:#2a1d00}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.muted{color:var(--mute)}
+/* quiz */
+.qhead{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.prog{height:6px;background:var(--panel2);border-radius:9px;overflow:hidden;margin:6px 0 10px}
+.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--acc2),var(--acc));transition:width .3s}
+.qwrap{background:#fff;border-radius:14px;overflow:auto;border:3px solid #fff;position:relative;max-height:none}
+.qin{position:relative;width:100%;transition:width .2s}
+.qwrap.zoom .qin{width:175%}
+.qin img{display:block;width:100%;height:auto;user-select:none;-webkit-user-drag:none}
+.qin .ph{aspect-ratio:3/1;display:flex;align-items:center;justify-content:center;color:#2b5;font-weight:700}
+.ov{position:absolute;right:0;left:0;border:0;background:transparent;border-radius:6px;padding:0}
+.ov:hover{background:rgba(57,200,120,.10)}
+.ov.sel{background:rgba(255,210,63,.28);outline:2px solid #e2b100}
+.ov.ok{background:rgba(47,220,118,.30);outline:3px solid #19b85a}
+.ov.no{background:rgba(255,90,106,.28);outline:3px solid #e53950}
+.zhint{position:absolute;left:8px;top:8px;background:rgba(3,17,10,.75);color:#fff;font-size:12px;border-radius:8px;padding:3px 8px;pointer-events:none}
+.abtns{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0}
+.abtns button{padding:13px 0;border-radius:14px;border:1px solid var(--line);background:var(--panel2);font-size:20px;font-weight:900}
+.abtns button.ok{background:#127a3f;border-color:var(--good)}
+.abtns button.no{background:#7a1823;border-color:var(--bad)}
+.abtns button.sel{background:#7a6200;border-color:var(--acc2)}
+.exp{border-radius:var(--r);padding:14px;margin:10px 0;border:1px solid var(--line);background:var(--panel);animation:fade .25s}
+.exp.good{border-color:#1f9a52;background:linear-gradient(180deg,#0f3b22,#0b2716)}
+.exp.bad{border-color:#a3303e;background:linear-gradient(180deg,#3b1219,#24100f)}
+.exp h3{margin:0 0 6px;font-size:18px}
+.flag{margin-top:8px;padding:8px 10px;border-radius:10px;background:#3a2e00;border:1px solid #8a6d00;color:#ffe9a3;font-size:14px}
+.qnav{display:flex;gap:8px;justify-content:space-between;align-items:center;margin-top:6px}
+.star{background:none;border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-size:18px}
+.star[aria-pressed="true"]{color:var(--acc2);border-color:var(--acc2)}
+.tmr{font-variant-numeric:tabular-nums;font-weight:800;color:var(--acc2)}
+.pal{display:grid;grid-template-columns:repeat(auto-fill,minmax(38px,1fr));gap:6px;margin:10px 0}
+.pal button{padding:7px 0;border-radius:9px;border:1px solid var(--line);background:var(--panel2);font-size:13px}
+.pal button.a{background:#1d5a37}.pal button.cur{outline:2px solid var(--acc)}
+.pal button.ok{background:#127a3f}.pal button.no{background:#7a1823}
+/* lists */
+.srch{width:100%;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:var(--panel);margin-bottom:10px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.chips button{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:6px 12px;font-size:14px}
+.chips button[aria-pressed="true"]{border-color:var(--acc);background:#155b33}
+.li{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:right;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--panel);margin-bottom:6px}
+.li b{min-width:46px;color:var(--acc)}
+.li span{flex:1;font-size:14px;color:#d8f5e3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.li i{font-style:normal;font-size:12px;color:var(--mute)}
+/* topics & stats */
+.tp{display:flex;align-items:center;gap:10px;width:100%;text-align:right;padding:12px;border-radius:14px;border:1px solid var(--line);background:linear-gradient(160deg,var(--panel2),var(--panel));margin-bottom:8px}
+.tp .ic{font-size:26px}
+.tp div{flex:1}
+.bar{height:7px;border-radius:9px;background:#0a1f13;overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#ffb84f,var(--acc))}
+.big{font-size:clamp(34px,9vw,54px);font-weight:900;line-height:1}
+.kpi{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px}
+.kpi .card{margin:0;text-align:center}
+/* formulas */
+.fx{background:var(--panel);border:1px solid var(--line);border-radius:14px;margin:8px 0;overflow:hidden}
+.fx summary{padding:13px 14px;font-weight:800;cursor:pointer;list-style:none}
+.fx summary::-webkit-details-marker{display:none}
+.fx[open] summary{background:var(--panel2);border-bottom:1px solid var(--line)}
+.fxb{padding:10px 14px 14px}
+.fxb h4{margin:12px 0 6px;color:var(--acc2)}
+.eq{direction:rtl;text-align:right;background:#04170c;border:1px solid #1a4a2e;border-radius:10px;padding:8px 10px;margin:6px 0;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14.5px;color:#d9ffe8;overflow-x:auto}
+.eq b{color:var(--acc2)}
+.tip{background:#0c2f1b;border-right:4px solid var(--acc);padding:8px 10px;border-radius:8px;font-size:14px}
+.fx-note{background:#2d2600;border:1px solid #7a6500;color:#ffeeb0;border-radius:12px;padding:10px 12px;font-size:14px;margin-bottom:8px}
+.tw{overflow-x:auto}
+.tb{border-collapse:collapse;width:100%;font-size:13.5px;margin:6px 0;direction:rtl}
+.tb th,.tb td{border:1px solid #1d4a30;padding:5px 6px;text-align:center;white-space:nowrap}
+.tb th{background:#0f3320;color:var(--acc2)}
+.tb tr:nth-child(even) td{background:#08200f}
+mark{background:#ffd23f;color:#000;border-radius:3px}
+/* lessons */
+.lgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}
+.lc{display:flex;flex-direction:column;gap:6px;align-items:flex-start;text-align:right;padding:12px;border-radius:16px;border:1px solid var(--line);background:linear-gradient(160deg,#0f3d23,#081d10)}
+.lc .th{width:100%;aspect-ratio:16/9;border-radius:12px;background:radial-gradient(circle at 30% 30%,#1e7a45,#06180d);display:flex;align-items:center;justify-content:center;font-size:42px;position:relative}
+.lc .th::after{content:"▶";position:absolute;left:8px;bottom:6px;font-size:14px;background:rgba(0,0,0,.55);border-radius:8px;padding:2px 8px}
+.stage{position:relative;aspect-ratio:16/9;width:100%;border-radius:18px;overflow:hidden;background:radial-gradient(ellipse at 70% 20%,#123f26,#020b06 70%);border:1px solid #1f6b3e}
+.stage svg{position:absolute;inset:0;width:100%;height:100%}
+.sl{position:absolute;inset:0;display:flex;flex-direction:column;padding:4% 5%}
+.sl h3{margin:0 0 2%;font-size:clamp(16px,3.6vw,30px);color:var(--acc2);text-shadow:0 2px 10px rgba(0,0,0,.6)}
+.sl ul{position:relative;z-index:2;background:rgba(2,12,6,.5);border-radius:12px;margin:0;padding:6px 22px 6px 10px;max-width:62%;font-size:clamp(12px,2.35vw,19px);line-height:1.5}
+.sl li{opacity:0;transform:translateX(-14px);transition:opacity .5s,transform .5s;margin-bottom:.35em;text-shadow:0 1px 6px rgba(0,0,0,.8)}
+.sl li.in{opacity:1;transform:none}
+.dg{position:absolute;left:3%;bottom:6%;width:40%;height:78%}
+.ctrl{display:flex;gap:8px;align-items:center;margin:10px 0;flex-wrap:wrap}
+.ctrl button{border:1px solid var(--line);background:var(--panel2);border-radius:12px;padding:9px 14px;font-weight:700}
+.dots{display:flex;gap:5px;flex:1;justify-content:center}
+.dots i{width:9px;height:9px;border-radius:50%;background:#1d4a30}
+.dots i.on{background:var(--acc)}
+.lbar{height:4px;background:#0a1f13;border-radius:4px;overflow:hidden}
+.lbar i{display:block;height:100%;width:0;background:var(--acc2);transition:width .2s linear}
+/* svg anim */
+.draw{stroke-dasharray:600;stroke-dashoffset:600;animation:draw 2.2s ease-out forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.flow{stroke-dasharray:6 10;animation:flow 1s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-32}}
+.pulse{animation:pulse 1.4s ease-in-out infinite;transform-origin:center;transform-box:fill-box}
+@keyframes pulse{50%{opacity:.35;transform:scale(1.12)}}
+.pop{opacity:0;animation:popin .6s ease-out forwards}
+@keyframes popin{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
+/* flashcards */
+.fc{perspective:1000px;margin:12px 0}
+.fci{position:relative;min-height:210px;transition:transform .5s;transform-style:preserve-3d;cursor:pointer}
+.fc.f .fci{transform:rotateY(180deg)}
+.fcf{position:absolute;inset:0;backface-visibility:hidden;border-radius:20px;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px;font-size:clamp(18px,4.4vw,26px);font-weight:800;border:1px solid var(--line)}
+.fcf.a{background:linear-gradient(160deg,#14532f,#071d11)}
+.fcf.b{background:linear-gradient(160deg,#4a3d00,#1d1700);transform:rotateY(180deg);color:#fff3b8}
+/* book */
+.bk{background:#222;border-radius:12px;overflow:auto;min-height:60vh;text-align:center}
+.bk canvas{max-width:100%;height:auto;background:#fff;margin:0 auto;display:block}
+.load{padding:30px;text-align:center;color:var(--mute)}
+.spin{display:inline-block;width:26px;height:26px;border:3px solid #1d4a30;border-top-color:var(--acc);border-radius:50%;animation:sp 1s linear infinite;vertical-align:middle}
+@keyframes sp{to{transform:rotate(360deg)}}
+.toast{position:fixed;bottom:18px;right:50%;transform:translateX(50%);background:#0f3320;border:1px solid var(--acc);padding:10px 16px;border-radius:12px;z-index:9;display:none}
+.toast.on{display:block;animation:fade .2s}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.sl li{opacity:1;transform:none}}
+@media (max-width:560px){.stage{aspect-ratio:2/3}.sl{padding:5% 5%}.sl h3{font-size:21px}.sl ul{max-width:100%;font-size:15.5px}.dg{left:10%;width:80%;height:34%;bottom:3%}}
+</style>
+<style>
+/* #17: במחשב תמונת הכותרת לא ממלאת את כל המסך, והתוכן נראה בלי גלילה */
+@media (min-width:900px){.hero img{aspect-ratio:auto;height:40vh;max-height:40vh;object-position:center 45%}}
+</style>
+</head>
+<body>
+<!-- ===== בית ===== -->
+<section id="home" class="scr on">
+ <div class="hero"><img src="" id="heroImg" alt="הכנה לוועדה"><div class="cap"><b>הכנה לוועדה · רישיון חשמל</b><span>מאגר השאלות הרשמי לבחינות הרישוי, גרסה 8.1 (אוגוסט 2026) · <span id="qcount">1121</span> שאלות</span></div></div>
+ <div class="popbar" role="group" aria-label="סוג הרישיון"><span class="muted">אני ניגש לרישיון:</span>
+  <button data-pop="t">טכנאי</button><button data-pop="h">הנדסאי</button><button data-pop="e">מהנדס</button></div>
+ <div class="grid">
+  <button class="tile big" data-go="smart"><span class="ic">🧠</span><div><b>תרגול חכם</b><small>20 שאלות בכל סבב: שאלות שטעיתם בהן חוזרות, ושאלות חדשות נכנסות. משוב מיידי והסבר לכל תשובה.</small></div></button>
+  <button class="tile" data-go="rand"><span class="ic">🎲</span><b>כל המאגר באקראי</b><small>כל השאלות בסדר אקראי, עם משוב והסבר</small></button>
+  <button class="tile" data-go="topics"><span class="ic">🗂️</span><b>תרגול לפי נושא</b><small>11 נושאים: הארקות, כבלים, רפואי, מתח גבוה…</small></button>
+  <button class="tile" data-go="simset"><span class="ic">⏱️</span><b>מבחן דמה</b><small>סימולציה עם שעון, ציון ותחקיר בסוף</small></button>
+  <button class="tile" data-go="lessons"><span class="ic">🎬</span><b>שיעורים מונפשים</b><small>הסברים מונפשים לפי נושאי המאגר, עם הקראה</small></button>
+  <button class="tile" data-go="fx"><span class="ic">📐</span><b>דפי נוסחאות מורחבים</b><small>נוסחאות, טבלאות Iz, לולאות, מרחקים וערכים</small></button>
+  <button class="tile" data-go="cards"><span class="ic">🃏</span><b>כרטיסיות שינון</b><small>המספרים שחייבים לזכור לוועדה</small></button>
+  <button class="tile" data-go="mist"><span class="ic">❌</span><b>השאלות שטעיתי בהן</b><small id="mistN">חזרה ממוקדת על טעויות</small></button>
+  <button class="tile" data-go="list"><span class="ic">🔎</span><b>חיפוש ושאלות מסומנות</b><small>לפי מספר, מילה, ★ או חדשות בגרסה 8.1</small></button>
+  <button class="tile" data-go="book"><span class="ic">📘</span><b>הספר: המאגר המלא</b><small>מאגר 8.1 בקובץ המקורי, עם מעבר לשאלה</small></button>
+  <button class="tile" data-go="stats"><span class="ic">📊</span><b>ההתקדמות שלי</b><small id="readyS">מדד מוכנות לבחינה</small></button>
+  <button class="tile" data-go="tips"><span class="ic">🎯</span><b>כל הדרכים להתכונן</b><small>מבנה הבחינה, הרשמה, תקנות, תוכנית לימוד ויום הבחינה</small></button>
+ </div>
+ <p class="muted" style="font-size:13px;margin-top:14px">המאגר הרשמי מתפרסם בלי מפתח תשובות. כל תשובה נבדקת מול נוסח התקנות, וההסבר מפנה לתקנה. שאלה שבדיקתה עוד לא הושלמה מסומנת ⏳. ההתקדמות נשמרת במכשיר.</p>
+</section>
+
+<!-- ===== שאלה ===== -->
+<section id="quiz" class="scr">
+ <div class="top"><button class="back" data-back>→ יציאה</button><h2 id="qTitle">תרגול</h2><span class="tmr" id="qTimer"></span></div>
+ <div class="prog"><i id="qProg"></i></div>
+ <div class="qhead" id="qHead"></div>
+ <div class="qwrap" id="qWrap"><div class="qin" id="qIn"></div><span class="zhint">הקשה לזום · לחצו על תשובה</span></div>
+ <div class="abtns" id="qBtns"><button data-a="1">1</button><button data-a="2">2</button><button data-a="3">3</button><button data-a="4">4</button></div>
+ <div id="qExp"></div>
+ <div class="qnav"><button class="btn sec" id="qPrev">→ הקודמת</button><button class="star" id="qStar" aria-pressed="false" title="סימון שאלה">☆</button><button class="btn sec" id="qBook" title="פתיחה בספר">📘</button><button class="btn" id="qNext">הבאה ←</button></div>
+ <div id="qPal"></div>
+</section>
+
+<!-- ===== סיכום ===== -->
+<section id="sum" class="scr">
+ <div class="top"><button class="back" data-home>→ לבית</button><h2>סיכום</h2></div>
+ <div id="sumBody"></div>
+</section>
+
+<!-- ===== נושאים ===== -->
+<section id="topics" class="scr">
+ <div class="top"><button class="back" data-home>→ לבית</button><h2>תרגול לפי נושא</h2></div>
+ <p class="muted">כל נושא נפתח בסדר אקראי, עם משוב מיידי והסבר.</p>
+ <div id="tpList"></div>
+</section>
+
+<!-- ===== מבחן דמה ===== -->
+<section id="simset" class="scr">
+ <div class="top"><button class="back" data-home>→ לבית</button><h2>מבחן דמה</h2></div>
+ <div class="card"><p>הסימולציה דוגמת שאלות מכל הנושאים, לפי היחס שלהם במאגר. אין משוב בזמן המבחן. בסוף מקבלים ציון, פירוט לפי נושא ותחקיר מלא לכל שאלה.</p>
+  <p class="muted" style="font-size:14px">הבחינה האמיתית: 50 שאלות, 3.5 שעות, ציון עובר 80. אפשר לבחור גם מבחן קצר יותר לאימון.</p>
+  <div class="row" id="simOpts"></div>
+  <div class="row" style="margin-top:10px"><label><input type="checkbox" id="simTime" checked> שעון עצר (3.5 שעות ל־50 שאלות)</label></div>
+  <div class="row" style="margin-top:12px"><button class="btn" id="simGo">התחלת מבחן ←</button></div></div>
+ <div id="simHist"></div>
+</section>
+
+<!-- ===== רשימות / חיפוש ===== -->
+<section id="list" class="scr">
+ <div class="top"><button class="back" data-home>→ לבית</button><h2 id="lsTitle">חיפוש בשאלות</h2></div>
+ <input class="srch" id="lsQ" type="search" placeholder="מספר שאלה, מילה או קוד (למשל: לולאה, 42, בריכה)" autocomplete="off">
+ <div class="chips" id="lsChips"><button data-f="all" aria-pressed="true">הכול</button><button data-f="mk">★ מסומנות</button><button data-f="wr">❌ טעיתי</button><button data-f="new">חדשות/עודכנו ב־8.1</button><button data-f="fl">⏳ בבדיקה</button><button data-f="un">טרם נענו</button></div>
+ <div class="row" style="margin-bottom:8px"><span class="muted" id="lsN"></span><button class="btn" id="lsPlay" style="margin-inline-start:auto">תרגול הרשימה ←</button></div>
+ <div id="lsRes"></div>
+</section>
+
+<!-- ===== נוסחאות ===== -->
+<section id="fx" class="scr">
+ <div class="top"><button class="back" data-home>→ לבית</button><h2>דפי נוסחאות מורחבים</h2><button class="back" id="fxPrint" title="הדפסה">🖨️</button></div>
+ <input class="srch" id="fxQ" type="search" placeholder="חיפוש בדפי הנוסחאות (למשל: לולאה, בריכה, THD)">
+ <div id="fxBody"><div class="fx-note">הדפים מסכמים את הנוסחאות, הטבלאות והמספרים שחוזרים במאגר שאלות הרישוי (גרסה 8.1). הם נבנו לפי הנושאים של המאגר ולפי תקנות החשמל. בבחינה עצמה פועלים לפי נוסח התקנות המעודכן.</div>
+
+<details class="fx" open><summary>⚡ חוק אוהם, הספק ומעגלי זרם חילופין</summary>
+<div class="fxb">
+<div class="eq">U = I·R &nbsp;·&nbsp; P = U·I = I²·R = U²/R</div>
+<div class="eq">חד־פאזי: P = U·I·cosφ &nbsp;·&nbsp; S = U·I &nbsp;·&nbsp; Q = U·I·sinφ</div>
+<div class="eq">תלת־פאזי: P = √3·U<sub>L</sub>·I<sub>L</sub>·cosφ &nbsp;·&nbsp; S = √3·U<sub>L</sub>·I<sub>L</sub></div>
+<div class="eq">זרם קו: I = S/(√3·U) → ב־400V: <b>I ≈ 1.443·S[kVA]</b> (‏100kVA ≈ 144A)</div>
+<div class="eq">כוכב: U<sub>L</sub> = √3·U<sub>ph</sub>, I<sub>L</sub> = I<sub>ph</sub> &nbsp;·&nbsp; משולש: U<sub>L</sub> = U<sub>ph</sub>, I<sub>L</sub> = √3·I<sub>ph</sub></div>
+<div class="eq">S² = P² + Q² &nbsp;·&nbsp; cosφ = P/S</div>
+<p class="tip">טריק מהמאגר: גנרטור או שנאי של X kVA ב־400V → זרם הקו הוא כ־1.44·X. למשל 116kVA → 167A, 220kVA → 317A.</p>
+</div></details>
+
+<details class="fx"><summary>📉 מפל מתח והפסדים בקווים</summary>
+<div class="fxb">
+<div class="eq">התנגדות מוליך: R = ρ·L/S &nbsp; (נחושת ρ≈0.0175–0.017, אלומיניום ρ≈0.028 Ω·mm²/m)</div>
+<div class="eq">חד־פאזי (הלוך ושוב): ΔU = 2·I·R = 2·ρ·L·I/S</div>
+<div class="eq">תלת־פאזי (מאוזן): ΔU<sub>L</sub> ≈ √3·I·R·cosφ</div>
+<div class="eq">הפסד הספק: חד־פאזי ΔP = I²·(2R) &nbsp;·&nbsp; תלת־פאזי ΔP = 3·I²·R</div>
+<div class="eq">מפל מתח בשנאי: ΔU% ≈ β·(u<sub>r</sub>·cosφ + u<sub>x</sub>·sinφ), כאשר u<sub>r</sub> = P<sub>cu</sub>/S<sub>n</sub>, ‏u<sub>x</sub> = √(u<sub>k</sub>² − u<sub>r</sub>²), ו־β הוא יחס ההעמסה</div>
+<p class="tip">דוגמה ממאגר: 150 מ', 16 ממ"ר נחושת, 80A חד־פאזי → R = 0.159Ω למוליך → ΔU ≈ 25.5V → במכשיר כ־204.5V.</p>
+</div></details>
+
+<details class="fx"><summary>🔌 הגנה מפני העמסת יתר (תקנה 6, העמסת מוליכים)</summary>
+<div class="fxb">
+<div class="eq">‏I<sub>b</sub> ≤ I<sub>n</sub> ≤ I'<sub>z</sub> &nbsp;·&nbsp; I<sub>2</sub> ≤ 1.45·I'<sub>z</sub> &nbsp;·&nbsp; I'<sub>z</sub> = I<sub>z</sub>·C<sub>1</sub>·C<sub>2</sub>…</div>
+<ul>
+<li><b>מפסק אוטומטי ומא"ז:</b> ‏I<sub>2</sub> = 1.3·I<sub>n</sub>, ולכן מספיק ש־I<sub>n</sub> ≤ I'<sub>z</sub>.</li>
+<li><b>נתיך gG:</b> ‏I<sub>2</sub> ≈ 1.6·I<sub>n</sub>, ולכן נדרש I'<sub>z</sub> ≥ 1.6·I<sub>n</sub>/1.45 ≈ <b>1.1·I<sub>n</sub></b>.</li>
+<li>כשהקו עובר בכמה קטעים בתנאים שונים, בוחנים לפי <b>הקטע עם I'<sub>z</sub> הנמוך ביותר</b>.</li>
+<li>כשהחתך קטן (הסתעפות), מתקינים מבטח שמתאים לחתך המוקטן. למשל, 1.5 ממ"ר לא יהיה מוגן ב־16A.</li>
+<li>מבטח לא יותקן במוליך האפס בלבד. מותר רק אם הוא מנתק בו־זמנית גם את המופעים.</li>
+</ul>
+<div class="eq">זרם עבודה: I<sub>b</sub> = P/(√3·U·cosφ). למשל 70kW, cosφ=0.9 → כ־112A.</div>
+</div></details>
+
+<details class="fx"><summary>📋 טבלאות זרם מתמיד I<sub>z</sub> (תלת־מופעי, ערכי מפתח)</summary>
+<div class="fxb">
+<p>ערכים מתוך התוספת השנייה לתקנות ההעמסה. באוויר: טמפרטורה אופפת 35°C. באדמה: 30°C, ו־2.5 °C·m/W. הטבלאות כאן מקוצרות. בבחינה משתמשים בטבלה המלאה.</p>
+<div class="tw"><table class="tb"><thead><tr><th>ממ"ר</th><th>70.4 Cu<br><small>צינור/תעלה</small></th><th>90.4 Cu</th><th>70.5 Cu<br><small>מגש לא מחורר</small></th><th>90.6 Cu<br><small>אדמה</small></th><th>90.6 Al<br><small>אדמה</small></th><th>70.6 Cu<br><small>אדמה</small></th><th>90.7 Cu<br><small>סולם</small></th><th>90.7 Al<br><small>סולם</small></th></tr></thead><tbody>
+<tr><td>2.5</td><td>19</td><td>25</td><td>23</td><td>27</td><td>–</td><td>21</td><td>31</td><td>–</td></tr>
+<tr><td>4</td><td>25</td><td>34</td><td>30</td><td>34</td><td>–</td><td>28</td><td>40</td><td>–</td></tr>
+<tr><td>6</td><td>32</td><td>42</td><td>39</td><td>43</td><td>33</td><td>35</td><td>52</td><td>40</td></tr>
+<tr><td>10</td><td>43</td><td>58</td><td>54</td><td>57</td><td>44</td><td>46</td><td>72</td><td>56</td></tr>
+<tr><td>16</td><td>58</td><td>77</td><td>71</td><td>73</td><td>57</td><td>60</td><td>96</td><td>74</td></tr>
+<tr><td>25</td><td>75</td><td>101</td><td>90</td><td>94</td><td>73</td><td>77</td><td>122</td><td>93</td></tr>
+<tr><td>35</td><td>93</td><td>123</td><td>112</td><td>113</td><td>87</td><td>92</td><td>152</td><td>115</td></tr>
+<tr><td>50</td><td>111</td><td>148</td><td>135</td><td>134</td><td>104</td><td>109</td><td>184</td><td>140</td></tr>
+<tr><td>70</td><td>140</td><td>186</td><td>173</td><td>166</td><td>128</td><td>134</td><td>236</td><td>180</td></tr>
+<tr><td>95</td><td>168</td><td>224</td><td>210</td><td>196</td><td>153</td><td>159</td><td>286</td><td>218</td></tr>
+<tr><td>120</td><td>194</td><td>257</td><td>243</td><td>223</td><td>173</td><td>181</td><td>332</td><td>252</td></tr>
+<tr><td>150</td><td>–</td><td>–</td><td>281</td><td>252</td><td>195</td><td>205</td><td>383</td><td>292</td></tr>
+<tr><td>185</td><td>–</td><td>–</td><td>321</td><td>283</td><td>219</td><td>230</td><td>438</td><td>333</td></tr>
+<tr><td>240</td><td>–</td><td>–</td><td>379</td><td>326</td><td>253</td><td>264</td><td>516</td><td>393</td></tr>
+<tr><td>300</td><td>–</td><td>–</td><td>436</td><td>368</td><td>286</td><td>299</td><td>596</td><td>452</td></tr>
+</tbody></table></div>
+<p class="tip">איך בוחרים טבלה: האות של שיטת ההתקנה מופיעה בתוספת השלישית. ד', ו' (תעלה או צינור על קיר) → טבלאות 70.4/90.4. י"ג (מגש לא מחורר) → 70.5/90.5. ל' (טמון באדמה) → 70.6/90.6. ט"ז (סולם, רב־גידי) → 70.7/90.7. כ"א (תעלה משוקעת ברצפה) → 70.4/90.4.</p>
+</div></details>
+
+<details class="fx"><summary>🌡️ מקדמי תיקון (טמפרטורה וקיבוץ)</summary>
+<div class="fxb">
+<p>מקדם טמפרטורה (בקירוב):</p><div class="eq" dir="ltr" style="text-align:left">C<sub>t</sub> = √((θ<sub>max</sub> − θ) / (θ<sub>max</sub> − θ<sub>ref</sub>))</div>
+<div class="tw"><table class="tb"><thead><tr><th>באוויר (ייחוס 35°C)</th><th>20°C</th><th>30°C</th><th>40°C</th><th>45°C</th><th>50°C</th></tr></thead><tbody>
+<tr><td>בידוד 70°C (PVC)</td><td>≈1.20</td><td>≈1.07</td><td>≈0.93</td><td>≈0.85</td><td>≈0.76</td></tr>
+<tr><td>בידוד 90°C (XLPE)</td><td>≈1.13</td><td>≈1.04</td><td>≈0.95</td><td>≈0.90</td><td>≈0.85</td></tr></tbody></table></div>
+<div class="tw"><table class="tb"><thead><tr><th>קיבוץ כבלים רב־גידיים בשכבה אחת</th><th>1</th><th>2</th><th>3</th><th>4</th><th>6</th><th>9</th></tr></thead><tbody>
+<tr><td>סולם או חבקים</td><td>1.00</td><td>0.87</td><td>0.82</td><td>0.80</td><td>0.79</td><td>0.78</td></tr>
+<tr><td>מגש לא מחורר (בקירוב)</td><td>1.00</td><td>0.85</td><td>0.79</td><td>0.75</td><td>0.72</td><td>0.70</td></tr>
+<tr><td>טמונים צמודים באדמה (בקירוב)</td><td>1.00</td><td>0.85</td><td>0.75</td><td>0.70</td><td>0.65</td><td>–</td></tr></tbody></table></div>
+<p class="tip">אם המרחק בין הכבלים גדול מפי 2 מקוטרם, לא מפעילים מקדם קיבוץ. בכבלים במקביל: כל כבל נחשב כבל נוסף בקבוצה.</p>
+</div></details>
+
+<details class="fx"><summary>🛡️ הגנה בפני חישמול: לולאות, הארקות, מפסק מגן</summary>
+<div class="fxb">
+<h4>איפוס (TN): טבלת תקנה 42, ניתוק תוך 5 שניות (נתיכי gL ומא"ז אופיין L)</h4>
+<div class="tw"><table class="tb"><thead><tr><th>I<sub>N</sub> [A]</th><th>Z<sub>max</sub> [Ω]</th><th>I<sub>K</sub> [A]</th><th>I<sub>N</sub></th><th>Z<sub>max</sub></th><th>I<sub>K</sub></th></tr></thead><tbody>
+<tr><td>6</td><td>8.85</td><td>26</td><td>63</td><td>0.63</td><td>360</td></tr>
+<tr><td>10</td><td>4.89</td><td>47</td><td>80</td><td>0.51</td><td>450</td></tr>
+<tr><td>16</td><td>3.19</td><td>72</td><td>100</td><td>0.39</td><td>580</td></tr>
+<tr><td>20</td><td>2.55</td><td>90</td><td>125</td><td>0.30</td><td>750</td></tr>
+<tr><td>25</td><td>1.91</td><td>120</td><td>160</td><td>0.232</td><td>990</td></tr>
+<tr><td>32</td><td>1.40</td><td>164</td><td>200</td><td>0.164</td><td>1400</td></tr>
+<tr><td>35</td><td>1.25</td><td>183</td><td>250</td><td>0.143</td><td>1600</td></tr>
+<tr><td>40</td><td>1.12</td><td>205</td><td>315</td><td>0.109</td><td>2050</td></tr>
+<tr><td>50</td><td>0.92</td><td>250</td><td>400</td><td>0.085</td><td>2700</td></tr>
+</tbody></table></div>
+<div class="eq">מפסק אוטומטי עם סף מגנטי I<sub>m</sub>: ‏Z<sub>loop</sub> ≤ 230/I<sub>m</sub>. ‏I<sub>k</sub> = 230/Z<sub>loop</sub> צריך להיות גדול מ־I<sub>m</sub>.</div>
+<div class="eq">מא"ז: B = פי 3–5 · C = פי 5–10 · D = פי 10–20 מ־I<sub>n</sub> (התרמי זהה)</div>
+<h4>הארקת הגנה (TT), תקנה 49</h4>
+<div class="eq">אלקטרודה מקומית: R<sub>A</sub> ≤ 5Ω, ועכבת הלולאה לפי טבלת תקנה 42</div>
+<div class="eq">הארקת שיטה במתח נמוך: ≤ 5Ω (תקנה 21)</div>
+<h4>מפסק מגן כהגנה בלעדית</h4>
+<div class="eq">R<sub>E</sub>·I<sub>Δn</sub> ≤ U → ‏U = 50V רגיל · U = 24V בחצרים חקלאיים ורפואיים · באתר בנייה 25V</div>
+<div class="eq">‏30mA: ‏R ≤ 1666Ω · ‏Z<sub>loop</sub> ≤ 230/(10·0.03) ≈ 766Ω · ‏0.3A: ‏R ≤ 167Ω</div>
+<ul>
+<li>מפסק מגן למעגלים סופיים מנתק את <b>כל המופעים ואת האפס</b>. מפסק מגן לקווים יכול שלא ינתק את האפס. אף מפסק מגן לא ינתק את מוליך ההארקה (תקנה 71).</li>
+<li>זמני ניתוק (30mA): ב־1·I<sub>Δn</sub> עד 300ms, ב־5·I<sub>Δn</sub> עד <b>40ms</b>.</li>
+<li>במתקן ביתי חדש לא משתמשים במפסק מסוג AC. בעמדות טעינה: סוג A עם זיהוי 6mA DC, או סוג B.</li>
+</ul>
+<h4>זינה צפה (IT) והפרד מגן</h4>
+<ul>
+<li><b>IT:</b> תקלה ראשונה → משגוח מתריע, בלי ניתוק. תקלה שנייה (במופע אחר) → קצר רגיל שמנתק. כשמופע אחד מקוצר לאדמה, המופעים האחרים מקבלים 400V לאדמה.</li>
+<li><b>הפרד מגן:</b> שנאי מבדל, אין הארקת שיטה או הגנה, מתח משני עד 500V, אורך מעגל עד 500 מ' (ומכפלת אורך במתח ≤ 100,000), מכשיר יחיד.</li>
+<li><b>מתח נמוך מאוד:</b> עד 50V בזרם חילופין ו־120V בזרם ישר (מתח בטיחות SELV).</li>
+</ul>
+</div></details>
+
+<details class="fx"><summary>🏗️ הארקת יסוד והשוואת פוטנציאלים</summary>
+<div class="fxb">
+<ul>
+<li>אלקטרודה: פס פלדה בעובי 3.5 מ"מ לפחות ובחתך 100 ממ"ר לפחות, או מוט בקוטר 10 מ"מ לפחות.</li>
+<li>פס השוואת פוטנציאלים: נחושת 40×4 מ"מ לפחות. בורג לכל מוליך, ועוד שני ברגים שמורים.</li>
+<li>מותר להשתמש כאלקטרודה במשטחי מתכת, בפלדה בבטון ובצנרת מים מתכתית. אסור: צנרת דלק או גז, שופכין, אוויר דחוס או קיטור.</li>
+<li>בניין של 4 קומות ומעלה: מוליך הארקה מקביל (נחושת בחתך זהה, או פלדה אנכית בזיון הבטון).</li>
+<li>TN-C-S: ניתוק החיבור בין פס האפס לפה"פ → המתקן מתפקד כ־TT.</li>
+<li>אסור להשתמש בצינור מתכת כמוליך הארקה. צנרת גז שנכנסת למבנה מחוברת לפה"פ.</li>
+</ul>
+</div></details>
+
+<details class="fx"><summary>🔋 שנאים, זרמי קצר ומשני מדידה</summary>
+<div class="fxb">
+<div class="eq">זרם נקוב בצד המשני: I<sub>n</sub> = S/(√3·U<sub>2</sub>) &nbsp;·&nbsp; 630kVA ב־400V ≈ 909A</div>
+<div class="eq">זרם קצר במוצא שנאי: I<sub>k</sub> = I<sub>n</sub>·100/u<sub>k</sub>% &nbsp;=&nbsp; S/(√3·U·u<sub>k</sub>)</div>
+<div class="eq">עכבות ב־400V: Z<sub>רשת</sub> = U²/S<sub>k</sub> · Z<sub>שנאי</sub> = u<sub>k</sub>·U²/S<sub>n</sub> → I<sub>k</sub> = U/(√3·ΣZ)</div>
+<div class="eq">שנאים במקביל: העומס מתחלק ביחס הפוך ל־u<sub>k</sub>. הספק מרבי: ΣS<sub>i</sub>·(u<sub>k,min</sub>/u<sub>k,i</sub>)</div>
+<div class="eq">ויסות בדרגות: U<sub>2</sub> = U<sub>1</sub>·(400/U<sub>tap</sub>). ‏390V ב־22kV → בוחרים 21.45kV</div>
+<ul>
+<li>משנה זרם: מגן 5P10 = שגיאה של 5% עד פי 10 מ־I<sub>n</sub>. מדידה Cl 0.5. משני נקוב 5A או 1A. <b>אסור להשאיר אותו פתוח</b> (מקצרים). עומס מרבי: R = VA/I².</li>
+<li>משנה מתח במשולש פתוח (פחת כיווני): ‏(22k/√3)/(110/3). ברשת מאוזנת המוצא 0V.</li>
+<li>שנאי Dyn11: וקטור המתח הנמוך מקדים ב־30°. ‏Dyd מבטל את ההרמוניות ה־5 וה־7 בצד הראשוני.</li>
+<li>נתוני היצרן מתייחסים לגובה של עד 1000 מ' ולטמפרטורה אופפת של עד 40°C.</li>
+</ul>
+</div></details>
+
+<details class="fx"><summary>🧲 מתח גבוה, הגנות וממסרים (ANSI)</summary>
+<div class="fxb">
+<div class="tw"><table class="tb"><tbody>
+<tr><td>49</td><td>עומס יתר תרמי</td><td>50</td><td>זרם יתר מיידי (קצר)</td></tr>
+<tr><td>51</td><td>זרם יתר מושהה</td><td>67N</td><td>פחת כיווני</td></tr>
+<tr><td>32</td><td>הספק חוזר/כיווני</td><td>81R + 78V</td><td>LOM (קצב שינוי תדר + קפיצת וקטור)</td></tr></tbody></table></div>
+<ul>
+<li><b>סליל פטרסון (כיבוי):</b> בקצר חד־פאזי לאדמה, על הסליל מתפתח המתח הפאזי, והמופעים התקינים עולים למתח שלוב. הזרם קטן, ואפשר להמשיך לעבוד זמן מה. בקצר דו־פאזי פועלת הגנת זרם יתר.</li>
+<li>הארקה ישירה → זרם קצר גבוה וניתוק מהיר. נגד → הגבלת זרם התקלה לערך מבוקר (IEEE 142).</li>
+<li>שנאי זיגזג יוצר נקודת אפס מלאכותית. מחליף דרגות → ויסות מתח. מגן MOV → המתח השיורי הנמוך ביותר.</li>
+<li>מתח תקין ב־22kV: ‏20.9–23.1kV (‏±5%). ציוד ב־22kV עומד ב־16kA למשך שנייה.</li>
+<li>מדדי אמינות: SAIDI = משך ההפסקות הממוצע למערכת · CAIDI = משך השיקום לצרכן · SAIFI = תדירות.</li>
+</ul>
+</div></details>
+
+<details class="fx"><summary>💡 קבלים, איכות חשמל והרמוניות</summary>
+<div class="fxb">
+<div class="eq">Q<sub>c</sub> = P·(tanφ<sub>1</sub> − tanφ<sub>2</sub>) &nbsp;·&nbsp; מ־0.8 ל־0.92: ‏Q<sub>c</sub> ≈ <b>0.324·P</b></div>
+<div class="eq">THD = √(I<sub>3</sub>² + I<sub>5</sub>² + …)/I<sub>1</sub></div>
+<div class="eq">נגד פריקה: R = −t/(C·ln(U<sub>c</sub>/U<sub>0</sub>)). פריקה ל־50V תוך דקה. משולש: U<sub>0</sub> = √2·400, כוכב: U<sub>0</sub> = √2·230</div>
+<div class="eq">מגען לקבלים: כ־1.3–1.5·I<sub>n</sub> · נתיך לקבלים: כ־1.43–1.6·I<sub>n</sub></div>
+<ul>
+<li>קבלים מקטינים את Q ואת S שנצרכים מהרשת. P לא משתנה.</li>
+<li>תהודה: התדר העצמי של הקבלים והשראות הרשת קרוב להרמוניה. הפתרון: משנק בטור לכל קבוצת קבלים.</li>
+<li>הרמוניה שלישית מעל 33% → מוליך האפס נבחר גם לפי זרם ההרמוניות (הן מצטברות באפס).</li>
+<li>Swell: מעל 110% למשך חצי מחזור ומעלה. ניתוק אפס → היסט מתחים (לא נחשול).</li>
+</ul>
+</div></details>
+
+<details class="fx"><summary>🔦 תאורה</summary>
+<div class="fxb">
+<div class="eq">מספר גופים: n = E·a·b·100/(Φ·k·Fu%) → מעגלים כלפי מעלה</div>
+<div class="eq">עוצמת הארה נקודתית: E = I<sub>α</sub>·cos³α/h²</div>
+<div class="eq">נצילות אורית: η = Φ/P (לד ≈ 100+ lm/W)</div>
+<ul><li>תאורת פנים: ת"י 12464 חלק 1 · תאורת חוץ: חלק 2 · גופי חירום: ת"י 20 חלק 2.22 · כבישים: ת"י 13201.</li>
+<li>תאורת חירום בנתיבי מילוט: 60 דקות.</li></ul>
+</div></details>
+
+<details class="fx"><summary>⚙️ מנועים וגנרטורים</summary>
+<div class="fxb">
+<div class="eq">מהירות סינכרונית: n = 60·f/p (‏p = זוגות קטבים) → 1 זוג: 3000 · 2 זוגות: 1500 (ב־60Hz: 1800)</div>
+<div class="eq">כוכב־משולש: זרם ומומנט התנעה קטנים <b>פי 3</b>, והמתח על הסליל קטן פי √3. ממסר בענף המשולש: I<sub>n</sub>/√3</div>
+<div class="eq">הספק מנוע לפי מומנט: P = T·θ/t/η</div>
+<div class="eq">גנרטור להתנעת מנוע: S<sub>G</sub> ≥ (I<sub>st</sub>/I<sub>sc,G</sub>)·S<sub>M</sub></div>
+<ul><li>משטרי מגענים: AC-1 עומס אקטיבי · AC-2 רוטור מלופף · AC-3 כלוב · AC-4 הפעלה ובלימה תכופות.</li>
+<li>בידוד Class F: עד 155°C. ווסת תדר מאפשר מומנט נקוב בהתנעה, אבל מייצר הרמוניות.</li>
+<li>נורות סנכרון מהבהבות → הפרש תדר. דולקות כל הזמן → סדר פאזות לא תואם.</li></ul>
+</div></details>
+
+<details class="fx"><summary>☀️ מערכות סולאריות, אגירה ועמדות טעינה</summary>
+<div class="fxb">
+<div class="eq">מחרוזת: V = N·V<sub>mp</sub> (בעבודה) · V<sub>oc</sub>·N (בלי עומס) · זרם: מחרוזות·I<sub>mp</sub> (מרבי: I<sub>sc</sub>)</div>
+<div class="eq">אגירה: P = C·E · E = P/C &nbsp;·&nbsp; DOD = 100% − SOC</div>
+<ul>
+<li>ממיר מחובר־רשת מתנתק כשאין מתח ברשת (anti-islanding). LOM מנתק תוך כ־200ms.</li>
+<li>סף זרם פחת בצד DC: עד 30kVA → 300mA. מעל 30kVA → 10mA לכל kVA.</li>
+<li>מודולים בבידוד כפול בלי הדק הארקה → לא מאריקים. הקונסטרוקציה מחוברת לפה"פ.</li>
+<li>צבעים בזרם ישר: כל צבע, למעט צהוב, ירוק או השילוב שלהם. הארקה: צהוב־ירוק.</li>
+<li>סדר ניתוק לתחזוקה: AC → מפסק DC בממיר → מנתקי המחרוזות.</li>
+<li>עמדת טעינה עד 5 מ' ממבנה מאופס → אפשר איפוס. כבל טעינה עד 8 מ'. כל נקודת AC מוגנת במפסק מגן.</li>
+</ul>
+</div></details>
+
+<details class="fx"><summary>🏥 אתרים רפואיים</summary>
+<div class="fxb">
+<ul>
+<li>קבוצה 2 (חדר ניתוח וטיפול נמרץ): זינה צפה למכשירים חיוניים. TN-S עם מפסק מגן רק לרנטגן, למכשיר מעל 5kVA ולמכשיר לא רפואי.</li>
+<li>משגוח בידוד: מתח מדידה עד 24V DC, זרם עד 1mA, סף התראה מזערי 50kΩ.</li>
+<li>מפסק מחלף: מחליף בנפילת מתח של יותר מ־30%. מתעלם מהפסקה של פחות מ־0.6 שניות. השהיה של 0.2–1.0 שניות בין ניתוק לחיבור. חזרה לקו העדיף אחרי 120–240 שניות.</li>
+<li>מנורת שולחן ניתוח: אספקה חלופית תוך 0.5 שניות, למשך 3 שעות.</li>
+<li>אסור פתיל מאריך או מתאם בקבוצה 2. אסור להאריק את גרעין שנאי מבדל מסוג I.</li>
+<li>מפסק מגן מגן על מעגל תלת־מופעי אחד, או על עד 3 חד־מופעיים. תאורה כללית משני מעגלים לפחות.</li>
+<li>מוליכי PA לשולחן ניתוח: 16 ממ"ר · לציוד: 4 ממ"ר · מדידה בזרם של 10–25A, עד 0.2Ω.</li>
+</ul>
+</div></details>
+
+<details class="fx"><summary>🛁 אזורים: אמבטיה, בריכה, חקלאי ואתר בנייה</summary>
+<div class="fxb">
+<ul>
+<li><b>אמבטיה:</b> אזור 0 – בלי ציוד. דרגות הגנה: אזור 1 IPX5, אזור 2 IPX4, אזור 3 IPX1. באזורים 1–3 אין מפסקים (רק פתיל משיכה). באזורים 1–2 התיול רק לאזורים עצמם, בלי קופסאות.</li>
+<li><b>בריכה:</b> אזור 0 – המים. אזור 1 – עד 2 מ' משפת הבריכה ועד גובה 2.5 מ'. אזור 2 – עוד 1.5 מ' (עד 3.5 מ'). תאורה תת־מימית ב־SELV עד 12V. באזור 2: בית תקע עם מפסק מגן 30mA. מכונות מכירה מחוץ לאזור 2.</li>
+<li><b>חצר חקלאי:</b> מתח מגע 24V. מעגלי תאורה עד 16A. מא"ז עד 50A, ומעל זה מפסק אוטומטי. לוחות IP54, מכונות IP44. גופי תאורה שאפשר לגעת בהם: מסוג II, ובמקום רטוב IP54.</li>
+<li><b>אתר בנייה:</b> הגנה נוספת לבתי תקע: מתח נמוך מאוד, הפרד מגן או מפסק מגן. ציוד תחת כיפת השמיים: IP44.</li>
+</ul>
+</div></details>
+
+<details class="fx"><summary>📏 מרחקים, עומקים וגבהים</summary>
+<div class="fxb">
+<div class="tw"><table class="tb"><thead><tr><th>עומק צינור או כבל טמון</th><th>מתח נמוך</th><th>מתח גבוה</th></tr></thead><tbody>
+<tr><td>קרקע מכוסה (ריצוף, אספלט)</td><td>40 ס"מ</td><td>70 ס"מ</td></tr>
+<tr><td>אדמה או חול לא מכוסים</td><td>80 ס"מ</td><td>90 ס"מ</td></tr>
+<tr><td>מתחת לכביש או מסילה</td><td>80 ס"מ</td><td>100 ס"מ</td></tr></tbody></table></div>
+<ul>
+<li>עבודה ליד קווים עיליים: עד 33kV – ‏3.25 מ'. מעל 33kV – ‏5 מ'.</li>
+<li>תחום הקרבה למתקן חי במתח נמוך: 20–40 ס"מ.</li>
+<li>מרווח מול לוח דירתי: 0.7 מ'. סמכי רשת עילית: עד 60 מ' בתנאים רגילים.</li>
+<li>כיפוף צינור: פי 6 מהקוטר החיצוני. כבל מתח נמוך בלי הוראות יצרן: פי 15.</li>
+<li>בניין רב־קומות: 29 מ' ממפלס הכניסה הקובעת.</li>
+</ul>
+</div></details>
+
+<details class="fx"><summary>🧰 בדיקות, רישוי ועבודה במתקן חי</summary>
+<div class="fxb">
+<ul>
+<li>התנגדות בידוד: <b>1.5MΩ בבדיקת הפעלה</b>, ו־0.25MΩ במתקן קיים (מכשיר 500V DC).</li>
+<li>עבודה במתקן חי: רק כשהפסקת החשמל מסכנת חיים או משבשת שירותים או תהליכים רציפים. בגדי כותנה. צוות: 2 במתח נמוך, 3 במתח גבוה, ואחד מהם אחראי.</li>
+<li>הוראות בכתב: מחשמלאי שהרישיון שלו מתאים לגודל המתקן.</li>
+<li>מתקן משוחרר ממתח: מנותק, נבדק העדר מתח, והותקנו מקצרים. סדר הקיצור: בדיקת העדר מתח → הארקה → מופעים.</li>
+<li>לפני פירוק חלק מההארקה מתקינים גשר. החזרת מתח: רק אחרי הודעה בכתב מהאחראי.</li>
+<li>חיבור חדש: כשהעומס גדול, מחשבים זרם במתח גבוה: I = S/(√3·22kV). למשל 1260kVA → כ־33A, כלומר ‎3×35A‏.</li>
+</ul>
+</div></details>
+</div>
+</section>
+
+<!-- ===== שיעורים ===== -->
+<section id="lessons" class="scr">
+ <div class="top"><button class="back" data-home>→ לבית</button><h2>שיעורים מונפשים</h2></div>
+ <p class="muted">שיעור קצר ומונפש לכל נושא במאגר, עם כתוביות ואפשרות להקראה. בסוף כל שיעור אפשר לעבור ישר לתרגול של אותו נושא.</p>
+ <div class="lgrid" id="lsnList"></div>
+</section>
+<section id="player" class="scr">
+ <div class="top"><button class="back" data-go="lessons">→ השיעורים</button><h2 id="plT"></h2></div>
+ <div class="stage" id="stage"></div>
+ <div class="lbar"><i id="plBar"></i></div>
+ <div class="ctrl"><button id="plPrev">⏮</button><button id="plPlay">⏸ השהיה</button><button id="plNext">⏭</button><div class="dots" id="plDots"></div><button id="plTts" aria-pressed="false">🔈 הקראה</button></div>
+ <div class="row"><button class="btn" id="plPractice">לתרגול הנושא ←</button></div>
+</section>
+
+<!-- ===== כרטיסיות ===== -->
+<section id="cards" class="scr">
+ <div class="top"><button class="back" data-home>→ לבית</button><h2>כרטיסיות שינון</h2></div>
+ <p class="muted">הקישו על הכרטיס כדי להפוך אותו. סמנו "ידעתי" או "לחזור", והכרטיסים שלא ידעתם יחזרו בסבב הבא.</p>
+ <div class="row"><span class="pill" id="fcN"></span><span class="pill" id="fcK"></span></div>
+ <div class="fc" id="fc"><div class="fci"><div class="fcf a" id="fcA"></div><div class="fcf b" id="fcB"></div></div></div>
+ <div class="row"><button class="btn sec" id="fcNo">↻ לחזור</button><button class="btn" id="fcYes">✓ ידעתי</button><button class="btn sec" id="fcShuf">🔀 ערבוב</button></div>
+</section>
+
+<!-- ===== ספר ===== -->
+<section id="book" class="scr">
+ <div class="top"><button class="back" data-home>→ לבית</button><h2>הספר: מאגר 8.1</h2></div>
+ <div class="row" style="margin-bottom:8px"><button class="btn sec" id="bkPrev">→</button><span>עמוד <input id="bkPg" type="number" min="1" style="width:70px;padding:6px;border-radius:8px;border:1px solid var(--line);background:var(--panel)"> / <span id="bkTot">–</span></span><button class="btn sec" id="bkNext">←</button>
+  <span style="margin-inline-start:auto">שאלה <input id="bkQ" type="number" min="1" max="1121" style="width:80px;padding:6px;border-radius:8px;border:1px solid var(--line);background:var(--panel)"></span><button class="btn sec" id="bkGo">מעבר</button><button class="btn sec" id="bkZ">🔍</button></div>
+ <div class="bk" id="bkView"><div class="load"><span class="spin"></span> טוען את הספר…</div></div>
+</section>
+
+<!-- ===== התקדמות ===== -->
+<section id="stats" class="scr">
+ <div class="top"><button class="back" data-home>→ לבית</button><h2>ההתקדמות שלי</h2></div>
+ <div id="stBody"></div>
+</section>
+
+<!-- ===== טיפים ===== -->
+<section id="tips" class="scr">
+ <div class="top"><button class="back" data-home>→ לבית</button><h2>כל הדרכים להתכונן</h2></div>
+ <div id="tpsBody"></div>
+</section>
+<div class="toast" id="toast"></div>
+
+<script>
+/* שיעורים מונפשים לפי נושאי המאגר. כל שקף: כותרת, שורות שנחשפות בהדרגה, ודיאגרמה מונפשת (אופציונלית) */
+var LESSONS=[
+{id:'H',t:'הארקות והגנה בפני חישמול',ic:'🛡️',s:[
+ {h:'למה מגינים מפני חישמול?',d:'shock',l:['תקלת בידוד מעבירה מתח לגוף מתכתי של מכשיר','אדם שנוגע בגוף הזה סוגר מעגל דרך גופו לאדמה','המטרה: לנתק מהר, למנוע הופעת מתח, או למנוע סגירת לולאה']},
+ {h:'איפוס TN-C-S',d:'tncs',l:['מוליך PEN מגיע מהשנאי ומתפצל בכניסה לפה"פ: אפס (N) והארקה (PE)','תקלה לגוף = קצר דרך ה־PEN → זרם גבוה → המבטח מנתק','התנאי: עכבת הלולאה לפי טבלת תקנה 42 (למשל 16A → עד 3.19Ω)','ניתוק החיבור בין אפס לפה"פ → המתקן מתפקד כ־TT']},
+ {h:'הארקת הגנה TT',d:'tt',l:['לשנאי יש הארקת שיטה. לגוף יש אלקטרודה מקומית נפרדת','זרם התקלה עובר דרך האדמה, ולכן הוא קטן יותר','תקנה 49: אלקטרודה מקומית עד 5Ω, ועכבת לולאה לפי טבלה 42','בשני קצרים במופעים שונים: 400V מתחלקים בין ההארקות (200V על כל מנוע)']},
+ {h:'מפסק מגן (פחת)',d:'rcd',l:['משווה את הזרם הנכנס ליוצא. הפרש = זליגה → ניתוק','הגנה בלעדית: R·IΔn ≤ 50V (חקלאי ורפואי: 24V)','30mA → R ≤ 1666Ω. ב־5·IΔn מנתק תוך 40ms','במעגל סופי מנתק את המופעים ואת האפס, ולעולם לא את מוליך ההארקה']},
+ {h:'זינה צפה IT והפרד מגן',d:'it',l:['IT: המקור אינו מוארק. תקלה ראשונה → משגוח מתריע, בלי ניתוק','תקלה שנייה במופע אחר → קצר שמנתק','הפרד מגן: שנאי מבדל, בלי הארקה, עד 500V ועד 500 מ׳, מכשיר אחד','מתח נמוך מאוד: עד 50V AC ועד 120V DC']},
+ {h:'הארקת יסוד',d:'found',l:['טבעת גישור בבטון היסודות: פס פלדה 3.5 מ"מ על 100 ממ"ר, או מוט 10 מ"מ','פה"פ מנחושת 40×4 מ"מ, עם שני ברגים שמורים','אסור כאלקטרודה: צנרת גז או דלק, שופכין, אוויר דחוס','4 קומות ומעלה: מוליך הארקה מקביל']}
+]},
+{id:'C',t:'כבלים, העמסה ומפלי מתח',ic:'🧵',s:[
+ {h:'שלושת התנאים',d:'iz',l:['Ib ≤ In ≤ I\'z','I2 ≤ 1.45·I\'z (מפסק: 1.3·In, נתיך: כ־1.6·In)','I\'z = Iz × מקדמי תיקון (טמפרטורה, קיבוץ)']},
+ {h:'איך קוראים את הטבלה',d:'table',l:['1. מזהים את שיטת ההתקנה בתוספת השלישית (ד, ו, י"ג, ל, ט"ז…)','2. בוחרים טבלה לפי הבידוד: 70°C (PVC) או 90°C (XLPE)','3. בוחרים עמודה: נחושת או אלומיניום, חד־מופעי או תלת־מופעי','4. מכפילים במקדמים, ובודקים מול In']},
+ {h:'כמה קטעים בתוואי',d:'segments',l:['קבל עובר באדמה, ואחר כך בתעלה או על סולם','לכל קטע מחשבים I\'z משלו','בוחרים לפי הקטע הגרוע ביותר (I\'z הנמוך)','כבלים במקביל: חתך, אורך וסוג זהים, וכל אחד נחשב בקיבוץ']},
+ {h:'מפל מתח',d:'vdrop',l:['R = ρ·L/S (נחושת 0.0175, אלומיניום 0.028)','חד־פאזי: ΔU = 2·I·R. תלת־פאזי: ΔU ≈ √3·I·R·cosφ','הפסד הספק: חד־פאזי I²·2R, תלת־פאזי 3·I²·R']},
+ {h:'התקנה ומובלים',d:'depth',l:['עומק: מתח נמוך 80 ס"מ באדמה, 40 תחת ריצוף. מתח גבוה 90 ו־70. תחת כביש 100','כיפוף צינור: פי 6. כבל מתח נמוך בלי הוראות יצרן: פי 15','מעגלים שונים באותו צינור – רק אם הם משולבים בפעולתם','פתיל עם תקע הוא חלק מהמכשיר. תוף כבלים הוא חלק ממעגל סופי (1.5 ממ"ר)']}
+]},
+{id:'L',t:'לוחות ומבטחים',ic:'🗄️',s:[
+ {h:'אופייני מא"זים',d:'mcb',l:['B: פי 3–5 · C: פי 5–10 · D: פי 10–20 (מגנטי)','האופיין התרמי זהה בכולם','זרם בתחום המגנטי → ניתוק מיידי (פחות מ־0.01 שנייה)']},
+ {h:'מפסק אלקטרוני LSI',d:'lsi',l:['L – עומס יתר (Long), ‏S – השהיה קצרה, ‏I – מיידי','הכיוון חייב להיות מתחת לזרם הקצר הצפוי: Ik = 230/Zloop','דוגמה: 250A, ‏Ik = 700A → ‏I ל־1.5·In (375A)']},
+ {h:'כושר ניתוק והגנה עורפית',d:'backup',l:['כושר ניתוק = הזרם המרבי שהמבטח מנתק בלי נזק','מא"ז עם כושר ניתוק נמוך מותר עם מבטח עורפי שבמעלה הזרם','ת"י 61439: אימות תכנון לדגם, אימות שגרה לכל לוח']},
+ {h:'דרישות התקנה',d:'panel',l:['מרווח מול לוח דירתי: 0.7 מ׳. מעבר אחרי פתיחת הדלת: 0.6 מ׳','מתקן דירתי: לוח מסוג II','ידיות באותו תא – כיוון הפעלה אחיד','IP2X לחלקים נגישים']}
+]},
+{id:'T',t:'מעגלים סופיים, תאורה ואמבטיה',ic:'💡',s:[
+ {h:'מספר המעגלים',d:'rooms',l:['במתקן ביתי: מעגל לכל 2 חדרים או לכל 40 מ"ר (המחייב יותר)','לפחות שני מעגלים למאור ובתי תקע','מעגלים ייעודיים (תנור, מדיח, כביסה, דוד, מזגן) לא נספרים במספר המזערי','בית מלאכה או מחסן מעל 40 מ"ר: לפחות 2 מעגלי מאור']},
+ {h:'אזורים בחדר אמבטיה',d:'bath',l:['אזור 0: בלי ציוד בכלל','אזור 1: ‏IPX5, אזור 2: ‏IPX4, אזור 3: ‏IPX1','באזורים 1–3 אין מפסקים, למעט פתיל משיכה','SELV מותר כשהשנאי מחוץ לאזורים']},
+ {h:'כללים שחוזרים במאגר',d:'rules',l:['חתך מזערי: 1.5 ממ"ר נחושת, 6 ממ"ר אלומיניום','חלק ממעגל של לוח ראשי אחד לא יימצא בשטח של לוח אחר. לחיץ מותר','אסור להעביר פתיל דרך חור שנקדח בקיר','מפסקים ומגענים: לחצן אלקטרוני אינו ניתוק גלווני']}
+]},
+{id:'E',t:'מתקנים מיוחדים',ic:'🏊',s:[
+ {h:'בריכת שחייה',d:'pool',l:['אזור 0: המים. אזור 1: עד 2 מ׳ מהשפה (וגובה 2.5 מ׳)','אזור 2: עוד 1.5 מ׳, כלומר עד 3.5 מ׳','תאורה תת־מימית: SELV עד 12V','באזור 2: בית תקע עם מפסק מגן 30mA. מכונות מכירה מחוץ לאזור 2']},
+ {h:'אתרים רפואיים',d:'medical',l:['קבוצה 2: זינה צפה. TN-S רק לרנטגן ולמכשיר מעל 5kVA','מחלף: נפילה של יותר מ־30%, מתעלם מפחות מ־0.6 ש׳, השהיה של 0.2–1.0 ש׳','מנורת ניתוח: 0.5 ש׳. אין פתיל מאריך בקבוצה 2','משגוח: עד 24V DC, עד 1mA, סף 50kΩ']},
+ {h:'חקלאי ואתר בנייה',d:'farm',l:['חקלאי: מתח מגע 24V, תאורה עד 16A, מא"ז עד 50A','לוחות IP54, מכונות IP44, גופים נגישים מסוג II','אתר בנייה: בתי תקע עם מפסק מגן, מתח נמוך מאוד או הפרד מגן','ציוד בחוץ: IP44. אצל רמזור מיטלטל: עד 24V AC או 60V DC']},
+ {h:'עמדות טעינה',d:'ev',l:['מפסק מגן סוג A + זיהוי 6mA DC, או סוג B','עד 5 מ׳ ממבנה מאופס → איפוס מותר','כבל טעינה עד 8 מ׳. עמדה ציבורית: מגן מתח יתר בעמדה']}
+]},
+{id:'M',t:'מתח גבוה ושנאים',ic:'🔺',s:[
+ {h:'שיטות הארקת האפס',d:'neutral',l:['הארקה ישירה: זרם קצר גבוה, ניתוק מהיר','סליל פטרסון: מקזז את הזרם הקיבולי, והקשת נכבית','בקצר לאדמה: על הסליל המתח הפאזי, המופעים התקינים במתח שלוב','נגד: מגביל את זרם התקלה לערך מבוקר']},
+ {h:'זרם קצר בפסי צבירה',d:'sc',l:['Zרשת = U²/Sk · Zשנאי = uk·U²/Sn','Ik = U/(√3·ΣZ)','שנאים במקביל: העומס מתחלק ביחס הפוך ל־uk']},
+ {h:'משני מדידה',d:'ct',l:['5P10 = עד 5% שגיאה עד פי 10 מהזרם הנקוב','משנה זרם לעולם לא נשאר פתוח: מקצרים','משולש פתוח (פחת כיווני): ‏(22k/√3)/(110/3), ברשת מאוזנת 0V']},
+ {h:'הגנות ANSI',d:'ansi',l:['49 תרמי · 50 מיידי · 51 מושהה · 67N פחת כיווני','32 הספק חוזר · LOM: 81R + 78V','חיבור חוזר מנסה לחדש אספקה אחרי תקלה חולפת']}
+]},
+{id:'G',t:'גנרטורים, סולארי ואגירה',ic:'☀️',s:[
+ {h:'מחלף תלת או ארבע קוטבי',d:'ats',l:['תלת־קוטבי: האפס משותף. אסור שתהיה לגנרטור הארקת שיטה נפרדת','ארבע־קוטבי: האפס מנותק. הגנרטור צריך הארקת שיטה משלו','שני שולבים לפחות, בלתי תלויים','מחלף ידני: עם מצב ביניים "מופסק"']},
+ {h:'אל־פסק',d:'ups',l:['רציפות גלוונית של האפס בין המבוא למוצא → מחלף ארבע־קוטבי ינתק אותה','הפרדה גלוונית → מערכת חדשה, עם הארקת שיטה לפה"פ','המיישר מייצר הרמוניות. 20kVA לא מחברים בתקע']},
+ {h:'פוטו־וולטאי',d:'pv',l:['מחרוזת: N·Vmp בעבודה, ‏N·Voc בלי עומס','זרם מרבי: מספר המחרוזות כפול Isc','ממיר מחובר־רשת מתנתק כשאין מתח ברשת','ניתוק לתחזוקה: AC → DC בממיר → מחרוזות']},
+ {h:'אגירה',d:'bess',l:['P = C·E: למשל 1MWh ו־C=0.2 → ‏200kW','DOD = 100% − SOC','ליתיום־יון: חובה BMS. סכנה: בריחה תרמית']}
+]},
+{id:'P',t:'איכות חשמל וקבלים',ic:'〰️',s:[
+ {h:'שיפור מקדם הספק',d:'pf',l:['Qc = P·(tanφ1 − tanφ2)','מ־0.8 ל־0.92: ‏Qc ≈ 0.324·P','P לא משתנה. Q ו־S קטנים, ולכן גם הזרם']},
+ {h:'הרמוניות',d:'thd',l:['THD = √(ΣIh²)/I1. למשל 20 ו־30 על 100 → 36%','מקור ההרמוניות בזרם: עומסים לא ליניאריים אצל הצרכן','ההרמוניה השלישית מצטברת באפס','Dyd מבטל את ה־5 וה־7 בצד הראשוני']},
+ {h:'תופעות במתח',d:'sag',l:['שקיעה: התנעת מנוע, קצר','Swell: מעל 110% למשך חצי מחזור','נחשול: ברק, מיתוג קבלים. ניתוק אפס = היסט מתחים']}
+]},
+{id:'S',t:'בטיחות ועבודה במתקן חי',ic:'⛑️',s:[
+ {h:'מתי מותר לעבוד במתקן חי',d:'live',l:['רק כשהפסקת החשמל מסכנת חיים, משבשת תהליך רציף או שירות לציבור','צוות: 2 חשמלאים במתח נמוך, 3 במתח גבוה, ואחד אחראי','הוראות בכתב מחשמלאי שהרישיון שלו מתאים לגודל המתקן','בגדי כותנה, מוט הצלה ועזרה ראשונה']},
+ {h:'שחרור מתקן ממתח',d:'lock',l:['ניתוק → בדיקת העדר מתח → הארקה → קיצור המופעים','במפסק: מנתקים משני הצדדים ומאריקים','החזרת מתח רק אחרי הודעה בכתב שכל העובדים עזבו']},
+ {h:'מרחקים',d:'dist',l:['קווים עיליים: עד 33kV – ‏3.25 מ׳. מעל 33kV – ‏5 מ׳','תחום הקרבה במתח נמוך: 20–40 ס"מ','מדידה במתקן חי: חשמלאי מוסמך לפחות']}
+]},
+{id:'R',t:'רישוי, חוקים ובדיקות',ic:'📜',s:[
+ {h:'בדיקות',d:'test',l:['בידוד: 1.5MΩ במתקן חדש, 0.25MΩ במתקן קיים','בודק לפי גודל המתקן. מתקן סולארי: בדיקה תקופתית כל 6 שנים','מוצר תקני: תעודה ממעבדה מוסמכת']},
+ {h:'חיבור לרשת',d:'conn',l:['חיבור גדול → מתח גבוה: I = S/(√3·22kV)','1260kVA → כ־33A → ‏3×35A','בניין רב־קומות: 29 מ׳. חדר שנאים עמיד אש 120 דקות']}
+]},
+{id:'X',t:'חישובים מהירים',ic:'🧮',s:[
+ {h:'נוסחאות זהב',d:'gold',l:['I ≈ 1.44·S[kVA] ב־400V','n = 60f/p','THD, ‏Qc = 0.324·P (מ־0.8 ל־0.92)','E = I·cos³α/h²']},
+ {h:'טקטיקה בשאלות חישוב',d:'tactic',l:['רושמים נתונים ויחידות לפני שמחשבים','מעגלים לכיוון הבטוח: חתך גדול יותר, מבטח מתאים','כשהתשובות רחוקות זו מזו – מספיקה הערכת סדר גודל']}
+]}
+];
+/* כרטיסיות שינון: מספרים וכללים שחובה לזכור */
+var CARDS=[
+['עכבת לולאה מרבית למבטח 16A (טבלה 42)','3.19Ω (זרם קצר 72A)'],['עכבת לולאה למבטח 63A','0.63Ω (360A)'],['עכבת לולאה למבטח 40A','1.12Ω (205A)'],
+['אלקטרודת הארקת הגנה TT (תקנה 49)','עד 5Ω'],['הארקת שיטה במתח נמוך (תקנה 21)','עד 5Ω'],['מתח מגע מותר רגיל / חקלאי ורפואי','50V / ‏24V'],
+['מפסק מגן 30mA כהגנה בלעדית – התנגדות הארקה','עד 1666Ω'],['זמן ניתוק מפסק מגן ב־5·IΔn','40ms'],['התנגדות בידוד: מתקן חדש / קיים','1.5MΩ / ‏0.25MΩ'],
+['עומק כבל מתח נמוך באדמה / תחת ריצוף','80 / ‏40 ס"מ'],['עומק כבל מתח גבוה באדמה / תחת כביש','90 / ‏100 ס"מ'],['מרחק מקו עילי עד 33kV / מעל','3.25 / ‏5 מ׳'],
+['תחום קרבה למתקן חי במתח נמוך','20–40 ס"מ'],['אזורי בריכה: אזור 1 / אזור 2','2 מ׳ / ‏3.5 מ׳ מהשפה'],['תאורה תת־מימית בבריכה','SELV עד 12V'],
+['דרגות IP באמבטיה: אזור 1/2/3','IPX5 / IPX4 / IPX1'],['מתח נמוך מאוד AC / DC','עד 50V / עד 120V'],['הפרד מגן: מתח / אורך מעגל','עד 500V / עד 500 מ׳'],
+['מחלף רפואי: נפילת מתח להחלפה','מעל 30%'],['מחלף רפואי: השהיה בין ניתוק לחיבור','0.2–1.0 שנייה'],['מנורת שולחן ניתוח – אספקה חלופית תוך','0.5 שנייה'],
+['משגוח בידוד רפואי: מתח / זרם / סף','24V DC / ‏1mA / ‏50kΩ'],['חקלאי: מעגלי תאורה עד','16A'],['חקלאי: מא"ז עד / מעבר לכך','50A / מפסק אוטומטי'],
+['זרם קו ב־400V לכל kVA','כ־1.44A'],['שיפור cosφ מ־0.8 ל־0.92','Qc ≈ 0.324·P'],['כוכב־משולש – זרם התנעה','קטן פי 3'],
+['משנה זרם 5P10','5% שגיאה עד פי 10·In'],['ANSI 50 / 51 / 67N','מיידי / מושהה / פחת כיווני'],['מתח תקין ברשת 22kV','20.9–23.1kV'],
+['ציוד 22kV – עמידות בזרם קצר','16kA למשך שנייה'],['כיפוף כבל מתח נמוך ללא הוראות יצרן','פי 15 מהקוטר'],['פה"פ – מידות מזעריות','נחושת 40×4 מ"מ'],
+['אלקטרודת יסוד – פס פלדה','3.5 מ"מ ו־100 ממ"ר'],['מרווח מול לוח דירתי','0.7 מ׳'],['בניין רב־קומות – גובה','29 מ׳'],
+['תאורת חירום בנתיבי מילוט','60 דקות'],['סמכי רשת עילית בתנאים רגילים','עד 60 מ׳'],['קבל: פריקה ל־50V תוך','דקה אחת'],
+['PV – סף זרם פחת DC במערך מעל 30kVA','10mA לכל kVA'],['כבל טעינה לרכב','עד 8 מ׳'],['גובה בית תקע בגן ילדים (ללא תריס)','1.8 מ׳ לפחות']
+];
+var TIPS=[["🏛️ שתי דרכים לרישיון: בחינה ממוחשבת או ראיון בוועדה", "<p>רישיון חשמלאי־טכנאי, הנדסאי או מהנדס מקבלים באחת משתי דרכים: <b>בחינה ממוחשבת</b> בכתב, או <b>ראיון מקצועי</b> בפני ועדה מייעצת. הבחירה נעשית בטופס הבקשה.</p><p><b>תנאי סף:</b> טכנאי והנדסאי צריכים רישום בפנקס המתאים (ענף חשמל) ושנתיים ניסיון לפחות כחשמלאי־ראשי. מהנדס צריך שנתיים ברישום בפנקס המהנדסים (זרם חזק או מערכות הספק) ושנתיים ניסיון בהנדסת חשמל זרם חזק.</p><p><a href=\"https://www.gov.il/he/service/registration-electrical-licensing-exam\" target=\"_blank\" rel=\"noopener\">הרשמה לבחינת רישוי בחשמל (gov.il)</a> · <a href=\"https://www.gov.il/he/service/applying-for-an-electricians-license\" target=\"_blank\" rel=\"noopener\">הגשת בקשה לרישיון</a></p>"], ["📝 מבנה הבחינה הממוחשבת (לפי נוהל משרד העבודה)", "<ul><li><b>50 שאלות</b> אמריקאיות מתוך המאגר המפורסם, <b>2 נקודות</b> לכל שאלה.</li><li><b>3.5 שעות</b>, כלומר בערך 4 דקות לשאלה.</li><li><b>ציון עובר: 80</b>. אפשר לטעות בעד 10 שאלות.</li><li><b>חומרי עזר:</b> רק מחשבון וספר החוק והתקנות בנושא חשמל של המוסד לבטיחות ולגיהות. שניהם ניתנים במקום, ואסור להביא חומר משלכם או טלפון.</li><li>המאגר יכול להתעדכן עד 30 יום לפני הבחינה, והמספרים בשאלות החישוב יכולים להשתנות. לכן לומדים את <b>שיטת הפתרון</b>, לא את התשובה בעל־פה.</li></ul><p><a href=\"https://www.gov.il/BlobFolder/generalpage/electric-exams/he/prof-licensure_electricians_electrician-exam-procedure.pdf\" target=\"_blank\" rel=\"noopener\">נוהל בחינת רישוי בחשמל (PDF)</a></p>"], ["🗓️ הרשמה, יום הבחינה ואחרי הבחינה", "<ul><li>מגישים בקשה מקוונת עד 30 יום לפני הבחינה. הרישום לבחינה עצמה נפתח כחודש לפני המועד ונסגר כעבור כשבוע. רק מי שקיבל <b>אישור רישום</b> נבחן.</li><li>ביום הבחינה מביאים תעודה מזהה. איחור של עד 30 דקות מתקבל, אבל הזמן לא מוחזר.</li><li>תוצאות: עד 45 יום. מי שעבר מקבל רישיון תוך 30 יום.</li><li>מי שנכשל מוזמן אוטומטית למועד הבא, אבל צריך להירשם אליו דרך הקישור שנשלח.</li><li>צפייה בבחינה: בקשה בדוא״ל עד 30 יום מקבלת הציון. על טעות בשאלה אפשר להשיג עם סימוכין באותו פרק זמן.</li></ul>"], ["📚 מה לומדים: התקנות לפי נושאי המאגר", "<p>כל שאלה במאגר נשענת על חוק החשמל ועל תקנות החשמל. כדאי להכיר את המבנה של כל אחת מהן:</p><ul><li><b>הארקות ואמצעי הגנה בפני חישמול (עד 1000V):</b> איפוס, הארקת הגנה, לולאות תקלה, מפסקי מגן. <a href=\"https://www.nevo.co.il/law_html/law00/72053.htm\" target=\"_blank\" rel=\"noopener\">נוסח מלא בנבו</a></li><li><b>הארקות יסוד:</b> אלקטרודה, טבעת גישור ופה״פ.</li><li><b>העמסת מוליכים ומבטחים:</b> טבלאות Iz, מקדמי תיקון ובחירת מבטח.</li><li><b>התקנת כבלים</b> (בקרקע, בתעלות ועל סולמות), <b>מובילים ותיול</b>.</li><li><b>לוחות חשמל, מעגלים סופיים, חדרי רחצה ומקלחות.</b></li><li><b>מתקנים מיוחדים:</b> אתרי בנייה, חצרים חקלאיים, בריכות ומאגרי מים, מתקנים רפואיים, טעינת רכב חשמלי, מתקנים פוטו־וולטאיים וגנרטורים.</li><li><b>מתח גבוה:</b> שנאים, חדרי טרנספורמציה, מרחקי בטיחות.</li><li><b>רישיונות, בדיקות ועבודה במתקן חי.</b></li></ul><p><a href=\"https://www.osh.org.il/UploadFiles/09_2025/G151.pdf\" target=\"_blank\" rel=\"noopener\">רישיונות חשמל לסוגיהם (המוסד לבטיחות ולגיהות)</a></p>"], ["📖 עבודה עם ספר התקנות בבחינה", "<p>הספר ניתן במקום. מי שמכיר אותו מראש חוסך הרבה זמן:</p><ul><li>מתרגלים עם ספר זהה (של המוסד לבטיחות ולגיהות), ולומדים איפה נמצאת כל תקנה.</li><li>מכירים את הטבלאות שחוזרות: עכבת לולאה מרבית, טבלאות הזרם המתמיד Iz, מקדמי הקיבוץ והטמפרטורה, ומרחקים בחדרי רחצה.</li><li>בכל שאלה באפליקציה, ההסבר מפנה לתקנה. כדאי לפתוח אותה בספר ולקרוא את הנוסח המלא.</li></ul>"], ["🧭 תוכנית לימוד מומלצת (6 שבועות)", "<ul><li><b>שבוע 1:</b> הארקות והגנה בפני חישמול. זה הנושא הגדול והבסיסי ביותר.</li><li><b>שבוע 2:</b> כבלים, העמסה ומפלי מתח, יחד עם דפי הנוסחאות.</li><li><b>שבוע 3:</b> לוחות ומבטחים, מעגלים סופיים, תאורה ואמבטיה.</li><li><b>שבוע 4:</b> מתקנים מיוחדים, גנרטורים, סולארי ואגירה.</li><li><b>שבוע 5:</b> מתח גבוה, איכות חשמל, בטיחות, רישוי וחישובים.</li><li><b>שבוע 6:</b> מבחן דמה מלא כל יומיים, ובין המבחנים חזרה על \"השאלות שטעיתי בהן\".</li></ul><p>בכל יום: שיעור מונפש אחד, 40–60 שאלות בתרגול לפי נושא, וסבב קצר בתרגול החכם.</p>"], ["🛠️ כל הכלים באפליקציה ואיך להשתמש בהם", "<ul><li><b>שיעורים מונפשים:</b> מתחילים בהם כל נושא, כדי להבין את העיקרון לפני השאלות.</li><li><b>תרגול לפי נושא:</b> עוברים על כל שאלות הנושא, וקוראים את ההסבר גם כשעונים נכון.</li><li><b>תרגול חכם:</b> 20 שאלות ביום. שאלות שטעיתם בהן חוזרות יותר.</li><li><b>מבחן דמה</b> במבנה האמיתי: 50 שאלות, 3.5 שעות, ציון עובר 80.</li><li><b>השאלות שטעיתי בהן</b> ו<b>שאלות מסומנות ★</b>: חזרה ממוקדת.</li><li><b>כרטיסיות:</b> המספרים שחייבים לזכור (מרחקים, התנגדויות, זמני ניתוק).</li><li><b>דפי נוסחאות:</b> מדפיסים, ומתרגלים איתם את שאלות החישוב.</li><li><b>הספר המקורי:</b> כפתור 📘 בכל שאלה פותח אותה בקובץ הרשמי של המאגר.</li><li><b>מדד המוכנות:</b> כדאי לגשת לבחינה כשהדיוק בכל נושא מעל 85%.</li></ul>"], ["🎯 מה הוועדה בודקת", "<p>את הבנת התקנות, את יכולת החישוב (זרמים, חתכים, לולאות, קבלים, תאורה) ואת השיפוט המקצועי בתרחישים מהשטח. רוב השאלות מנוסחות כמקרה: \"חשמלאי נדרש…\", \"האם מותר…\". בראיון בעל־פה שואלים על אותם נושאים, ומצפים לנימוק עם הפניה לתקנה.</p>"], ["🔎 קריאת שאלה ושאלות חישוב", "<ul><li>מסמנים מילות מפתח: \"אינה נכונה\", \"בלבד\", \"בכל מקרה\", \"המזערי\", \"המרבי\". קוראים את כל ארבע התשובות לפני שבוחרים.</li><li>בחישוב: רושמים נוסחה, מציבים עם יחידות, ומעגלים לכיוון הבטוח (חתך גדול יותר, מבטח קטן יותר).</li><li>בחתך כבל בודקים את כל הקטעים ואת שני התנאים: In ≤ I'z ו־I2 ≤ 1.45·I'z.</li></ul>"], ["🔁 חזרה מרווחת", "<p>15 דקות ביום עדיפות על 3 שעות פעם בשבוע. התרגול החכם מחזיר בתדירות גבוהה שאלות שטעיתם בהן, ושאלות שעניתם עליהן נכון חוזרות לעתים רחוקות יותר.</p>"], ["✅ אמינות התשובות", "<p>המאגר הרשמי מתפרסם בלי מפתח תשובות. כל תשובה כאן נבדקת מול נוסח התקנות, וההסבר מפנה לתקנה שעליה היא נשענת. שאלה שעדיין לא הושלמה בדיקתה מסומנת ⏳. בבחינה עצמה קובע תמיד נוסח התקנות שבספר.</p>"], ["🧘 ביום הבחינה", "<ul><li>שנת לילה טובה, ומגיעים מוקדם עם תעודה מזהה.</li><li>סבב ראשון: עונים על כל השאלות הבטוחות. סבב שני: חוזרים לשאלות המסומנות, עם הספר.</li><li>זמן: בערך 4 דקות לשאלה. אם שאלה לוקחת יותר מ־6 דקות, מסמנים וממשיכים.</li><li>לא משאירים שאלה בלי תשובה. אין קנס על טעות.</li></ul>"]];
+
+</script>
+<script>
+(function(){
+'use strict';
+var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+var TOP={H:['הארקות והגנה בפני חישמול','🛡️'],C:['כבלים, העמסה ומפלי מתח','🧵'],L:['לוחות ומבטחים','🗄️'],T:['מעגלים סופיים, תאורה ואמבטיה','💡'],E:['מתקנים מיוחדים (רפואי, בריכה, חקלאי, טעינה)','🏊'],M:['מתח גבוה, שנאים והגנות','🔺'],G:['גנרטורים, סולארי ואגירה','☀️'],P:['איכות חשמל וקבלים','〰️'],S:['בטיחות ועבודה במתקן חי','⛑️'],R:['רישוי, חוקים ובדיקות','📜'],X:['חישובים','🧮']};
+var TORD=['H','C','L','T','E','M','G','P','S','R','X'];
+function base(){try{if(location.protocol==='blob:')return new URL('apps/vaada/',parent.location.href).href}catch(e){}return new URL('vaada/',location.href).href}
+function root(){try{if(location.protocol==='blob:')return new URL('./',parent.location.href).href}catch(e){}return new URL('../',location.href).href}
+var BASE=base(),ROOT=root();
+$('#heroImg').src=ROOT+'course-vaada.webp';
+/* ---------- אחסון ---------- */
+var KEY='vaada-8.1',S;
+try{S=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){S={}}
+S.a=S.a||{};S.mk=S.mk||{};S.pop=S.pop||'t';S.sims=S.sims||[];S.fc=S.fc||{};
+var svT=0;function save(){clearTimeout(svT);svT=setTimeout(function(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}},250)}
+function toast(t){var e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(function(){e.classList.remove('on')},2200)}
+/* ---------- נתונים ---------- */
+var D=null,Q={},ALL=[];
+function loadData(){
+ return fetch(BASE+'data.json').then(function(r){if(!r.ok)throw r.status;return r.json()}).then(function(j){
+  D=j;var c=j.cols;j.q.forEach(function(a){var o={};c.forEach(function(k,i){o[k]=a[i]});Q[o.n]=o;ALL.push(o.n)});
+  $('#qcount').textContent=ALL.length;refreshHome();
+ });
+}
+function pool(){return ALL.filter(function(n){var p=Q[n].pop;return S.pop==='e'?true:S.pop==='h'?p<=1:p===0})}
+/* ---------- תמונות שאלות (חבילות) ---------- */
+var packs={},urls={},urlOrder=[];
+function pack(i){if(!packs[i])packs[i]=fetch(BASE+D.packs[i]).then(function(r){if(!r.ok)throw r.status;return r.arrayBuffer()}).catch(function(e){delete packs[i];throw e});return packs[i]}
+function img(n){var q=Q[n];if(urls[n])return Promise.resolve(urls[n]);return pack(q.pack).then(function(b){var u=URL.createObjectURL(new Blob([b.slice(q.off,q.off+q.len)],{type:'image/webp'}));urls[n]=u;urlOrder.push(n);if(urlOrder.length>60){var o=urlOrder.shift();URL.revokeObjectURL(urls[o]);delete urls[o]}return u})}
+/* ---------- ניווט ---------- */
+var cur='home',stack=[];
+function show(id,push){if(push!==false&&cur!==id)stack.push(cur);$$('.scr').forEach(function(s){s.classList.toggle('on',s.id===id)});cur=id;window.scrollTo(0,0);if(id!=='player')stopPlayer()}
+function home(){stack=[];show('home',false);refreshHome()}
+document.addEventListener('click',function(e){var t=e.target.closest('[data-go],[data-home],[data-back]');if(!t)return;
+ if(t.hasAttribute('data-home'))return home();
+ if(t.hasAttribute('data-back')){if(QZ&&QZ.mode==='sim'&&!QZ.done&&!confirm('לצאת מהמבחן? התשובות לא יישמרו.'))return;stopTimer();return home()}
+ go(t.getAttribute('data-go'))});
+function go(k){if(!D&&k!=='fx'&&k!=='lessons'&&k!=='tips'&&k!=='cards'){toast('המאגר נטען…');return}
+ if(k==='smart')return startSmart();if(k==='rand')return startQuiz(shuffle(pool()),'learn','כל המאגר באקראי');
+ if(k==='topics'){renderTopics();return show('topics')}if(k==='simset'){renderSimSet();return show('simset')}
+ if(k==='mist'){var w=pool().filter(isWrong);if(!w.length){toast('אין כרגע שאלות שטעיתם בהן 👏');return}return startQuiz(shuffle(w),'learn','השאלות שטעיתי בהן')}
+ if(k==='list'){openList('all');return}if(k==='fx'){return show('fx')}if(k==='lessons'){renderLessons();return show('lessons')}
+ if(k==='cards'){fcStart();return show('cards')}if(k==='book'){show('book');return bookOpen()}if(k==='stats'){renderStats();return show('stats')}if(k==='tips'){renderTips();return show('tips')}}
+/* ---------- אוכלוסייה ---------- */
+$$('.popbar button').forEach(function(b){b.onclick=function(){S.pop=b.dataset.pop;save();refreshHome();toast('מאגר '+b.textContent+': '+pool().length+' שאלות')}});
+function refreshHome(){$$('.popbar button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.pop===S.pop)});if(!D)return;
+ var p=pool(),w=p.filter(isWrong).length;$('#mistN').textContent=w?w+' שאלות לחזרה':'אין טעויות פתוחות';$('#readyS').textContent='מוכנות: '+ready()+'%';$('#qcount').textContent=p.length+' מתוך '+ALL.length}
+function st(n){return S.a[n]}
+function isWrong(n){var a=st(n);return a&&a.l===0}
+function ready(){var p=pool(),seen=0,ok=0;p.forEach(function(n){var a=st(n);if(a){seen++;if(a.l)ok++}});if(!p.length)return 0;return Math.round(100*(seen/p.length)*(seen?ok/seen:0))}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+/* ---------- תרגול חכם (Leitner) ---------- */
+var IVL=[0,1,3,7,16,35];
+function startSmart(){var p=pool(),now=Date.now()/864e5,due=[],un=[],rest=[];
+ p.forEach(function(n){var a=st(n);if(!a)un.push(n);else if(a.l===0||now-a.t>=IVL[Math.min(a.b,5)])due.push(n);else rest.push(n)});
+ due.sort(function(x,y){return (st(x).b-st(y).b)||(st(x).t-st(y).t)});
+ var pick=due.slice(0,10).concat(shuffle(un).slice(0,20));if(pick.length<20)pick=pick.concat(shuffle(rest).slice(0,20-pick.length));
+ startQuiz(shuffle(pick.slice(0,20)),'learn','תרגול חכם')}
+/* ---------- מנוע שאלות ---------- */
+var QZ=null,tmr=0;
+function startQuiz(list,mode,title,mins){if(!list.length){toast('אין שאלות להצגה');return}
+ QZ={list:list,i:0,mode:mode,title:title,ans:{},done:false,t0:Date.now(),lim:mins?mins*60:0};$('#qTitle').textContent=title;show('quiz');renderQ();
+ stopTimer();if(QZ.lim){tmr=setInterval(tick,1000);tick()}else $('#qTimer').textContent=''}
+function stopTimer(){clearInterval(tmr);tmr=0}
+function tick(){var left=QZ.lim-Math.floor((Date.now()-QZ.t0)/1000);if(left<=0){stopTimer();toast('הזמן נגמר');finishSim();return}
+ $('#qTimer').textContent=Math.floor(left/60)+':'+('0'+left%60).slice(-2)}
+function renderQ(){var n=QZ.list[QZ.i],q=Q[n],a=QZ.ans[n];
+ $('#qProg').style.width=(100*(QZ.i+1)/QZ.list.length)+'%';
+ var h='<span class="pill">'+(QZ.i+1)+' / '+QZ.list.length+'</span><span class="pill">'+TOP[q.topic][1]+' '+TOP[q.topic][0]+'</span><span class="pill">שאלה '+n+' · קוד '+q.code+'</span>';
+ if(q.nw)h+='<span class="pill" style="color:#ffd23f">'+(q.nw===2?'חדשה ב־8.1':'עודכנה ב־8.1')+'</span>';
+ if(q.pop)h+='<span class="pill">'+(q.pop===2?'מהנדסים בלבד':'הנדסאים ומהנדסים')+'</span>';
+ if(QZ.mode==='learn'){var c=0,t=0;QZ.list.forEach(function(m){if(QZ.ans[m]){t++;if(QZ.ans[m]===Q[m].ans)c++}});if(t)h+='<span class="pill" style="color:#39ff7a">✓ '+c+'/'+t+'</span>'}
+ $('#qHead').innerHTML=h;
+ var box=$('#qIn');box.innerHTML='<div class="ph"><span class="spin"></span>&nbsp; טוען שאלה…</div>';$('#qWrap').classList.remove('zoom');
+ img(n).then(function(u){if(QZ.list[QZ.i]!==n)return;var o='<img alt="שאלה '+n+' מתוך מאגר שאלות הרישוי" src="'+u+'" width="'+q.w+'" height="'+q.h+'">';
+  if(q.opts)q.opts.forEach(function(r,k){o+='<button class="ov" data-a="'+(k+1)+'" aria-label="תשובה '+(k+1)+'" style="top:'+(100*r[0]/q.h)+'%;height:'+(100*(r[1]-r[0])/q.h)+'%"></button>'});
+  box.innerHTML=o;paint()}).catch(function(){box.innerHTML='<div class="ph" style="color:#a33">לא ניתן לטעון את השאלה. בדקו את החיבור לאינטרנט. <button class="btn sec" id="qRetry">נסו שוב</button></div>';$('#qRetry').onclick=renderQ});
+ $('#qStar').setAttribute('aria-pressed',!!S.mk[n]);$('#qStar').textContent=S.mk[n]?'★':'☆';
+ $('#qPrev').disabled=QZ.i===0;$('#qNext').textContent=QZ.i===QZ.list.length-1?(QZ.mode==='sim'?'סיום והגשה ✓':'סיום ✓'):'הבאה ←';
+ paint();renderPal()}
+function paint(){var n=QZ.list[QZ.i],q=Q[n],a=QZ.ans[n],reveal=QZ.mode==='learn'?!!a:QZ.done;
+ $$('#qBtns button,#qIn .ov').forEach(function(b){var k=+b.dataset.a;b.classList.remove('ok','no','sel');
+  if(reveal){if(k===q.ans)b.classList.add('ok');else if(k===a)b.classList.add('no')}else if(k===a)b.classList.add('sel')});
+ var ex=$('#qExp');
+ if(reveal){var good=a===q.ans;ex.innerHTML='<div class="exp '+(a?(good?'good':'bad'):'')+'"><h3>'+(a?(good?'✓ נכון!':'✗ לא נכון'):'לא נענתה')+' · התשובה הנכונה: '+q.ans+'</h3><div>'+esc(q.exp)+'</div>'+(q.flag?'<div class="flag">⏳ הבדיקה של שאלה זו מול נוסח התקנות עדיין לא הושלמה. התשובה מבוססת על ניתוח התקנות, ותעודכן אם יימצא צורך.</div>':'')+'</div>'}
+ else ex.innerHTML=''}
+function esc(s){return String(s).replace(/[&<>]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})}
+function answer(k){var n=QZ.list[QZ.i],q=Q[n];
+ if(QZ.mode==='learn'){if(QZ.ans[n])return;QZ.ans[n]=k;record(n,k===q.ans);paint();renderQ_head();if(navigator.vibrate)navigator.vibrate(k===q.ans?18:[40,40,40]);
+  setTimeout(function(){var e=$('#qExp');if(e&&e.scrollIntoView)e.scrollIntoView({behavior:'smooth',block:'nearest'})},80)}
+ else if(!QZ.done){QZ.ans[n]=k;paint();renderPal()}}
+function renderQ_head(){var c=0,t=0;QZ.list.forEach(function(m){if(QZ.ans[m]){t++;if(QZ.ans[m]===Q[m].ans)c++}});var p=$('#qHead');var x=p.querySelector('.pill[style*="39ff7a"]');var s='✓ '+c+'/'+t;if(x)x.textContent=s;else p.insertAdjacentHTML('beforeend','<span class="pill" style="color:#39ff7a">'+s+'</span>')}
+function record(n,ok){var a=S.a[n]||{c:0,w:0,b:0,t:0,l:0};if(ok){a.c++;a.b=Math.min(5,a.b+1)}else{a.w++;a.b=0}a.l=ok?1:0;a.t=Date.now()/864e5;S.a[n]=a;save()}
+$('#qBtns').onclick=function(e){var b=e.target.closest('button');if(b)answer(+b.dataset.a)};
+$('#qIn').addEventListener('click',function(e){var b=e.target.closest('.ov');if(b){e.stopPropagation();answer(+b.dataset.a);return}if(e.target.tagName==='IMG')$('#qWrap').classList.toggle('zoom')});
+$('#qPrev').onclick=function(){if(QZ.i>0){QZ.i--;renderQ()}};
+$('#qNext').onclick=function(){if(QZ.i<QZ.list.length-1){QZ.i++;renderQ()}else if(QZ.mode==='sim'&&!QZ.done){var un=QZ.list.filter(function(n){return !QZ.ans[n]}).length;if(!un||confirm('נותרו '+un+' שאלות בלי תשובה. להגיש בכל זאת?'))finishSim()}else finishLearn()};
+$('#qStar').onclick=function(){var n=QZ.list[QZ.i];if(S.mk[n])delete S.mk[n];else S.mk[n]=1;save();this.setAttribute('aria-pressed',!!S.mk[n]);this.textContent=S.mk[n]?'★':'☆';toast(S.mk[n]?'השאלה סומנה ★':'הסימון הוסר')};
+$('#qBook').onclick=function(){var n=QZ.list[QZ.i];show('book');bookOpen(Q[n].pg+1)};
+document.addEventListener('keydown',function(e){if(cur!=='quiz'||/INPUT/.test(e.target.tagName))return;if(e.key>='1'&&e.key<='4')answer(+e.key);else if(e.key==='ArrowLeft')$('#qNext').click();else if(e.key==='ArrowRight')$('#qPrev').click()});
+function renderPal(){if(QZ.mode!=='sim'){$('#qPal').innerHTML='';return}var h='<div class="pal">';QZ.list.forEach(function(n,i){var a=QZ.ans[n],c=QZ.done?(a===Q[n].ans?'ok':'no'):(a?'a':'');h+='<button data-i="'+i+'" class="'+c+(i===QZ.i?' cur':'')+'">'+(i+1)+'</button>'});$('#qPal').innerHTML=h+'</div>';
+ $$('#qPal button').forEach(function(b){b.onclick=function(){QZ.i=+b.dataset.i;renderQ()}})}
+function finishLearn(){var c=0,t=0,by={},wr=[];QZ.list.forEach(function(n){var a=QZ.ans[n];if(!a)return;t++;var k=Q[n].topic;by[k]=by[k]||[0,0];by[k][1]++;if(a===Q[n].ans){c++;by[k][0]++}else wr.push(n)});
+ var p=t?Math.round(100*c/t):0,h='<div class="card" style="text-align:center"><div class="big">'+p+'%</div><p>'+c+' נכונות מתוך '+t+' שאלות שנענו</p><p class="muted">'+(p>=85?'מצוין! אתם בכיוון הנכון לוועדה 💪':p>=70?'יפה מאוד. חזרו על הטעויות כדי לשפר':'ממשיכים לתרגל. כל טעות היא שאלה שלא תיפלו בה בבחינה')+'</p></div>';
+ h+=topicBars(by);h+='<div class="row">'+(wr.length?'<button class="btn" id="sRe">חזרה על '+wr.length+' הטעויות ←</button>':'')+'<button class="btn sec" id="sMore">סבב נוסף</button><button class="btn sec" data-home>לבית</button></div>';
+ $('#sumBody').innerHTML=h;show('sum',false);var again=QZ.title;
+ if(wr.length)$('#sRe').onclick=function(){startQuiz(shuffle(wr),'learn','חזרה על טעויות')};$('#sMore').onclick=function(){again==='תרגול חכם'?startSmart():startQuiz(shuffle(QZ.list),'learn',again)}}
+function topicBars(by){var h='<div class="card"><b>לפי נושא</b>';TORD.forEach(function(k){if(!by[k])return;var p=Math.round(100*by[k][0]/by[k][1]);h+='<div style="margin-top:8px">'+TOP[k][1]+' '+TOP[k][0]+' <span class="muted">('+by[k][0]+'/'+by[k][1]+')</span><div class="bar"><i style="width:'+p+'%"></i></div></div>'});return h+'</div>'}
+/* ---------- מבחן דמה ---------- */
+var simN=50;
+function renderSimSet(){var o='';[25,50,100].forEach(function(n){o+='<button class="btn '+(n===simN?'':'sec')+'" data-n="'+n+'">'+n+' שאלות'+(n===50?' (כמו בבחינה)':'')+'</button>'});$('#simOpts').innerHTML=o;
+ $$('#simOpts button').forEach(function(b){b.onclick=function(){simN=+b.dataset.n;renderSimSet()}});
+ var h='';if(S.sims.length){h='<div class="card"><b>מבחנים קודמים</b>';S.sims.slice(-8).reverse().forEach(function(s){h+='<div class="row" style="justify-content:space-between;margin-top:6px"><span>'+new Date(s.d).toLocaleDateString('he-IL')+' · '+s.n+' שאלות</span><b style="color:'+(s.p>=80?'#39ff7a':s.p>=65?'#ffd23f':'#ff5a6a')+'">'+s.p+'%</b></div>'});h+='</div>'}$('#simHist').innerHTML=h}
+$('#simGo').onclick=function(){var p=pool(),by={};p.forEach(function(n){(by[Q[n].topic]=by[Q[n].topic]||[]).push(n)});var pick=[];
+ TORD.forEach(function(k){if(!by[k])return;var m=Math.round(simN*by[k].length/p.length);pick=pick.concat(shuffle(by[k]).slice(0,m))});
+ pick=shuffle(pick);if(pick.length>simN)pick=pick.slice(0,simN);while(pick.length<simN){var x=p[Math.floor(Math.random()*p.length)];if(pick.indexOf(x)<0)pick.push(x)}
+ startQuiz(pick,'sim','מבחן דמה',$('#simTime').checked?Math.round(simN*4.2):0)};
+function finishSim(){stopTimer();QZ.done=true;var c=0,by={};QZ.list.forEach(function(n){var a=QZ.ans[n],k=Q[n].topic;by[k]=by[k]||[0,0];by[k][1]++;if(a){record(n,a===Q[n].ans)}if(a===Q[n].ans){c++;by[k][0]++}});
+ var p=Math.round(100*c/QZ.list.length),mins=Math.round((Date.now()-QZ.t0)/60000);S.sims.push({d:Date.now(),n:QZ.list.length,p:p});save();
+ var h='<div class="card" style="text-align:center"><div class="big" style="color:'+(p>=80?'#39ff7a':p>=65?'#ffd23f':'#ff5a6a')+'">'+p+'%</div><p>'+c+' מתוך '+QZ.list.length+' · '+mins+' דקות</p><p class="muted">'+(p>=80?'✓ עובר: בבחינה האמיתית ציון עובר הוא 80.':'✗ מתחת לציון העובר (80). חזרו על הנושאים החלשים ונסו שוב.')+'</p></div>'+topicBars(by)+
+ '<div class="row"><button class="btn" id="sRev">תחקיר: מעבר על כל השאלות ←</button><button class="btn sec" data-home>לבית</button></div>';
+ $('#sumBody').innerHTML=h;show('sum',false);$('#sRev').onclick=function(){QZ.i=0;$('#qTitle').textContent='תחקיר מבחן';$('#qTimer').textContent='';show('quiz');renderQ()}}
+/* ---------- נושאים ---------- */
+function renderTopics(){var p=pool(),h='';TORD.forEach(function(k){var l=p.filter(function(n){return Q[n].topic===k}),seen=0,ok=0;l.forEach(function(n){var a=st(n);if(a){seen++;if(a.l)ok++}});
+ h+='<button class="tp" data-t="'+k+'"><span class="ic">'+TOP[k][1]+'</span><div><b>'+TOP[k][0]+'</b><div class="muted" style="font-size:13px">'+l.length+' שאלות · נענו '+seen+(seen?' · דיוק '+Math.round(100*ok/seen)+'%':'')+'</div><div class="bar"><i style="width:'+(l.length?100*seen/l.length:0)+'%"></i></div></div><span>←</span></button>'});
+ $('#tpList').innerHTML=h;$$('#tpList .tp').forEach(function(b){b.onclick=function(){var k=b.dataset.t;startQuiz(shuffle(pool().filter(function(n){return Q[n].topic===k})),'learn',TOP[k][0])}})}
+/* ---------- רשימות וחיפוש ---------- */
+var lsF='all',lsList=[];
+function openList(f){lsF=f;$$('#lsChips button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.f===f)});show('list');runList()}
+$$('#lsChips button').forEach(function(b){b.onclick=function(){openList(b.dataset.f)}});
+var lsT=0;$('#lsQ').oninput=function(){clearTimeout(lsT);lsT=setTimeout(runList,180)};
+function norm(s){return String(s).replace(/["'״׳.,:;()\-–־?!]/g,' ').replace(/\s+/g,' ').toLowerCase()}
+function runList(){var qv=norm($('#lsQ').value.trim()),num=/^\d+$/.test(qv.trim())?+qv:0,p=pool();
+ lsList=p.filter(function(n){var q=Q[n],a=st(n);if(lsF==='mk'&&!S.mk[n])return false;if(lsF==='wr'&&!(a&&a.l===0))return false;if(lsF==='new'&&!q.nw)return false;if(lsF==='fl'&&!q.flag)return false;if(lsF==='un'&&a)return false;
+  if(!qv)return true;if(num)return n===num||q.code.indexOf(qv.trim())===0;return qv.split(' ').every(function(w){return !w||norm(q.txt).indexOf(w)>=0||norm(q.exp).indexOf(w)>=0})});
+ $('#lsN').textContent=lsList.length+' שאלות';var h='';lsList.slice(0,150).forEach(function(n){var q=Q[n],a=st(n);h+='<button class="li" data-n="'+n+'"><b>'+n+'</b><span>'+esc(q.txt.slice(0,160))+'</span><i>'+(S.mk[n]?'★ ':'')+(a?(a.l?'✓':'✗'):'')+(q.flag?' ⏳':'')+'</i></button>'});
+ if(lsList.length>150)h+='<p class="muted">מוצגות 150 הראשונות. צמצמו את החיפוש או לחצו על "תרגול הרשימה".</p>';$('#lsRes').innerHTML=h||'<p class="muted">לא נמצאו שאלות.</p>';
+ $$('#lsRes .li').forEach(function(b){b.onclick=function(){var n=+b.dataset.n,i=lsList.indexOf(n);startQuiz(lsList.slice(i).concat(lsList.slice(0,i)),'learn','שאלה '+n)}})}
+$('#lsPlay').onclick=function(){if(lsList.length)startQuiz(shuffle(lsList),'learn','תרגול רשימה')};
+/* ---------- נוסחאות ---------- */
+$('#fxQ').oninput=function(){var v=this.value.trim();$$('#fxBody details').forEach(function(d){var hit=!v||d.textContent.indexOf(v)>=0;d.style.display=hit?'':'none';if(v&&hit)d.open=true})};
+$('#fxPrint').onclick=function(){$$('#fxBody details').forEach(function(d){d.open=true});window.print()};
+/* ---------- התקדמות ---------- */
+function renderStats(){var p=pool(),seen=0,ok=0,by={};p.forEach(function(n){var a=st(n),k=Q[n].topic;by[k]=by[k]||[0,0,0];by[k][2]++;if(a){seen++;by[k][1]++;if(a.l){ok++;by[k][0]++}}});
+ var h='<div class="kpi"><div class="card"><div class="big">'+ready()+'%</div><div class="muted">מדד מוכנות</div></div><div class="card"><div class="big">'+seen+'</div><div class="muted">שאלות שנענו מתוך '+p.length+'</div></div><div class="card"><div class="big">'+(seen?Math.round(100*ok/seen):0)+'%</div><div class="muted">דיוק בתשובה האחרונה</div></div><div class="card"><div class="big">'+Object.keys(S.mk).length+'</div><div class="muted">★ מסומנות</div></div></div>';
+ h+='<div class="card"><b>כיסוי ודיוק לפי נושא</b>';TORD.forEach(function(k){if(!by[k])return;var b=by[k];h+='<div style="margin-top:9px">'+TOP[k][1]+' '+TOP[k][0]+' <span class="muted">· נענו '+b[1]+'/'+b[2]+(b[1]?' · דיוק '+Math.round(100*b[0]/b[1])+'%':'')+'</span><div class="bar"><i style="width:'+(100*b[1]/b[2])+'%"></i></div></div>'});h+='</div>';
+ var weak=TORD.filter(function(k){return by[k]&&by[k][1]>=5}).sort(function(a,b){return by[a][0]/by[a][1]-by[b][0]/by[b][1]}).slice(0,3);
+ if(weak.length)h+='<div class="card"><b>מומלץ לחזק:</b> '+weak.map(function(k){return TOP[k][0]}).join(' · ')+'</div>';
+ h+='<div class="row"><button class="btn sec" id="stReset">איפוס ההתקדמות</button></div>';$('#stBody').innerHTML=h;
+ $('#stReset').onclick=function(){if(confirm('למחוק את כל ההתקדמות במאגר?')){S.a={};S.mk={};S.sims=[];save();renderStats();refreshHome()}}}
+/* ---------- טיפים ---------- */
+function renderTips(){$('#tpsBody').innerHTML=TIPS.map(function(t){return '<details class="fx"><summary>'+t[0]+'</summary><div class="fxb">'+t[1]+'</div></details>'}).join('')}
+/* ---------- כרטיסיות ---------- */
+var fcL=[],fcI=0;
+function fcStart(){var unk=CARDS.map(function(c,i){return i}).filter(function(i){return !S.fc[i]});fcL=shuffle(unk.length?unk:CARDS.map(function(c,i){return i}));fcI=0;fcShow()}
+function fcShow(){var k=Object.keys(S.fc).length;$('#fcK').textContent='ידעתי: '+k+'/'+CARDS.length;if(fcI>=fcL.length){fcStart();toast('סבב הסתיים 🎉');return}var c=CARDS[fcL[fcI]];$('#fc').classList.remove('f');$('#fcA').textContent=c[0];$('#fcB').textContent=c[1];$('#fcN').textContent='כרטיס '+(fcI+1)+'/'+fcL.length}
+$('#fc').onclick=function(){this.classList.toggle('f')};
+$('#fcYes').onclick=function(){S.fc[fcL[fcI]]=1;save();fcI++;fcShow()};$('#fcNo').onclick=function(){delete S.fc[fcL[fcI]];save();fcL.push(fcL[fcI]);fcI++;fcShow()};$('#fcShuf').onclick=function(){S.fc={};save();fcStart()};
+/* ---------- ספר ---------- */
+var PDF=null,bkP=1,bkZ=1,bkLoading=null;
+function script(src){return new Promise(function(ok,no){if(window.pdfjsLib)return ok();var s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=no;document.head.appendChild(s)})}
+function bookOpen(pg){if(pg)bkP=pg;if(PDF)return bkRender();if(!bkLoading)bkLoading=script(ROOT+'law/pdfjs/pdf.min.js').then(function(){pdfjsLib.GlobalWorkerOptions.workerSrc=ROOT+'law/pdfjs/pdf.worker.min.js';return fetch(BASE+'mahar-8.1.pdf')}).then(function(r){if(!r.ok)throw r.status;return r.arrayBuffer()}).then(function(b){return pdfjsLib.getDocument({data:new Uint8Array(b),isEvalSupported:false}).promise}).then(function(d){PDF=d;$('#bkTot').textContent=d.numPages}).catch(function(){bkLoading=null;$('#bkView').innerHTML='<div class="load">לא ניתן לטעון את הספר כרגע. בדקו את החיבור לאינטרנט ונסו שוב.</div>'});
+ bkLoading&&bkLoading.then(function(){if(PDF)bkRender()})}
+var bkBusy=false;
+function bkRender(){if(!PDF||bkBusy)return;bkP=Math.max(1,Math.min(PDF.numPages,bkP));$('#bkPg').value=bkP;bkBusy=true;
+ PDF.getPage(bkP).then(function(pg){var w=Math.min($('#bkView').clientWidth||800,1100)*bkZ,v0=pg.getViewport({scale:1}),sc=w/v0.width*(window.devicePixelRatio||1),vp=pg.getViewport({scale:sc});
+  var cv=document.createElement('canvas');cv.width=vp.width;cv.height=vp.height;cv.style.width=(w)+'px';return pg.render({canvasContext:cv.getContext('2d'),viewport:vp}).promise.then(function(){var v=$('#bkView');v.innerHTML='';v.appendChild(cv)})}).finally(function(){bkBusy=false})}
+$('#bkPrev').onclick=function(){bkP--;bkRender()};$('#bkNext').onclick=function(){bkP++;bkRender()};$('#bkPg').onchange=function(){bkP=+this.value||1;bkRender()};
+$('#bkGo').onclick=function(){var n=+$('#bkQ').value;if(Q[n]){bkP=Q[n].pg+1;bkRender()}else toast('מספר שאלה לא תקין')};$('#bkZ').onclick=function(){bkZ=bkZ===1?1.8:1;bkRender()};
+/* ---------- שיעורים מונפשים ---------- */
+function renderLessons(){$('#lsnList').innerHTML=LESSONS.map(function(l,i){var c=pool?0:0;return '<button class="lc" data-i="'+i+'"><span class="th">'+l.ic+'</span><b>'+l.t+'</b><small class="muted">'+l.s.length+' שקפים · כ־'+Math.round(l.s.length*0.25+0.5)+' דק׳</small></button>'}).join('');
+ $$('#lsnList .lc').forEach(function(b){b.onclick=function(){openLesson(+b.dataset.i)}})}
+var PL={l:0,s:0,k:0,play:true,t:0,tts:false,bar:0};
+function openLesson(i){PL.l=i;PL.s=0;PL.play=true;show('player');$('#plT').textContent=LESSONS[i].ic+' '+LESSONS[i].t;slide()}
+function stopPlayer(){clearTimeout(PL.t);clearInterval(PL.bar);try{speechSynthesis.cancel()}catch(e){}}
+function slide(){stopPlayer();var L=LESSONS[PL.l],s=L.s[PL.s];PL.k=0;
+ $('#stage').innerHTML=diagram(s.d)+'<div class="sl"><h3>'+s.h+'</h3><ul>'+s.l.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul></div>';
+ $('#plDots').innerHTML=L.s.map(function(x,j){return '<i class="'+(j<=PL.s?'on':'')+'"></i>'}).join('');$('#plPlay').textContent=PL.play?'⏸ השהיה':'▶ הפעלה';
+ var dur=1200+s.l.length*2600,t0=Date.now();$('#plBar').style.width='0';PL.bar=setInterval(function(){if(PL.play)$('#plBar').style.width=Math.min(100,100*(Date.now()-t0)/dur)+'%'},200);
+ if(PL.tts)speak(s.h+'. '+s.l.join('. '));step()}
+function step(){var li=$$('#stage li');if(PL.k<li.length){li[PL.k].classList.add('in');PL.k++;PL.t=setTimeout(function(){if(PL.play)step();else PL.wait=step},PL.k===1?900:2600)}else{PL.t=setTimeout(function(){if(!PL.play){PL.wait=next;return}next()},2800)}}
+function next(){var L=LESSONS[PL.l];if(PL.s<L.s.length-1){PL.s++;slide()}else{PL.play=false;$('#plPlay').textContent='↺ מההתחלה';toast('סוף השיעור · אפשר לעבור לתרגול')}}
+$('#plNext').onclick=function(){var L=LESSONS[PL.l];if(PL.s<L.s.length-1){PL.s++;slide()}};$('#plPrev').onclick=function(){if(PL.s>0){PL.s--;slide()}};
+$('#plPlay').onclick=function(){var L=LESSONS[PL.l];if(!PL.play&&PL.s===L.s.length-1&&PL.k>=L.s[PL.s].l.length&&!PL.wait){PL.s=0;PL.play=true;slide();return}PL.play=!PL.play;this.textContent=PL.play?'⏸ השהיה':'▶ הפעלה';if(PL.play&&PL.wait){var w=PL.wait;PL.wait=null;w()}};
+$('#stage').onclick=function(){$('#plPlay').click()};
+function heVoice(){try{return speechSynthesis.getVoices().filter(function(v){return /^he|^iw/i.test(v.lang)})[0]}catch(e){return null}}
+function speak(t){try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t.replace(/['״׳]/g,''));u.lang='he-IL';var v=heVoice();if(v)u.voice=v;u.rate=1.02;speechSynthesis.speak(u)}catch(e){}}
+$('#plTts').onclick=function(){if(!('speechSynthesis' in window)){toast('הקראה לא נתמכת בדפדפן הזה');return}PL.tts=!PL.tts;this.setAttribute('aria-pressed',PL.tts);this.textContent=PL.tts?'🔊 הקראה פעילה':'🔈 הקראה';if(PL.tts){if(!heVoice())toast('לא נמצא קול עברי במכשיר. ייתכן שההקראה לא תישמע');var s=LESSONS[PL.l].s[PL.s];speak(s.h+'. '+s.l.join('. '))}else speechSynthesis.cancel()};
+$('#plPractice').onclick=function(){if(!D){toast('המאגר נטען…');return}var k=LESSONS[PL.l].id;stopPlayer();startQuiz(shuffle(pool().filter(function(n){return Q[n].topic===k})),'learn',TOP[k][0])};
+/* דיאגרמות מונפשות (SVG) */
+var G='#39ff7a',Y='#ffd23f',R='#ff5a6a',B='#4fc3ff',W='#e9fff1';
+function svg(x){return '<svg class="dg" viewBox="0 0 400 300" aria-hidden="true">'+x+'</svg>'}
+function wire(d,c,cls){return '<path d="'+d+'" fill="none" stroke="'+(c||G)+'" stroke-width="4" stroke-linecap="round" class="'+(cls||'draw')+'"/>'}
+function txt(x,y,t,c,s){return '<text x="'+x+'" y="'+y+'" fill="'+(c||W)+'" font-size="'+(s||16)+'" text-anchor="middle" font-weight="700">'+t+'</text>'}
+function trafo(x,y){return '<circle cx="'+x+'" cy="'+y+'" r="26" fill="none" stroke="'+Y+'" stroke-width="4" class="draw"/><circle cx="'+(x+26)+'" cy="'+y+'" r="26" fill="none" stroke="'+Y+'" stroke-width="4" class="draw"/>'}
+function earth(x,y,c){return '<g class="pop" style="animation-delay:1.2s"><line x1="'+x+'" y1="'+y+'" x2="'+x+'" y2="'+(y+14)+'" stroke="'+(c||G)+'" stroke-width="4"/><line x1="'+(x-16)+'" y1="'+(y+14)+'" x2="'+(x+16)+'" y2="'+(y+14)+'" stroke="'+(c||G)+'" stroke-width="4"/><line x1="'+(x-10)+'" y1="'+(y+21)+'" x2="'+(x+10)+'" y2="'+(y+21)+'" stroke="'+(c||G)+'" stroke-width="4"/><line x1="'+(x-4)+'" y1="'+(y+28)+'" x2="'+(x+4)+'" y2="'+(y+28)+'" stroke="'+(c||G)+'" stroke-width="4"/></g>'}
+function load(x,y,t){return '<rect x="'+x+'" y="'+y+'" width="90" height="60" rx="10" fill="#0d3a22" stroke="'+W+'" stroke-width="3" class="pop" style="animation-delay:.6s"/>'+txt(x+45,y+36,t||'מכשיר',W,15)}
+var DG={
+ tncs:function(){return svg(trafo(40,70)+wire('M92 60 H360',G)+wire('M92 80 H230 V150',B)+txt(300,50,'L')+txt(200,105,'PEN',B,14)+'<rect x="200" y="150" width="70" height="16" rx="4" fill="'+Y+'" class="pop"/>'+txt(235,190,'פה"פ',Y,14)+wire('M235 166 V200 M215 166 V230 H300',B)+wire('M360 60 V200',G)+load(300,200)+earth(52,98)+earth(235,200)+wire('M95 60 H360',R,'flow'))},
+ tt:function(){return svg(trafo(40,70)+wire('M92 60 H340 V180',G)+wire('M92 82 H300 V180',B)+load(280,180)+earth(52,98)+earth(325,250,Y)+wire('M325 240 V250',Y)+txt(80,150,'הארקת שיטה',G,13)+txt(330,295,'אלקטרודה ≤5Ω',Y,13)+'<path d="M325 270 C240 300 120 290 52 130" stroke="'+R+'" stroke-width="3" fill="none" class="flow"/>')},
+ rcd:function(){return svg(wire('M40 90 H360',G)+wire('M40 130 H360',B)+'<ellipse cx="200" cy="110" rx="26" ry="50" fill="none" stroke="'+Y+'" stroke-width="5" class="pulse"/>'+txt(200,190,'Σi = 0 ?',Y,18)+txt(200,220,'הפרש > IΔn → ניתוק',W,15)+'<circle cx="300" cy="90" r="6" fill="'+R+'" class="pulse"/>'+txt(300,70,'זליגה',R,13))},
+ it:function(){return svg(trafo(40,70)+wire('M92 60 H330 V170',G)+wire('M92 82 H290 V170',B)+load(270,170)+'<rect x="40" y="170" width="110" height="50" rx="10" fill="#3a2e00" stroke="'+Y+'" stroke-width="3" class="pop"/>'+txt(95,200,'משגוח 🔔',Y,15)+txt(66,130,'לא מוארק',R,13)+'<circle cx="95" cy="160" r="6" fill="'+Y+'" class="pulse"/>')},
+ bath:function(){return svg('<rect x="60" y="80" width="140" height="150" fill="#0e4a7a" opacity=".55" class="pop"/>'+txt(130,160,'0',W,28)+'<rect x="60" y="20" width="140" height="210" fill="none" stroke="'+B+'" stroke-width="3" stroke-dasharray="8 6" class="draw"/>'+txt(130,45,'1 · IPX5',B,14)+'<rect x="200" y="20" width="70" height="210" fill="rgba(57,255,122,.10)" stroke="'+G+'" stroke-width="3" class="draw"/>'+txt(235,120,'2',G,22)+txt(235,145,'IPX4',G,12)+'<rect x="270" y="20" width="110" height="210" fill="rgba(255,210,63,.08)" stroke="'+Y+'" stroke-width="3" class="draw"/>'+txt(325,120,'3',Y,22)+txt(325,145,'IPX1',Y,12)+txt(235,260,'0.6 מ׳',W,13)+txt(325,260,'2.4 מ׳',W,13))},
+ pool:function(){return svg('<rect x="20" y="150" width="120" height="70" fill="#0e4a7a" class="pop"/>'+txt(80,195,'0',W,26)+'<rect x="140" y="40" width="110" height="180" fill="rgba(79,195,255,.15)" stroke="'+B+'" stroke-width="3" class="draw"/>'+txt(195,110,'1',B,26)+txt(195,135,'2 מ׳',B,14)+'<rect x="250" y="40" width="120" height="180" fill="rgba(57,255,122,.10)" stroke="'+G+'" stroke-width="3" class="draw"/>'+txt(310,110,'2',G,26)+txt(310,135,'+1.5 מ׳',G,14)+txt(195,255,'2.5 מ׳ גובה',W,13)+txt(310,255,'עד 3.5 מ׳',W,13))},
+ iz:function(){return svg('<rect x="60" y="60" width="60" height="190" fill="#14532f" class="pop"/>'+txt(90,280,'Ib',W)+'<rect x="170" y="40" width="60" height="210" fill="#1f8d4c" class="pop" style="animation-delay:.5s"/>'+txt(200,280,'In',W)+'<rect x="280" y="20" width="60" height="230" fill="'+G+'" class="pop" style="animation-delay:1s"/>'+txt(310,280,"I'z",W)+txt(145,160,'≤',Y,30)+txt(255,140,'≤',Y,30))},
+ vdrop:function(){return svg(wire('M30 120 H370',G)+'<path d="M30 60 L370 110" stroke="'+Y+'" stroke-width="4" fill="none" class="draw"/>'+txt(40,50,'230V',Y,14)+txt(360,100,'U−ΔU',Y,14)+txt(200,170,'ΔU = 2·I·ρ·L/S',W,18)+'<circle cx="60" cy="120" r="6" fill="'+R+'" class="pulse"/>')},
+ mcb:function(){return svg(wire('M40 30 V260 H380',W)+'<path d="M60 40 C90 120 120 160 150 175 L150 240 L380 240" stroke="'+B+'" stroke-width="4" fill="none" class="draw"/>'+'<path d="M60 40 C100 120 150 170 200 185 L200 240" stroke="'+G+'" stroke-width="4" fill="none" class="draw" style="animation-delay:.5s"/>'+'<path d="M60 40 C110 120 180 180 260 195 L260 240" stroke="'+Y+'" stroke-width="4" fill="none" class="draw" style="animation-delay:1s"/>'+txt(150,280,'B',B)+txt(200,280,'C',G)+txt(260,280,'D',Y)+txt(80,25,'t',W)+txt(370,280,'I/In',W,13))},
+ pv:function(){var s='';for(var i=0;i<5;i++)s+='<rect x="'+(30+i*48)+'" y="40" width="40" height="60" rx="4" fill="#123a6b" stroke="'+B+'" stroke-width="2" class="pop" style="animation-delay:'+(i*.15)+'s"/>';for(i=0;i<5;i++)s+='<rect x="'+(30+i*48)+'" y="130" width="40" height="60" rx="4" fill="#123a6b" stroke="'+B+'" stroke-width="2" class="pop" style="animation-delay:'+(.8+i*.15)+'s"/>';return svg(s+wire('M270 70 H320 V150 M270 160 H320',Y,'flow')+'<rect x="320" y="120" width="60" height="60" rx="8" fill="#3a2e00" stroke="'+Y+'" stroke-width="3"/>'+txt(350,156,'DC/AC',Y,12)+txt(150,240,'N·Vmp בטור · מחרוזות במקביל',W,14))},
+ pf:function(){return svg('<path d="M60 240 H320" stroke="'+G+'" stroke-width="5" class="draw"/><path d="M320 240 V60" stroke="'+R+'" stroke-width="5" class="draw" style="animation-delay:.6s"/><path d="M60 240 L320 60" stroke="'+Y+'" stroke-width="5" class="draw" style="animation-delay:1.2s"/><path d="M320 240 V150" stroke="'+B+'" stroke-width="7" class="draw" style="animation-delay:2s"/>'+txt(190,270,'P',G)+txt(350,150,'Q',R)+txt(170,140,'S',Y)+txt(360,210,'−Qc',B,14))},
+ thd:function(){return svg('<path d="M20 150 C60 50 100 50 140 150 S220 250 260 150 S340 50 380 150" stroke="'+G+'" stroke-width="4" fill="none" class="draw"/><path d="M20 150 C45 90 70 210 95 150 S145 90 170 150 S220 210 245 150 S295 90 320 150 S370 210 380 150" stroke="'+R+'" stroke-width="3" fill="none" class="draw" style="animation-delay:.8s"/>'+txt(200,270,'THD = √ΣIh² / I1',W,18))},
+ neutral:function(){return svg(trafo(150,70)+wire('M176 96 V160',Y)+'<path d="M176 160 c10 5 -10 10 0 15 c10 5 -10 10 0 15 c10 5 -10 10 0 15" stroke="'+B+'" stroke-width="4" fill="none" class="draw"/>'+earth(176,205)+txt(250,180,'סליל פטרסון',B,14)+txt(200,270,'IL ≈ IC → הקשת נכבית',W,15))},
+ ats:function(){return svg(txt(80,40,'רשת',G)+txt(320,40,'גנרטור',Y)+wire('M80 50 V120',G)+wire('M320 50 V120',Y)+'<path d="M80 120 L200 170" stroke="'+W+'" stroke-width="5" class="pulse"/><path d="M320 120 L230 165" stroke="'+W+'" stroke-width="5" opacity=".35"/>'+wire('M200 170 V240',G)+load(155,240,'עומס')+txt(200,110,'שני שולבים',R,13))},
+ shock:function(){return svg(load(60,60,'⚡ גוף')+'<circle cx="270" cy="70" r="18" fill="none" stroke="'+W+'" stroke-width="4" class="pop"/><path d="M270 88 V170 M270 110 L230 90 M270 110 L310 130 M270 170 L240 230 M270 170 L300 230" stroke="'+W+'" stroke-width="4" fill="none" class="draw"/>'+wire('M150 90 H230',R,'flow')+wire('M240 235 V260 M300 235 V260',R,'flow')+earth(270,262,R))}
+};
+DG.found=function(){return svg('<rect x="50" y="200" width="300" height="50" fill="#3b3b3b" class="pop"/><rect x="60" y="212" width="280" height="26" fill="none" stroke="'+Y+'" stroke-width="4" class="draw"/>'+wire('M200 200 V120',G)+'<rect x="160" y="105" width="80" height="16" rx="4" fill="'+Y+'" class="pop"/>'+txt(200,95,'פה"פ 40×4',Y,14)+txt(200,280,'טבעת גישור בבטון',W,14))};
+DG.medical=DG.it;DG.farm=DG.rcd;DG.ev=DG.rcd;DG.ups=DG.ats;DG.bess=DG.pv;DG.sag=DG.thd;DG.table=DG.iz;DG.segments=DG.iz;DG.lsi=DG.mcb;DG.backup=DG.mcb;DG.depth=DG.vdrop;DG.sc=DG.neutral;DG.ct=DG.neutral;
+function diagram(k){var f=DG[k];if(f)return f();var ic={rooms:'🏠',rules:'📏',panel:'🗄️',ansi:'🧩',live:'⛑️',lock:'🔒',dist:'📏',test:'🧪',conn:'🔌',gold:'🏆',tactic:'🧠'}[k]||'⚡';
+ return svg('<circle cx="200" cy="150" r="96" fill="none" stroke="'+G+'" stroke-width="4" class="draw"/><circle cx="200" cy="150" r="120" fill="none" stroke="'+Y+'" stroke-width="2" stroke-dasharray="6 10" class="flow"/><text x="200" y="182" font-size="90" text-anchor="middle" class="pop">'+ic+'</text>')}
+/* ---------- התחלה ---------- */
+refreshHome();
+loadData().catch(function(){$('#qcount').textContent='—';toast('לא ניתן לטעון את המאגר. בדקו את החיבור ונסו שוב')});
+})();
+</script>
+</body>
+</html>

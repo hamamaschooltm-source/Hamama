@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>בדיקת פריסה – קמפוס חממ"ה</title>
+<style>
+body{margin:0;background:#03110a;color:#e9fff1;font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;line-height:1.5}
+main{max-width:860px;margin:0 auto;padding:16px}
+h1{font-size:22px;margin:4px 0 6px}
+.c{background:#0b2716;border:1px solid #1d4a30;border-radius:14px;padding:12px 14px;margin:10px 0}
+button{font:inherit;border:0;border-radius:12px;padding:11px 16px;font-weight:800;cursor:pointer;margin:4px 0 4px 6px}
+.p{background:#2fdc76;color:#02210f}.s{background:#0f3320;color:#e9fff1;border:1px solid #1d4a30}
+.bar{height:10px;background:#0a1f13;border-radius:9px;overflow:hidden;margin:8px 0}.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ffd23f,#39ff7a)}
+.big{font-size:30px;font-weight:900}.ok{color:#39ff7a}.bad{color:#ff5a6a}.warn{color:#ffd23f}
+table{width:100%;border-collapse:collapse;font-size:13px;direction:ltr}td{border-bottom:1px solid #16402a;padding:4px 6px;word-break:break-all}
+.m{color:#9cc5ad;font-size:14px}
+</style>
+</head>
+<body>
+<main>
+<h1>בדיקת פריסה: האם כל הקבצים עלו ל-Cloudflare?</h1>
+<p class="m">הדף מוריד את רשימת הקבצים שנוצרה בזמן הבנייה (<code>deploy-manifest.json</code>) ובודק מול השרת שכל קובץ קיים, ובבדיקה המלאה גם שהתוכן זהה ביט-לביט (SHA-256). הבדיקה עוקפת את המטמון של האפליקציה ופונה ישירות לשרת.</p>
+<div class="c" id="info">טוען את רשימת הקבצים…</div>
+<div class="c">
+ <button class="p" id="quick">בדיקה מהירה (קיום כל הקבצים)</button>
+ <button class="s" id="full">בדיקה מלאה (תוכן זהה, כ-110MB הורדה)</button>
+ <div class="bar"><i id="bar"></i></div>
+ <div id="st" class="m"></div>
+</div>
+<div class="c" id="res" hidden></div>
+</main>
+<script>
+(function(){
+var $=function(s){return document.querySelector(s)},M=null,run=false;
+var NS=/(^|\/)(_worker\.js|_headers|\.assetsignore|_redirects|_routes\.json)$/;   // קבצי תצורה של Cloudflare: לא מוגשים לדפדפן
+function u(p){return new URL(p,location.href).href+(p.indexOf('?')<0?'?verify=':'&verify=')+Date.now()}
+fetch(u('deploy-manifest.json'),{cache:'no-store'}).then(function(r){if(!r.ok)throw r.status;return r.json()}).then(function(m){M=m;
+ return fetch(u('version.json'),{cache:'no-store'}).then(function(r){return r.ok?r.json():{}}).catch(function(){return {}})}).then(function(v){
+ var same=v&&v.v===M.build;
+ $('#info').innerHTML='גרסה ברשימה: <b>'+M.build+'</b> · גרסה בשרת: <b class="'+(same?'ok':'bad')+'">'+((v&&v.v)||'לא נמצאה')+'</b>'+(same?' ✓':' ✗ (השרת מגיש גרסה אחרת)')+'<br>'+M.files.length+' קבצים · '+(M.bytes/1048576).toFixed(1)+'MB · הקובץ הגדול ביותר: '+(M.max/1048576).toFixed(1)+'MB (מגבלה: 25MiB)';
+}).catch(function(){$('#info').innerHTML='<span class="bad">לא נמצא deploy-manifest.json בשרת. זה סימן שהקובץ לא הועלה או שההעלאה לא הושלמה.</span>'});
+function hex(b){return Array.prototype.map.call(new Uint8Array(b),function(x){return ('0'+x.toString(16)).slice(-2)}).join('')}
+function check(f,full){
+ if(NS.test(f.p))return Promise.resolve({f:f,s:'skip'});
+ var ac=new AbortController();
+ return fetch(u(f.p),{cache:'no-store',signal:ac.signal,redirect:'follow'}).then(function(r){
+  if(!r.ok)return {f:f,s:'bad',e:'HTTP '+r.status};
+  if(!full&&f.n>2097152){ac.abort();return {f:f,s:'ok'}}
+  return r.arrayBuffer().then(function(b){
+   if(b.byteLength!==f.n)return {f:f,s:'bad',e:'גודל '+b.byteLength+' במקום '+f.n};
+   if(!full)return {f:f,s:'ok'};
+   return crypto.subtle.digest('SHA-256',b).then(function(h){return hex(h)===f.h?{f:f,s:'ok'}:{f:f,s:'bad',e:'תוכן שונה'}})});
+ }).catch(function(e){return {f:f,s:'bad',e:String(e&&e.name||e)}})}
+function go(full){if(!M||run)return;run=true;var L=M.files.slice(),done=0,bad=[],skip=0,i=0;$('#res').hidden=true;
+ function next(){if(i>=L.length)return Promise.resolve();var f=L[i++];return check(f,full).then(function(r){done++;if(r.s==='bad')bad.push(r);if(r.s==='skip')skip++;
+  $('#bar').style.width=(100*done/L.length)+'%';$('#st').textContent=done+' / '+L.length+' · '+f.p;return next()})}
+ Promise.all([next(),next(),next(),next()]).then(function(){run=false;var ok=bad.length===0;
+  var h='<div class="big '+(ok?'ok':'bad')+'">'+(ok?'✓ הכול תקין':'✗ נמצאו '+bad.length+' בעיות')+'</div><p>'+(done-skip-bad.length)+' קבצים נבדקו ונמצאו תקינים'+(full?' (תוכן זהה)':'')+' · '+skip+' קבצי תצורה של Cloudflare (לא מוגשים, וזה תקין).</p>';
+  if(bad.length)h+='<table>'+bad.map(function(r){return '<tr><td>'+r.f.p+'</td><td>'+r.e+'</td></tr>'}).join('')+'</table><p class="warn">יש להעלות שוב את כל התיקייה (או את קובץ ה-ZIP) כפריסה חדשה.</p>';
+  $('#res').innerHTML=h;$('#res').hidden=false})}
+$('#quick').onclick=function(){go(false)};$('#full').onclick=function(){go(true)};
+})();
+</script>
+</body>
+</html>
