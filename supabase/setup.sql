@@ -251,6 +251,13 @@ grant execute on function public.admin_list_users() to authenticated;
 grant execute on function public.admin_set_password(uuid, text) to authenticated;
 grant execute on function public.admin_delete_user(uuid) to authenticated;
 
+-- פונקציות Trigger לא צריכות להיות זמינות לקריאה מבחוץ
+revoke execute on function public.handle_new_user() from public, anon, authenticated;
+revoke execute on function public.profiles_guard() from public, anon, authenticated;
+-- פונקציות בדיקת ההרשאה: רק למשתמשים מחוברים (נדרשות ל-RLS)
+revoke execute on function public.my_role(), public.is_staff(), public.is_admin() from public, anon;
+grant execute on function public.my_role(), public.is_staff(), public.is_admin() to authenticated;
+
 
 -- =====================================================================
 --  הגדרת המנהל הראשון (פעם אחת, אחרי שנרשמת באתר עם המייל שלך)
