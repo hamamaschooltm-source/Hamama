@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<script>/* כניסה למערכת: כלי שנפתח ישירות, לא מתוך הקמפוס, דורש משתמש מאושר */try{if(window.top===window.self){var a=JSON.parse(localStorage.getItem('hamama-auth')||'null');if(!a||!a.approved)location.replace('../')}}catch(e){}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0e3b28">
+<title>תרגול תורת החשמל – חממ״ה</title>
+<style>
+:root{--bg:#f3f5f7;--card:#fff;--ink:#14202b;--mut:#5b6b78;--line:#d5dce2;--acc:#0b5fa5;--ok:#1b7f3b;--okbg:#e2f4e8;--bad:#b3261e;--badbg:#fbe5e3;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f161c;--card:#18222b;--ink:#e8eef3;--mut:#9aabb8;--line:#2c3945;--acc:#5aa9ea;--ok:#6fd08c;--okbg:#14301e;--bad:#ff8a80;--badbg:#3a1a18}}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Heebo","Assistant",system-ui,sans-serif;line-height:1.55}
+main{max-width:620px;margin:0 auto;padding:16px}
+h1{font-size:1.4rem;margin:8px 0 4px}
+p.sub{color:var(--mut);margin:0 0 16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:12px}
+.bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin-bottom:12px}
+.bar i{display:block;height:100%;background:var(--acc);width:0;transition:width .3s}
+.meta{display:flex;justify-content:space-between;color:var(--mut);font-size:.9rem;margin-bottom:8px}
+.q{font-size:1.1rem;font-weight:600;margin:0 0 12px}
+.opt{display:flex;gap:10px;width:100%;text-align:right;background:var(--card);color:var(--ink);border:1.5px solid var(--line);border-radius:10px;padding:12px;margin-bottom:8px;font:inherit;cursor:pointer}
+.opt b{color:var(--acc);min-width:1.2em}
+.opt.ok{border-color:var(--ok);background:var(--okbg)}
+.opt.bad{border-color:var(--bad);background:var(--badbg)}
+.opt:disabled{cursor:default}
+.exp{margin-top:8px;padding:10px 12px;border-radius:8px;background:var(--bg);color:var(--mut);font-size:.95rem}
+.btn{display:block;width:100%;padding:14px;border:0;border-radius:10px;background:var(--acc);color:#fff;font:inherit;font-weight:700;cursor:pointer;margin-top:8px}
+.btn.alt{background:transparent;color:var(--acc);border:1.5px solid var(--acc)}
+.btn:focus-visible,.opt:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.big{font-size:2.6rem;font-weight:800;margin:0}
+.hide{display:none}
+.hd{display:flex;align-items:center;gap:12px;margin-bottom:8px}
+.hd h1{margin:0}
+.hd .sub{margin:2px 0 0}
+.logo{width:84px;height:84px;object-fit:contain;flex:none}
+
+body.wide main{max-width:1000px}
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;display:flex;align-items:center;gap:12px;background:var(--bg);padding:8px 0;margin-bottom:8px;font-weight:700}
+.back{font:inherit;font-weight:700;color:var(--acc);background:transparent;border:1.5px solid var(--acc);border-radius:10px;padding:6px 12px;cursor:pointer}
+.hero{text-align:center}
+.hero .logo{display:block;width:min(56vw,210px);height:auto;margin:6px auto 8px;border-radius:50%;background:#fff}
+.car{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:16px;padding:8px 16px 14px;margin:0 -16px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.car::-webkit-scrollbar{display:none}
+.tile{flex:0 0 78%;scroll-snap-align:start;display:flex;flex-direction:column;gap:6px;min-height:210px;text-align:right;font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px 18px;cursor:pointer}
+.tile .ic{font-size:2.6rem;line-height:1.2}
+.tile h2{margin:0;font-size:1.3rem}
+.tile p{margin:0;color:var(--mut);flex:1}
+.tile .go{color:var(--acc);font-weight:700}
+.tile:focus-visible,.back:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.dots{display:flex;justify-content:center;gap:8px}
+.dots i{width:8px;height:8px;border-radius:50%;background:var(--line)}
+.dots i.on{background:var(--acc)}
+.vbar{position:sticky;top:calc(env(safe-area-inset-top,0px) + 50px);z-index:4;display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--bg);padding:6px 0 8px}
+.vbar button{width:40px;height:36px;font:inherit;font-size:1.2rem;border:1.5px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);cursor:pointer}
+.vbar input{width:64px;font:inherit;padding:6px;border:1.5px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);text-align:center}
+.vwrap{overflow-x:auto}
+.pgph{background:#fff;border:1px solid var(--line);border-radius:6px;margin-bottom:8px;overflow:hidden}
+.pgph img{display:block;width:100%;height:100%}
+.qimg{display:block;width:100%;background:#fff;border-radius:8px;margin-bottom:12px}
+.optg{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.optg .opt{justify-content:center;margin:0;font-size:1.2rem}
+
+:root{--bg:#0e3b28;--card:#f6faf5;--ink:#13241b;--mut:#4a6253;--line:#c8d9cd;--acc:#0b6b3a;--ok:#14702f;--okbg:#dff3e5;--bad:#a82219;--badbg:#fbe3e0;--onbg:#eef8f0;--onbg2:#bcd8c6}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e3b28;--card:#f6faf5;--ink:#13241b;--mut:#4a6253;--line:#c8d9cd;--acc:#0b6b3a;--ok:#14702f;--okbg:#dff3e5;--bad:#a82219;--badbg:#fbe3e0;--onbg:#eef8f0;--onbg2:#bcd8c6}}
+html{background:#0e3b28}
+body{color:var(--ink);background:radial-gradient(1200px 700px at 85% -10%,#1f6b46 0%,rgba(31,107,70,0) 60%),radial-gradient(900px 600px at -10% 105%,#0a2c1d 0%,rgba(10,44,29,0) 65%),linear-gradient(160deg,#124a31,#0d3524 55%,#0a2a1c);background-attachment:fixed;min-height:100vh}
+body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22360%22%20height%3D%22360%22%20viewBox%3D%220%200%20360%20360%22%20fill%3D%22none%22%20stroke%3D%22%23ffffff%22%20stroke-opacity%3D%220.075%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%0A%3Cpath%20d%3D%22M40%2028%20L20%2064%20H38%20L28%2098%20L58%2054%20H40%20Z%22/%3E%0A%3Cg%20transform%3D%22translate%28205%2028%29%20rotate%2838%29%22%3E%3Crect%20x%3D%220%22%20y%3D%220%22%20width%3D%2214%22%20height%3D%2236%22%20rx%3D%225%22/%3E%3Crect%20x%3D%225%22%20y%3D%2236%22%20width%3D%224%22%20height%3D%2242%22/%3E%3Cpath%20d%3D%22M5%2078h4l-1%208h-2z%22/%3E%3C/g%3E%0A%3Cg%20transform%3D%22translate%28300%2062%29%22%3E%3Cpolygon%20points%3D%220%2C-20%2017%2C-10%2017%2C10%200%2C20%20-17%2C10%20-17%2C-10%22/%3E%3Ccircle%20r%3D%227%22/%3E%3C/g%3E%0A%3Cpath%20d%3D%22M24%20196h22l6-13%2011%2026%2011-26%2011%2026%206-13h24%22/%3E%0A%3Cg%20transform%3D%22translate%28190%20176%29%22%3E%3Cpath%20d%3D%22M0%200a8%208%200%200%201%200%2016a8%208%200%200%201%200%2016a8%208%200%200%201%200%2016%22/%3E%3Cpath%20d%3D%22M26%200a8%208%200%200%200%200%2016a8%208%200%200%200%200%2016a8%208%200%200%200%200%2016%22/%3E%3Cpath%20d%3D%22M12%200v48M14%200v48%22/%3E%3C/g%3E%0A%3Cg%20transform%3D%22translate%28282%20176%29%22%3E%3Crect%20x%3D%220%22%20y%3D%2212%22%20width%3D%2234%22%20height%3D%2226%22%20rx%3D%227%22/%3E%3Cpath%20d%3D%22M9%2012V0M25%2012V0M17%2038v18%22/%3E%3C/g%3E%0A%3Cg%20transform%3D%22translate%2840%20262%29%20rotate%28-25%29%22%3E%3Cpath%20d%3D%22M0%200l40%2040M40%200L0%2040%22/%3E%3Ccircle%20cx%3D%2220%22%20cy%3D%2220%22%20r%3D%223%22/%3E%3Cpath%20d%3D%22M-4%20-8l12%2012M44%20-8l-12%2012M-8%2048l16-12M48%2048l-16-12%22/%3E%3C/g%3E%0A%3Cpath%20d%3D%22M150%20300h50v-26h50%22/%3E%3Ccircle%20cx%3D%22150%22%20cy%3D%22300%22%20r%3D%224%22/%3E%3Ccircle%20cx%3D%22250%22%20cy%3D%22274%22%20r%3D%224%22/%3E%0A%3Cpath%20d%3D%22M290%20300h10M300%20288v24M312%20292v16M312%20300h14%22/%3E%0A%3Cpath%20d%3D%22M104%20120h30M119%20106v28%22/%3E%0A%3C/svg%3E") 0 0/360px 360px repeat}
+main{position:relative;z-index:1;padding:16px 16px 28px}
+.top{background:rgba(14,59,40,.94);backdrop-filter:blur(6px);color:var(--onbg);padding:10px 0;font-size:1.05rem}
+.back{min-height:48px;padding:10px 20px;font-size:1.02rem;color:#fff;background:rgba(255,255,255,.12);border:1.5px solid rgba(255,255,255,.55);border-radius:14px}
+.back:active{background:rgba(255,255,255,.25)}
+h1{color:var(--onbg)}
+p.sub,.sub{color:var(--onbg2)}
+.hero h1{font-size:1.55rem;margin:8px 0 2px;text-shadow:0 2px 10px rgba(0,0,0,.35)}
+.hero .logo{box-shadow:0 10px 30px rgba(0,0,0,.4),0 0 0 4px rgba(255,255,255,.18)}
+.meta{color:var(--onbg2);font-size:1rem}
+.bar{background:rgba(255,255,255,.2);height:8px;border-radius:4px}
+.bar i{background:#7ddc9b}
+.card{background:var(--card);border:0;border-radius:20px;box-shadow:0 10px 28px rgba(0,0,0,.28);padding:18px}
+#end .sub,#home .sub{color:var(--mut)}
+.q{font-size:1.12rem}
+.opt{min-height:54px;border-radius:14px;border:2px solid var(--line);background:#fff;padding:12px 14px;font-size:1.02rem}
+.opt:not(:disabled):active{border-color:var(--acc);background:#eef7f0}
+.opt.ok{border-color:var(--ok);background:var(--okbg)}
+.opt.bad{border-color:var(--bad);background:var(--badbg)}
+.exp{background:#e9f3ec;color:#27402f;border-radius:12px;line-height:1.6}
+.btn{min-height:56px;border-radius:16px;background:linear-gradient(180deg,#14894b,#0b6b3a);color:#fff;font-size:1.1rem;box-shadow:0 6px 16px rgba(0,0,0,.3)}
+.btn.alt{background:#fff;color:#0b6b3a;border:0}
+#nx{position:sticky;bottom:calc(env(safe-area-inset-bottom,0px) + 12px);z-index:6}
+.car{gap:16px;padding:10px 18px 20px;margin:0 -16px}
+.tile{flex:0 0 80%;border:0;border-radius:26px;background:linear-gradient(165deg,#ffffff,#eaf4ec);color:var(--ink);padding:22px 20px;min-height:230px;box-shadow:0 12px 30px rgba(0,0,0,.35),inset 0 0 0 1px rgba(255,255,255,.6);transition:transform .2s ease,box-shadow .2s ease}
+.tile .ic{font-size:2.8rem;background:#dff0e4;width:64px;height:64px;border-radius:20px;display:flex;align-items:center;justify-content:center;margin-bottom:6px}
+.tile h2{font-size:1.35rem;color:#0e3b28}
+.tile p{color:#3f5a49;line-height:1.5}
+.tile .go{color:#0b6b3a;font-size:1.05rem}
+.tile:active{transform:scale(.98)}
+@media (hover:hover){.tile:hover{transform:translateY(-6px);box-shadow:0 18px 38px rgba(0,0,0,.42),inset 0 0 0 1px rgba(255,255,255,.7)}.opt:not(:disabled):hover{border-color:var(--acc)}.btn:hover{filter:brightness(1.08)}}
+.dots{gap:10px;margin-top:2px}
+.dots i{width:9px;height:9px;background:rgba(255,255,255,.3);transition:all .2s}
+.dots i.on{background:#fff;width:24px;border-radius:5px}
+.vbar{background:rgba(14,59,40,.94);color:var(--onbg);padding:8px 0 10px;font-size:1rem}
+.vbar button{width:48px;height:44px;border-radius:12px;border:0;background:#fff;color:#0e3b28;font-weight:700}
+.vbar input{height:44px;border-radius:12px;border:0;background:#fff;color:#0e3b28}
+.pgph{border:0;border-radius:10px;box-shadow:0 6px 18px rgba(0,0,0,.3)}
+.qimg{box-shadow:0 0 0 1px var(--line)}
+.optg{gap:10px}.optg .opt{min-height:60px;font-size:1.3rem;font-weight:700}
+@media (max-width:480px){main{padding:12px 12px 24px}.tile{flex-basis:84%}.card{padding:14px}}
+.hide{display:none!important}
+.qwrap{overflow-x:auto;margin-top:8px;border-radius:8px}
+.qimg{cursor:zoom-in;margin-bottom:4px}
+.qimg.z{width:220%;max-width:none;cursor:zoom-out}
+.qhint{display:block;color:var(--mut);font-weight:400;font-size:.85rem;margin-bottom:10px}
+.top{min-height:60px}
+.schoollogo{height:44px;width:auto;flex:none;background:#fff;border-radius:12px;padding:3px 6px;box-shadow:0 2px 8px rgba(0,0,0,.3)}
+#ttl{flex:1;min-width:0;line-height:1.25}
+.vbar{top:calc(env(safe-area-inset-top,0px) + 62px)}
+.credit{margin:28px 0 0;padding:14px 8px calc(env(safe-area-inset-bottom,0px) + 8px);border-top:1px solid rgba(255,255,255,.16);text-align:center;color:var(--onbg2);font-size:.78rem;line-height:1.5}
+.vnote{margin:2px 0 14px;font-size:.95rem}
+.vgrid{display:grid;grid-template-columns:1fr;gap:16px}
+@media (min-width:700px){.vgrid{grid-template-columns:1fr 1fr}body.wide main{max-width:1000px}}
+.vcard{display:block;text-decoration:none;color:var(--ink);background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 10px 26px rgba(0,0,0,.3);transition:transform .2s,box-shadow .2s}
+.vcard:active{transform:scale(.98)}
+@media (hover:hover){.vcard:hover{transform:translateY(-5px);box-shadow:0 16px 34px rgba(0,0,0,.4)}}
+.vcard:focus-visible{outline:3px solid #7ddc9b;outline-offset:3px}
+.vpost{position:relative;aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 80% 20%,#27885a,rgba(39,136,90,0) 55%),linear-gradient(150deg,#14653f,#0b3a26)}
+.vplay{width:68px;height:68px;border-radius:50%;background:#fff;color:#0b6b3a;display:flex;align-items:center;justify-content:center;font-size:1.7rem;padding-inline-start:4px;box-shadow:0 6px 18px rgba(0,0,0,.4)}
+.vtag{position:absolute;top:10px;inset-inline-start:10px;background:rgba(255,255,255,.18);color:#fff;border-radius:999px;padding:4px 12px;font-size:.82rem}
+.vbody{padding:14px 16px 16px}
+.vbody h3{margin:0 0 4px;font-size:1.1rem;color:#0e3b28}
+.vbody p{margin:0 0 10px;color:#3f5a49;font-size:.95rem;line-height:1.5}
+.vbody span{color:#0b6b3a;font-weight:700}
+</style>
+<style>
+/* #12: במסך צר המיכל מרווח 12px, ולכן גם הקרוסלה (במקום 16px) – בלי גלילה אופקית של הדף */
+@media (max-width:480px){.car{margin:0 -12px;padding:8px 12px 14px;scroll-padding-inline:12px}}
+/* #17: במחשב – רשת כרטיסים במקום קרוסלה */
+@media (min-width:900px){main{max-width:1000px}.car{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));overflow:visible;margin:0;padding:8px 0 14px;scroll-snap-type:none}.car>.tile{min-width:0}.dots{display:none}}
+</style>
+</head>
+<body>
+<main>
+<div id="top" class="top"><img class="schoollogo" alt="לוגו ביה״ס חממ״ה להכשרות טכנולוגיות" src="data:image/gif;base64,R0lGODlhAQABAAAAACw="><script>document.currentScript.previousElementSibling.src=(function(p){try{return(location.protocol==="blob:"?new URL("apps/",parent.location.href):new URL("./",location.href)).href+p}catch(e){return p}})("img/school-logo-989f741dee.webp")</script><button id="back" class="back hide">› לתפריט</button><span id="ttl">חממ״ה · תורת החשמל</span></div>
+<section id="menu">
+<div class="hero"><img class="logo" alt="לוגו ביה״ס חממ״ה להכשרות טכנולוגיות" src="data:image/gif;base64,R0lGODlhAQABAAAAACw="><script>document.currentScript.previousElementSibling.src=(function(p){try{return(location.protocol==="blob:"?new URL("apps/",parent.location.href):new URL("./",location.href)).href+p}catch(e){return p}})("img/course-elec-logo-834d2a8577.webp")</script><h1>חממ״ה · חשמלאי מוסמך</h1><p class="sub">תורת החשמל · בחרו חומר לימוד</p></div>
+<div id="car" class="car"><button class="tile" data-go="study"><span class="ic">📚</span><h2>חומרי לימוד</h2><p>תורת החשמל: 15 נושאים לפי תוכנית הבחינות, עם הסברים מלאים, דוגמאות פתורות, שיעורים מונפשים ובוחן לכל נושא.</p><span class="go">ללמוד ‹</span></button>
+<button class="tile" data-go="bank"><span class="ic">❓</span><h2>מאגר שאלות</h2><p>142 שאלות לבחינה העיונית 14777, עם משוב מיידי והסברים.</p><span class="go">התחל תרגול ‹</span></button>
+<button class="tile" data-go="miki"><span class="ic">👨‍🏫</span><h2>שאלות של המרצה מיקי</h2><p>163 שאלות אמריקאיות של המרצה מיקי, כולל השרטוטים והפתרונות.</p><span class="go">התחל תרגול ‹</span></button>
+<button class="tile" data-go="f"><span class="ic">📐</span><h2>נוסחאון</h2><p>הנוסחאון המורחב בתורת החשמל, 36 עמודים.</p><span class="go">פתח ‹</span></button>
+<button class="tile" data-go="b"><span class="ic">📖</span><h2>ספר תורת החשמל</h2><p>ספר הלימוד לחשמלאי מוסמך, 234 עמודים.</p><span class="go">פתח ‹</span></button>
+<button class="tile" data-go="vid"><span class="ic">▶️</span><h2>סרטוני הדרכה</h2><p>סרטוני הסבר מקצועיים בתורת החשמל, לפי נושאים.</p><span class="go">צפה בסרטונים ‹</span></button>
+</div>
+<div class="dots" id="dots"><i class="on"></i><i></i><i></i><i></i><i></i><i></i></div>
+</section>
+
+<div id="home" class="card hide">
+  <p id="htxt">142 שאלות מתוך מאגר הבחינה, בסדר אקראי, עם משוב מיידי אחרי כל תשובה.</p>
+  <button class="btn" id="go">התחל תרגול</button>
+</div>
+
+<div id="quiz" class="hide">
+  <div class="meta"><span id="pos"></span><span id="sc"></span></div>
+  <div class="bar"><i id="pb"></i></div>
+  <div class="card">
+    <p class="q" id="qt"></p>
+    <div id="opts"></div>
+    <div class="exp hide" id="exp"></div>
+  </div>
+  <button class="btn hide" id="nx">לשאלה הבאה</button>
+</div>
+
+<div id="end" class="card hide">
+  <p class="big" id="fin"></p>
+  <p id="msg" class="sub"></p>
+  <button class="btn" id="again">תרגול חוזר, שאלות שטעיתי בהן</button>
+  <button class="btn alt" id="all">תרגול מחדש מכל השאלות</button>
+</div>
+<div id="viewer" class="hide">
+<div class="vbar"><button id="zo" aria-label="הקטן">−</button><span id="zl">100%</span><button id="zi" aria-label="הגדל">+</button><label>עמוד <input id="pg" type="number" min="1" inputmode="numeric"> / <span id="pt"></span></label></div>
+<div class="vwrap"><div id="vin"></div></div>
+</div>
+<div id="vids" class="hide"><p class="sub vnote">קישורי הדגמה מיוטיוב לפי נושא. אפשר להחליף אותם בסרטוני ההדרכה של בית הספר.</p><div id="vgrid" class="vgrid"></div></div>
+<footer class="credit">אפליקציה זו פותחה על ידי יובל ק. מצוות פיתוח של ביה״ס חממ״ה להכשרות טכנולוגיות</footer>
+</main>
+
+<script>var IMGQ=166;var MA=[2, 1, 0, 1, 2, 1, 0, 2, 0, 3, 0, 2, 2, 0, 2, 2, 1, 0, 1, 3, 3, 1, 2, 2, 3, 1, 3, 2, 2, 1, 1, 2, 3, 3, 2, 1, 1, 3, 1, 1, 1, 1, 1, 1, 1, -1, 1, -1, -1, 2, 2, 1, 3, 2, 1, 3, 3, 1, 2, 3, 0, 0, 3, 2, 2, 1, 3, 3, 3, 2, 1, 3, 3, 1, 0, 3, 1, 0, 1, 3, 3, 1, 0, 3, 1, 0, 1, 2, 3, 3, 0, 2, 1, 2, 3, 1, 2, 0, 1, 0, 1, 3, 0, 3, 0, 2, 1, 3, 0, 1, 3, 1, 2, 3, 0, 1, 3, 3, 2, 1, 0, 1, 1, 2, 2, 2, 1, 3, 2, 2, 1, 2, 3, 2, 2, 3, 0, 2, 2, 2, 2, 1, 3, 2, 2, 0, 2, 0, 3, 3, 2, 2, 0, 2, 1, 3, 0, 3, 2, 1, 3, 1, 1, 2, 1, 0];var MS={"1": "R = 0.018·2000/3 = 12Ω", "2": "R קר=24/2=12Ω, R חם=24/1.8=13.33Ω, ΔT=1.33/(12·0.004)=27.7°, T=47.7°", "5": "300·(1+0.0039·30)=335Ω", "6": "קווי ההולכה (הלוך וחזור, 200 מ׳): R = 0.018·200/1.8 = 2Ω. I = 12/(10+2) = 1A.", "7": "P=I²R=1·2=2W", "8": "R קו=2(1+0.0039·64)=2.5Ω, I=12/12.5=0.96A", "9": "הספק המקור: P = U·I = 12·0.96 = 11.52W (הזרם מחושב בשאלה 8).", "10": "R=0.027·200/30=0.18Ω", "12": "ΔT=0.6/0.004=150°, T=170°", "13": "V צומת = 1.5·R. (20−V)/30 + (50−V)/30 = 1.5 ⇐ V = 12.5V ⇐ R = 12.5/1.5 = 8.33Ω.", "14": "(50−V)/30 + (20−V)/30 = 1 ⇐ V = 20V ⇐ R = 20/1 = 20Ω.", "15": "R2∥R3=36k, I=5mA, U=5m·50k=250V", "16": "מילמן: V_AB = (45/100 + 30/200 + 10/400)/(1/100 + 1/200 + 1/400) = 35.7V. I1 = (45−35.7)/100 = 92.9mA.", "17": "I2 = (35.7−30)/200 = 28.6mA (הזרם זורם לתוך המקור E2).", "18": "I=180/90=2A, P=4·50=200W", "19": "20∥40∥40=10Ω, +5=15Ω", "20": "I=10/15, U1=0.667·5=3.33V", "21": "U מקבילי=6.67V, I4=6.67/40=0.1667A", "22": "פתרון הגשר: R≈3.6kΩ", "23": "שיטת הצמתים: V2 = 24.96V, V3 = 26.88V. I3 = (26.88−24.96)/1.6 = 1.2A. P = 1.2²·1.6 = 2.3W.", "24": "מילמן: V=27V, I1=(18−27)/9=−1A", "25": "I2=(27−27)/9=0", "26": "מילמן: UAB=27V", "27": "1380W/60W=23", "28": "R=20+(30∥60=20)=40Ω", "29": "U מקבילי=10V, I2=10/30=0.333A", "30": "P=10²/60=1.67W", "31": "מחלק מתח: 300·25/75=100V", "32": "R1/R3=R2/R4 → R2=50·25/10=125Ω", "33": "R=15Ω, P=150²/15=1500W", "34": "הענף הימני: 100 + (100∥100∥100 = 33.3) + 50 = 183.3Ω. U_AB = 0.25·183.3 = 45.8V. R2 = U²/P = 45.8²/28.125 ≈ 75Ω.", "35": "I2 = 45.8/75 = 0.611A, I כולל = 0.861A. U = 0.861·62.5 + 45.8 ≈ 100V.", "36": "17.4+0.05n=0.25n → n=87", "37": "נצילות = מתח הדקים / כא״מ = 104.4/(87·1.5 = 130.5) = 80% (הנתונים בשאלה 36).", "38": "U=17.4·6=104.4V", "39": "E=4.5V, r=0.3Ω, I=4.5/3.3, U=4.09V", "40": "הספק מרבי כש־R=r=0.3Ω", "41": "מסלול מגנטי ממוצע l = 4·5 = 20 ס״מ (לפי המידות בשרטוט). Φ = μ0·μr·N·I·A/l = 4π·10⁻⁷·1000·500·1·10⁻⁴/0.2 ≈ 315µWb.", "42": "I=Φ·l/(μ0μrNA)=0.6A", "43": "l=π·0.1, A=4cm², L=μ0μrN²A/l=4.92H", "44": "M=N·I=1200AT", "45": "H=3000, B=μ0μrH=3.393Wb/m²", "46": "Φ=B·A=3.393·2e-4=0.678mWb", "47": "d=5cm, A=19.6cm², l=62.8cm, Φ=1.57mWb", "48": "⚠ לא נפתרה: B=3.393Wb/m² אינו בין האפשרויות. לבדיקת המרצה.", "49": "⚠ לא נפתרה: H=3000AT/m אינו בין האפשרויות. לבדיקת המרצה.", "50": "C=24µF, Q=576µC, U1=576/40=14.4V", "51": "Q2=24µ·14.4=345.6µC", "52": "R=2.4+3.6=6Ω, C=1+4=5µF, τ=30µs", "53": "במצב מתמיד אין זרם: U3=8·12/18=5.33V", "54": "C=ε0εrA/d=44.25pF", "55": "E=U/d=300/0.005=60kV/m", "56": "4·6/10=2.4µF", "57": "Q=2.4µ·300=720µC", "58": "U=720µ/6µ=120V", "59": "R=5k+5k=10k, C=40µF, τ=0.4s", "60": "C במקביל ל־(2C בטור עם 2C = C) נותן 2C. בטור עם 4C ועם 4C: 1/Ct = 1/2C + 1/4C + 1/4C = 1/C ⇐ Ct = C.", "61": "f=1/(2π√LC)=164Hz", "62": "P=U²/R=6050W", "63": "I=27.5A, XL=20.6Ω, UL=567V", "65": "f=1/(2π√LC)=150Hz", "66": "R=44, X=33, Z=55, I=4A", "67": "Z=10Ω, I=23A", "68": "UL=23·6=138V", "69": "cosφ=8/10=0.8", "70": "P=I²R=4232W", "71": "Q=I²X=3174VAR", "72": "S=230·23=5290VA", "73": "במעגל יש רק נגד וסליל, בלי קבל. אין תדר שבו X_L = X_C, ולכן אין תהודה. התשובה שנבחרה במאגר: 0Hz.", "74": "Z=10/1=10Ω, R=Z·cos36.87°=8Ω", "75": "XL=6Ω, L=6/(100π)=19mH", "76": "UL=I·XL=6V", "77": "XL=78.5, XC=38.5, Z=50, cosφ=30/50=0.6", "78": "I=100/50=2A", "79": "P=I²R=120W", "80": "S=100·2=200VA", "81": "U=√(60²+80²)=100V, R=60/5=12Ω", "82": "XC=80/5=16Ω, C=1/(2π·50·16)=199µF", "84": "IR=1, IL=1.59, IC=0.157, I=√(1+1.43²)=1.75A", "85": "f0=1/(2π√LC)=159Hz", "86": "בתהודה במעגל LC מקבילי זרמי הסליל והקבל מבטלים זה את זה, ונשאר זרם הנגד בלבד: I = E/R = 100/100 = 1A (הנתונים בשאלה 85).", "88": "החיבור הוא משולש (כל נגד בין שני קווים), ולכן על כל נגד 380V. לכל נגד 38/3 = 12.67kW, ו־R = 380²/12,670 = 11.4Ω.", "89": "נשארו שני נגדים, כל אחד עדיין על 380V: P = 2/3·38 = 25.3kW.", "90": "בעומס משולש מאוזן זרם הפאזה = 26/√3 = 15A. כשנשרף R1, בקו R זורם רק זרם הפאזה של R3: 15A.", "91": "בקו T נשארו שני הנגדים R2 ו־R3, והזרם בו הוא עדיין סכום וקטורי של שני זרמי פאזה: √3·15 = 26A.", "92": "נשרף נגד אחד מתוך שלושה: P = 2/3·2400 = 1600W.", "93": "Z=10Ω, I פאזה=40A, I קו=√3·40=69.3A", "94": "S = √3·400·69.3 ≈ 48kVA (הנתונים בשאלה 93).", "95": "cosφ=6/10=0.6", "96": "Pin=1840/0.8=2300W, I=2300/(√3·380·0.9)=3.88A", "97": "Z=219.4/3.88=56.54Ω", "98": "R=Z·cosφ=50.88Ω", "99": "X=Z·sinφ=24.66Ω", "100": "הפסק מנתק את העכבה שבין R ל־T. בקו R נשאר רק הזרם של העכבה R–S: I = 400/100 = 4A.", "101": "בקו S עוברים זרמי שתי העכבות (R–S ו־S–T), בהפרש מופע של 120°: √3·4 = 6.93A.", "102": "300·(1+0.0039·10)=312Ω", "103": "המתח על הענף המקבילי: 20∥40∥40 = 10Ω, I = 10/15 = 0.667A, U = 0.667·10 = 6.67V (השרטוט בשאלה 104).", "104": "I=0.667A, P=I²·5=2.22W", "105": "P=10·0.667=6.67W", "107": "C1,C2 בטור=30µ, +70=100µ, בטור עם 150 → 60µF", "108": "Ct=60µ, Q=1440µC, U מקבילי=14.4V, U2=432µ/50µ=8.64V", "109": "Q3=70µ·14.4=1008µC", "110": "W=½CU²=½·70µ·14.4²=7.26mJ", "111": "R=0.018·12000/2.5=86.4Ω", "112": "R=86.4·(1+0.0039·40)=99.9Ω", "113": "2C במקביל ל־(4C בטור עם 4C = 2C) נותן 4C. בטור עם עוד שלושה קבלים של 4C: ארבעה של 4C בטור ⇐ Ct = C.", "114": "קו R מנותק. בין S ל־T נשארים במקביל העכבה S–T (100Ω, זרם 4A) והענף R–S–T בטור (200Ω, זרם 2A). בקו S: 4 + 2 = 6A.", "115": "P=12·0.96=11.52W", "116": "גשר לא מאוזן. בפתרון צמתים ההתנגדות בין שני הצמתים היא 27.2Ω, ועם R6 = 8Ω: R_T ≈ 35Ω (השרטוט בשאלה 117).", "117": "I = 70/35.2 ≈ 2A.", "118": "פתרון צמתים מלא: מתח צומת שמאל 54.1V, צומת עליון 23.1V, צומת אמצעי 41.9V. I5 = 41.9/50 ≈ 0.84A.", "119": "U_R3 = 41.9 − 23.1 ≈ 18.8V.", "120": "U_R1 = 54.1 − 23.1 ≈ 31V.", "121": "P_R4 = 23.1²/20 ≈ 26.5W.", "122": "P_R2 = (54.1 − 41.9)²/10 ≈ 15W.", "123": "ΔT=0.4/0.004=100°, T=120°", "124": "Urms=311/√2=220V, I=220/55=4A", "125": "P=220²/55=880W", "126": "ω=314 → f=50Hz", "127": "בענף 1 נגד 350Ω והיגב השראתי 300Ω: Z1 = √(350² + 300²) = 461Ω, I1 = 230/461 = 0.499A.", "128": "תוקן: השאלה היא על הזרם הכולל. I1 = 0.499A בפיגור של 40.6°, I2 = 1.27A בהקדמה של 5.4° (X_C = 17.1Ω, Z2 = 180.8Ω). הסכום הווקטורי: I_T ≈ 1.66A.", "129": "S = U·I_T = 230·1.66 ≈ 382VA.", "130": "P = 87.2 + 1.27²·180 ≈ 378W. cosφ = P/S = 378/381 ≈ 0.992.", "131": "P=I1²·350=87.2W", "132": "הענף=6µF: 1/6=1/10+1/(C+10) → C=5µF", "133": "f=1/(2π√(0.1·50µ))=71Hz", "134": "XL=31.4, XC=63.7, Z=37.9, I=50/37.9=1.32A", "135": "UR=1.32·20=26.4V", "136": "S=50·1.32=66VA", "137": "בתהודה I=E/R=2.5A", "138": "f0=71Hz, XL=44.7Ω, UL=2.5·44.7=111.5V", "139": "H=N·I/l=600·4/0.4=6000AT/m", "140": "M=N·I=2400AT", "141": "B=μ0μrH=6.79, Φ=B·A≈1.36mWb (≈1.34)", "142": "n²·r/64=R → n=16, m=4 שורות", "143": "n=16 תאים בשורה", "144": "E=24V, r=0.4Ω, I=24/0.8=30A", "145": "U=24−30·0.4=12V", "146": "η=R/(R+r)=50%", "147": "מילמן: V=18.75V, I1=(25−18.75)/10=0.625A", "148": "I2=(20−18.75)/10=0.125A", "149": "I3=(15−18.75)/5=−0.75A", "150": "U1=0.625·10=6.25V", "151": "U2=0.125·10=1.25V", "152": "P=I²R=0.625²·10=3.91W", "153": "P=0.125²·10=0.156W", "154": "I3 = (15 − 18.75)/5 = −0.75A: הזרם נכנס להדק החיובי של E3, כלומר המקור נטען וצורך 15·0.75 = 11.25W.", "155": "I2 = 0.125A יוצא מ־E2: P = 20·0.125 = 2.5W.", "156": "C=ε0εrA/d=21.25pF", "157": "Q=CU=21.25p·200=4.25nC", "158": "E=U/d=200/0.001=200kV/m", "159": "C=50µF, τ=15·50µ=750µs", "160": "Uc=10·(1−e^(−1/0.75))=7.36V", "161": "UR=10·e^(−1.33)=2.64V", "162": "Z=30Ω, I=231/30=7.7A", "163": "בחיבור כוכב I קו=I פאזה=7.7A", "164": "P=3·7.7²·24=4.27kW", "165": "S=√3·400·7.7=5.33kVA", "166": "tan1=0.75, tan2=0.426, C=P·Δtan/(ωU²)=195µF", "3": "במתכות ההתנגדות הסגולית עולה עם הטמפרטורה (מקדם טמפרטורה חיובי).", "4": "מד זרם אידיאלי מחובר בטור ולכן התנגדותו אפס. מד מתח אידיאלי מחובר במקביל ולכן התנגדותו אינסופית.", "11": "ההתנגדות החשמלית של מתכות עולה עם הטמפרטורה: R_t = R₂₀·(1 + α·Δt).", "64": "בתהודה טורית X_L = X_C, העכבה שווה ל־R בלבד (הקטנה ביותר), ולכן הזרם הגבוה ביותר.", "83": "בתהודה מקבילית זרמי L ו־C מבטלים זה את זה: העכבה הגדולה ביותר והזרם הקטן ביותר.", "87": "באותו עומס, בחיבור משולש כל עכבה מקבלת פי √3 מתח, ולכן ההספק גדול פי 3 מאשר בכוכב.", "106": "ההספק בכוכב קטן פי שלוש מההספק במשולש (אותן עכבות)."};var MF=[];</script>
+<script>var IMG={f:36,b:234};</script>
+<script>
+// [שאלה, [א,ב,ג,ד], אינדקס תשובה נכונה (0-3), הסבר]
+var Q=[
+["מהו המשפט הנכון?",["האלקטרון חסר מטען חשמלי","לאלקטרון מטען שלילי ולפרוטון מטען חיובי","לפרוטון ולאלקטרון מטען חיובי","לפרוטון ולאלקטרון מטען שלילי"],1],
+["בטבלה המחזורית קיימת מתכת המסומנת Cu. מהי המתכת?",["נחושת","כרום","אלומיניום","כסף"],0],
+["מהו המשפט הנכון?",["כוחות משיכה קיימים בין מטענים חיוביים בלבד","כוחות משיכה קיימים רק בין אלקטרונים","כוחות משיכה קיימים בין מטענים חיוביים לשליליים","כוחות משיכה קיימים בין מטענים שליליים בלבד"],2],
+["מהו המטען החשמלי של האלקטרון?",["1.6×10⁻¹⁹ קולון, שלילי","1.6×10⁻¹⁹ קולון, חיובי","6.28×10¹⁸ קולון, חיובי","6.28×10¹⁸ קולון, שלילי"],0,"מטען האלקטרון הוא 1.6×10⁻¹⁹ C. המספר 6.28×10¹⁸ הוא מספר האלקטרונים בקולון אחד."],
+["שני מטענים בשדה משותף: q1 = +10nC, q2 = −5nC. איזה כוח יפעל ביניהם?",["מגנטי","דחייה","גרביטציה","משיכה"],3,"מטענים מנוגדים מושכים זה את זה."],
+["בנוסחת קולון F = k·|q1·q2| / r², מה מציינת האות r?",["מטען חשמלי ראשוני","מטען חשמלי משני","מרחק בין המטענים","יחס קבוע"],2],
+["הזרם החשמלי הוא:",["תנועת פרוטונים בתוך האטום","תנועת פרוטונים בתוך מוליך","תנועת אלקטרונים מסביב לגרעין","תנועה מכוונת ומסודרת של מטענים לאורך מוליך"],3],
+["אמפר אחד (1A) הוא:",["מעבר מטען של קולון אחד דרך חתך מוליך בשנייה אחת","מעבר מטען של קולון אחד בדקה אחת","מעבר מטען של קולון אחד בשעה אחת","אין קשר בין הזרם לגודל המטען"],0],
+["מטען של 250 מיקרו־קולון עבר דרך מוליך בפרק זמן של 2 מילי־שנייה. מהי עוצמת הזרם?",["0.125A","0.125mA","500A","500mA"],0,"I = Q/t = 250×10⁻⁶ / 2×10⁻³ = 0.125A"],
+["צרכן צורך מטען כולל של 12kC במשך 8 שעות. מה הזרם?",["60A","5.5A","0.416A","0.3A"],2,"I = 12,000 / (8×3600) = 0.416A"],
+["נגד שהתנגדותו 5kΩ נמדד בהספק של 45mW. מהו הזרם העובר דרכו?",["1mA","2mA","3mA","4mA"],2,"I = √(P/R) = √(0.045/5000) = 3mA"],
+["מתח חשמלי מודדים:",["בעזרת וולטמטר המחובר בטור לצרכן","בעזרת וולטמטר המחובר במקביל לצרכן","בעזרת אמפרמטר המחובר בטור לצרכן","בעזרת אמפרמטר המחובר במקביל לצרכן"],1],
+["הפוטנציאל בנקודה A הוא 50 וולט והפוטנציאל בנקודה B הוא 30 וולט. המתח בין A ל־B הוא:",["20 וולט","−20 וולט","1.66 וולט","1500 וולט"],0,"U = 50 − 30 = 20V"],
+["נתוני מוליך נחושת: ρ = 0.018 Ω·mm²/m, חתך 2.5mm², אורך 100m. מהי התנגדות המוליך?",["4.5Ωm","4.5Ω","0.72Ω","0.72Ωm"],2,"R = ρ·L/A = 0.018×100/2.5 = 0.72Ω"],
+["תיל נחושת: אורך 100m, חתך 15mm², ρ = 0.0175. מהי התנגדותו?",["0.116Ω","0.2Ω","0.36Ω","0.435Ω"],0,"R = 0.0175×100/15 = 0.1167Ω"],
+["מחיר קוט״ש הוא 50 אגורות. מנוע בהספק 5kW עובד שעתיים. מה עלות האנרגיה?",["5 ש״ח","2 ש״ח","1 ש״ח","0.5 ש״ח"],0,"E = 5kW × 2h = 10kWh, עלות 10×0.5 = 5 ש״ח"],
+["כדי שעוצמת הזרם המרבי במעגל במתח 230V תהיה 5A, התנגדות המעגל צריכה להיות:",["קטנה מ־46Ω","46Ω או יותר","קטנה מ־23Ω","גדולה מ־23Ω אך קטנה מ־46Ω"],1,"R = U/I = 230/5 = 46Ω. התנגדות נמוכה יותר תגרום לזרם גדול מ־5A."],
+["מעגל: I = 0.12A, R = 2kΩ. מהו מתח המקור?",["0.24V","2.4V","24V","240V"],3,"U = I·R = 0.12×2000 = 240V"],
+["אם מגדילים את הזרם במעגל פי 2 תוך שמירה על ההתנגדות, ההספק:",["יגדל פי 2","יקטן פי 2","יגדל פי 4","יקטן פי 4"],2,"P = I²R, ולכן זרם כפול נותן הספק פי 4."],
+["מזגן צורך הספק 257W במתח 230V. מהו הזרם אם מקדם ההספק הוא 1?",["7.5 אמפר","8.3 אמפר","10.5 אמפר","1.12 אמפר"],3,"I = P/U = 257/230 = 1.12A"],
+["כמה נורות של 100W ניתן לחבר במקביל ל־230V כך שהזרם לא יעלה על 6A?",["20","16","15","13"],3,"Pmax = 230×6 = 1380W, ולכן 13 נורות."],
+["חימום חשמלי 2.5kW פועל שעתיים ביממה. מחיר 50 אגורות לקוט״ש. מה עלות חשבון דו־חודשי (60 ימים)?",["125 ש״ח","75 ש״ח","150 ש״ח","60 ש״ח"],2,"2.5×2×60 = 300kWh, ו־300×0.5 = 150 ש״ח"],
+["הספק עבודה של 1 ג׳ואל לכל שנייה מוגדר כ:",["קולון","וולט","אמפר","וואט"],3],
+["במעגל חשמלי, המשפט הנכון הוא:",["בעניבה סגורה סכום הזרמים שווה ל־0","בעניבה סגורה סכום המתחים שווה ל־0","בעניבה סגורה ההספק הכללי שווה ל־0","בעניבה סגורה האנרגיה הכללית שווה ל־0"],1,"חוק המתחים של קירכהוף (KVL)."],
+["למנוע חשמלי יש הספק נקוב של חמישה כוח־סוס. מהו הספקו הנקוב ביחידות וואט?",["3680W","5000W","736W","7360W"],0,"1HP = 736W, ולכן 5×736 = 3680W"],
+["המשפט הנכון לגבי קווי כוח מגנטיים וקטבים:",["קווי כוח מגנטיים חותכים זה את זה","קיימים כוחות משיכה בין קטבים זהים","קיימים כוחות דחייה בין קטבים מגנטיים זהים","מגנטים נמצאים רק בטבע ואי אפשר לייצר אותם"],2],
+["כיצד קובעים את כיוון השטף המגנטי הנוצר בסליל?",["חוק הסופר־פוזיציה","כלל יד ימין","חוק קירכהוף","כלל יד שמאל"],1],
+["מטען הקבל הוא Q = 0.0006 קולון והמתח עליו 12V. מהו קיבול הקבל?",["5×10⁻⁵ F","6×10⁻⁶ F","7×10⁻⁵ F","8×10⁻⁴ F"],0,"C = Q/U = 0.0006/12 = 5×10⁻⁵ F"],
+["משולש הספקים של צרכן השראתי: S = 13kVA, Q = 5kVAr. מהו ההספק הממשי P?",["8kW","12kW","13.9kW","18kW"],1,"P = √(S² − Q²) = √(169 − 25) = 12kW"],
+["מהו הכוח בין שני מטענים נקודתיים q1=1µC ו־q2=−3µC במרחק 3 מטר?",["3×10⁻³ N","8×10⁻³ N","20 N","33 N"],0,"F = 9×10⁹·1×10⁻⁶·3×10⁻⁶/9 = 3×10⁻³ N"],
+["לפניך סימול של נגד עם חץ אלכסוני. מה הוא מסמל?",["קבל","סליל","נגד","נגד משתנה"],3],
+["מעגל טורי: U=25V, R=5Ω, 1Ω ו־2Ω. מהו הזרם הכללי?",["2A","2.5A","3.125A","50A"],2,"I = 25/8 = 3.125A"],
+["שני מקורות מתח, U1=75V ו־U2=25V, מחוברים לאדמה. מהו המתח בין A ל־B?",["100V","50V","75V","25V"],1,"75 − 25 = 50V"],
+["נגד נחושת 4Ω ב־20°C, α=0.0039. מהי התנגדותו ב־60°C?",["4.0039Ω","3.376Ω","0.624Ω","4.624Ω"],3,"R = 4·(1 + 0.0039·40) = 4.624Ω"],
+["נגד עם פסי צבע חום, שחור, אדום, זהב. מהי התנגדותו?",["102Ω","102kΩ","1kΩ","1.2kΩ"],2,"10×10² = 1000Ω"],
+["זרם חשמלי במוליך נחושת גורם ל:",["חימום המוליך","קירור המוליך","אין השפעה כי הוא נחושת","תזוזת המוליך"],0],
+["סוללה 180V וטורית: R1=10Ω, R2=30Ω, R3=50Ω. מהו הספק R3?",["200W","100W","50W","90W"],0,"I = 180/90 = 2A, P = 2²·50 = 200W"],
+["נורה 75W/230V ותנור 30Ω מחוברים במקביל ל־230V. מהו ההספק מהמקור?",["1838.3W","2000W","2523W","3025.2W"],0,"230²/30 = 1763.3W, ועוד 75W"],
+["R1=50Ω ו־R2=60Ω בטור, U=220V. מהו סכום ההספקים?",["100W","200W","240W","440W"],3,"I = 2A, P = 220·2 = 440W"],
+["ארבעה נגדים של 4Ω בטור, U=24V. מהו ההספק ב־R3?",["96W","6W","9W","144W"],2,"I = 24/16 = 1.5A, P = 1.5²·4 = 9W"],
+["U=240V, I=6A, R2=18Ω, R3=5Ω, R4=5Ω בטור. מהי R1?",["30Ω","28Ω","40Ω","12Ω"],3,"R כללי 40Ω, ו־40−28 = 12Ω"],
+["R1=90Ω ו־R2=60Ω במקביל, הזרם הכללי 10A. מהו הזרם ב־R1?",["6A","10A","4A","9A"],2,"U = 10·36 = 360V, I1 = 360/90 = 4A"],
+["E1=105V דרך R1=15Ω, E2=105V דרך R2=60Ω, ו־R3=30Ω בענף האמצעי. מהו הזרם ב־R3?",["3.5A","2.5A","1.5A","0.5A"],1,"V בצומת = 75V, I = 75/30 = 2.5A"],
+["באותו מעגל (E1=E2=105V, R1=15Ω, R2=60Ω, R3=30Ω), מהו ההספק המסופק?",["300W","210.5W","367.5W","262.5W"],3,"105·2A + 105·0.5A = 262.5W"],
+["E1=210V דרך R1=20Ω, E2=110V דרך R2=20Ω, R3=10Ω לאדמה. מהו VA?",["90V","100V","80V","320V"],2],
+["נתון VA=30V, E2=45V, R2=2.5Ω. מהו הזרם ב־R2?",["4A","6A","10A","25A"],1,"I = (45−30)/2.5 = 6A"],
+["100 ליטר מים מחממים מ־25°C ל־60°C תוך שעתיים, נצילות 90%. מהו הספק גוף החימום?",["2500W","2000W","2250W","3000W"],2,"אנרגיה ≈ 14.6MJ, ובחלוקה בנצילות ובזמן ≈ 2250W"],
+["דוד 240V, זרם 12.5A, 2.5 שעות ביממה. מהי האנרגיה ב־30 ימים?",["225kWh","3000kWh","240kWh","600kWh"],0,"3kW·2.5h·30 = 225kWh"],
+["נגדים בהספק 25HP ו־6.5HP. מהם ההספקים בוואט?",["25000W ו־6500W","18400W ו־4784W","18375W ו־4777.5W","2500W ו־10000W"],1,"1HP = 736W"],
+["התנאי לקבלת הספק מקסימלי מסוללה כשמספר התאים ידוע:",["התנגדות הצרכן קטנה בהרבה מהפנימית","התנגדות הצרכן גבוהה בהרבה מהפנימית","התנגדות הצרכן שווה לפנימית","חיבור כל התאים בטור"],2],
+["ארבעה תאים זהים בטור, כל אחד 6V. מהו הכא״מ השקול?",["24V","6V","1.5V","60V"],0],
+["ארבעה תאים בטור, כל אחד 10Ah. מהו הקיבול השקול?",["24 אמפר־שעה","60 אמפר־שעה","40 אמפר־שעה","10 אמפר־שעה"],3,"בחיבור טורי הקיבול נשאר כקיבול תא אחד."],
+["E=3V, r=0.2Ω, R=8Ω. מהו הזרם?",["2.93A","1.1A","0.365A","0.1A"],2,"I = 3/8.2 = 0.365A"],
+["תא E=24V, r=2Ω, עומס 10Ω. מהם מתח ההדקים בריקם ובעומס?",["24V ו־15V","24V ו־20V","35V ו־30V","40V ו־40V"],1,"I = 2A, U = 24 − 2·2 = 20V"],
+["הכוח המגנטו־מניע (כמ״מ):",["ביחס ישר לכריכות ולזרם","הפוך לכריכות, ישר לזרם","ישר לכריכות, הפוך לזרם","הפוך לשניהם"],0,"M = N·I"],
+["סליל 100 כריכות, זרם 2A, אורך 25 ס״מ. מהי עוצמת השדה?",["12.5 AT/m","8 AT/m","1250 AT/m","800 AT/m"],3,"H = N·I/l = 200/0.25"],
+["R=10kΩ, C=50µF. מהו קבוע הזמן?",["500s","50s","5s","0.5s"],3,"τ = RC = 0.5s"],
+["כשקבלים מחוברים בטור:",["המטען בכל הקבלים שווה ושווה למטען הכללי","המטען גדול בקבל בעל הקיבול הגדול","המטען גדול בקבל בעל הקיבול הקטן","רק הקבל בהדק החיובי נטען"],0],
+["קבלים 100µF, 75µF, 100µF בטור. מהו הקיבול השקול?",["30µF","275µF","75µF","100µF"],0,"1/C = 1/100 + 1/75 + 1/100"],
+["קבלים 20µF, 60µF, 30µF בטור ל־120V. מהו המטען בקבל C2?",["1.09C","2mC","2C","1.2mC"],3,"Cשקול = 10µF, Q = 10µ·120 = 1.2mC"],
+["ארבעה קבלים במקביל: 10µF, C2, 30µF, 40µF; הקיבול השקול 150µF. מהו C2?",["70µF","20µF","6.3µF","3.6µF"],0],
+["C1=4µF בטור עם (C2=5µF מקביל ל־C3=3µF) בטור עם C4=4µF, ב־24V. מהו המטען הכללי?",["16µC","6µC","38.4µC","25.6µC"],2,"Cשקול = 1.6µF, Q = 38.4µC"],
+["קבלים 85µF, 25µF, 40µF ו־35µF במקביל. מהו הקיבול השקול?",["190µF","185µF","120µF","100µF"],1],
+["שני קבלים (5C ו־2C) מחוברים במקביל למקור 50V. מהו המתח על כל אחד?",["50V ו־50V","25V ו־25V","100V ו־100V","30V ו־20V"],0],
+["מקור סינוסי 50Hz, ערך שיא 325V. מהו המתח ב־t=2ms?",["191V","400V","231V","300V"],0,"325·sin(2π·50·0.002) = 325·sin36° ≈ 191V"],
+["R=40Ω ומשרן 95.5mH במקור 50Hz. מהי העכבה?",["55.5Ω","90Ω","50Ω","135.5Ω"],2,"XL ≈ 30Ω, Z = √(40²+30²) = 50Ω"],
+["כא״מ סינוסי 50Hz. מהי הזווית אחרי 0.008 שניות?",["1.25rad, 120°","2.51rad, 143.81°","4rad, 150°","5.63rad, 200°"],1,"θ = 2π·50·0.008 = 2.51rad"],
+["מעגל RLC עם R=60Ω, L=30mH, C=25µF. מהו תדר התהודה?",["220.12Hz","190.03Hz","183.77Hz","117.77Hz"],2,"f = 1/(2π√LC)"],
+["צרכן תלת־פזי בכוכב, Z=55Ω, cosφ=0.86, מתח שלוב 381V. מהו ההספק?",["2000W","3931.4W","1310.8W","2270W"],3,"Uפאזי = 220V, I = 4A, P = 3·220·4·0.86"],
+["מוליך אלומיניום ב־20°C: ρ=0.028 Ω·mm²/m, α=0.0038, אורך 5km, חתך 56mm². מהי התנגדותו ב־45°C?",["2.5Ω","2.7375Ω","3.5Ω","3.7375Ω"],1,"R20 = 2.5Ω, R45 = 2.5·(1 + 0.0038·25) = 2.7375Ω"],
+["ההתנגדות הסגולית של אלומיניום ρ=0.028. מהי המוליכות הסגולית?",["35","0.018","55","28"],0,"1/0.028 ≈ 35.7, הקרוב ביותר ל־35"],
+["מעגל: U=230V, I=5A. מהו ההספק בצרכן?",["235W","1150W","46kW","46W"],1,"P = U·I = 1150W"],
+["R3=60Ω בטור ל־(R2=60Ω מקביל ל־R1=30Ω), מקור 120V. מהו ההספק של R1?",["40W","30W","50W","60W"],1,"R כללי 80Ω, I = 1.5A, U על R1 = 30V, P = 900/30 = 30W"],
+["שלושה נגדים 75Ω, 50Ω ו־30Ω במקביל ל־150V. מהו הנכון?",["R=155Ω, P=145.1W","R=51.66Ω, P=435W","R=15Ω, P=1500W","R=15Ω, P=10W"],2,"1/R = 1/75+1/50+1/30, R=15Ω, P = 150²/15 = 1500W"],
+["מקור 20V, R1=5Ω ו־R2=15Ω בטור עם R3=40Ω המקביל ל־(R4+R5=40Ω). מהם R כללי וההספק?",["100Ω, 4W","40Ω, 10W","20Ω, 20W","60Ω, 6.667W"],1,"R = 20 + 20 = 40Ω, P = 400/40 = 10W"],
+["שלושה ענפים מקבילים: 20Ω עם 120V, 12Ω עם 100V, 40Ω עם 80V. מהו UAB?",["80V","100V","103.16V","120V"],2,"שיטת מילמן: (6+8.33+2)/(0.05+0.0833+0.025) ≈ 103.16V"],
+["גשר: Rx ו־R1=75Ω למעלה; R3=50Ω ו־R2=100Ω למטה. האמפרמטר מראה 0. מהו Rx?",["37.5Ω","150Ω","66.667Ω","100Ω"],0,"Rx/R1 = R3/R2, ולכן Rx = 75·50/100"],
+["קומקום מרתיח 1.5 ליטר מים מ־20°C ל־100°C תוך 10 דקות, נצילות 85%. מהו הספק גוף החימום?",["980.39W","0.926W","5,555.55W","55.556W"],0,"נדרשות 120,000 קלוריות (כ־500kJ). חלוקה בנצילות ובזמן נותנת כ־980W"],
+["מתקן הרמה 250V מרים 100 ק״ג לגובה 20 מטר ב־10 שניות, נצילות 66%. מהו הזרם מהרשת?",["9.81A","10.5A","11.89A","12.5A"],2,"P = 100·9.81·20/10 = 1962W, חלקי 0.66 = 2973W, חלקי 250V = 11.89A"],
+["6 תאים בכל ענף, 3 ענפים, E=2V ו־r=0.2Ω לתא, R=3.6Ω. מהם הזרם והספק הצרכן?",["6A ו־72W","3A ו־32.4W","3A ו־10.8W","3.33A ו־40W"],1,"E = 12V, r = 1.2/3 = 0.4Ω, I = 12/4 = 3A, P = 9·3.6 = 32.4W"],
+["24 תאים, E=2V, r=0.4Ω. הצרכן 0.6Ω. איך לבנות סוללה לזרם מקסימלי?",["הכול בטור","הכול במקביל","n=2, m=12","n=6, m=4"],3,"התאמה: n·r/m = 0.6 ו־n·m = 24 נותן n=6, m=4"],
+["8 תאים: 4 ענפים מקבילים, בכל ענף 2 תאים בטור. E=110V, r=5Ω לתא, נורה 25Ω. מהו הזרם?",["4.4A","8.8A","7.3A","8A"],3,"E = 220V, r = 10/4 = 2.5Ω, I = 220/27.5 = 8A"],
+["צפיפות שטף 0.75 Wb/m², חדירות יחסית 750, μ0=4π·10⁻⁷. מהי עוצמת השדה?",["1,000 AT/m","795.77 AT/m","4.47×10⁶ AT/m","966.6 AT/m"],1,"H = B/(μ0·μr) ≈ 795.77"],
+["ליבה μr=1200, חתך 1.36cm², אורך 20cm. מהו המיאון?",["9.75×10⁵ AT/Wb","1.25×10⁶ AT/Wb","1.55×10⁶ AT/Wb","1.96×10⁶ AT/Wb"],0,"Rm = l/(μ0·μr·A)"],
+["סליל 80 כריכות על ליבה μr=1100, חתך 12.5cm², אורך 5cm. מהי ההשראות?",["0.22Hy","0.51Hy","0.75Hy","1.21Hy"],0,"L = μ0·μr·N²·A/l ≈ 0.22Hy"],
+["קבל: שטח 1.13m², מרחק 0.1mm, εr=12, ε0=8.85×10⁻¹² F/m. מהו הקיבול?",["1.2F","1.2µF","1.2nF","1.2pF"],1,"C = ε0·εr·A/d = 1.2µF"],
+["ליבת ברזל: I=3A, N=600, Rm=1,000,000 AT/Wb. מהו השטף?",["1.8mWb","200mWb","1.6mWb","0.6mWb"],0,"Φ = N·I/Rm = 1800/10⁶"],
+["ליבה: חתך 25cm², אורך 40cm, μr=900. מהו המיאון?",["1.777×10⁻³ AT/Wb","141,471 AT/Wb","1414.71 AT/Wb","127,323,954 AT/Wb"],1,"Rm = 0.4/(4π·10⁻⁷·900·25·10⁻⁴) ≈ 141,471"],
+["מוליך עם זרם 12A בשדה B=2 Wb/m² בניצב, אורך 150cm. מהו הכוח?",["3240N","32.4N","3600N","36N"],3,"F = B·I·L = 2·12·1.5 = 36N"],
+["מוליך נע בניצב לשדה: אורך 4m, B=3.6 Wb/m², מהירות 8m/s. מהו הכא״מ?",["110V","115.2V","229.8V","230V"],1,"e = B·l·v = 3.6·4·8"],
+["קבל 50µF מחובר ל־20V דרך 1000Ω זמן ארוך. מהם המטען והאנרגיה?",["1C ו־1J","0.1C ו־0.01J","10⁻³C ו־10⁻²J","10⁻³C ו־10⁻³J"],2,"Q = CU = 10⁻³C, W = ½CU² = 10⁻²J"],
+["קבלים 40µF, 30µF, 50µF במקביל ל־240V. מהו המטען הכולל?",["7.2mC","9.6mC","12mC","28.8mC"],3,"Q = 120µF·240V = 28.8mC"],
+["C1=50µF בטור עם (C2=30µF מקביל ל־C3=20µF), מקור 250V. מהו המתח על כל קבל?",["201.6V, 48.4V, 48.4V","125V לכל אחד","125V, 83.33V, 41.66V","250V, 125V, 125V"],1,"C2‖C3 = 50µF, ולכן המתח מתחלק שווה: 125V"],
+["ארבעה קבלים במקביל: 10, 20, 30, 40µF. המתח על C2 הוא 120V. מהי האנרגיה ב־C4?",["2.4mJ","0.288J","288J","288,000J"],1,"W = ½·40µ·120² = 0.288J"],
+["ארבעה קבלים בטור: 60, 50, 40, 30µF, מקור 120V. מד המתח על C3 ו־C4. מה הוא מראה?",["10V","40V","73.92V","100V"],2,"Cשקול ≈ 10.5µF, Q ≈ 1.26mC, והמתח על C3+C4 ≈ 73.9V"],
+["קבל במעגל AC: I=0.2A, U=120V, f=50Hz. מהו הקיבול?",["5.30µF","3.3µF","2.23µF","1.5µF"],0,"C = I/(2πf·U) = 5.3µF"],
+["R=80Ω ומשרן 191mH ב־50Hz. מהם XL ו־Z?",["XL=191Ω, Z=271Ω","XL=60Ω, Z=140Ω","XL=60Ω, Z=100Ω","XL=191Ω, Z=207.07Ω"],2,"XL = 2π·50·0.191 = 60Ω, Z = √(80²+60²) = 100Ω"],
+["במעגל AC עם גוף חימום (עומס התנגדותי בלבד), מה נכון?",["אין מופעי מתח וזרם","המתח מקדים את הזרם","הזרם מקדים את המתח","המתח והזרם שווי מופע"],3],
+["מעגל RLC: R=10Ω, XL=100Ω, C=100µF, ב־60Hz. כדי להגיע לתהודה:",["להגדיל את התדירות","להקטין את התדירות","אין צורך, כבר בתהודה","אי אפשר לשנות תדירות"],1,"XC ≈ 26.5Ω קטן מ־XL, ולכן יש להקטין את התדירות."],
+["מעגל RLC טורי בתהודה: L=50mH, ω=1400 rad/s. מהו C?",["2.2µF","5.3µF","8.8µF","10.2µF"],3,"C = 1/(ω²L) = 10.2µF"],
+["במעגל תלת־פזי מאוזן בחיבור כוכב, זרם מוליך האפס שווה ל:",["פי 3 מזרם הפאזה","פי √3 מזרם הפאזה","זרם הפאזה","אפס"],3],
+["צרכן תלת־פזי במשולש: 400V, 10kW, cosφ=0.76. מהו זרם הפאזה?",["18.99A","16.5A","10.96A","9A"],2,"Iקו = 10000/(√3·400·0.76) = 18.99A, Iפאזה = 18.99/√3 = 10.96A"],
+["הספק תלת־מופעי 3000W, מתח שלוב 220V, זרם קו 10A. מהו cosφ?",["0.787","0.6","0.75","0.92"],0,"cosφ = P/(√3·U·I) = 0.787"],
+["צרכן במשולש, כל עכבה R=8Ω ו־XL=6Ω בטור, מתח שלוב 220V. מהו ההספק?",["11.616kW","6706.5W","15kW","22kW"],0,"Z = 10Ω, Iפאזה = 22A, P = 3·22²·8 = 11,616W"],
+["הבדל בהספק בין חיבור כוכב למשולש (אותו צרכן):",["משולש גדול פי 3 מכוכב","משולש גדול פי √3 מכוכב","כוכב גדול פי 3 ממשולש","כוכב גדול פי √3 ממשולש"],0],
+["צרכן תלת־מופעי התנגדותי במשולש, R=50Ω לפאזה, מתח שלוב 380V. מהו זרם הקו?",["4.38A","16A","7.6A","13.16A"],3,"Iפאזה = 7.6A, Iקו = √3·7.6 = 13.16A"],
+["אותו צרכן (משולש, 50Ω, 380V). מהו ההספק הממשי?",["6kW","5kW","2.8kW","8.6kW"],3,"P = 3·380²/50 = 8664W"],
+["יתרון של מערכת תלת־מופעית:",["מעבירה פחות אנרגיה ממערכת חד־מופעית","אפשר לפצל אותה ל־3 מערכות חד־מופעיות בלי ציוד נוסף","עלולה לגרום לפריצה חשמלית","יש לה קיבוליות משמעותית"],1],
+["על שלט נורת LED כתוב P = 25W. איזו מילה מייצגת את P?",["Power","Peak","Project","Protective"],0],
+["איזו מילה באנגלית מייצגת מגע חשמלי?",["Wire","Conductor","Touch","Contact"],3],
+["מהם ראשי התיבות של מתח נמוך באנגלית?",["mV","KCL","KVL","LV"],3],
+["מהו התרגום של current sources במשפט: Ideal voltage and current sources can be further described as either independent sources or dependent sources?",["המחקר הנוכחי","מקורות זרם","ספק כוח","מקורות מתח"],1],
+["Group PFC – connecting one fixed capacitor to a group of simultaneously operated inductive loads. מהו הנושא המרכזי?",["שיפור מקדם הספק","חיבור מנועים בטור","טעינה ופריקה של קבל","חיבור מנועים במקביל"],0],
+["The wires are made of copper. מאיזה חומר עשויים המוליכים?",["קשיח","נחושת","חמרן (אלומיניום)","גמיש"],1],
+["מהו התרגום של Output Voltage?",["מתח מסוכן","מתח מרבי","מתח מוצא","מתח נקוב"],2],
+["מהו חומר מסוג P?",["רוב נושאי המטען הם חורים","רוב נושאי המטען הם אלקטרונים","רוב נושאי המטען הם פרוטונים","רוב נושאי המטען הם פרופילים"],0],
+["מהו חומר מסוג N?",["רוב נושאי המטען הם פרוטונים","רוב נושאי המטען הם חורים","רוב נושאי המטען הם אלקטרונים","יכול לשאת מטען חיובי וגם שלילי"],2],
+["מהו עיקרון הפעולה של דיודה?",["זרם AC בקוטביות משתנה","זרם בכיוון מוגדר מקטודה לאנודה","זרם בכיוון מוגדר מאנודה לקטודה","זרם AC כתלות בטמפרטורה"],2],
+["במעגל של דיודה אידיאלית בטור עם נגד (מתח יציאה על הנגד), איזה היגד נכון?",["כניסה חיובית: יציאה אפס","כניסה חיובית: יציאה שלילית","כניסה שלילית: יציאה אפס","כניסה שלילית: יציאה חיובית"],2],
+["מה קורה כשזורם זרם בדיודה מהאנודה לקטודה?",["הדיודה במצב ניתוק","הדיודה במצב פריקה","הדיודה במצב קצר","הדיודה במצב טעינה"],2],
+["מתי משתמשים במיישר גשר של ארבע דיודות?",["ליישר רק מתח חיובי","ליישר ללא תלות בקוטביות הכניסה","להמיר DC ל־AC","ליישר רק מתח שלילי"],1],
+["האטום עצמו מורכב מ:",["גרעין ומעטפת","קרום ומעטפת","מינרל ותערובת","גרעין וסביבו ענן של אלקטרונים"],3,"האטום בנוי מגרעין (פרוטונים ונויטרונים) ומאלקטרונים הנעים סביבו. תשובה ד׳ היא המדויקת; ׳מעטפת׳ בתשובה א׳ היא תיאור חלקי."],
+["2 מקורות מתח של 12V בטור: הדק חיובי של מקור 2 מחובר להדק שלילי של מקור 1. מהו המתח בין ההדק השלילי של מקור 2 להדק החיובי של מקור 1?",["0V","24V","12V","6V"],1,"בחיבור טורי המתחים מתחברים: 12 + 12 = 24V"],
+["לפניך סימול: קו ארוך עם סימן + וקו קצר עם סימן −. באיזה רכיב מדובר?",["מקור מתח ישר","מקור מתח חילופין","מקור זרם ישר","נגד"],0,"קו ארוך וקו קצר הם הסימול של תא או מקור מתח ישר. הקו הארוך הוא ההדק החיובי."],
+["בצומת: I1=10A ו־I3=12A נכנסים, I4=5A נכנס, I2=3A יוצא. מהו I5 (יוצא)?",["24A","30A","14A","10A"],0,"חוק הזרמים: 10+12+5 = 3+I5, ולכן I5 = 24A"],
+["הגלוונומטר בגשר ווינסטון יראה אפס במצב בו:",["המתג סגור","המתג סגור והפרש הפוטנציאלים בין X ל־Y שווה ל־100","המתג סגור והפוטנציאל בנקודה X שווה לפוטנציאל בנקודה Y","המתג סגור וסכום הנגדים זהה"],2],
+["בגשר ווינסטון מאוזן מחברים במקום הגלוונומטר אמפרמטר או וולטמטר. מה יראו המכשירים?",["אמפרמטר 0A, וולטמטר מתח גדול מ־0V","אמפרמטר 0A, וולטמטר 0V","אמפרמטר זרם גדול מ־0A, וולטמטר 0V","אמפרמטר זרם גדול מ־0A, וולטמטר מתח גדול מ־0V"],1,"בגשר מאוזן הפוטנציאלים בשתי הנקודות שווים, לכן אין זרם ואין מתח."],
+["אחד הפרמטרים החשובים בענף החשמל הוא ההספק. מהי ההגדרה הנכונה?",["אורך זמן החיבור של מכשיר","קצב ביצוע עבודה, אנרגיה בפרק זמן מסוים","מונה מסתובב לחישוב חשבון חשמל","פרמטר להשוואת נצילות"],1],
+["סליל 200 כריכות מסתובב בשדה מגנטי אחיד B=0.125 Wb/m² במהירות 10m/s, אורך הסליל 0.5m. מהו הכא״מ המקסימלי?",["325 וולט","300 וולט","250 וולט","225 וולט"],2,"בכריכה מסתובבת שתי צלעות חותכות את השדה, והכא״מ שלהן מצטרף: e = 2·N·B·l·v = 2·200·0.125·0.5·10 = 250V."],
+["שני קבלים C1=30µF ו־C2=60µF מחוברים בטור ל־120V. מהו הקיבול השקול?",["90µF","60µF","30µF","20µF"],3,"בטור: 30·60/90 = 20µF."],
+["האות Q בקבל מציינת את:",["קיבול הקבל","המתח בין לוחות הקבל","המטען של הקבל","הזרם העובר בקבל"],2],
+["המשפט הנכון במעגל זרם חילופין:",["היגבו הקיבולי קבוע ותלוי בערך הקבל בלבד","היגבו הקיבולי ביחס ישר לתדירות","היגבו הקיבולי תלוי בתדירות בלבד","היגבו הקיבולי ביחס הפוך לתדירות ולערך הקבל"],3,"XC = 1/(2πfC)"],
+["המתח נתון u(t) = 325·sin(314t + 60°). מהם המתח האפקטיבי, התדירות וזווית המופע?",["325V, 314Hz, 60°","325V, 314 rad/s, 60rad","230V, 50Hz, 60°","325V, 50Hz, 60°"],2,"U = 325/√2 = 230V, f = 314/2π = 50Hz"],
+["מעגל טורי: R=40Ω, XC=30Ω, E=200V. מהם הזרם וגורם ההספק?",["4A, 0.8","4A, 0.6","2.86A, 0.57","2.86A, 0.75"],0,"Z = 50Ω, I = 200/50 = 4A, cosφ = 40/50 = 0.8"],
+["מעגל עם נגד 30Ω ומשרן XL=40Ω בטור. מהו גורם ההספק?",["0.8","0.4","0.5","0.6"],3,"Z = 50Ω, cosφ = R/Z = 30/50 = 0.6"],
+["לפניך צורת גל משולשית (עליה וירידה ישרות). מהי ההתשובה הנכונה?",["ריבועי","משולש","סינוס","קוסינוס"],1],
+["מה המשמעות של המספר 100 במשוואה E = 100·sinωt?",["ערך אפקטיבי","ערך נומינלי","ערך מקסימלי","ערך רגעי"],2],
+["מעגל בחיבור כוכב ללא מוליך 0: כל העומסים 55Ω, מתח שלוב 381V. קו L1 מתנתק. מה הזרם לפני ואחרי הניתוק?",["לפני 6.92A, אחרי 4A בקו 2 ובקו 3","לפני 4A, אחרי 3.45A בקו 2 ובקו 3 (ואפס בקו 1)","לפני 4A, אחרי 4A","לפני 6.92A, אחרי 4.9A"],1,"לפני: I = 220/55 = 4A. אחרי: שני נגדים בטור על 381V, I = 381/110 = 3.46A"],
+["צרכן תלת־מופעי התנגדותי בכוכב: שלושה נגדים 12.8Ω, מתח שלוב 400V. איזה זרם זורם דרך כל מופע?",["10.4A","15.6A","18A","31.25A"],2,"בכוכב: מתח פאזה 400/√3 = 231V, ו־I = 231/12.8 ≈ 18A."],
+["אותו צרכן (כוכב, 12.8Ω, 400V). מהו ההספק הממשי?",["4.16kW","40kW","12.5kW","6.4kW"],2,"בכוכב: I = 231/12.8 ≈ 18A למופע. P = 3·18²·12.8 ≈ 12.5kW."],
+["בלוח חשמל תלת־מופעי של דירת מגורים התנתק מוליך האפס. מה יכול להתרחש?",["צרכנים חד־מופעיים עלולים להינזק","מקדם ההספק הכללי יקטן","צרכנים חד־מופעיים עלולים לגרום להתחשמלות","צרכנים תלת־מופעיים יפעלו בנצילות נמוכה"],0,"בלי אפס נקודת הכוכב של העומס צפה: במופע עם עומס קטן המתח עולה לכיוון 400V, וצרכנים חד־מופעיים שם עלולים להינזק."],
+["לפניך סרטוט: L1, L2, L3 מחוברים דרך שלושה רכיבים לנקודה מרכזית משותפת. מהי צורת החיבור?",["חיבור כוכב","חיבור משולש","חיבור מרובע","חיבור זרמים"],0,"כל רכיב מחובר בין קו לנקודה משותפת אחת (נקודת הכוכב), ולכן זה חיבור כוכב."]
+];
+var $=function(i){return document.getElementById(i)};
+var order,cur,score,wrong,locked,QC=Q,bankTitle="מאגר שאלות";
+var MN={"6": "הנתונים והשרטוט בשאלה 7", "9": "המשך לשאלה 8", "37": "המשך לשאלה 36", "86": "המשך לשאלה 85", "94": "המשך לשאלה 93", "103": "השרטוט בשאלה 104 · האפשרויות ה–ח בתמונה = א–ד בכפתורים", "116": "השרטוט בשאלה 117", "106": "האפשרויות ה–ח בתמונה = א–ד בכפתורים", "111": "האפשרויות ה–ח בתמונה = א–ד בכפתורים", "113": "האפשרויות ה–ח בתמונה = א–ד בכפתורים", "114": "האפשרויות ה–ח בתמונה = א–ד בכפתורים", "139": "האפשרויות ה–ח בתמונה = א–ד בכפתורים", "140": "האפשרויות ה–ח בתמונה = א–ד בכפתורים"};
+/* תשובה −1: שאלה שהוצאה מהתרגול (תמונה חתוכה או אפשרויות שאינן מתאימות לנתונים) */
+var QM=MA.map(function(a,i){var n=i+1,e=MS[n]||"";if(MF.indexOf(n)>=0)e+=" ⚠ לאימות מול המרצה.";return["",["א","ב","ג","ד"],a,e,i,MN[n]||""]});
+
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function start(list){order=shuffle(list);cur=0;score=0;wrong=[];show("quiz");render()}
+function render(){
+  var q=QC[order[cur]];locked=false;
+  $("pos").textContent="שאלה "+(cur+1)+" מתוך "+order.length;
+  $("sc").textContent="נכון: "+score;
+  $("pb").style.width=(cur/order.length*100)+"%";
+  var qt=$("qt");qt.textContent=q[0];if(q[4]!==undefined){var im=document.createElement("img");im.className="qimg";im.alt="שאלה "+(q[4]+1);im.src=BKURL("prac-q",q[4]+1);qt.textContent="שאלה "+(q[4]+1)+(q[5]?" · "+q[5]:"");var w=document.createElement("div");w.className="qwrap";im.onclick=function(){im.classList.toggle("z")};w.appendChild(im);var h=document.createElement("small");h.className="qhint";h.textContent="הקש על התמונה להגדלה";qt.appendChild(w);qt.appendChild(h)}
+  $("exp").classList.add("hide");$("nx").classList.add("hide");
+  var box=$("opts");box.innerHTML="";box.className=q[4]!==undefined?"optg":"";
+  q[1].forEach(function(t,i){
+    var b=document.createElement("button");b.className="opt";
+    if(q[4]!==undefined){b.textContent=t}else{b.innerHTML="<b>"+"אבגד"[i]+".</b><span></span>";b.lastChild.textContent=t}
+    b.onclick=function(){pick(i)};box.appendChild(b);
+  });
+}
+function pick(i){
+  if(locked)return;locked=true;
+  var qi=order[cur],q=QC[qi],bs=$("opts").children;
+  for(var k=0;k<bs.length;k++){bs[k].disabled=true}
+  if(q[2]>=0){bs[q[2]].classList.add("ok");if(i===q[2]){score++}else{bs[i].classList.add("bad");wrong.push(qi)}}
+  $("sc").textContent="נכון: "+score;
+  if(q[3]){$("exp").textContent=q[3];$("exp").classList.remove("hide")}
+  $("nx").textContent=cur+1<order.length?"לשאלה הבאה":"לתוצאות";
+  $("nx").classList.remove("hide");
+}
+$("nx").onclick=function(){
+  cur++;
+  if(cur<order.length){render();window.scrollTo(0,0)}else{finish()}
+};
+function finish(){
+  show("end");
+  var p=Math.round(score/order.length*100);
+  $("fin").textContent=score+" מתוך "+order.length+" ("+p+"%)";
+  $("msg").textContent=wrong.length?"טעית ב־"+wrong.length+" שאלות. אפשר לתרגל אותן שוב.":"כל התשובות נכונות!";
+  $("again").classList.toggle("hide",!wrong.length);
+  window.scrollTo(0,0);
+}
+$("go").onclick=function(){start(QC.map(function(_,i){return i}).filter(function(i){return QC[i][2]>=0}))};
+$("all").onclick=$("go").onclick;
+$("again").onclick=function(){start(wrong.slice())};
+
+var SCR=["menu","home","quiz","end","viewer","vids"],curTitle="",cd,z=1;
+function show(id){SCR.forEach(function(x){$(x).classList.toggle("hide",x!==id)});
+ $("back").classList.toggle("hide",id==="menu");document.body.classList.toggle("wide",id==="viewer");
+ $("ttl").textContent=id==="menu"?"חממ״ה · תורת החשמל":(id==="viewer"?curTitle:(id==="vids"?"סרטוני הדרכה":bankTitle));if(id!=="quiz")window.scrollTo(0,0)}
+$("back").onclick=function(){show("menu")};
+var ZS=[1,1.5,2,3];
+var DOCS={f:{t:"נוסחאון בתורת החשמל",w:900,h:1273},b:{t:"ספר תורת החשמל",w:900,h:650}};
+function BKURL(b,n){var s=("00"+n).slice(-3)+".webp",base;try{base=location.protocol==="blob:"?new URL("apps/books/",parent.location.href).href:new URL("books/",location.href).href}catch(e){base="books/"}return base+b+"/"+s}
+DOCS.f.u="prac-f";DOCS.b.u="prac-b";DOCS.f.a=new Array(IMG.f).fill(0);DOCS.b.a=new Array(IMG.b).fill(0);
+var io=new IntersectionObserver(function(es){es.forEach(function(e){var im=e.target.firstChild;
+ if(e.isIntersecting){if(!im.getAttribute("src"))im.src=BKURL(cd.u,+e.target.dataset.i+1)}else{im.removeAttribute("src")}})},{rootMargin:"1500px 0px"});
+function openDoc(k){cd=DOCS[k];curTitle=cd.t;z=0;io.disconnect();var v=$("vin");v.innerHTML="";v.style.width="100%";$("zl").textContent="100%";
+ cd.a.forEach(function(_,i){var p=document.createElement("div");p.className="pgph";p.style.aspectRatio=cd.w+"/"+cd.h;p.dataset.i=i;
+  var im=document.createElement("img");im.alt="עמוד "+(i+1);p.appendChild(im);v.appendChild(p);io.observe(p)});
+ $("pt").textContent=cd.a.length;$("pg").max=cd.a.length;$("pg").value=1;show("viewer")}
+function zoom(d){z=Math.max(0,Math.min(ZS.length-1,z+d));$("vin").style.width=ZS[z]*100+"%";$("zl").textContent=Math.round(ZS[z]*100)+"%"}
+$("zi").onclick=function(){zoom(1)};$("zo").onclick=function(){zoom(-1)};
+$("pg").onchange=function(){var n=Math.max(1,Math.min(cd.a.length,parseInt(this.value)||1));this.value=n;
+ var p=$("vin").children[n-1];window.scrollTo(0,p.getBoundingClientRect().top+window.scrollY-110)};
+var tick=false;window.addEventListener("scroll",function(){if(tick||$("viewer").classList.contains("hide"))return;tick=true;
+ requestAnimationFrame(function(){tick=false;var p=$("vin").firstChild;if(!p)return;var h=p.offsetHeight+8;
+  var n=Math.floor((110-p.getBoundingClientRect().top)/h)+1;n=Math.max(1,Math.min(cd.a.length,n));
+  if(document.activeElement!==$("pg"))$("pg").value=n})},{passive:true});
+Array.prototype.forEach.call(document.querySelectorAll(".tile"),function(t){t.onclick=function(){var g=t.dataset.go;if(g==="study"){try{parent.location.hash="practice-study/0"}catch(e){location.href="study.htm"}return}if(g==="bank"){QC=Q;bankTitle="מאגר שאלות";$("htxt").textContent="142 שאלות מתוך מאגר הבחינה, בסדר אקראי, עם משוב מיידי אחרי כל תשובה.";show("home")}else if(g==="miki"){QC=QM;bankTitle="שאלות של המרצה מיקי";$("htxt").textContent="163 שאלות אמריקאיות של המרצה מיקי, בסדר אקראי. השרטוטים מופיעים בשאלה, ואחרי כל תשובה מוצג הפתרון. כל התשובות נבדקו בחישוב מחדש.";show("home")}else if(g==="vid"){show("vids")}else openDoc(g)}});
+$("car").addEventListener("scroll",function(){var c=this,w=c.children[0].offsetWidth+14,i=Math.round(Math.abs(c.scrollLeft)/w);
+ Array.prototype.forEach.call($("dots").children,function(d,k){d.classList.toggle("on",k===i)})},{passive:true});
+
+var VID=[{"t": "יסודות", "h": "חוק אוהם והתנגדות חשמלית", "d": "מתח, זרם והתנגדות, והתנגדות סגולית ותלות בטמפרטורה.", "u": "https://www.youtube.com/results?search_query=%D7%97%D7%95%D7%A7%20%D7%90%D7%95%D7%94%D7%9D%20%D7%94%D7%AA%D7%A0%D7%92%D7%93%D7%95%D7%AA%20%D7%97%D7%A9%D7%9E%D7%9C%D7%99%D7%AA%20%D7%94%D7%A1%D7%91%D7%A8"}, {"t": "זרם ישר", "h": "מעגלי טור ומקביל", "d": "חישוב התנגדות שקולה, מחלק מתח ומחלק זרם.", "u": "https://www.youtube.com/results?search_query=%D7%9E%D7%A2%D7%92%D7%9C%D7%99%20%D7%98%D7%95%D7%A8%20%D7%95%D7%9E%D7%A7%D7%91%D7%99%D7%9C%20%D7%97%D7%A9%D7%9E%D7%9C%20%D7%94%D7%A1%D7%91%D7%A8"}, {"t": "זרם ישר", "h": "חוקי קירכהוף ושיטת הצמתים", "d": "פתרון רשתות עם כמה מקורות מתח, שלב אחר שלב.", "u": "https://www.youtube.com/results?search_query=%D7%97%D7%95%D7%A7%D7%99%20%D7%A7%D7%99%D7%A8%D7%9B%D7%94%D7%95%D7%A3%20%D7%A4%D7%AA%D7%A8%D7%95%D7%9F%20%D7%9E%D7%A2%D7%92%D7%9C%D7%99%D7%9D%20%D7%97%D7%A9%D7%9E%D7%9C"}, {"t": "קבלים", "h": "קבלים: קיבול, מטען ואנרגיה", "d": "חיבור קבלים בטור ובמקביל וקבוע הזמן RC.", "u": "https://www.youtube.com/results?search_query=%D7%A7%D7%91%D7%9C%D7%99%D7%9D%20%D7%91%D7%98%D7%95%D7%A8%20%D7%95%D7%91%D7%9E%D7%A7%D7%91%D7%99%D7%9C%20%D7%A7%D7%91%D7%95%D7%A2%20%D7%96%D7%9E%D7%9F%20RC"}, {"t": "מגנטיות", "h": "מעגל מגנטי, סליל והשראות", "d": "שטף, כמ״מ, מיאון והשראות עצמית של סליל.", "u": "https://www.youtube.com/results?search_query=%D7%9E%D7%A2%D7%92%D7%9C%20%D7%9E%D7%92%D7%A0%D7%98%D7%99%20%D7%A1%D7%9C%D7%99%D7%9C%20%D7%94%D7%A9%D7%A8%D7%90%D7%95%D7%AA%20%D7%97%D7%A9%D7%9E%D7%9C"}, {"t": "זרם חילופין", "h": "מעגלי RLC וזרם חילופין", "d": "עכבה, היגבים, הספקים ומקדם הספק.", "u": "https://www.youtube.com/results?search_query=%D7%9E%D7%A2%D7%92%D7%9C%D7%99%20RLC%20%D7%96%D7%A8%D7%9D%20%D7%97%D7%99%D7%9C%D7%95%D7%A4%D7%99%D7%9F%20%D7%A2%D7%9B%D7%91%D7%94"}, {"t": "זרם חילופין", "h": "תהודה במעגלי RLC", "d": "תדר תהודה, גורם איכות ורוחב פס.", "u": "https://www.youtube.com/results?search_query=%D7%AA%D7%94%D7%95%D7%93%D7%94%20%D7%91%D7%9E%D7%A2%D7%92%D7%9C%20RLC%20%D7%94%D7%A1%D7%91%D7%A8"}, {"t": "תלת־פאזי", "h": "מערכות תלת־מופעיות: כוכב ומשולש", "d": "זרמי קו ופאזה, מתחים והספק בשני סוגי החיבור.", "u": "https://www.youtube.com/results?search_query=%D7%AA%D7%9C%D7%AA%20%D7%A4%D7%90%D7%96%D7%99%20%D7%9B%D7%95%D7%9B%D7%91%20%D7%9E%D7%A9%D7%95%D7%9C%D7%A9%20%D7%97%D7%A9%D7%9E%D7%9C%20%D7%94%D7%A1%D7%91%D7%A8"}, {"t": "הספק", "h": "שיפור מקדם ההספק", "d": "חישוב קבל לשיפור מקדם הספק במעגל השראתי.", "u": "https://www.youtube.com/results?search_query=%D7%A9%D7%99%D7%A4%D7%95%D7%A8%20%D7%9E%D7%A7%D7%93%D7%9D%20%D7%94%D7%A1%D7%A4%D7%A7%20%D7%A7%D7%91%D7%9C%20%D7%97%D7%99%D7%A9%D7%95%D7%91"}, {"t": "בטיחות", "h": "הארקה והגנות בחשמל", "d": "הארקה, מפסק פחת ובטיחות בעבודה עם חשמל.", "u": "https://www.youtube.com/results?search_query=%D7%94%D7%90%D7%A8%D7%A7%D7%94%20%D7%9E%D7%A4%D7%A1%D7%A7%20%D7%A4%D7%97%D7%AA%20%D7%91%D7%98%D7%99%D7%97%D7%95%D7%AA%20%D7%91%D7%97%D7%A9%D7%9E%D7%9C"}];
+(function(){var g=$("vgrid");VID.forEach(function(v){var a=document.createElement("a");a.className="vcard";a.href=v.u;a.target="_blank";a.rel="noopener noreferrer";
+ a.innerHTML='<div class="vpost"><span class="vtag"></span><span class="vplay" aria-hidden="true">▶</span></div><div class="vbody"><h3></h3><p></p><span>צפה ביוטיוב ‹</span></div>';
+ a.querySelector(".vtag").textContent=v.t;a.querySelector("h3").textContent=v.h;a.querySelector("p").textContent=v.d;g.appendChild(a)})})();
+</script>
+</body>
+</html>

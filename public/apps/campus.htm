@@ -1,0 +1,787 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<script>/* כניסה למערכת: כלי שנפתח ישירות, לא מתוך הקמפוס, דורש משתמש מאושר */try{if(window.top===window.self){var a=JSON.parse(localStorage.getItem('hamama-auth')||'null');if(!a||!a.approved)location.replace('../')}}catch(e){}</script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>בטיחות · ביה״ס חממ״ה</title>
+<style>
+:root{--bg:#04170d;--bg2:#072414;--panel:#0b2a18;--panel2:#103a22;--line:#1d5c37;--acc:#39ff7a;--y:#ffd23f;--r:#ff5a6a;--ink:#eafff1;--mute:#a6c9b2;box-sizing:border-box}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(1200px 700px at 85% -10%,#0f5a2e 0,transparent 60%),radial-gradient(900px 600px at -10% 40%,#0a3d20 0,transparent 55%),var(--bg);color:var(--ink);font-family:Heebo,Assistant,Rubik,system-ui,sans-serif;line-height:1.55;padding-bottom:env(safe-area-inset-bottom,0)}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+.wrap{max-width:1120px;margin:0 auto;padding:0 18px}
+/* סרגל עליון */
+.top{position:sticky;top:0;z-index:20;background:rgba(4,23,13,.88);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0)}
+.top .wrap{display:flex;align-items:center;gap:12px;min-height:60px;flex-wrap:wrap;padding-block:8px}
+.brand{display:flex;align-items:center;gap:8px;font-weight:900;font-size:20px;text-decoration:none}
+.brand i{font-style:normal;width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:linear-gradient(160deg,#1f8d4c,#0f5a2e);box-shadow:0 0 0 2px rgba(57,255,122,.25)}
+.tnav{display:flex;gap:4px;flex:1;flex-wrap:wrap}
+.tnav a{text-decoration:none;font-weight:600;font-size:14px;padding:8px 10px;border-radius:8px;color:var(--mute)}
+.tnav a:hover{background:var(--panel);color:var(--ink)}
+.reg{background:var(--y);color:#1b1500;font-weight:800;text-decoration:none;padding:10px 16px;border-radius:10px;white-space:nowrap;box-shadow:0 6px 20px rgba(255,210,63,.25)}
+@media(max-width:760px){.tnav{order:3;flex-basis:100%;overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none}.tnav a{white-space:nowrap}.brand{font-size:18px;flex:1}.bs{display:none}}
+/* hero */
+.hero{display:grid;grid-template-columns:1.2fr .8fr;gap:28px;align-items:center;padding:40px 0 30px}
+@media(max-width:860px){.hero{grid-template-columns:1fr;padding-top:26px}}
+.eyebrow{color:var(--y);font-weight:700;letter-spacing:.5px;font-size:15px}
+h1{font-size:clamp(34px,6vw,58px);line-height:1.08;margin:10px 0 14px;font-weight:900}
+h1 em{font-style:normal;color:var(--acc)}
+.lead{font-size:18px;color:var(--mute);max-width:600px;margin:0 0 20px}
+.btns{display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:12px;padding:13px 20px;font-weight:800;font-size:16px;text-decoration:none;background:linear-gradient(180deg,#2bd96a,#16a34a);color:#02210f;box-shadow:0 8px 24px rgba(57,255,122,.22)}
+.btn.sec{background:transparent;color:var(--ink);border:2px solid var(--line);box-shadow:none}
+.btn.y{background:var(--y);color:#1b1500}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.pcard{background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:22px;padding:20px;position:relative;overflow:hidden}
+.pcard::after{content:"";position:absolute;inset:auto -40px -60px auto;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,rgba(57,255,122,.18),transparent 70%)}
+.prow{display:flex;gap:16px;align-items:center}
+.ring{width:110px;height:110px;flex:none}
+.stat{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+.stat div{background:rgba(0,0,0,.25);border-radius:12px;padding:10px;text-align:center}
+.stat b{display:block;font-size:22px;color:var(--acc)}
+.stat small{color:var(--mute);font-size:12px}
+/* פס עצירה */
+.stop{background:repeating-linear-gradient(-45deg,var(--y) 0 18px,#1b1500 18px 36px);padding:5px 0;margin:10px 0 0}
+.stop .in{background:#1b1500;color:var(--y);display:flex;gap:14px;align-items:center;justify-content:center;flex-wrap:wrap;padding:14px 18px;font-weight:800;font-size:17px;text-align:center}
+.stop .in span{color:#fff;font-weight:600}
+/* מקטעים */
+section.sec{padding:44px 0 10px;scroll-margin-top:70px}
+.sh{display:flex;align-items:end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.sh h2{margin:0;font-size:clamp(24px,4vw,34px);font-weight:900}
+.sh p{margin:4px 0 0;color:var(--mute)}
+.kicker{color:var(--acc);font-weight:800;font-size:13px;letter-spacing:1px}
+.rules{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+.rule{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px;position:relative}
+.rule .n{position:absolute;left:12px;top:10px;color:var(--line);font-weight:900;font-size:26px}
+.rule .e{font-size:28px}
+.rule b{display:block;margin:6px 0 2px;font-size:16px}
+.rule small{color:var(--mute);font-size:14px}
+.mods{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.mcard{text-align:right;border:1px solid var(--line);background:linear-gradient(160deg,var(--panel2),var(--panel));border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:6px;min-height:170px;position:relative;transition:transform .15s,border-color .15s}
+.mcard:hover{transform:translateY(-2px);border-color:var(--acc)}
+.mcard .e{font-size:34px}
+.mcard b{font-size:17px;line-height:1.3}
+.mcard small{color:var(--mute);font-size:13.5px;flex:1}
+.badge{position:absolute;left:12px;top:12px;font-size:12px;font-weight:800;padding:4px 9px;border-radius:999px;background:rgba(0,0,0,.35);color:var(--mute)}
+.badge.ok{background:#127a3f;color:#fff}
+.badge.go{background:#5a4a00;color:var(--y)}
+.mcard .num{color:var(--acc);font-weight:800;font-size:12px}
+/* כלים */
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.tabs button{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:9px 15px;font-weight:700;font-size:14px}
+.tabs button[aria-pressed=true]{background:var(--acc);color:#02210f;border-color:var(--acc)}
+.tool{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:18px}
+.chk{display:flex;gap:10px;align-items:flex-start;padding:10px;border-radius:12px;background:rgba(0,0,0,.2);margin-bottom:6px;cursor:pointer}
+.chk input{width:22px;height:22px;accent-color:var(--acc);flex:none;margin-top:2px}
+.grp{font-weight:800;color:var(--y);margin:12px 0 6px}
+.verdict{margin-top:12px;border-radius:14px;padding:14px;font-weight:800;font-size:17px}
+.verdict.no{background:#4a0f16;border:1px solid var(--r)}
+.verdict.ok{background:#0f4a26;border:1px solid var(--acc)}
+.mx{display:grid;grid-template-columns:auto repeat(5,1fr);gap:4px;max-width:520px}
+.mx div{text-align:center;font-size:12px;color:var(--mute);padding:4px}
+.mx button{border:0;border-radius:8px;height:46px;font-weight:900;color:#111;opacity:.75}
+.mx button.on{opacity:1;outline:3px solid #fff;transform:scale(1.06)}
+select{font:inherit;background:var(--panel2);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:11px;width:100%;max-width:480px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:12px}
+.cols>div{background:rgba(0,0,0,.2);border-radius:14px;padding:12px}
+.cols h4{margin:0 0 6px;color:var(--y)}
+.cols ul{margin:0;padding-inline-start:18px}
+.lstep{opacity:.45}.lstep.cur{opacity:1}.lstep.done{opacity:1}
+/* אחריות */
+.tw{overflow-x:auto;border-radius:16px;border:1px solid var(--line)}
+table{border-collapse:collapse;width:100%;min-width:640px;background:var(--panel)}
+th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:center;font-size:14.5px}
+th{background:var(--panel2);font-weight:800}
+td:first-child,th:first-child{text-align:right}
+td.s{font-size:20px;color:var(--acc)}
+.legend{display:flex;gap:16px;flex-wrap:wrap;color:var(--mute);font-size:13.5px;margin-top:8px}
+.gate{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;counter-reset:g}
+.gstep{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px 14px 14px 50px;position:relative;counter-increment:g}
+.gstep::before{content:counter(g);position:absolute;left:12px;top:14px;width:28px;height:28px;border-radius:50%;background:var(--panel2);display:grid;place-items:center;font-weight:900}
+.gstep.ok{border-color:var(--acc)}.gstep.ok::before{content:"✓";background:#127a3f}
+.gstep b{display:block}.gstep small{color:var(--mute)}
+.gstep em{font-style:normal;font-size:12px;font-weight:800;color:var(--y)}
+/* חירום */
+.emerg{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.call{display:flex;flex-direction:column;align-items:center;gap:2px;text-decoration:none;background:linear-gradient(160deg,#5a0f18,#3a0910);border:1px solid var(--r);border-radius:18px;padding:16px}
+.call b{font-size:34px;font-weight:900}
+.call small{color:#ffd0d5}
+.aidg{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px;margin-top:12px}
+.aidg>div{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px}
+.aidg h4{margin:0 0 6px}
+.aidg ol{margin:0;padding-inline-start:20px}
+.src{color:var(--mute);font-size:14px}
+.src li{margin-bottom:3px}
+.note{background:rgba(255,210,63,.08);border:1px solid #6b5a10;border-radius:14px;padding:12px 14px;color:#f3e7b5;font-size:14px}
+footer{margin-top:40px;padding:26px 0 40px;border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+/* שכבת לומדה */
+.ov{position:fixed;inset:0;z-index:50;background:var(--bg);overflow-y:auto;display:none;padding-bottom:env(safe-area-inset-bottom,0)}
+.ov.on{display:block;animation:fade .25s}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.ovh{position:sticky;top:0;z-index:2;background:rgba(4,23,13,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0)}
+.ovh .wrap{display:flex;align-items:center;gap:10px;min-height:58px}
+.ovh h3{margin:0;font-size:17px;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.x{border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:8px 12px;font-weight:700}
+.bar{height:6px;background:#0b2a18;border-radius:6px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--acc),var(--y));width:0;transition:width .3s}
+.stage{max-width:820px;margin:0 auto;padding:18px}
+.ill{aspect-ratio:16/8;border-radius:20px;background:radial-gradient(ellipse at 70% 20%,#14532d,#03110a 70%);border:1px solid var(--line);overflow:hidden;position:relative;margin-bottom:14px}
+.ill svg{width:100%;height:100%;display:block}
+.slide h2{margin:0 0 8px;font-size:clamp(22px,4.5vw,30px)}
+.slide p.lp{font-size:17.5px;color:#d6f5e0;margin:0 0 10px}
+.slide ul{list-style:none;padding:0;margin:0}
+.slide li{padding:11px 14px;margin-bottom:7px;border-radius:12px;background:var(--panel);border:1px solid var(--line);border-right:4px solid var(--acc);opacity:0;transform:translateX(-10px);animation:li .4s forwards}
+@keyframes li{to{opacity:1;transform:none}}
+.dd{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:600px){.dd{grid-template-columns:1fr}}
+.dd>div{border-radius:16px;padding:14px}
+.dd .ok{background:#0f4a26;border:1px solid var(--acc)}
+.dd .no{background:#4a0f16;border:1px solid var(--r)}
+.dd h4{margin:0 0 8px;font-size:18px}
+.dd ul{margin:0;padding-inline-start:18px}
+.dd li{background:none;border:0;padding:4px 0;margin:0;opacity:1;transform:none;animation:none}
+.qt{font-size:19px;font-weight:800;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:10px}
+.opts{display:flex;flex-direction:column;gap:8px}
+.opts button{text-align:right;padding:14px;border-radius:14px;border:1px solid var(--line);background:var(--panel2);font-size:16px;display:flex;gap:10px}
+.opts button i{font-style:normal;color:var(--y);font-weight:900}
+.opts button.ok{background:#127a3f;border-color:var(--acc)}
+.opts button.no{background:#7a1823;border-color:var(--r)}
+.exp{margin-top:10px;border-radius:14px;padding:12px 14px}
+.exp.ok{background:#0f4a26}.exp.no{background:#4a0f16}
+.nav2{display:flex;justify-content:space-between;gap:10px;margin-top:16px}
+.res{text-align:center;padding:20px}
+.res .big{font-size:64px;font-weight:900}
+.chip{display:inline-block;font-size:13px;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--panel2);color:var(--mute);margin-bottom:8px}
+/* תעודה */
+.cert{background:#fffdf5;color:#10241a;border-radius:18px;padding:30px;text-align:center;border:10px solid #16a34a;box-shadow:inset 0 0 0 3px #ffd23f;max-width:720px;margin:10px auto}
+.cert h2{margin:6px 0;font-size:30px}
+.cert .nm{font-size:30px;font-weight:900;border-bottom:2px solid #16a34a;display:inline-block;padding:0 20px;margin:10px 0}
+.cert small{color:#3d5a49}
+input.txt{font:inherit;background:var(--panel2);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:12px;width:100%;max-width:420px}
+
+.form{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:18px}
+.fg{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.fl{display:flex;flex-direction:column;gap:5px;font-weight:700;font-size:14px}
+.fl span{color:var(--mute);font-weight:600;font-size:12.5px}
+.fl input,.fl select,.fl textarea{font:inherit;font-weight:500;background:var(--panel2);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:11px;width:100%;max-width:none}
+.fl textarea{min-height:92px;resize:vertical}
+.fl input:focus,.fl select:focus,.fl textarea:focus{outline:2px solid var(--acc);border-color:var(--acc)}
+.sev{display:flex;gap:6px;flex-wrap:wrap}
+.sev button{flex:1;min-width:110px;border:2px solid var(--line);background:var(--panel2);border-radius:12px;padding:10px;font-weight:800}
+.sev button[aria-pressed=true]{border-color:currentColor;background:rgba(0,0,0,.35)}
+.alert{background:#4a0f16;border:1px solid var(--r);border-radius:14px;padding:12px;margin-top:10px;font-weight:700}
+.cat{border:1px solid var(--line);border-radius:14px;margin-bottom:8px;overflow:hidden;background:var(--panel2)}
+.cat>summary{list-style:none;cursor:pointer;padding:13px 14px;font-weight:800;display:flex;gap:8px;align-items:center}
+.cat>summary::-webkit-details-marker{display:none}
+.cat>summary::after{content:"▾";margin-inline-start:auto;color:var(--mute)}
+.cat[open]>summary::after{content:"▴"}
+.cat .cnt{background:var(--acc);color:#02210f;border-radius:999px;padding:1px 9px;font-size:12px}
+.it{display:flex;align-items:center;gap:8px;padding:9px 14px;border-top:1px solid var(--line);flex-wrap:wrap}
+.it .nm{flex:1;min-width:170px;font-size:14.5px}
+.it select{width:auto;max-width:120px;padding:7px;font-size:14px}
+.qty{display:flex;align-items:center;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.qty button{border:0;background:#0b2a18;width:36px;height:36px;font-size:18px;font-weight:900}
+.qty b{min-width:30px;text-align:center}
+.it.on{background:rgba(57,255,122,.07)}
+.cart{background:rgba(0,0,0,.25);border-radius:14px;padding:12px;margin-top:12px}
+.cart li{margin-bottom:3px}
+.sent{display:flex;justify-content:space-between;gap:8px;padding:9px 12px;border-radius:10px;background:rgba(0,0,0,.2);margin-bottom:6px;font-size:14px}
+.sent em{font-style:normal;font-weight:800}
+.req::after{content:" *";color:var(--r)}
+.certbar{background:linear-gradient(90deg,#0f4a26,#0b2a18);border-bottom:1px solid var(--line)}
+.certbar .wrap{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding-block:10px}
+.certbar label{font-weight:800;color:var(--y);white-space:nowrap}
+.certbar input{font:inherit;font-weight:700;background:var(--panel2);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:9px 12px;flex:1;min-width:180px;max-width:320px}
+.certbar input.need{border-color:var(--y);box-shadow:0 0 0 3px rgba(255,210,63,.25)}
+.certbar small{color:var(--mute);flex-basis:100%}
+#tSync{font-weight:700;font-size:13px}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(120px);background:#127a3f;color:#fff;padding:12px 18px;border-radius:14px;font-weight:700;z-index:99;transition:transform .3s;max-width:90vw}
+.toast.on{transform:translateX(-50%) translateY(0)}
+.draw{stroke-dasharray:700;stroke-dashoffset:700;animation:draw 2s ease-out forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.pulse{animation:pulse 1.6s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes pulse{50%{opacity:.4;transform:scale(1.12)}}
+.pop{opacity:0;animation:pop .6s ease-out forwards}
+@keyframes pop{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
+.pop,.draw{transform-box:fill-box;transform-origin:center}
+.flow{stroke-dasharray:6 10;animation:flow 1s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-32}}
+@media print{body *{visibility:hidden}#certBox,#certBox *{visibility:visible}#certBox{position:fixed;inset:0;margin:auto;height:fit-content}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.slide li,.pop{opacity:1;transform:none}.draw{stroke-dashoffset:0}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+ <a class="brand" href="#s-hero" target="_self"><i>🦺</i>בטיחות<span class="bs"> · ביה״ס חממ״ה</span></a>
+ <nav class="tnav" aria-label="ניווט בדף הבטיחות">
+  <a href="#s-rules" target="_self">כללי ברזל</a><a href="#s-mods" target="_self">לומדות</a><a href="#s-tools" target="_self">כלים לשטח</a><a href="#s-report" target="_self">דיווח ליקוי</a><a href="#s-order" target="_self">הזמנת ציוד</a><a href="#s-report" target="_self">דיווח ליקוי</a><a href="#s-order" target="_self">הזמנת ציוד</a><a href="#s-resp" target="_self">אחריות</a><a href="#s-gate" target="_self">שער הכשירות</a><a href="#s-emerg" target="_self">חירום</a>
+ </nav>
+ <a class="reg" href="https://sites.google.com/view/hamama-campus/הרשמה-לביהס-חממה" target="_blank" rel="noopener">להרשמה לביה״ס חממ״ה</a>
+</div></header>
+
+<main>
+<div class="certbar"><div class="wrap"><label for="tName">👤 שם מבצע/ת ההסמכה</label><input id="tName" autocomplete="name" placeholder="שם מלא"><span id="tSync"></span><small>הציונים והפערים נשלחים אוטומטית לטבלת המעקב של המדריכים בשם הזה.</small></div></div>
+<div class="wrap">
+<section class="hero" id="s-hero">
+ <div>
+  <div class="eyebrow">הכשרת אנשי תשתיות · בטיחות בעבודה</div>
+  <h1>קודם <em>בטיחות</em>.<br>אחר כך הכלים.</h1>
+  <p class="lead">לפני שאנחנו מוסרים לחניכים שלנו כלים ושולחים אותם לעבוד בתשתיות או בסמוך אליהן, כל אחד עובר כאן מסלול בטיחות מלא: 13 לומדות אינטראקטיביות, תרחישים מהשטח, מבחן מסכם וכלים שילוו אותו בכל יום עבודה.</p>
+  <div class="btns"><button class="btn" id="goNext">▶ <span id="goNextT">להתחיל את מסלול הבטיחות</span></button><a class="btn sec" href="#s-report" target="_self">⚠️ דיווח על ליקוי</a><a class="btn sec" href="#s-order" target="_self">🧰 הזמנת ציוד</a><a class="btn sec" href="#s-emerg" target="_self">🚑 כרטיס חירום</a></div>
+ </div>
+ <div class="pcard">
+  <div class="prow"><svg class="ring" viewBox="0 0 36 36"><circle cx="18" cy="18" r="15.9" fill="none" stroke="#123a24" stroke-width="3.2"/><circle id="ringC" cx="18" cy="18" r="15.9" fill="none" stroke="#39ff7a" stroke-width="3.2" stroke-dasharray="0 100" stroke-linecap="round" transform="rotate(-90 18 18)"/><text id="ringT" x="18" y="20.5" text-anchor="middle" font-size="8" font-weight="900" fill="#eafff1">0%</text></svg>
+  <div><b style="font-size:18px">ההתקדמות שלי</b><div class="muted" id="pStatus" style="color:var(--mute);font-size:14px"></div></div></div>
+  <div class="stat"><div><b id="stM">0/13</b><small>לומדות</small></div><div><b id="stE">–</b><small>מבחן מסכם</small></div><div><b id="stC">🔒</b><small>תעודה</small></div></div>
+  <div class="btns" style="margin-top:14px"><button class="btn y" id="examBtn">📝 מבחן מסכם</button><button class="btn sec" id="certBtn">🎓 תעודה</button></div>
+ </div>
+</section>
+</div>
+
+<div class="stop"><div class="in">✋ לא בטוח? עוצרים. <span>לכל אחד בצוות, גם לחניך, יש זכות וחובה לעצור עבודה מסוכנת.</span></div></div>
+
+<div class="wrap">
+<section class="sec" id="s-rules">
+ <div class="sh"><div><div class="kicker">לפני כל יום עבודה</div><h2>10 כללי ברזל</h2><p>הכללים שאין עליהם ויכוח, בשום משימה ובשום לחץ זמן.</p></div></div>
+ <div class="rules" id="rules"></div>
+</section>
+
+<section class="sec" id="s-mods">
+ <div class="sh"><div><div class="kicker">מסלול ההסמכה</div><h2>לומדות בטיחות</h2><p>כל לומדה כוללת שיעור מונפש, ״עושים / לא עושים״, תרחיש מהשטח ובוחן קצר. עוברים בציון 80% ומעלה.</p></div></div>
+ <div class="mods" id="mods"></div>
+</section>
+
+<section class="sec" id="s-tools">
+ <div class="sh"><div><div class="kicker">לשימוש יומיומי בשטח</div><h2>כלים לשטח</h2><p>פותחים בטלפון לפני שמתחילים משימה.</p></div></div>
+ <div class="tabs" id="toolTabs"><button data-t="ready" aria-pressed="true">✅ מוכנות לפני עבודה</button><button data-t="risk" aria-pressed="false">🎯 מטריצת סיכונים</button><button data-t="loto" aria-pressed="false">🔒 נעילה ותיוג</button><button data-t="ppe" aria-pressed="false">🦺 ציוד מגן לפי משימה</button></div>
+ <div class="tool" id="tool"></div>
+</section>
+
+<section class="sec" id="s-report">
+ <div class="sh"><div><div class="kicker">ראית? מדווחים</div><h2>דיווח על ליקוי בטיחות</h2><p>מפגע, ציוד פגום או כמעט-תאונה. הדיווח נשלח לטבלת הדיווחים של ביה״ס, כולל שם המדווח.</p></div></div>
+ <form class="form" id="dForm" novalidate>
+  <div class="fg">
+   <label class="fl"><b class="req">שם המדווח</b><input name="name" autocomplete="name" required></label>
+   <label class="fl"><b>טלפון לחזרה</b><input name="phone" type="tel" inputmode="tel" autocomplete="tel"></label>
+   <label class="fl"><b class="req">מיקום הליקוי</b><input name="loc" placeholder="מבנה, קומה, חדר, לוח…" required></label>
+   <label class="fl"><b class="req">סוג הליקוי</b><select name="dtype" required><option value="">בחרו…</option></select></label>
+  </div>
+  <div class="fl" style="margin-top:12px"><b class="req">חומרה</b><div class="sev" id="sev"><button type="button" data-v="נמוכה" style="color:#2bd96a">🟢 נמוכה</button><button type="button" data-v="בינונית" style="color:#ffd23f">🟡 בינונית</button><button type="button" data-v="גבוהה" style="color:#ff9f43">🟠 גבוהה</button><button type="button" data-v="מסכן חיים" style="color:#ff5a6a">🔴 מסכן חיים</button></div></div>
+  <div id="sevAlert"></div>
+  <div class="fg" style="margin-top:12px">
+   <label class="fl"><b class="req">תיאור הליקוי</b><textarea name="desc" placeholder="מה ראית? מה עלול לקרות?" required></textarea></label>
+   <label class="fl"><b>פעולה מיידית שננקטה</b><textarea name="act" placeholder="לדוגמה: גידרתי את האזור, ניתקתי, הודעתי למדריך"></textarea></label>
+  </div>
+  <label class="chk" style="margin-top:10px"><input type="checkbox" name="fenced"><span>האזור סומן או גודר, ואנשים הורחקו</span></label>
+  <div class="btns" style="margin-top:12px"><button class="btn" type="submit">📨 שליחת הדיווח</button></div>
+  <div id="dMsg"></div>
+ </form>
+</section>
+
+<section class="sec" id="s-order">
+ <div class="sh"><div><div class="kicker">ציוד תקני לעבודה</div><h2>הזמנת ציוד וכלי עבודה</h2><p>בוחרים פריטים, כמות ומידה (נעליים, ביגוד, כפפות ורתמה). ההזמנה נשלחת לטבלת ההזמנות, כולל שם המזמין.</p></div></div>
+ <form class="form" id="oForm" novalidate>
+  <div class="fg">
+   <label class="fl"><b class="req">שם המזמין</b><input name="name" autocomplete="name" required></label>
+   <label class="fl"><b>טלפון</b><input name="phone" type="tel" inputmode="tel" autocomplete="tel"></label>
+   <label class="fl"><b>מידת נעליים (ברירת מחדל)</b><select name="shoe" id="oShoe"><option value="">—</option></select></label>
+   <label class="fl"><b>מידת ביגוד (ברירת מחדל)</b><select name="cloth" id="oCloth"><option value="">—</option></select></label>
+   <label class="fl"><b>דחיפות</b><select name="urg"><option>רגילה</option><option>דחופה (חוסר ציוד מונע עבודה בטוחה)</option></select></label>
+  </div>
+  <div style="margin-top:14px" id="cat"></div>
+  <div class="cart" id="cart"></div>
+  <label class="fl" style="margin-top:12px"><b>הערות להזמנה</b><textarea name="notes" placeholder="החלפת ציוד פגום, צרכים מיוחדים…"></textarea></label>
+  <div class="btns" style="margin-top:12px"><button class="btn" type="submit">📦 שליחת ההזמנה</button><button class="btn sec" type="button" id="oClear">ניקוי</button></div>
+  <div id="oMsg"></div>
+ </form>
+ <div style="margin-top:16px"><b>הדיווחים וההזמנות שלי</b><div id="mine" style="margin-top:8px"></div></div>
+</section>
+
+<section class="sec" id="s-resp">
+ <div class="sh"><div><div class="kicker">תחום האחריות שלנו</div><h2>מי אחראי על מה</h2><p>בטיחות היא אחריות משותפת. הטבלה מגדירה מה מוטל על ביה״ס, על מנהל העבודה באתר, על החניך ועל ממונה הבטיחות.</p></div></div>
+ <div class="tw" id="resp"></div>
+ <div class="legend"><span>● אחראי</span><span>◐ שותף</span><span>○ מייעץ או מבקר</span></div>
+</section>
+
+<section class="sec" id="s-gate">
+ <div class="sh"><div><div class="kicker">לפני מסירת הכלים</div><h2>שער הכשירות</h2><p>שישה שלבים שכל חניך עובר לפני שהוא מקבל כלים ויוצא לעבודה. את שלושת הראשונים משלימים כאן, ואת השאר עם המדריך.</p></div></div>
+ <div class="gate" id="gate"></div>
+ <div style="margin-top:14px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px">
+  <b style="font-size:17px">📝 הצהרת חניך</b>
+  <p style="color:var(--mute);margin:6px 0 10px">קראתי והבנתי את חומרי הבטיחות. אפעל לפי ההדרכה ולפי הנהלים, אשתמש בציוד המגן שקיבלתי, לא אבצע עבודה שלא הוסמכתי לה, אעצור עבודה לא בטוחה ואדווח על כל אירוע, מפגע או כמעט-תאונה.</p>
+  <input class="txt" id="declName" placeholder="שם מלא" autocomplete="name">
+  <div class="btns" style="margin-top:10px"><button class="btn" id="declBtn">✍️ אני מצהיר/ה</button><span id="declOk" style="align-self:center;color:var(--acc);font-weight:700"></span></div>
+ </div>
+</section>
+
+<section class="sec" id="s-emerg">
+ <div class="sh"><div><div class="kicker">שומרים בטלפון</div><h2>כרטיס חירום</h2><p>הקישו על מספר כדי לחייג.</p></div></div>
+ <div class="emerg"><a class="call" href="tel:101"><b>101</b><small>מד״א</small></a><a class="call" href="tel:102"><b>102</b><small>כבאות והצלה</small></a><a class="call" href="tel:100"><b>100</b><small>משטרה</small></a><a class="call" href="tel:103"><b>103</b><small>חברת החשמל</small></a></div>
+ <div class="aidg">
+  <div><h4>⚡ התחשמלות</h4><ol><li>לא נוגעים לפני ניתוק הזרם</li><li>מנתקים במפסק, או מרחיקים בחפץ יבש ומבודד (מתח נמוך)</li><li>101</li><li>אין נשימה: החייאה ודפיברילטור</li><li>כל מי שהתחשמל נבדק רפואית</li></ol></div>
+  <div><h4>🪜 נפילה מגובה</h4><ol><li>לא מזיזים, אלא אם יש סכנה מיידית</li><li>101</li><li>שומרים על הנפגע חם ורגוע</li><li>מאבטחים את המקום</li></ol></div>
+  <div><h4>🔥 שריפה</h4><ol><li>אש קטנה: מטף מתאים (CO₂ לחשמל)</li><li>אש גדולה: מפנים וסוגרים דלתות</li><li>102</li><li>לנקודת הכינוס, בלי מעלית</li></ol></div>
+  <div><h4>☣️ חומר בעין או על העור</h4><ol><li>שטיפה במים זורמים 15 דקות לפחות</li><li>מסירים בגדים שנספגו</li><li>גיליון הבטיחות לצוות הרפואי</li><li>101 לפי הצורך</li></ol></div>
+ </div>
+</section>
+
+<section class="sec" id="s-src">
+ <div class="sh"><div><div class="kicker">בסיס החומר</div><h2>מקורות וחקיקה</h2></div></div>
+ <ul class="src" id="src"></ul>
+ <div class="note">⚠️ החומר בדף הוא הדרכה כללית לחניכים. הוא לא מחליף הדרכה ספציפית לאתר, הסמכות רשמיות (כמו עבודה בגובה, רישיון חשמל או הפעלת מנוף), תדריך של מנהל העבודה או הנחיות ממונה הבטיחות. ערכים מספריים ודרישות חוקיות יש לבדוק בנוסח המעודכן של החקיקה.</div>
+</section>
+</div>
+</main>
+<footer><div class="wrap">ביה״ס חממ״ה להכשרות טכנולוגיות · בטיחות בעבודה לאנשי תשתיות · <a href="https://sites.google.com/view/hamama-campus/בטיחות" target="_blank" rel="noopener">דגשי הבטיחות באתר ביה״ס</a> · <a href="https://sites.google.com/view/hamama-campus/הרשמה-לביהס-חממה" target="_blank" rel="noopener">הרשמה</a></div></footer>
+
+<div class="ov" id="ov" role="dialog" aria-modal="true">
+ <div class="ovh"><div class="wrap"><button class="x" id="ovX">✕ סגירה</button><h3 id="ovT"></h3></div><div class="wrap" style="padding-bottom:8px"><div class="bar"><i id="ovBar"></i></div></div></div>
+ <div class="stage" id="ovBody"></div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+var SMODS=[
+{id:"culture",t:"תרבות בטיחות ואחריות",ic:"🤝",ill:"culture",sub:"מי אחראי על מה, סמכות לעצור עבודה ודיווח",
+slides:[
+{h:"למה בטיחות קודמת לכל",p:"תאונת עבודה אחת עולה בחיים, בבריאות, בציוד ובמשימה. רוב התאונות לא קורות ״במזל רע״. הן נובעות משילוב של מפגע שלא טופל, נוהל חסר והחלטה מהירה מדי.",pts:["רוב התאונות ניתנות למניעה.","כמעט-תאונה היא אזהרה בחינם. מדווחים עליה.","בטיחות היא חלק מהמקצועיות, לא תוספת לה."]},
+{h:"מי אחראי על מה",p:"בטיחות היא אחריות משותפת, אבל לכל תפקיד יש חובות מוגדרות.",pts:["ביה״ס והמעסיק: הדרכה, ציוד מגן תקין, כלים בדוקים, נהלים ופיקוח.","מנהל העבודה באתר: תכנון, הערכת סיכונים, תדריך, היתרי עבודה והפסקת עבודה מסוכנת.","החניך והעובד: לפעול לפי ההדרכה, להשתמש בציוד המגן, לדווח, ולא לבצע עבודה בלי הסמכה.","ממונה הבטיחות: מייעץ להנהלה, מבקר בשטח, מדריך וחוקר אירועים."]},
+{h:"סמכות לעצור עבודה",p:"לכל אחד בצוות, גם לחניך ביום הראשון, יש זכות וחובה לעצור עבודה שנראית לא בטוחה. אף אחד לא ייענש על עצירה בתום לב.",pts:["עוצרים את העבודה ומרחיקים אנשים מהסכנה.","מודיעים מיד למדריך או למנהל העבודה.","לא חוזרים לעבוד עד שהסיכון טופל ואושר."]},
+{h:"דיווח אירועים וכמעט-תאונות",p:"דיווח הוא הכלי הכי חזק ללמידה. מאחורי כל פגיעה חמורה עומדים עשרות אירועים קלים ומאות כמעט-תאונות שאף אחד לא דיווח עליהם.",pts:["מה מדווחים: פגיעה (גם קלה), נזק לציוד, כמעט-תאונה ומפגע שזוהה.","למי: למדריך או למנהל העבודה, מיד.","המטרה היא ללמוד ולתקן, לא לחפש אשמים."]}],
+dos:["לשאול כשלא בטוחים","לדווח על כמעט-תאונה","לעצור עבודה לא בטוחה","לשמור על סדר וניקיון באזור העבודה"],
+donts:["לאלתר כשאין כלי מתאים","לעבוד בלי תדריך","להסתיר פגיעה קלה","לעקוף נוהל כדי ״לסיים מהר״"],
+scen:["המדריך יצא לרגע, וחבר לצוות מציע לפתוח לוח חשמל ״רק להציץ״ בלי לנתק אותו. מה עושים?",["מציצים מהר ונזהרים","עוצרים, לא פותחים, וממתינים למדריך","פותחים עם כפפות עבודה","מצלמים את הלוח ושולחים למדריך"],1,"פתיחת לוח חי בלי הרשאה, תכנון וציוד מתאים חושפת לסכנת התחשמלות וקשת. זו בדיוק הסיטואציה שבה משתמשים בסמכות לעצור."],
+quiz:[
+["מי רשאי לעצור עבודה שנראית מסוכנת?",["רק ממונה הבטיחות","רק מנהל העבודה","כל אחד בצוות, כולל חניך","רק המפקד"],2,"לכל אחד יש זכות וחובה לעצור עבודה לא בטוחה."],
+["מה עושים עם כמעט-תאונה?",["מתעלמים, כי לא קרה כלום","מדווחים כדי ללמוד ולמנוע את הפעם הבאה","מדווחים רק אם נשבר ציוד","מספרים רק לחברים"],1,"כמעט-תאונה היא הזדמנות ללמוד לפני שמישהו נפגע."],
+["מה מהבאים אינו מחובות העובד?",["להשתמש בציוד המגן שקיבל","לדווח על מפגע","לכתוב את תוכנית ניהול הבטיחות של הארגון","לפעול לפי ההדרכה"],2,"תוכנית ניהול הבטיחות היא באחריות ההנהלה, בסיוע ממונה הבטיחות."],
+["נחתכת קל באצבע במהלך העבודה. מה נכון?",["ממשיכים ולא מספרים","מטפלים ומדווחים למדריך","מדביקים פלסטר ומסתירים","מחכים לסוף היום"],1,"כל פגיעה מדווחת: לטיפול נכון, לתיעוד וללמידה."],
+["מה הגורם הנפוץ לתאונות עבודה?",["מזל רע","שילוב של מפגע, נוהל חסר והחלטה חפוזה","מזג אוויר בלבד","ציוד חדש"],1,"תאונה היא כמעט תמיד שרשרת של כמה כשלים."]]},
+
+{id:"risk",t:"זיהוי מפגעים והערכת סיכונים",ic:"🔍",ill:"pyramid",sub:"מפגע מול סיכון, היררכיית בקרות, ״עצור-חשוב-פעל״",
+slides:[
+{h:"מפגע מול סיכון",p:"מפגע הוא משהו שיכול לפגוע: מתח חשמלי, גובה, חומר מסוכן, חלק מסתובב. סיכון הוא הסיכוי שהפגיעה תקרה עכשיו, כפול החומרה שלה.",pts:["סיכון = סבירות × חומרה.","אותו מפגע יכול להיות בסיכון נמוך (לוח נעול ומנותק) או קריטי (לוח פתוח וחי).","המטרה: להוריד את הסיכון לרמה מקובלת לפני שמתחילים."]},
+{h:"הערכת סיכונים לפני כל משימה",p:"עושים את זה גם במשימה ״שגרתית״. בשגרה נוטים לפספס דברים.",pts:["1. מפרקים את המשימה לשלבים.","2. מזהים את המפגעים בכל שלב.","3. מעריכים סבירות וחומרה.","4. בוחרים אמצעי בקרה.","5. מתדרכים את הצוות ומתעדים.","6. מעריכים מחדש בכל שינוי בתנאים."]},
+{h:"היררכיית אמצעי הבקרה",p:"מתחילים מהאמצעי החזק ביותר. ציוד מגן אישי הוא תמיד קו ההגנה האחרון, לא הראשון.",pts:["סילוק: מבטלים את המפגע (עבודה בלי מתח).","החלפה: משהו פחות מסוכן (סולם ⇐ במה עם מעקות).","בקרה הנדסית: מיגון, גידור, נעילה, אוורור.","בקרה מנהלית: נוהל, היתר, שילוט, הדרכה.","ציוד מגן אישי: קסדה, כפפות, משקפיים, רתמה."]},
+{h:"עצור-חשוב-פעל",p:"התנאים בשטח משתנים: גשם, חושך, עייפות, צוות חדש, ציוד שלא הגיע. כל שינוי הוא סיבה לעצור לרגע ולחשוב מחדש.",pts:["עצור: לפני שמתחילים, ובכל שינוי.","חשוב: מה עלול להשתבש? מה יקרה אם…?","פעל: רק כשהאמצעים במקום וכולם יודעים מה תפקידם."]}],
+dos:["לבצע הערכת סיכונים גם למשימה קצרה","לבחור קודם בקרות הנדסיות","לעדכן את הצוות בכל שינוי","לתעד ולהשאיר בשטח"],
+donts:["להסתמך רק על ציוד מגן","להגיד ״עשינו את זה מאה פעם״","להתחיל לפני שהאמצעים במקום","להתעלם משינוי בתנאים"],
+scen:["גילית שהסולם שהוקצה למשימה סדוק. מה אמצעי הבקרה הטוב ביותר?",["עובדים בזהירות על הסולם","מחליפים לסולם תקין או לבמה עם מעקות","חבר מחזיק את הסולם","חובשים קסדה"],1,"החלפת הציוד הפגום מבטלת את המפגע, ולכן היא חזקה יותר מכל אמצעי זהירות אחר."],
+quiz:[
+["מה ההגדרה של סיכון?",["כל דבר שיכול לפגוע","סבירות × חומרה","רשימת הציוד","מספר העובדים"],1,"מפגע הוא מקור הנזק, וסיכון הוא הסיכוי והחומרה."],
+["מה נמצא בראש היררכיית הבקרות?",["ציוד מגן אישי","שילוט","סילוק המפגע","הדרכה"],2,"סילוק המפגע הוא האמצעי היעיל ביותר."],
+["מה מקומו של ציוד המגן האישי בהיררכיה?",["הראשון","האמצעי היחיד הנדרש","קו ההגנה האחרון","לא נחשב בקרה"],2,"הוא מגן רק על מי שלובש אותו, ורק כשכל השאר נכשל."],
+["התחיל לרדת גשם במהלך עבודה על גג. מה עושים?",["ממשיכים מהר","עוצרים ומעריכים מחדש את הסיכון","מוסיפים כפפות","מחכים שיתייבש תוך כדי עבודה"],1,"שינוי בתנאים מחייב הערכת סיכונים מחדש."],
+["מה מהבאים הוא בקרה הנדסית?",["תדריך בוקר","גידור ומעקה סביב פתח","כפפות","תמרור"],1,"מעקה מונע פיזית את הנפילה ולא תלוי בהתנהגות."]]},
+
+{id:"elec",t:"בטיחות בחשמל",ic:"⚡",ill:"elec",sub:"5 כללי הזהב, אנרגיה אגורה, קשת חשמלית וקווים עיליים",
+slides:[
+{h:"איך חשמל פוגע",p:"חשמל לא נראה, לא נשמע ולא מריח. הפגיעה מגיעה בבת אחת.",pts:["התחשמלות: זרם בגוף. מכ-10mA קשה להרפות, ומ-30mA עד 50mA יש סכנת פרפור לב.","קשת חשמלית: הבזק של אלפי מעלות, הדף וחלקי מתכת מותכת, גם בלי מגע.","כוויות חיצוניות ופנימיות לאורך מסלול הזרם.","נפילה מגובה בעקבות מכת חשמל."]},
+{h:"5 כללי הזהב לעבודה בלי מתח",p:"עבודה בלי מתח היא ברירת המחדל. כל חמשת הכללים, תמיד, לפי הסדר.",pts:["1. ניתוק מלא מכל מקורות ההזנה.","2. אבטחה מפני חיבור חוזר: נעילה ותיוג.","3. בדיקת היעדר מתח בבודק תקין (לבדוק את הבודק לפני ואחרי).","4. הארקה וקיצור, בעיקר במתח גבוה ובמקומות שהנוהל מחייב.","5. גידור או כיסוי של חלקים חיים סמוכים."]},
+{h:"אנרגיה אגורה ומקורות נסתרים",p:"ניתוק הרשת לא תמיד אומר שהמתקן מת. בתשתיות יש הרבה מקורות שממשיכים להזין.",pts:["UPS ומצברים ממשיכים להזין גם אחרי ניתוק הרשת.","גנרטור עלול להזין לאחור (backfeed) אם אין מחלף תקין.","קבלים (שיפור מקדם הספק, ווסתי תדר) מחזיקים מתח דקות אחרי ניתוק.","פנלים סולאריים מייצרים מתח כל עוד יש אור.","הזנה כפולה ולוחות עם שני מקורות. בודקים בתוכנית החד-קווית."]},
+{h:"עבודה בלוחות ובקרבת קווים",p:"רק מי שמחזיק ברישיון מתאים ובהרשאה מעבודה, עם הכלים הנכונים.",pts:["כלים מבודדים ותקינים, בלי תכשיטים או שעון מתכת.","עומדים יציב על משטח יבש ומבודד.","ביגוד חסין קשת ומגן פנים לפי רמת הסיכון.","קווי מתח עיליים: שומרים על מרחקי הבטיחות שבתקנות. כשמתקרבים עם מנוף, סולם או כלי ארוך, מתאמים מראש עם חברת החשמל (103)."]}],
+dos:["לבדוק את הבודק לפני ואחרי","מנעול אישי, והמפתח אצלך","להתייחס לכל מוליך כאילו הוא חי","לבדוק בתוכנית החד-קווית אם יש הזנה נוספת"],
+donts:["לעבוד על סמך ״מישהו אמר שניתקו״","להחליף נתיך או מא״ז תחת עומס","לעבוד בידיים רטובות","לעקוף או לגשר פחת"],
+scen:["ניתקת מפסק בלוח ותלית תווית. הבודק מראה 0V. מה חסר כדי להתחיל לעבוד?",["שום דבר","לבדוק את הבודק על מקור ידוע לפני ואחרי, ולנעול במנעול אישי","להתחיל מהר לפני שמישהו יחזיר","לבקש מחבר לעמוד ליד המפסק"],1,"בודק תקול מראה 0V גם על מוליך חי. תווית בלי מנעול לא מונעת חיבור חוזר."],
+quiz:[
+["מאיזה גודל זרם בגוף כבר קשה להרפות מהמוליך?",["1mA","כ-10mA","1A","10A"],1,"מעל כ-10mA השרירים מתכווצים ואי אפשר לשחרר את האחיזה."],
+["מהו הכלל השלישי מתוך 5 כללי הזהב?",["ניתוק","נעילה ותיוג","בדיקת היעדר מתח","הארקה וקיצור"],2,"קודם מנתקים, אחר כך נועלים, ורק אז בודקים שאין מתח."],
+["ניתקת את הזנת הרשת ללוח שמוזן גם מ-UPS. האם הלוח בטוח?",["כן","לא, צריך לנתק ולנעול גם את ה-UPS","רק אם המצברים חדשים","כן, אחרי רבע שעה"],1,"ה-UPS ממשיך להזין את הלוח עד שמנתקים ונועלים גם אותו."],
+["מה עושים עם הבודק לפני שבודקים היעדר מתח?",["כלום","בודקים אותו על מקור מתח ידוע","מטעינים אותו","מנקים אותו"],1,"בודק תקול עלול להראות 0V. בודקים אותו לפני ואחרי."],
+["מנוף צריך לעבוד ליד קו מתח עילי. מה נכון?",["עובדים בזהירות","מתאמים מראש עם חברת החשמל ושומרים מרחק","מבקשים מחבר להסתכל","עובדים רק בלילה"],1,"מגע או התקרבות לקו הם מסכני חיים, וצריך תיאום מראש."]]},
+
+{id:"loto",t:"נעילה ותיוג (LOTO)",ic:"🔒",ill:"lock",sub:"שבעת השלבים, מנעול אישי וחזרה לשירות",
+slides:[
+{h:"מה זה נעילה ותיוג",p:"שיטה שמונעת הפעלה או שחרור של אנרגיה בזמן שמישהו עובד על המערכת. היא חלה על כל סוגי האנרגיה, לא רק על חשמל.",pts:["חשמל: לוחות, מנועים, מצברים.","לחץ: מים, אוויר דחוס, גז קירור, הידראוליקה.","תנועה מכנית: מאווררים, משאבות, רצועות.","חום, קור וכוח משיכה (חלקים תלויים)."]},
+{h:"שבעת השלבים",p:"מבצעים כל שלב, לפי הסדר, ולא מדלגים.",pts:["1. הכנה: מזהים את כל מקורות האנרגיה.","2. הודעה לכל מי שמושפע.","3. כיבוי מסודר של הציוד.","4. בידוד: מפסקים, ברזים, מגופים.","5. נעילה במנעול אישי ותיוג (שם, תאריך, סיבה, טלפון).","6. שחרור אנרגיה אגורה: פריקת קבלים, ניקוז לחץ, תמיכה בחלקים.","7. אימות: ניסיון הפעלה ובדיקת היעדר מתח."]},
+{h:"מנעול אחד לכל עובד",p:"כשכמה אנשים עובדים על אותה מערכת, כל אחד מגן על עצמו.",pts:["כל עובד מניח מנעול משלו על מתאם רב-מנעולים.","המפתח נשאר אצל העובד בלבד.","רק מי שתלה מנעול מסיר אותו.","החלפת משמרת: העובד החדש תולה מנעול לפני שהיוצא מסיר את שלו."]},
+{h:"החזרה לשירות",p:"גם הסיום מסוכן. ההפעלה מחדש צריכה להיות מתוכננת בדיוק כמו הניתוק.",pts:["בודקים שהכלים והחומרים הוצאו.","מחזירים את כל המיגונים והמכסים.","מוודאים שכולם התרחקו, ומודיעים.","מסירים מנעולים ותוויות, מפעילים ובודקים תקינות."]}],
+dos:["לזהות את כל מקורות האנרגיה, לא רק את המפסק הראשי","תווית מלאה עם שם וטלפון","לשחרר לחץ ואנרגיה אגורה","לנסות להפעיל אחרי הנעילה"],
+donts:["להסתפק בתווית בלי מנעול","להשאיר מפתח בלוח","להסיר מנעול של מישהו אחר","לדלג על האימות"],
+scen:["בסוף המשמרת העבודה לא הסתיימה. חבר מבקש שתשאיר לו את המפתח של המנעול שלך כדי להמשיך מחר. מה עושים?",["משאירים לו את המפתח","מסירים את המנעול ונוסעים","הוא תולה מנעול משלו לפני שאתה מסיר את שלך, בהעברה מסודרת","משאירים את המנעול והמפתח בלוח"],2,"המנעול מגן על מי שתלה אותו. העברה בין משמרות נעשית כך שהמערכת אף פעם לא נשארת בלי מנעול."],
+quiz:[
+["על אילו סוגי אנרגיה חלה נעילה ותיוג?",["רק חשמל","רק לחץ","חשמל, לחץ, תנועה מכנית, חום וכוח משיכה","רק מנועים"],2,"כל אנרגיה שעלולה להשתחרר בזמן העבודה."],
+["מי רשאי להסיר מנעול אישי?",["מנהל העבודה","כל אחד בצוות","רק מי שתלה אותו","השומר"],2,"המפתח אצל בעל המנעול, ורק הוא מסיר."],
+["מה בא אחרי הנעילה והתיוג?",["מתחילים לעבוד","שחרור אנרגיה אגורה ואימות","מסירים את התווית","מודיעים שסיימו"],1,"צריך לפרוק את מה שנשאר במערכת ולאמת שהיא מתה."],
+["למה תווית לבדה לא מספיקה?",["היא לא יפה","היא לא מונעת פיזית חיבור חוזר","היא יקרה","היא מספיקה"],1,"התווית מזהירה, והמנעול מונע."],
+["מה בודקים לפני החזרה לשירות?",["רק שהמנעול הוסר","כלים הוצאו, מיגונים הוחזרו, כולם התרחקו והודיעו","רק את השעה","כלום"],1,"גם ההפעלה מחדש מתוכננת."]]},
+
+{id:"height",t:"עבודה בגובה",ic:"🪜",ill:"ladder",sub:"כשירות, רתמות, סולמות, גגות ובמות הרמה",
+slides:[
+{h:"מתי זו עבודה בגובה",p:"כל עבודה שיש בה סכנת נפילה מגובה. לפי התקנות, ככלל מגובה של 2 מטר: סולמות, גגות, פיגומים, במות הרמה, וגם עבודה ליד פתחים ושוחות. נפילה מגובה היא מהגורמים המובילים למוות בתאונות עבודה בישראל.",pts:["תכנון מראש: האם אפשר לבצע את העבודה מהקרקע?","עדיפות לאמצעים קבוצתיים (מעקה, במה) על פני אמצעים אישיים (רתמה).","אסור לעבוד בגובה לבד."]},
+{h:"כשירות וציוד",p:"עובדים בגובה רק אחרי הדרכה מוכרת ובתוקף, עם ציוד שנבדק.",pts:["הדרכת עבודה בגובה מוכרת ורענון תקופתי לפי התקנות, וכשירות רפואית.","רתמה מלאה (לא חגורה), נקודת עיגון מתאימה מעל לראש, ומשכך נפילה.","קסדה עם רצועת סנטר.","בדיקה חזותית לפני כל שימוש, ובדיקה תקופתית מתועדת.","תוכנית חילוץ: מי שנתלה ברתמה צריך חילוץ תוך דקות."]},
+{h:"סולמות",p:"סולם מתאים רק לעבודה קצרה וקלה. לעבודה ממושכת משתמשים בבמה או בפיגום.",pts:["שלוש נקודות מגע תמיד.","זווית 1:4: רגל אחת החוצה על כל 4 רגליים גובה.","הסולם בולט כמטר מעל משטח היציאה.","לא עומדים על שני השלבים העליונים.","ליד חשמל: רק סולם מבודד (לא מתכת)."]},
+{h:"גגות, פתחים ובמות הרמה",p:"הנפילות הקטלניות מתרחשות לעיתים קרובות דרך משטח שנראה יציב.",pts:["גג שביר (אסבסט, פלסטיק, פנלים סולאריים): לא דורכים. עובדים מגשר או משטח הליכה.","פתחים ושוחות: מגודרים או מכוסים, ומסומנים.","במת הרמה: רק מפעיל מוסמך. רתמה מעוגנת לנקודה בסל, ולא יוצאים מהסל.","רוח חזקה, גשם וחושך: עוצרים."]}],
+dos:["לבדוק את הרתמה לפני כל שימוש","לעגן מעל לראש","לשמור על שלוש נקודות מגע","לגדר פתחים מיד"],
+donts:["לעמוד על כיסא או ארגז","לדרוך על גג שביר","להתמתח הצידה מהסולם","לעבוד בגובה בלי הדרכה בתוקף"],
+scen:["צריך להחליף גוף תאורה בגובה 4 מטר מעל הרצפה. מה הבחירה הנכונה?",["סולם מתכת","כיסא על שולחן","במת הרמה או פיגום נייד תקין עם מעקות, בידי עובד מוסמך לעבודה בגובה","סולם עם חבר שמחזיק"],2,"עבודה בגובה 4 מטר מחייבת אמצעי עבודה יציב עם מעקות, ועובד עם הדרכה בתוקף."],
+quiz:[
+["מאיזה גובה, ככלל, חלות דרישות העבודה בגובה?",["50 ס״מ","2 מטר","5 מטר","10 מטר"],1,"לפי תקנות העבודה בגובה, ככלל מ-2 מטר."],
+["מהי זווית ההצבה הנכונה של סולם?",["1:1","1:4","1:10","אנכי"],1,"רגל אחת החוצה על כל 4 רגליים גובה."],
+["איזה סולם מתאים לעבודה ליד חשמל?",["אלומיניום","פלדה","סולם מבודד (פיברגלס)","כל סולם"],2,"סולם מתכת מוליך חשמל."],
+["למה צריך תוכנית חילוץ גם כשהרתמה תפסה את הנפילה?",["לא צריך","תלייה ממושכת ברתמה מסכנת חיים","בגלל הביטוח","כדי לצלם"],1,"תלייה ברתמה פוגעת בזרימת הדם, ולכן החילוץ צריך להיות מהיר."],
+["מה עושים עם פתח ברצפה באזור העבודה?",["מסמנים בגיר","מגדרים או מכסים במכסה יציב ומסמנים","מזהירים בעל פה","משאירים פתוח"],1,"מעקה או כיסוי מונעים פיזית את הנפילה."]]},
+
+{id:"confined",t:"מקום מוקף",ic:"🕳️",ill:"manhole",sub:"שוחות, בורות, מכלים וחדרי משאבות",
+slides:[
+{h:"מה זה מקום מוקף",p:"חלל סגור או חלקית סגור שלא נועד לשהייה ממושכת, עם כניסה ויציאה מוגבלות. בתשתיות: שוחות תקשורת וחשמל, בורות ביוב וניקוז, מכלי דלק ומים, תעלות וחדרי משאבות.",pts:["האוויר יכול להיות מסוכן בלי ריח ובלי סימן.","קשה לצאת מהר וקשה לחלץ.","מצב יכול להשתנות תוך דקות."]},
+{h:"הסכנות",p:"רוב ההרוגים במקום מוקף מתים מהאוויר, לא מפגיעה פיזית.",pts:["חוסר חמצן: האוויר הרגיל מכיל כ-20.9% חמצן, וירידה קטנה כבר משבשת שיקול דעת.","גזים רעילים: מימן גופרתי (ביוב), חד-תחמוצת הפחמן (מגנרטור או מנוע בסביבה).","גזים דליקים: אדי דלק, מתאן.","הצפה, התמוטטות, חום וחשמל."]},
+{h:"כללי כניסה",p:"נכנסים רק עם היתר כניסה חתום, אחרי בדיקה ועם צוות.",pts:["היתר כניסה ובעל תפקיד אחראי.","בדיקת אוויר במכשיר מכויל: חמצן, גזים דליקים, CO ו-H₂S. בודקים לפני הכניסה ובמהלך העבודה.","אוורור מאולץ לאורך כל העבודה.","שומר בחוץ, בקשר רציף, שלא נכנס פנימה.","ציוד חילוץ מוכן: חצובה, כננת ורתמה."]},
+{h:"כשמשהו משתבש",p:"הכלל החשוב ביותר: לא נכנסים להציל בלי ציוד נשימה וחילוץ. מצילים בלי ציוד הם חלק גדול מההרוגים.",pts:["השומר מזעיק מיד עזרה (101, 102).","מחלצים מבחוץ בעזרת הכננת והרתמה.","מגבירים אוורור.","נכנסים רק צוותי חילוץ עם מנשמים."]}],
+dos:["לבדוק אוויר לפני ובמהלך העבודה","לאוורר כל הזמן","להציב שומר בחוץ","להחזיק ציוד חילוץ מוכן"],
+donts:["להיכנס ״רק לשנייה״ בלי בדיקה","להפעיל גנרטור ליד פתח השוחה","להיכנס להציל בלי מנשם","להסתמך על ריח"],
+scen:["חבר שנכנס לשוחה מתמוטט בפנים. מה עושים?",["קופצים פנימה מיד","מזעיקים עזרה, מחלצים מבחוץ בכננת ומאווררים, ולא נכנסים","מחכים שיתעורר","שופכים לו מים"],1,"אם הוא קרס מהאוויר, גם מי שייכנס יקרוס. מחלצים מבחוץ."],
+quiz:[
+["מה הסכנה העיקרית במקום מוקף?",["רעש","האוויר: חוסר חמצן וגזים","חושך","קור"],1,"אוויר מסוכן הוא הרוצח השקט במקום מוקף."],
+["מתי בודקים את האוויר?",["רק לפני הכניסה","לפני הכניסה ובמהלך כל העבודה","רק אם יש ריח","בסוף היום"],1,"תנאים בתוך החלל משתנים במהלך העבודה."],
+["מה תפקיד השומר?",["להיכנס לעזור","להישאר בחוץ, בקשר רציף, ולהזעיק עזרה","לבדוק טלפון","להביא קפה"],1,"השומר לא נכנס. הוא הקשר לחוץ ומפעיל את החילוץ."],
+["למה אסור להציב גנרטור ליד פתח שוחה?",["רעש","הוא פולט חד-תחמוצת הפחמן שעלולה להיכנס לשוחה","הוא כבד","זה לא אסור"],1,"CO חסר ריח וקטלני."],
+["חבר קרס בתוך בור. מה נכון?",["נכנסים להוציא אותו","מחלצים מבחוץ ומזעיקים צוותים עם מנשמים","מחכים","מכבים את האוורור"],1,"לא מוסיפים נפגע נוסף."]]},
+
+{id:"hazmat",t:"חומרים מסוכנים",ic:"☣️",ill:"hazmat",sub:"גיליון בטיחות, מצברים, גזי קירור, סולר ואסבסט",
+slides:[
+{h:"קודם קוראים את גיליון הבטיחות",p:"לכל חומר מסוכן יש גיליון בטיחות (SDS) ותווית עם סמלי סכנה. הם אומרים מה החומר עושה, איך מתגוננים ומה עושים בחירום.",pts:["תווית: שם החומר, סמלי סכנה, מילת אזהרה ומשפטי סיכון.","גיליון בטיחות: סכנות, ציוד מגן, עזרה ראשונה, כיבוי, טיפול בשפך ואחסון.","חומר בלי תווית לא משתמשים בו."]},
+{h:"מצברים וחדרי UPS",p:"מצברים משלבים כמה סכנות: חשמל, כימיה ואש.",pts:["חומצה גופרתית במצברים פתוחים: משקפיים, כפפות וסינר. עמדת שטיפת עיניים בקרבת מקום.","בזמן טעינה משתחרר גז מימן דליק: אוורור, ובלי אש או ניצוצות.","זרם קצר עצום: כלים מבודדים, ובלי תכשיטים.","מצברי ליתיום: סכנת התלקחות. מטפלים לפי הוראות היצרן."]},
+{h:"גזי קירור, סולר ושמנים",p:"חומרים שגרתיים בתשתיות שמסוכנים כשמזלזלים בהם.",pts:["גז קירור: כוויות קור במגע, חנק בחלל סגור, ומיכלים בלחץ. רק טכנאי מוסמך מטפל.","סולר לגנרטורים: דליק. מתדלקים רק כשהגנרטור כבוי ומקורר, ומחזיקים מגש איסוף נגד שפך.","שמן שנאים וחומרי ניקוי: כפפות ואוורור."]},
+{h:"אסבסט ואבק",p:"במבנים ישנים יש לעיתים אסבסט בגגות, בצנרת ובבידוד. הוא מסוכן רק כשמשחררים סיבים, אבל אז הנזק לריאות בלתי הפיך.",pts:["לא קודחים, לא חותכים, לא שוברים ולא דורכים על לוחות אסבסט.","חשד לאסבסט: עוצרים ומדווחים. מטפל רק קבלן מורשה.","אבק מקדיחה וחיתוך: מסכה מתאימה ושאיבה במקור."]}],
+dos:["לקרוא את גיליון הבטיחות לפני שימוש","לאוורר חדר מצברים","לשטוף עיניים 15 דקות בפגיעה","לאחסן חומרים במקום ייעודי ומסומן"],
+donts:["להעביר חומר לבקבוק שתייה","לעשן ליד מצברים או דלק","לקדוח בלוח שאולי מכיל אסבסט","לטפל בגז קירור בלי הסמכה"],
+scen:["בזמן החלפת מצבר ניתזה חומצה לעין של חבר. מה עושים?",["משפשפים את העין","שוטפים במים זורמים לפחות 15 דקות ומפנים לטיפול רפואי","מחכים שיעבור","שמים טיפות"],1,"שטיפה מיידית וממושכת מקטינה את הנזק. מפנים תמיד לבדיקה."],
+quiz:[
+["איפה מוצאים את ציוד המגן הנדרש לחומר מסוים?",["באינטרנט","בגיליון הבטיחות (SDS)","בתווית המחיר","שואלים חבר"],1,"גיליון הבטיחות מפרט ציוד מגן, עזרה ראשונה וטיפול בשפך."],
+["איזה גז משתחרר בטעינת מצברים פתוחים?",["חמצן","מימן דליק","חנקן","CO₂"],1,"מימן דליק ונפיץ, ולכן צריך אוורור ואסור שתהיה אש."],
+["מתי מתדלקים גנרטור?",["כשהוא עובד","כשהוא כבוי ומקורר","בכל זמן","רק בלילה"],1,"סולר על מנוע חם או עובד עלול להתלקח."],
+["מצאת לוח גג שנראה כמו אסבסט, ואתה צריך לקדוח בו. מה עושים?",["קודחים לאט","עוצרים ומדווחים. רק קבלן מורשה מטפל","מרטיבים וקודחים","חובשים מסכת אבק רגילה"],1,"קדיחה משחררת סיבים שגורמים לנזק בלתי הפיך לריאות."],
+["כמה זמן שוטפים עין שנפגעה מחומר?",["10 שניות","דקה","לפחות 15 דקות","לא שוטפים"],2,"שטיפה ממושכת מוציאה את החומר."]]},
+
+{id:"fire",t:"אש, עבודות חמות וחירום",ic:"🔥",ill:"fire",sub:"מטפים, היתר עבודה בחום ופינוי",
+slides:[
+{h:"משולש האש",p:"אש צריכה שלושה דברים: חומר בעירה, חמצן וחום. מספיק להוציא אחד מהם כדי לכבות או למנוע.",pts:["חומר בעירה: מרחיקים דליקים, ניקיון ומניעת הצטברות.","חום: מגבילים מקורות הצתה (ריתוך, השחזה, חיבורים רופפים).","חמצן: מטפי CO₂ ושמיכות כיבוי חונקים את האש."]},
+{h:"מטף נכון לאש נכונה",p:"מטף לא מתאים יכול להחמיר את המצב או לחשמל את המפעיל.",pts:["אבקה (ABC): רב-תכליתי, כולל אש חשמלית, אבל מלכלך ציוד רגיש.","CO₂: מתאים לחשמל ולציוד אלקטרוני, ולא משאיר שאריות. לא אוחזים בצינור (כוויות קור).","מים וקצף: אסור על ציוד חשמלי חי.","הפעלה: שולפים נצרה, מכוונים לבסיס הלהבה, לוחצים ומטאטאים מצד לצד."]},
+{h:"עבודות חמות",p:"ריתוך, השחזה, חיתוך והלחמה הם גורם מרכזי לשריפות באתרים.",pts:["היתר עבודה בחום לפני תחילת העבודה.","פינוי או כיסוי דליקים ברדיוס סביב העבודה.","מטף מתאים ליד העובד, וצופה אש.","שמירה על האזור גם אחרי הסיום, כי אש יכולה להתפתח מאוחר."]},
+{h:"פינוי וחירום",p:"בחירום אין זמן לחשוב. צריך לדעת מראש.",pts:["מכירים את דרכי המילוט ואת נקודת הכינוס.","דרכי מילוט ויציאות חירום פנויות תמיד.","בשריפה לא משתמשים במעלית.","מכבים אש רק כשהיא קטנה, יש דרך מילוט מאחוריך ומטף מתאים. אחרת מפנים ומזעיקים (102)."]}],
+dos:["לבדוק שהמטף בתוקף ובלחץ","לפנות דליקים לפני עבודה חמה","להכיר את נקודת הכינוס","להשאיר דרך מילוט מאחוריך"],
+donts:["מים על לוח חשמל","לחסום יציאת חירום","לרתך בלי היתר","להילחם באש גדולה לבד"],
+scen:["פרצה אש קטנה בתוך לוח חשמל. מה המטף המתאים?",["מים","קצף","CO₂ (או אבקה), ואם אפשר לנתק את הזנה","שמיכה רטובה"],2,"CO₂ לא מוליך חשמל ולא פוגע בציוד. מים וקצף מסכנים את המפעיל."],
+quiz:[
+["מה שלושת מרכיבי משולש האש?",["חום, מים ואוויר","חומר בעירה, חמצן וחום","ניצוץ, עשן ופחם","גז, דלק ושמן"],1,"מספיק להוציא מרכיב אחד כדי לכבות."],
+["איזה מטף אסור להפעיל על ציוד חשמלי חי?",["CO₂","אבקה","מים","אף אחד"],2,"מים מוליכים חשמל."],
+["למה שומרים על האזור גם אחרי שמסיימים לרתך?",["לא צריך","גצים עלולים להצית אש מאוחר יותר","בשביל הביטוח","כדי לנקות"],1,"אש סמויה יכולה להתפתח זמן מה אחרי העבודה."],
+["לאן מכוונים את המטף?",["לראש הלהבה","לבסיס הלהבה","לעשן","לתקרה"],1,"מכבים את מקור הבעירה."],
+["מה עושים כשהאש גדולה ומתפשטת?",["מכבים לבד","מפנים, מזעיקים 102 וסוגרים דלתות","פותחים חלונות","מצלמים"],1,"חיי אדם קודמים לציוד."]]},
+
+{id:"ppe",t:"ציוד מגן אישי",ic:"🦺",ill:"helmet",sub:"בחירה לפי סיכון, בדיקה, שימוש ותחזוקה",
+slides:[
+{h:"קו ההגנה האחרון",p:"ציוד מגן לא מבטל את המפגע. הוא מקטין את הנזק כשכל השאר נכשל. לכן חייבים ציוד נכון, במידה הנכונה, ובמצב תקין.",pts:["המעסיק חייב לספק ציוד מגן מתאים ולהדריך.","העובד חייב להשתמש בו, לשמור עליו ולדווח על פגם.","ציוד פגום מחליפים מיד. לא מאלתרים."]},
+{h:"ראש, עיניים ושמיעה",p:"",pts:["קסדה: מגינה מנפילת חפצים ומחבטות. בגובה עם רצועת סנטר. לעבודות חשמל קסדה דיאלקטרית.","משקפי מגן: השחזה, קדיחה וחומרים. מגן פנים לקשת חשמלית ולהשחזה.","מגני שמיעה: ברעש גבוה (בסביבת גנרטורים, מדחסים ומשחזות). בתקנות נקבע סף לרעש מזיק."]},
+{h:"ידיים, רגליים וגוף",p:"",pts:["כפפות מבודדות לחשמל: לפי דרגת המתח. בודקים אותן בניפוח לפני כל שימוש, ובבדיקה תקופתית.","כפפות עבודה לחיתוך ושחיקה, וכפפות כימיות לחומרים.","נעלי בטיחות: כיפת מגן וסוליה מונעת החלקה. לחשמל, סוליה מבודדת.","ביגוד: חסין קשת (FR) בעבודה ליד לוחות חיים, בלי בדים סינתטיים שנמסים. אפוד זוהר ליד תנועה."]},
+{h:"נשימה ורתמה",p:"",pts:["מסכת אבק או מסנן לפי החומר. מסכה לא מוסיפה חמצן, ולכן היא לא מתאימה לחלל עם חוסר חמצן.","רתמה מלאה לעבודה בגובה, ובדיקה לפני כל שימוש.","כל ציוד נשמר נקי, יבש ומאוחסן נכון, ומוחלף לפי תאריך התפוגה."]}],
+dos:["לבדוק את הציוד לפני כל שימוש","להתאים מידה","לדווח על ציוד פגום","לשמור נקי ויבש"],
+donts:["להוריד משקפיים ״רק לשנייה״","לעבוד בחשמל עם כפפות עבודה רגילות","ללבוש ביגוד סינתטי ליד קשת","להשתמש בקסדה סדוקה"],
+scen:["אתה עומד לבצע מדידה בלוח חשמל פתוח. מה מהבאים חובה?",["כפפות גינון","משקפי שמש","כפפות מבודדות שנבדקו בניפוח, מגן פנים וביגוד שאינו סינתטי לפי רמת הסיכון","שום דבר"],2,"מדידה בלוח חי חושפת לקשת ולמגע, וצריך ציוד שמתאים לסיכון."],
+quiz:[
+["מה תפקידו של ציוד המגן בהיררכיית הבקרות?",["האמצעי הראשון","קו ההגנה האחרון","מחליף נוהל","לא נחשב"],1,"הוא לא מבטל את המפגע."],
+["איך בודקים כפפה מבודדת לפני שימוש?",["מריחים","בבדיקת ניפוח לגילוי חורים","שוטפים","לא בודקים"],1,"חור קטן מבטל את הבידוד."],
+["איזה ביגוד מתאים לעבודה ליד לוח חי?",["סינתטי","ביגוד חסין קשת (FR) או כותנה","ניילון","גופייה"],1,"בד סינתטי נמס על העור בקשת."],
+["האם מסכת אבק מתאימה לשוחה עם חוסר חמצן?",["כן","לא, היא לא מוסיפה חמצן","רק בקיץ","אם היא חדשה"],1,"חוסר חמצן דורש מנשם עם אספקת אוויר."],
+["מי חייב לספק ציוד מגן?",["העובד","המעסיק","החברים","אף אחד"],1,"המעסיק מספק, והעובד חייב להשתמש."]]},
+
+{id:"tools",t:"כלים, מכונות והרמה",ic:"🛠️",ill:"tools",sub:"כלי יד וכלים חשמליים, מכונות מסתובבות והרמה",
+slides:[
+{h:"כלי יד וכלים חשמליים",p:"רוב הפציעות בעבודה הן מכלים פשוטים.",pts:["כלי מתאים למשימה ותקין. לא מאלתרים.","בדיקה חזותית של הכבל, התקע והמעטפת לפני כל שימוש.","חיבור דרך פחת, ועדיפות לכלי עם בידוד כפול.","לא נושאים כלי בכבל, ומנתקים לפני החלפת דיסק או מקדח.","מגן דיסק במשחזת חייב להיות במקום."]},
+{h:"מכונות וחלקים מסתובבים",p:"משאבות, מאווררים, מדחסים וגנרטורים יכולים לתפוס בגד או שיער בשנייה.",pts:["כל המיגונים במקום. לא מפעילים מכונה עם מיגון פתוח.","בלי שרוולים רחבים, תכשיטים או שיער ארוך פזור.","מכירים את מפסק החירום.","טיפול ותחזוקה רק אחרי נעילה ותיוג."]},
+{h:"הרמה ידנית",p:"פגיעות גב הן הפגיעה המקצועית הנפוצה ביותר.",pts:["מעריכים את המשקל והצורה לפני ההרמה.","גב ישר, כפיפה בברכיים, והעומס קרוב לגוף.","לא מסובבים את הגב עם עומס. מסתובבים עם הרגליים.","עומס כבד או מגושם: עזרה של אדם נוסף או אמצעי עזר (עגלה, מנוף)."]},
+{h:"הרמה מכנית",p:"מנופים, מלגזות וכננות מצריכים הסמכה ובדיקות.",pts:["רק מפעיל מוסמך.","ציוד ההרמה ואביזרי הקשירה נבדקים בידי בודק מוסמך, ונבדקים חזותית לפני שימוש.","לא עומדים ולא עוברים מתחת למטען תלוי.","אות מוסכם בין המפעיל למכוון."]}],
+dos:["לבדוק כלי חשמלי לפני שימוש","לחבר דרך פחת","להרים עם הברכיים","להתרחק ממטען תלוי"],
+donts:["להסיר מגן ממשחזת","לעבוד עם כבל פגום","להרים לבד עומס כבד","לעמוד מתחת למטען"],
+scen:["הכבל של המקדחה החשמלית קרוע וחוטים נראים מבעד לבידוד. מה עושים?",["מלפפים בסלוטייפ וממשיכים","מוציאים משימוש, מסמנים ומדווחים","עובדים בזהירות","מחזיקים רחוק מהכבל"],1,"כלי פגום מוציאים משימוש מיד, כדי שאף אחד אחר לא ישתמש בו."],
+quiz:[
+["למה מחברים כלי חשמלי דרך פחת?",["כדי שיעבוד חזק יותר","כדי לנתק מהר בזליגה ולהגן על המשתמש","בשביל החשבון","לא צריך"],1,"הפחת מגן מפני התחשמלות מכלי פגום."],
+["מה הדרך הנכונה להרים ארגז כבד?",["גב כפוף, רגליים ישרות","גב ישר, כפיפת ברכיים והעומס קרוב לגוף","זריקה","בסיבוב מהיר"],1,"הכוח מגיע מהרגליים ולא מהגב."],
+["מה עושים לפני טיפול במשאבה?",["מכבים במפסק בלבד","נעילה ותיוג","מחכים דקה","כלום"],1,"מונעים הפעלה בזמן הטיפול."],
+["מה אסור כשעובדים ליד מכונה מסתובבת?",["נעלי בטיחות","שרוולים רחבים ותכשיטים","משקפי מגן","כפפות מתאימות"],1,"הם עלולים להיתפס ולמשוך פנימה."],
+["מי רשאי להפעיל מנוף?",["כל עובד","רק מפעיל מוסמך","מנהל העבודה","החניך הוותיק"],1,"הפעלת מנוף מחייבת הסמכה."]]},
+
+{id:"near",t:"עבודה בסמוך לתשתיות פעילות",ic:"🚧",ill:"dig",sub:"חפירות, קווים, אנטנות, תנועה ותנאי סביבה",
+slides:[
+{h:"חפירות ותשתיות תת-קרקעיות",p:"מתחת לאדמה יש כבלי חשמל, תקשורת, מים, ביוב וגז. פגיעה בכבל מתח יכולה להרוג את מי שחופר.",pts:["לפני חפירה: מאתרים תשתיות בעזרת תוכניות ואיתור בשטח, ומתאמים עם בעלי התשתיות (חשמל, תקשורת, מים, גז).","ליד תשתית מסומנת חופרים ידנית ובזהירות.","חפירה עמוקה: דיפון או שיפוע לפי התקנות, גידור ושילוט.","כבל שנחשף או ניזוק: עוצרים, מרחיקים אנשים ומדווחים."]},
+{h:"קווים עיליים ואנטנות",p:"",pts:["קווי מתח עיליים: לא מתקרבים עם כלים ארוכים, מנופים או במות. בספק מתאמים עם חברת החשמל (103).","אנטנות ומשדרים: לא עובדים מול אנטנה פעילה בלי תיאום כיבוי עם אחראי המערכת. שומרים על אזורי ההרחקה המסומנים.","תורן ומבנה גבוה: כל דרישות העבודה בגובה."]},
+{h:"תנועה, רכבים ואזור עבודה",p:"עבודה ליד כביש או בחניון חושפת לפגיעת רכב.",pts:["אפוד זוהר ושילוט אזור עבודה לפי הסדרי התנועה.","מכוון תנועה כשרכב כבד נוסע לאחור.","גידור ברור בין אזור העבודה לתנועה.","לא עובדים בגב לתנועה."]},
+{h:"תנאי סביבה ועבודה לבד",p:"",pts:["חום: שתייה מרובה, צל, הפסקות וזיהוי סימני מכת חום.","רעש: מגני שמיעה סביב גנרטורים ומדחסים.","עבודה לבד במשימה מסוכנת (חשמל, גובה, מקום מוקף): אסורה.","גם בעבודה רגילה לבד: קשר קבוע ודיווח על יציאה וחזרה."]}],
+dos:["לאתר תשתיות לפני כל חפירה","לחפור ידנית ליד כבל","לתאם כיבוי אנטנה","ללבוש אפוד זוהר ליד תנועה"],
+donts:["לחפור במחפר בלי איתור","להתקרב עם מנוף לקו מתח","לטפס על תורן עם אנטנה פעילה","לעבוד במשימה מסוכנת לבד"],
+scen:["בזמן חפירה נחשף כבל לא מסומן. מה עושים?",["ממשיכים ליד הכבל בזהירות","חותכים אותו, כי הוא כנראה מת","עוצרים את העבודה, מרחיקים אנשים ומדווחים לאיתור ולתיאום","מכסים אותו בחזרה"],2,"כבל לא מזוהה מתייחסים אליו כחי עד שהוכח אחרת."],
+quiz:[
+["מה עושים לפני חפירה?",["חופרים מהר","מאתרים תשתיות ומתאמים עם בעליהן","מתקשרים לחבר","כלום"],1,"פגיעה בכבל מתח או בצינור גז מסכנת חיים."],
+["איך חופרים ליד כבל מסומן?",["במחפר","ידנית ובזהירות","בפטיש","מהר"],1,"חפירה ידנית מקטינה את הסיכון לפגוע בכבל."],
+["מה נדרש לפני עבודה ליד אנטנה פעילה?",["כלום","תיאום כיבוי עם אחראי המערכת ושמירה על אזור ההרחקה","משקפי שמש","כפפות"],1,"קרינת RF בעוצמה גבוהה מזיקה."],
+["האם מותר לעבוד לבד בתוך לוח חשמל?",["כן","לא, משימה מסוכנת מחייבת אדם נוסף","רק בלילה","רק בשבת"],1,"אם קורה משהו, צריך מישהו שינתק ויזעיק עזרה."],
+["מה סימן מוקדם של מכת חום?",["רעב","בלבול, סחרחורת, כאב ראש ועור חם","שמחה","קור"],1,"מזהים מוקדם, מקררים ומפנים לטיפול."]]},
+
+{id:"permit",t:"היתרי עבודה ותדריך",ic:"📋",ill:"permit",sub:"היתר לעבודה מסוכנת, תדריך בוקר, מסירת משמרת",
+slides:[
+{h:"מה זה היתר עבודה",p:"מסמך שמאשר שעבודה מסוכנת תוכננה, שהאמצעים במקום ושהאחראים יודעים עליה.",pts:["היתרים נפוצים: עבודת חשמל, עבודה בחום, עבודה בגובה, כניסה למקום מוקף וחפירה.","בהיתר כתובים: מה, איפה, מתי, מי, הסיכונים, האמצעים והחתימות.","ההיתר תלוי באתר העבודה לאורך כל העבודה."]},
+{h:"תדריך לפני עבודה",p:"5 עד 10 דקות בתחילת כל משמרת או משימה. שווה את הזמן.",pts:["מה המשימה ומה השלבים.","מה המפגעים ומה האמצעים.","מי עושה מה.","מה עושים בחירום, ואיפה הציוד.","כל אחד יכול לשאול ולעצור."]},
+{h:"מסירת משמרת ושינויים",p:"הרבה תאונות קורות במעבר בין צוותים.",pts:["מסירה מסודרת: מה הושלם, מה פתוח, אילו נעילות ותוויות קיימות.","שינוי בתוכנית: עוצרים ומעדכנים את ההיתר ואת הצוות.","עבודה עם קבלן: תיאום ותדריך משותף לפני שמתחילים."]},
+{h:"החניך בשטח",p:"חניך עובד רק תחת חניכה ופיקוח של בעל הסמכה.",pts:["לא מבצעים לבד משימה שלא הודרכת עליה.","לא מקבלים הוראה שסותרת את הבטיחות, גם מוותיק.","שואלים, מבקשים הדגמה ומתעדים."]}],
+dos:["לוודא שההיתר חתום לפני שמתחילים","להשתתף בתדריך","לעדכן בכל שינוי","למסור משמרת בכתב"],
+donts:["להתחיל ״עד שההיתר יגיע״","לשנות משימה בלי עדכון","לסגור היתר לפני שהאזור בטוח","לבצע משימה שלא הודרכת עליה"],
+scen:["הוותיק בצוות אומר: ״אין זמן לתדריך, כולם יודעים מה לעשות״. מה עושים?",["מוותרים","מבקשים לפחות תדריך קצר על המשימה, הסיכונים והחירום","מתחילים לבד","הולכים הביתה"],1,"התדריך קצר, אבל הוא מוודא שכולם רואים את אותה תמונה."],
+quiz:[
+["מה מהבאים מחייב היתר עבודה?",["שתיית קפה","עבודה בחום (ריתוך)","קריאת תוכנית","ישיבה"],1,"עבודה בחום היא עבודה מסוכנת שמחייבת היתר."],
+["מה כולל תדריך לפני עבודה?",["רק את שעת הסיום","משימה, מפגעים, תפקידים וחירום","את התפריט","שום דבר"],1,"כולם צריכים לראות את אותה תמונה."],
+["מה עושים כשהתוכנית משתנה באמצע העבודה?",["ממשיכים","עוצרים ומעדכנים את ההיתר ואת הצוות","מאלתרים","מתעלמים"],1,"שינוי יוצר סיכונים חדשים."],
+["מה מוסרים במעבר משמרת?",["רק את המפתחות","מה הושלם, מה פתוח ואילו נעילות קיימות","כלום","את הקפה"],1,"מעבר בין צוותים הוא נקודת כשל מוכרת."],
+["ותיק מבקש מהחניך לעקוף נוהל בטיחות. מה נכון?",["מבצעים, כי הוא ותיק","מסרבים בנימוס ומדווחים למדריך","מבצעים בזהירות","מתעלמים"],1,"אף הוראה לא גוברת על הבטיחות."]]},
+
+{id:"aid",t:"עזרה ראשונה ותגובה לאירוע",ic:"🚑",ill:"aid",sub:"התחשמלות, נפילה, כוויות, דימום ודיווח",
+slides:[
+{h:"התחשמלות",p:"הצעד הראשון קובע אם יהיה נפגע אחד או שניים.",pts:["1. לא נוגעים בנפגע לפני ניתוק הזרם.","2. מנתקים במפסק. אם אי אפשר, מרחיקים את הנפגע בחפץ יבש ומבודד (במתח נמוך בלבד).","3. מזעיקים מד״א (101).","4. אין נשימה: מתחילים החייאה ומשתמשים בדפיברילטור (AED).","5. כל מי שהתחשמל, גם אם הוא מרגיש טוב, מפונה לבדיקה רפואית. נזק פנימי והפרעות קצב יכולים להופיע מאוחר."]},
+{h:"נפילה, דימום וכוויות",p:"",pts:["נפילה מגובה: לא מזיזים את הנפגע (חשד לפגיעה בעמוד השדרה), אלא אם יש סכנה מיידית.","דימום: לחץ ישיר ורציף על הפצע. בדימום עורקי, חוסם עורקים לפי ההדרכה.","כוויה: קירור במים פושרים 10 עד 20 דקות, וכיסוי נקי. לא מורחים משחות.","כוויית חשמל: גם קטנה נבדקת, כי הנזק הפנימי גדול מהנראה."]},
+{h:"מספרי חירום",p:"שומרים בטלפון ותולים באתר.",pts:["101 מד״א.","102 כבאות והצלה.","100 משטרה.","103 חברת החשמל: תקלות ומפגעים ברשת.","מוסרים: מה קרה, איפה בדיוק, כמה נפגעים ומה מצבם."]},
+{h:"אחרי האירוע",p:"",pts:["מאבטחים את המקום ולא משנים אותו בלי צורך.","מדווחים מיד למדריך ולמנהל העבודה.","משתתפים בתחקיר. המטרה היא למנוע את האירוע הבא.","פונים לתמיכה רגשית אם צריך. גם עדים לאירוע מושפעים."]}],
+dos:["לנתק זרם לפני מגע","לפנות לבדיקה כל מי שהתחשמל","להכיר את מיקום הדפיברילטור וערכת העזרה הראשונה","לדווח מיד"],
+donts:["לגעת בנפגע שעדיין במגע עם מתח","להזיז נפגע נפילה בלי סיבה","למרוח משחה על כוויה","להגיד ״זה כלום״ אחרי מכת חשמל"],
+scen:["עובד קיבל מכת חשמל קלה, הוא בהכרה ואומר שהוא בסדר. מה עושים?",["ממשיכים לעבוד","מפנים לבדיקה רפואית ומדווחים","שולחים אותו הביתה לבד","נותנים לו לשתות קפה"],1,"הפרעות קצב ונזק פנימי יכולים להופיע מאוחר יותר. כל מי שהתחשמל נבדק."],
+quiz:[
+["מה הצעד הראשון כשאדם עדיין במגע עם מתח?",["למשוך אותו","לנתק את הזרם","לשפוך מים","להתחיל החייאה"],1,"אחרת גם המציל מתחשמל."],
+["לאיזה מספר מתקשרים כדי להזעיק אמבולנס?",["100","101","102","103"],1,"101 מד״א."],
+["איך מטפלים בכוויה?",["משחה","קרח ישיר","מים פושרים 10 עד 20 דקות","חמאה"],2,"קירור מקטין את הנזק."],
+["נפגע נפל מסולם ומתלונן על כאב בגב. מה נכון?",["מושיבים אותו","לא מזיזים, אלא אם יש סכנה, ומזעיקים 101","עוזרים לו ללכת","מרימים אותו"],1,"חשד לפגיעה בעמוד השדרה."],
+["למה כל מי שהתחשמל צריך בדיקה רפואית?",["בשביל הטופס","נזק פנימי והפרעות קצב עלולים להופיע מאוחר","לא צריך","בשביל חופש"],1,"מה שנראה מבחוץ לא משקף את הנזק בפנים."]]}
+];
+var RULES=[["⚡","עובדים בלי מתח","ניתוק, נעילה ובדיקת היעדר מתח לפני כל מגע."],["🔒","מנעול אישי","המנעול שלך, המפתח שלך, ורק אתה מסיר."],["🪜","גובה רק עם כשירות","הדרכה בתוקף, ציוד בדוק, ואף פעם לא לבד."],["🕳️","לא נכנסים בלי בדיקת אוויר","היתר, מכשיר מכויל, אוורור ושומר."],["🦺","ציוד מגן תמיד","מתאים, תקין, וגם ״לרגע״."],["📋","אין היתר, אין עבודה","עבודה מסוכנת רק עם היתר ותדריך."],["🚧","מאתרים לפני שחופרים","כבל לא מזוהה הוא כבל חי."],["🛠️","רק כלי תקין","כלי פגום מוציאים משימוש ומסמנים."],["✋","כל אחד יכול לעצור","עוצרים, מודיעים, וחוזרים רק כשבטוח."],["📢","מדווחים על הכל","פגיעה, נזק, מפגע וכמעט-תאונה."]];
+var PPE={
+"עבודה בלוח חשמל (מדידה או תחזוקה)":{p:["כפפות מבודדות לפי המתח, בדוקות בניפוח","מגן פנים או משקפי מגן","ביגוד חסין קשת (FR) או כותנה","נעלי בטיחות עם סוליה מבודדת","קסדה דיאלקטרית"],h:["התחשמלות","קשת חשמלית"],x:["היתר עבודת חשמל","נעילה ותיוג","רישיון והרשאה"]},
+"עבודה בגובה (סולם, גג, במה)":{p:["רתמה מלאה ומשכך נפילה","קסדה עם רצועת סנטר","נעלי בטיחות מונעות החלקה","כפפות עבודה"],h:["נפילה","נפילת חפצים"],x:["הדרכת עבודה בגובה בתוקף","היתר עבודה בגובה","תוכנית חילוץ"]},
+"השחזה, חיתוך או ריתוך":{p:["מגן פנים ומשקפי מגן (מסכת ריתוך לריתוך)","כפפות עור","מגני שמיעה","ביגוד לא סינתטי עם שרוולים ארוכים"],h:["רסיסים","גצים ושריפה","רעש","קרינת ריתוך"],x:["היתר עבודה בחום","מטף וצופה אש"]},
+"החלפת מצברים (UPS)":{p:["משקפי מגן או מגן פנים","כפפות עמידות לחומצה ומבודדות","סינר","כלים מבודדים"],h:["חומצה","זרם קצר","גז מימן"],x:["נעילה ותיוג של ה-UPS","אוורור","עמדת שטיפת עיניים"]},
+"כניסה לשוחה או לבור":{p:["מכשיר בדיקת אוויר אישי","רתמה לחילוץ","קסדה","נעליים וכפפות","מנשם לפי הצורך"],h:["חוסר חמצן","גזים רעילים ודליקים","הצפה"],x:["היתר כניסה למקום מוקף","שומר בחוץ","חצובה וכננת"]},
+"טיפול במערכת מיזוג (גז קירור)":{p:["משקפי מגן","כפפות מגן מפני קור","נעלי בטיחות"],h:["כוויות קור","חנק בחלל סגור","לחץ"],x:["טכנאי מוסמך","אוורור","נעילה ותיוג חשמלי"]},
+"חפירה ליד תשתיות":{p:["קסדה","אפוד זוהר","נעלי בטיחות","כפפות עבודה"],h:["פגיעה בכבל או צינור","התמוטטות דפנות","רכבים"],x:["איתור ותיאום תשתיות","היתר חפירה","גידור ושילוט"]},
+"עבודה ליד כביש או בחניון":{p:["אפוד זוהר","קסדה","נעלי בטיחות"],h:["פגיעת רכב"],x:["הסדרי תנועה ושילוט","מכוון תנועה"]}};
+var READY=[["משימה",["יש הערכת סיכונים מעודכנת למשימה","יש היתר עבודה חתום (אם נדרש)","כל הצוות קיבל תדריך"]],["אנשים",["אני מוסמך ומודרך למשימה הזו","אני ערני, כשיר ולא עייף","יש איתי אדם נוסף במשימה מסוכנת"]],["ציוד",["ציוד המגן תקין ומתאים","הכלים ומכשירי הבדיקה תקינים ובדוקים","בוצעו נעילה ותיוג, ונבדק היעדר מתח"]],["סביבה וחירום",["האזור מגודר ומסומן","אני יודע איפה המטף, ערכת העזרה הראשונה והדפיברילטור","יש קשר, ומספרי החירום זמינים"]]];
+var LOTO=["הכנה: זיהיתי את כל מקורות האנרגיה (כולל UPS, גנרטור וקבלים)","הודעתי לכל מי שמושפע","כיביתי את הציוד באופן מסודר","בידדתי: מפסקים, ברזים ומגופים","נעלתי במנעול אישי ותליתי תווית מלאה","שחררתי אנרגיה אגורה","אימתתי: ניסיון הפעלה ובדיקת היעדר מתח בבודק שנבדק לפני ואחרי"];
+var RESP=[["הדרכת בטיחות לפני תחילת עבודה ורענון תקופתי","●","◐","◐","◐"],["ניפוק ציוד מגן מתאים ובדיקתו","●","◐","◐","○"],["כלים ומכשירי בדיקה תקינים ובדוקים","●","●","◐","○"],["הערכת סיכונים ותדריך לפני משימה","◐","●","◐","○"],["הוצאה וסגירה של היתרי עבודה","○","●","◐","○"],["שימוש נכון בציוד מגן ובכלים","◐","◐","●","○"],["עצירת עבודה לא בטוחה","●","●","●","●"],["דיווח על אירוע, מפגע וכמעט-תאונה","●","●","●","◐"],["תחקיר אירוע ולמידה","●","●","◐","●"],["חניכה ופיקוח על החניך בשטח","●","●","○","○"]];
+var GATE=[["לומדות הבטיחות","השלמת כל 13 הלומדות בציון 80% ומעלה","auto:mods"],["מבחן מסכם","20 שאלות מכל הנושאים, ציון 80% ומעלה","auto:exam"],["הצהרת חניך","קריאה וחתימה על הצהרת הבטיחות","auto:decl"],["תדריך מעשי","הדגמה ותרגול בשטח עם מדריך: נעילה ותיוג, בודק מתח, מטף","manual"],["ניפוק ציוד מגן","קבלת ציוד אישי מתאים, התאמת מידה ובדיקה","manual"],["חניכה בשטח","עבודה ראשונה תחת פיקוח צמוד של בעל הסמכה","manual"]];
+var SOURCES=["פקודת הבטיחות בעבודה [נוסח חדש], התש״ל-1970","חוק ארגון הפיקוח על העבודה, התשי״ד-1954","תקנות ארגון הפיקוח על העבודה (מסירת מידע והדרכת עובדים), התשנ״ט-1999","תקנות ארגון הפיקוח על העבודה (תכנית לניהול הבטיחות), התשע״ג-2013","תקנות הבטיחות בעבודה (עבודה בגובה), התשס״ז-2007","תקנות הבטיחות בעבודה (ציוד מגן אישי), התשנ״ז-1997","תקנות הבטיחות בעבודה (עבודות בנייה), התשמ״ח-1988","חוק החשמל, התשי״ד-1954, ותקנותיו"];
+var SIZES={shoe:["36","37","38","39","40","41","42","43","44","45","46","47","48"],cloth:["XS","S","M","L","XL","XXL","3XL","4XL"],glove:["7 (S)","8 (M)","9 (L)","10 (XL)","11 (XXL)"],harness:["S-M","L-XL","XXL"]};
+var CATALOG=[
+["👟","נעלי עבודה וביגוד",[["נעלי בטיחות S3 (כיפת מגן, סוליה מונעת החלקה)","shoe"],["נעלי בטיחות לחשמל (סוליה מבודדת)","shoe"],["מגפי בטיחות","shoe"],["חולצת עבודה","cloth"],["מכנסי עבודה","cloth"],["סרבל עבודה","cloth"],["ביגוד חסין קשת (FR)","cloth"],["אפוד זוהר","cloth"],["מעיל גשם / חורף","cloth"]]],
+["🦺","ציוד מגן אישי",[["קסדת מגן","" ],["קסדה דיאלקטרית לעבודות חשמל",""],["משקפי מגן",""],["מגן פנים (קשת חשמלית / השחזה)",""],["כפפות עבודה","glove"],["כפפות מבודדות דרגה 00 (עד 500V)","glove"],["כפפות מבודדות דרגה 0 (עד 1000V)","glove"],["כפפות עמידות לכימיקלים","glove"],["אוזניות מגן","" ],["אטמי אוזניים (חבילה)",""],["מסכת נשימה FFP2/FFP3 (חבילה)",""]]],
+["🪜","עבודה בגובה",[["רתמת בטיחות מלאה","harness"],["שרוך עם משכך נפילה",""],["קסדה עם רצועת סנטר",""],["סולם מבודד (פיברגלס)",""]]],
+["🔒","נעילה ותיוג",[["ערכת נעילה אישית (מנעול + תוויות)",""],["מתאם רב-מנעולים",""],["נועל מא״ז / מפסק",""],["תוויות ״סכנה – לא להפעיל״ (חבילה)",""]]],
+["🔧","כלי עבודה ידניים",[["סט מברגים מבודדים 1000V",""],["צבת פלאייר מבודדת",""],["צבת חותכת מבודדת",""],["צבת אף ארוך מבודדת",""],["מקלף בידוד",""],["סכין כבלים",""],["סט מפתחות רינג-פתוח",""],["מפתח שוודי",""],["סט מפתחות אלן",""],["סט בוקסות",""],["פטיש",""],["מסור ברזל",""],["סרט מדידה",""],["פלס",""],["פנס ראש",""],["תיק / ארגז כלים",""]]],
+["🔌","כלים חשמליים",[["מברגה-מקדחה נטענת",""],["פטישון SDS",""],["משחזת זווית (עם מגן)",""],["סוללה ומטען לכלים",""],["כבל מאריך / תוף עם פחת מובנה",""],["תאורת עבודה נטענת",""]]],
+["📟","מכשירי מדידה ובדיקה",[["בודק מתח דו-קוטבי",""],["מולטימטר",""],["צבת אמפר",""],["בודק בידוד (מגר)",""],["בודק לולאת תקלה ופחת",""],["בודק סדר פאזות",""],["מד טמפרטורה אינפרא-אדום",""],["מכשיר בדיקת אוויר (4 גזים)",""]]],
+["🧰","ציוד נלווה ובטיחות באתר",[["ערכת עזרה ראשונה",""],["מטף CO₂",""],["מטף אבקה",""],["קונוסים",""],["שרשרת / סרט גידור",""],["שילוט ״אזור עבודה״",""],["שטיח מבודד ללוח חשמל",""],["עמדת שטיפת עיניים",""]]]];
+var DTYPES=["לוח חשמל / מתקן חשמלי","כבל או חיבור פגום","כלי עבודה פגום","ציוד מגן פגום או חסר","מכונה ללא מיגון","עבודה בגובה / פתח לא מגודר","שוחה או מקום מוקף","חומר מסוכן / דליפה","אש ומטפים","מעידה, החלקה וסדר","תאורה חסרה","תנועה ורכבים","אחר"];
+
+</script>
+<script>
+(function(){
+'use strict';
+try{var fc=parent.document.getElementById('fontcss');if(fc)document.head.appendChild(fc.cloneNode(true))}catch(e){}
+var $=function(s){return document.querySelector(s)},$$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+var KEY='hamama-safety-1',S;try{S=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){S={}}S.m=S.m||{};S.ld=S.ld||{};
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function toast(t){var e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(function(){e.classList.remove('on')},2400)}
+/* פנימי: עוגנים בתוך הדף בלי לשנות את כתובת האב */
+document.addEventListener('click',function(e){var a=e.target.closest('a[href^="#"]');if(!a)return;e.preventDefault();var t=document.getElementById(a.getAttribute('href').slice(1));if(t)t.scrollIntoView({behavior:'smooth'})});
+/* ---------- איורים ---------- */
+var G='#39ff7a',Y='#ffd23f',R='#ff5a6a',W='#eafff1',B='#4fc3ff';
+function sv(x){return '<svg viewBox="0 0 400 200" aria-hidden="true">'+x+'</svg>'}
+function T(x,y,t,c,s){return '<text x="'+x+'" y="'+y+'" fill="'+(c||W)+'" font-size="'+(s||14)+'" text-anchor="middle" font-weight="800" font-family="inherit">'+t+'</text>'}
+function sign(x,y,s,c,t){return '<g class="pop"><polygon points="'+x+','+(y-s)+' '+(x+s*1.1)+','+(y+s*.8)+' '+(x-s*1.1)+','+(y+s*.8)+'" fill="'+(c||Y)+'" stroke="#1b1500" stroke-width="4" stroke-linejoin="round"/>'+T(x,y+s*.55,t,'#1b1500',s*.9)+'</g>'}
+var ILL={
+ culture:function(){return sv('<circle cx="140" cy="100" r="34" fill="none" stroke="'+G+'" stroke-width="4" class="draw"/><circle cx="260" cy="100" r="34" fill="none" stroke="'+Y+'" stroke-width="4" class="draw"/><circle cx="200" cy="60" r="34" fill="none" stroke="'+B+'" stroke-width="4" class="draw"/>'+T(140,106,'חניך',G)+T(260,106,'מנהל עבודה',Y,12)+T(200,66,'ביה״ס',B)+'<rect x="150" y="150" width="100" height="34" rx="10" fill="'+R+'" class="pulse"/>'+T(200,173,'✋ STOP',W,16))},
+ pyramid:function(){var L=[['סילוק',G],['החלפה','#7dff9f'],['הנדסי',Y],['מנהלי','#ffb04f'],['ציוד מגן',R]],h='';L.forEach(function(l,i){var w=300-i*50;h+='<g class="pop" style="animation-delay:'+(i*.15)+'s"><rect x="'+(200-w/2)+'" y="'+(12+i*36)+'" width="'+w+'" height="32" rx="6" fill="'+l[1]+'"/>'+T(200,33+i*36,l[0],'#08140c',15)+'</g>'});return sv(h+T(370,30,'יעיל',G,12)+T(370,190,'פחות',R,12))},
+ elec:function(){return sv(sign(110,100,62,Y,'⚡')+'<path d="M200 100 H360" stroke="'+R+'" stroke-width="5" class="flow"/><rect x="230" y="60" width="110" height="80" rx="12" fill="#0b2a18" stroke="'+W+'" stroke-width="3" class="pop"/>'+T(285,95,'5 כללי',Y,16)+T(285,118,'הזהב',Y,16))},
+ lock:function(){return sv('<rect x="80" y="60" width="90" height="110" rx="10" fill="#0b2a18" stroke="'+W+'" stroke-width="3" class="pop"/><rect x="108" y="96" width="34" height="50" rx="4" fill="#333" stroke="'+Y+'" stroke-width="3"/><g class="pop" style="animation-delay:.5s"><path d="M200 95 v-22 a22 22 0 0 1 44 0 v22" fill="none" stroke="'+R+'" stroke-width="8"/><rect x="192" y="92" width="60" height="50" rx="8" fill="'+R+'"/></g><g class="pop" style="animation-delay:.9s"><rect x="270" y="80" width="80" height="100" rx="6" fill="'+Y+'"/>'+T(310,115,'סכנה',R,15)+T(310,138,'לא להפעיל',"#1b1500",11)+T(310,160,'שם · תאריך',"#1b1500",11)+'</g>')},
+ ladder:function(){return sv('<line x1="40" y1="190" x2="370" y2="190" stroke="'+W+'" stroke-width="3"/><rect x="250" y="20" width="40" height="170" fill="#0b2a18" stroke="'+W+'" stroke-width="2"/><g class="draw"><line x1="190" y1="190" x2="248" y2="12" stroke="'+Y+'" stroke-width="6"/><line x1="210" y1="190" x2="268" y2="12" stroke="'+Y+'" stroke-width="6"/></g>'+[0,1,2,3,4,5,6].map(function(i){var t=i/7;return '<line x1="'+(190+58*t+0)+'" y1="'+(190-178*t)+'" x2="'+(210+58*t)+'" y2="'+(190-178*t)+'" stroke="'+Y+'" stroke-width="4" class="pop" style="animation-delay:'+(i*.08)+'s"/>'}).join('')+'<path d="M190 190 H250" stroke="'+G+'" stroke-width="3" stroke-dasharray="5 5"/>'+T(220,186,'1',G,13)+T(150,110,'4',G,18)+T(90,60,'1:4',G,30)+T(310,15,'+1 מ׳',R,13))},
+ manhole:function(){return sv('<rect x="0" y="80" width="400" height="120" fill="#2a1d10"/><rect x="150" y="80" width="100" height="120" fill="#06100a" stroke="'+W+'" stroke-width="2"/><g class="pulse"><circle cx="185" cy="160" r="9" fill="'+R+'" opacity=".6"/><circle cx="215" cy="140" r="7" fill="'+Y+'" opacity=".6"/><circle cx="200" cy="180" r="6" fill="'+R+'" opacity=".6"/></g><path d="M60 80 V30 H200 V80" stroke="'+B+'" stroke-width="6" fill="none" class="draw"/><path d="M100 30 L200 80 L300 30" stroke="'+W+'" stroke-width="4" fill="none" class="draw"/><rect x="300" y="30" width="70" height="44" rx="8" fill="#0b2a18" stroke="'+G+'" stroke-width="3" class="pop"/>'+T(335,50,'O₂ 20.9%',G,11)+T(335,66,'CO · H₂S',Y,11)+T(80,20,'אוורור',B,12))},
+ hazmat:function(){return sv('<g class="pop"><rect x="70" y="40" width="110" height="110" rx="6" transform="rotate(45 125 95)" fill="#fff" stroke="'+R+'" stroke-width="6"/>'+T(125,108,'☣',"#000",48)+'</g><g class="pop" style="animation-delay:.4s"><rect x="230" y="50" width="120" height="110" rx="10" fill="#0b2a18" stroke="'+W+'" stroke-width="3"/>'+T(290,82,'SDS',Y,22)+'<line x1="250" y1="100" x2="330" y2="100" stroke="'+W+'" stroke-width="3"/><line x1="250" y1="118" x2="320" y2="118" stroke="'+W+'" stroke-width="3"/><line x1="250" y1="136" x2="330" y2="136" stroke="'+W+'" stroke-width="3"/></g>')},
+ fire:function(){return sv('<polygon points="200,20 320,180 80,180" fill="none" stroke="'+R+'" stroke-width="6" class="draw"/>'+T(200,130,'🔥',W,44)+T(110,110,'חום',Y,15)+T(290,110,'חמצן',B,15)+T(200,198,'חומר בעירה',G,15))},
+ helmet:function(){return sv('<g class="pop"><path d="M110 130 Q110 50 200 50 Q290 50 290 130 Z" fill="'+Y+'"/><rect x="90" y="128" width="220" height="16" rx="8" fill="#e0b400"/><rect x="190" y="50" width="20" height="80" fill="#e0b400"/></g>'+T(60,80,'👓',W,30)+T(340,80,'🧤',W,30)+T(60,170,'🥾',W,30)+T(340,170,'🎧',W,30))},
+ tools:function(){return sv('<g class="pop"><rect x="70" y="80" width="120" height="60" rx="10" fill="#0b2a18" stroke="'+Y+'" stroke-width="4"/><circle cx="210" cy="110" r="26" fill="none" stroke="'+W+'" stroke-width="4" class="pulse"/></g>'+T(130,116,'כלי',Y,16)+'<g class="pop" style="animation-delay:.4s"><circle cx="300" cy="60" r="16" fill="none" stroke="'+G+'" stroke-width="4"/><line x1="300" y1="76" x2="300" y2="130" stroke="'+G+'" stroke-width="5"/><line x1="300" y1="130" x2="280" y2="180" stroke="'+G+'" stroke-width="5"/><line x1="300" y1="130" x2="320" y2="180" stroke="'+G+'" stroke-width="5"/><rect x="270" y="120" width="60" height="40" fill="'+B+'" opacity=".8"/></g>'+T(300,198,'גב ישר · ברכיים',G,12))},
+ dig:function(){return sv('<rect x="0" y="70" width="400" height="130" fill="#3a2812"/><path d="M120 70 L140 170 H260 L280 70" fill="#1a1208" class="pop"/><line x1="0" y1="140" x2="400" y2="140" stroke="'+R+'" stroke-width="8" class="pulse"/>'+T(340,132,'כבל מתח',R,13)+'<line x1="0" y1="110" x2="400" y2="110" stroke="'+B+'" stroke-width="6" class="draw"/>'+T(60,102,'תקשורת',B,12)+sign(200,35,26,Y,'!'))},
+ permit:function(){return sv('<g class="pop"><rect x="120" y="20" width="160" height="170" rx="10" fill="#fffdf5"/>'+T(200,50,'היתר עבודה',"#10241a",18)+[70,92,114,136].map(function(y,i){return '<rect x="140" y="'+(y-10)+'" width="14" height="14" fill="none" stroke="#16a34a" stroke-width="2"/><path d="M142 '+(y-3)+' l4 5 l8 -10" stroke="#16a34a" stroke-width="3" fill="none" class="draw" style="animation-delay:'+(0.4+i*.3)+'s"/><line x1="162" y1="'+y+'" x2="260" y2="'+y+'" stroke="#9bb" stroke-width="3"/>'}).join('')+'<path d="M150 170 q20 -20 40 0 t40 0" stroke="#1d4ed8" stroke-width="3" fill="none" class="draw" style="animation-delay:1.6s"/></g>')},
+ aid:function(){return sv('<g class="pop"><rect x="160" y="40" width="80" height="120" rx="10" fill="'+R+'"/><rect x="140" y="60" width="120" height="80" rx="10" fill="'+R+'"/><rect x="190" y="70" width="20" height="60" fill="#fff"/><rect x="170" y="90" width="60" height="20" fill="#fff"/></g><path d="M20 100 H110 l10 -30 l14 60 l12 -40 l8 10 H160" stroke="'+G+'" stroke-width="4" fill="none" class="draw"/><path d="M240 100 H380" stroke="'+G+'" stroke-width="4" fill="none" class="draw"/>'+T(310,80,'101',W,26))}
+};
+function ill(k,ic){return ILL[k]?ILL[k]():sv(T(200,120,ic||'🦺',W,70))}
+/* ---------- מקטעים סטטיים ---------- */
+$('#rules').innerHTML=RULES.map(function(r,i){return '<div class="rule"><span class="n">'+(i+1)+'</span><div class="e">'+r[0]+'</div><b>'+esc(r[1])+'</b><small>'+esc(r[2])+'</small></div>'}).join('');
+$('#src').innerHTML=SOURCES.map(function(s){return '<li>'+esc(s)+'</li>'}).join('');
+$('#resp').innerHTML='<table><tr><th>תחום</th><th>ביה״ס וסגל ההדרכה</th><th>מנהל העבודה באתר</th><th>החניך / העובד</th><th>ממונה הבטיחות</th></tr>'+RESP.map(function(r){return '<tr><td>'+esc(r[0])+'</td>'+r.slice(1).map(function(c){return '<td class="s">'+c+'</td>'}).join('')+'</tr>'}).join('')+'</table>';
+function passed(id){return S.m[id]&&S.m[id]>=80}
+function nPassed(){return SMODS.filter(function(m){return passed(m.id)}).length}
+function allDone(){return nPassed()===SMODS.length&&S.exam>=80}
+function render(){
+ var n=nPassed(),tot=SMODS.length,steps=tot+2,done=n+(S.exam>=80?1:0)+(S.decl?1:0),p=Math.round(100*done/steps);
+ $('#ringC').setAttribute('stroke-dasharray',p+' 100');$('#ringT').textContent=p+'%';
+ $('#stM').textContent=n+'/'+tot;$('#stE').textContent=S.exam!=null?S.exam+'%':'–';$('#stC').textContent=allDone()?'✓':'🔒';
+ $('#pStatus').textContent=allDone()?'השלמת את מסלול הלומדות! עכשיו הצהרה ותדריך מעשי.':n<tot?'נשארו '+(tot-n)+' לומדות למעבר':'כל הלומדות הושלמו. עכשיו המבחן המסכם';
+ var nx=SMODS.filter(function(m){return !passed(m.id)})[0];$('#goNextT').textContent=nx?(n?'להמשיך: ':'להתחיל: ')+nx.t:'מבחן מסכם';
+ $('#mods').innerHTML=SMODS.map(function(m,i){var s=S.m[m.id],b=s==null?'':s>=80?'<span class="badge ok">✓ עבר · '+s+'%</span>':'<span class="badge go">'+s+'% · לנסות שוב</span>';
+  return '<button class="mcard" data-m="'+i+'">'+b+'<span class="num">לומדה '+(i+1)+'</span><span class="e">'+m.ic+'</span><b>'+esc(m.t)+'</b><small>'+esc(m.sub)+'</small><span style="color:var(--acc);font-weight:800;font-size:14px">'+(s==null?'להתחלה ←':'לצפייה חוזרת ←')+'</span></button>'}).join('');
+ $$('#mods .mcard').forEach(function(b){b.onclick=function(){openMod(+b.dataset.m)}});
+ $('#gate').innerHTML=GATE.map(function(g){var ok=g[2]==='auto:mods'?n===tot:g[2]==='auto:exam'?S.exam>=80:g[2]==='auto:decl'?!!S.decl:false;
+  return '<div class="gstep'+(ok?' ok':'')+'"><b>'+esc(g[0])+'</b><small>'+esc(g[1])+'</small><br><em>'+(g[2]==='manual'?'מתבצע עם המדריך':ok?'הושלם':'משלימים כאן בדף')+'</em></div>'}).join('');
+ if(S.decl){$('#declName').value=S.decl.n;$('#declOk').textContent='✓ נחתם ב-'+S.decl.d}
+}
+$('#goNext').onclick=function(){var nx=SMODS.findIndex(function(m){return !passed(m.id)});if(nx<0)startExam();else openMod(nx)};
+$('#declBtn').onclick=function(){var v=$('#declName').value.trim();if(v.length<2){toast('נא למלא שם מלא');$('#declName').focus();return}S.decl={n:v,d:new Date().toLocaleDateString('he-IL')};save();if(!ME.name){ME.name=v;saveMe();fillMe()}render();syncResult();toast('ההצהרה נשמרה ✓')};
+/* ---------- שכבה ---------- */
+var OV={};
+function ovOpen(t){$('#ovT').textContent=t;$('#ov').classList.add('on');document.body.style.overflow='hidden';$('#ov').scrollTop=0}
+function ovClose(){$('#ov').classList.remove('on');document.body.style.overflow='';render()}
+$('#ovX').onclick=ovClose;
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&$('#ov').classList.contains('on'))ovClose()});
+function bar(p){$('#ovBar').style.width=p+'%'}
+/* ---------- לומדה ---------- */
+function needName(){if(ME.name)return false;window.scrollTo({top:0,behavior:'smooth'});var t=$('#tName');t.classList.add('need');setTimeout(function(){t.focus()},300);toast('נא להזין את שם מבצע/ת ההסמכה לפני שמתחילים');return true}
+function openMod(i){if(needName())return;var m=SMODS[i];var steps=[];m.slides.forEach(function(s){steps.push({k:'s',s:s})});steps.push({k:'dd'});steps.push({k:'sc'});
+ OV={m:m,i:i,steps:steps,p:0};ovOpen(m.ic+' '+m.t);step()}
+function step(){var m=OV.m,st=OV.steps[OV.p],tot=OV.steps.length+1,h='';bar(100*OV.p/tot);
+ h+='<span class="chip">לומדה '+(OV.i+1)+' מתוך '+SMODS.length+' · שלב '+(OV.p+1)+' מתוך '+tot+'</span>';
+ if(st.k==='s'){h+='<div class="ill">'+ill(m.ill,m.ic)+'</div><div class="slide"><h2>'+esc(st.s.h)+'</h2>'+(st.s.p?'<p class="lp">'+esc(st.s.p)+'</p>':'')+'<ul>'+st.s.pts.map(function(x,j){return '<li style="animation-delay:'+(0.25+j*0.35)+'s">'+esc(x)+'</li>'}).join('')+'</ul></div>'}
+ else if(st.k==='dd'){h+='<div class="slide"><h2>עושים / לא עושים</h2></div><div class="dd"><div class="ok"><h4>✅ עושים</h4><ul>'+m.dos.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul></div><div class="no"><h4>⛔ לא עושים</h4><ul>'+m.donts.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul></div></div>'}
+ else{var sc=m.scen;h+='<div class="slide"><h2>🎬 תרחיש מהשטח</h2></div><div class="qt">'+esc(sc[0])+'</div><div class="opts" id="scO">'+sc[1].map(function(o,j){return '<button data-j="'+j+'"><i>'+'אבגד'[j]+'.</i><span>'+esc(o)+'</span></button>'}).join('')+'</div><div id="scE"></div>'}
+ h+='<div class="nav2"><button class="btn sec" id="pv" '+(OV.p?'':'disabled')+'>→ הקודם</button><button class="btn" id="nx">'+(OV.p===OV.steps.length-1?'לבוחן ←':'הבא ←')+'</button></div>';
+ $('#ovBody').innerHTML=h;$('#ov').scrollTop=0;
+ if(st.k==='sc'){var sc=m.scen;$('#nx').disabled=true;$$('#scO button').forEach(function(b){b.onclick=function(){var j=+b.dataset.j;$$('#scO button').forEach(function(x){x.disabled=true;if(+x.dataset.j===sc[2])x.classList.add('ok');else if(x===b)x.classList.add('no')});$('#scE').innerHTML='<div class="exp '+(j===sc[2]?'ok':'no')+'"><b>'+(j===sc[2]?'✓ נכון.':'✗ לא בדיוק.')+'</b> '+esc(sc[3])+'</div>';$('#nx').disabled=false}})}
+ $('#pv').onclick=function(){if(OV.p>0){OV.p--;step()}};
+ $('#nx').onclick=function(){if(OV.p<OV.steps.length-1){OV.p++;step()}else quiz(m.quiz.map(function(q){return q}),'בוחן: '+m.t,function(p){var prev=S.m[m.id];if(prev==null||p>prev)S.m[m.id]=p;save()})}}
+/* ---------- בוחן כללי ---------- */
+function quiz(list,title,done){OV.q={list:shuffle(list),i:0,c:0,done:done,title:title,wrong:[]};$('#ovT').textContent=title;qShow()}
+function qShow(){var Q=OV.q,q=Q.list[Q.i];bar(100*Q.i/Q.list.length);var ord=shuffle([0,1,2,3]);
+ $('#ovBody').innerHTML='<span class="chip">שאלה '+(Q.i+1)+' מתוך '+Q.list.length+' · ✓ '+Q.c+'</span><div class="qt">'+esc(q[0])+'</div><div class="opts" id="qO">'+ord.map(function(k,j){return '<button data-k="'+k+'"><i>'+'אבגד'[j]+'.</i><span>'+esc(q[1][k])+'</span></button>'}).join('')+'</div><div id="qE"></div><div class="nav2"><span></span><button class="btn" id="qN" disabled>'+(Q.i===Q.list.length-1?'לתוצאה ←':'הבאה ←')+'</button></div>';$('#ov').scrollTop=0;
+ $$('#qO button').forEach(function(b){b.onclick=function(){var k=+b.dataset.k,ok=k===q[2];if(ok)Q.c++;else Q.wrong.push(q);$$('#qO button').forEach(function(x){x.disabled=true;if(+x.dataset.k===q[2])x.classList.add('ok');else if(x===b)x.classList.add('no')});
+  $('#qE').innerHTML='<div class="exp '+(ok?'ok':'no')+'"><b>'+(ok?'✓ נכון!':'✗ התשובה: '+esc(q[1][q[2]]))+'</b><br>'+esc(q[3])+'</div>';$('#qN').disabled=false;if(navigator.vibrate)navigator.vibrate(ok?15:[30,30,30])}});
+ $('#qN').onclick=function(){if(Q.i<Q.list.length-1){Q.i++;qShow()}else qEnd()}}
+function qEnd(){var Q=OV.q,p=Math.round(100*Q.c/Q.list.length),ok=p>=80;bar(100);Q.done(p);syncResult({unit:OV.m?OV.m.t:'מבחן מסכם',score:p,wrong:Q.wrong});
+ var h='<div class="res"><div class="big" style="color:'+(ok?'var(--acc)':'var(--y)')+'">'+p+'%</div><h2>'+(ok?'עברת! 🎉':'עוד קצת ✋')+'</h2><p style="color:var(--mute)">'+Q.c+' תשובות נכונות מתוך '+Q.list.length+'. '+(ok?'':'כדי לעבור צריך 80%. כדאי לעבור שוב על השיעור ולנסות שוב.')+'</p></div>';
+ if(Q.wrong.length)h+='<div class="tool"><b>שאלות לחזרה</b>'+Q.wrong.map(function(q){return '<p style="margin:10px 0 0"><b>'+esc(q[0])+'</b><br><span style="color:var(--acc)">'+esc(q[1][q[2]])+'</span> · <span style="color:var(--mute)">'+esc(q[3])+'</span></p>'}).join('')+'</div>';
+ if(!trainee().name)h+='<div class="tool" style="margin-bottom:12px"><b>✍️ כדי שהתוצאה תירשם אצל המדריך, כתבו את שמכם</b><div class="btns" style="margin-top:8px"><input class="txt" id="qName" placeholder="שם מלא" autocomplete="name"><button class="btn" id="qNameB">שמירה ושליחה</button></div></div>';
+ var nx=SMODS.findIndex(function(m){return !passed(m.id)});
+ h+='<div class="btns" style="justify-content:center;margin-top:16px">'+(!ok?'<button class="btn y" id="rA">↻ לנסות שוב</button>':'')+(ok&&nx>=0&&OV.m?'<button class="btn" id="rN">ללומדה הבאה ←</button>':'')+(nx<0&&!(S.exam>=80)?'<button class="btn y" id="rE">📝 למבחן המסכם</button>':'')+(allDone()?'<button class="btn y" id="rC">🎓 לתעודה</button>':'')+'<button class="btn sec" id="rX">חזרה לדף</button></div>';
+ $('#ovBody').innerHTML=h;$('#ov').scrollTop=0;
+ var g=function(id,f){var e=document.getElementById(id);if(e)e.onclick=f};
+ g('qNameB',function(){var v=$('#qName').value.trim();if(v.length<2){toast('נא למלא שם מלא');return}ME.name=v;saveMe();fillMe();['#dForm','#oForm'].forEach(function(id){$(id).name.value=v});syncResult();this.closest('.tool').innerHTML='<b style="color:var(--acc)">✓ נשמר. התוצאה נשלחת למדריך.</b>'});
+ g('rA',function(){if(OV.m)openMod(OV.i);else startExam()});g('rN',function(){openMod(nx)});g('rE',startExam);g('rC',openCert);g('rX',ovClose)}
+function startExam(){if(needName())return;var all=[];SMODS.forEach(function(m){m.quiz.forEach(function(q){all.push(q)})});OV={m:null};ovOpen('📝 מבחן מסכם');quiz(shuffle(all).slice(0,20),'📝 מבחן מסכם · 20 שאלות',function(p){if(S.exam==null||p>S.exam)S.exam=p;save()})}
+$('#examBtn').onclick=function(){if(nPassed()<SMODS.length&&!confirmLike())return;startExam()};
+function confirmLike(){toast('מומלץ להשלים קודם את כל הלומדות. המבחן נפתח בכל זאת');return true}
+/* ---------- תעודה ---------- */
+function openCert(){OV={m:null};ovOpen('🎓 תעודת סיום');bar(100);
+ if(!allDone()){$('#ovBody').innerHTML='<div class="res"><div class="big">🔒</div><h2>התעודה עדיין נעולה</h2><p style="color:var(--mute)">כדי לקבל תעודה צריך לעבור את כל 13 הלומדות ואת המבחן המסכם בציון 80% ומעלה.<br>הושלמו: '+nPassed()+'/13 לומדות · מבחן: '+(S.exam!=null?S.exam+'%':'עוד לא')+'</p></div><div class="btns" style="justify-content:center"><button class="btn" id="cX">חזרה</button></div>';$('#cX').onclick=ovClose;return}
+ var nm=ME.name||(S.decl?S.decl.n:'');
+ $('#ovBody').innerHTML='<div class="btns" style="justify-content:center;margin-bottom:10px"><input class="txt" id="cN" placeholder="שם מלא לתעודה" value="'+esc(nm)+'"></div><div class="cert" id="certBox"><div style="font-size:40px">🦺</div><small>ביה״ס חממ״ה להכשרות טכנולוגיות</small><h2>תעודת סיום לומדות בטיחות</h2><div>מאשרים בזאת כי</div><div class="nm" id="cNm">'+esc(nm||'__________')+'</div><div>השלים/ה את 13 לומדות הבטיחות בעבודה לאנשי תשתיות<br>ועבר/ה מבחן מסכם בציון <b>'+S.exam+'%</b></div><p><small>תאריך: '+new Date().toLocaleDateString('he-IL')+'</small></p><p><small>התעודה מאשרת סיום לומדה עיונית. היא אינה מחליפה תדריך מעשי, חניכה בשטח והסמכות רשמיות (כמו עבודה בגובה או רישיון חשמל).</small></p></div><div class="btns" style="justify-content:center;margin-top:12px"><button class="btn" id="cP">🖨 הדפסה / שמירה כ-PDF</button><button class="btn sec" id="cX">חזרה</button></div>';
+ $('#cN').oninput=function(){$('#cNm').textContent=this.value||'__________'};$('#cP').onclick=function(){window.print()};$('#cX').onclick=ovClose}
+$('#certBtn').onclick=openCert;
+/* ---------- כלים ---------- */
+var TOOL='ready',RSK={l:3,s:3},LT=0,PP=Object.keys(PPE)[0];
+$$('#toolTabs button').forEach(function(b){b.onclick=function(){TOOL=b.dataset.t;$$('#toolTabs button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});tool()}});
+function tool(){var el=$('#tool'),h='';
+ if(TOOL==='ready'){h='<b style="font-size:18px">בדיקת מוכנות לפני עבודה</b><p style="color:var(--mute);margin:4px 0 0">מסמנים רק מה שבאמת קיים. אם חסר סעיף אחד, לא מתחילים.</p>';var k=0;READY.forEach(function(g){h+='<div class="grp">'+esc(g[0])+'</div>';g[1].forEach(function(t){h+='<label class="chk"><input type="checkbox" data-k="'+(k++)+'"><span>'+esc(t)+'</span></label>'})});h+='<div id="rv"></div><button class="btn sec" id="rr" style="margin-top:10px">↺ איפוס</button>';el.innerHTML=h;
+  var upd=function(){var c=$$('#tool input'),miss=c.filter(function(x){return !x.checked}).length;$('#rv').innerHTML=miss?'<div class="verdict no">⛔ לא מתחילים. חסרים '+miss+' סעיפים. משלימים או פונים למנהל העבודה.</div>':'<div class="verdict ok">✅ אפשר להתחיל. עבודה בטוחה! אם משהו משתנה, עוצרים ובודקים שוב.</div>'};
+  $$('#tool input').forEach(function(x){x.onchange=upd});$('#rr').onclick=function(){$$('#tool input').forEach(function(x){x.checked=false});upd()};upd()}
+ else if(TOOL==='risk'){var cols=['#2bd96a','#9be15d','#ffd23f','#ff9f43','#ff5a6a'];h='<b style="font-size:18px">מטריצת הערכת סיכונים</b><p style="color:var(--mute);margin:4px 0 10px">בחרו משבצת: חומרה (שורות) × סבירות (עמודות).</p><div class="mx"><div></div>'+['נדיר','לא סביר','אפשרי','סביר','כמעט ודאי'].map(function(x){return '<div>'+x+'</div>'}).join('');
+  ['אסון','חמור','בינוני','קל','זניח'].forEach(function(sv,ri){var s=5-ri;h+='<div style="text-align:right">'+sv+'</div>';for(var l=1;l<=5;l++){var v=s*l,c=v>=15?4:v>=10?3:v>=5?2:v>=3?1:0;h+='<button data-l="'+l+'" data-s="'+s+'" style="background:'+cols[c]+'" class="'+(RSK.l===l&&RSK.s===s?'on':'')+'">'+v+'</button>'}});
+  var v=RSK.l*RSK.s,lv=v>=15?['קריטי','⛔ אסור להתחיל. מבטלים או משנים את שיטת העבודה, ודרוש אישור הנהלה וממונה בטיחות.',R]:v>=10?['גבוה','🟠 לא מתחילים לפני אמצעי בקרה נוספים (הנדסיים קודם), היתר ואישור מנהל העבודה.','#ff9f43']:v>=5?['בינוני','🟡 מתחילים רק עם אמצעי הבקרה, תדריך ופיקוח, ובוחנים אם אפשר להוריד את הסיכון.',Y]:['נמוך','🟢 סיכון מקובל. עובדים לפי הנוהל ושומרים על ערנות.',G];
+  h+='</div><div class="verdict" style="background:rgba(0,0,0,.3);border:2px solid '+lv[2]+'">ציון '+v+' · רמת סיכון: <span style="color:'+lv[2]+'">'+lv[0]+'</span><div style="font-weight:600;font-size:15px;margin-top:6px">'+lv[1]+'</div></div>';el.innerHTML=h;
+  $$('#tool .mx button').forEach(function(b){b.onclick=function(){RSK={l:+b.dataset.l,s:+b.dataset.s};tool()}})}
+ else if(TOOL==='loto'){h='<b style="font-size:18px">נעילה ותיוג צעד אחר צעד</b><p style="color:var(--mute);margin:4px 0 6px">מסמנים כל שלב רק אחרי שבוצע, לפי הסדר.</p>';LOTO.forEach(function(t,i){h+='<label class="chk lstep'+(i<LT?' done':i===LT?' cur':'')+'"><input type="checkbox" data-i="'+i+'" '+(i<LT?'checked':'')+' '+(i>LT?'disabled':'')+'><span><b>'+(i+1)+'.</b> '+esc(t)+'</span></label>'});
+  h+=LT>=LOTO.length?'<div class="verdict ok">🔒 המערכת נעולה ומאומתת. אפשר לעבוד. בסיום: מסירים כלים, מחזירים מיגונים, מודיעים ורק אז מסירים מנעולים.</div>':'<div class="verdict no">⛔ עוד לא בטוח לעבוד. שלב '+(LT+1)+' מתוך '+LOTO.length+'.</div>';h+='<button class="btn sec" id="lr" style="margin-top:10px">↺ איפוס</button>';el.innerHTML=h;
+  $$('#tool input').forEach(function(x){x.onchange=function(){var i=+x.dataset.i;LT=x.checked?i+1:i;tool()}});$('#lr').onclick=function(){LT=0;tool()}}
+ else{h='<b style="font-size:18px">ציוד מגן ודרישות לפי משימה</b><p style="color:var(--mute);margin:4px 0 10px">בחרו משימה וקבלו את ציוד המגן, הסכנות העיקריות וההיתרים הנדרשים.</p><select id="ppS">'+Object.keys(PPE).map(function(k){return '<option'+(k===PP?' selected':'')+'>'+esc(k)+'</option>'}).join('')+'</select>';var d=PPE[PP];
+  h+='<div class="cols"><div><h4>🦺 ציוד מגן</h4><ul>'+d.p.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul></div><div><h4>⚠️ סכנות עיקריות</h4><ul>'+d.h.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul></div><div><h4>📋 היתרים ודרישות</h4><ul>'+d.x.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul></div></div>';el.innerHTML=h;$('#ppS').onchange=function(){PP=this.value;tool()}}
+}
+/* ---------- דיווח ליקויים והזמנת ציוד ---------- */
+var CFG={endpoint:''},Q;try{Q=JSON.parse(localStorage.getItem('hamama-safety-queue')||'[]')}catch(e){Q=[]}
+function root(){try{if(location.protocol==='blob:')return new URL('./',parent.location.href).href}catch(e){}return new URL('../',location.href).href}
+fetch(root()+'safety-config.json',{cache:'no-store'}).then(function(r){return r.json()}).then(function(c){CFG=c||CFG;flush()}).catch(function(){});
+function saveQ(){try{localStorage.setItem('hamama-safety-queue',JSON.stringify(Q))}catch(e){}}
+function rid(p){var d=new Date(),z=function(n){return ('0'+n).slice(-2)};return p+'-'+String(d.getFullYear()).slice(2)+z(d.getMonth()+1)+z(d.getDate())+'-'+Math.random().toString(36).slice(2,6).toUpperCase()}
+function post(rec){if(!CFG.endpoint)return Promise.reject('noep');
+ return fetch(CFG.endpoint,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(rec),redirect:'follow'}).then(function(r){return r.json()}).then(function(j){if(!j||!j.ok)throw 'bad';return 'ok'})
+  .catch(function(e){if(e==='bad'||!navigator.onLine)throw e;return fetch(CFG.endpoint,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(rec)}).then(function(){return 'sent'})})}
+function flush(){var p=Q.filter(function(r){return r.st!=='ok'&&r.st!=='sent'}).reverse();if(!p.length||!CFG.endpoint)return renderMine();
+ p.reduce(function(ch,r){return ch.then(function(){return post(r.data).then(function(st){r.st=st;saveQ()}).catch(function(){})})},Promise.resolve()).then(renderMine)}
+window.addEventListener('online',flush);
+function submitRec(data,msgEl,label){var rec={id:data.id,kind:data.kind,ts:data.ts,st:'wait',data:data,label:label};Q.unshift(rec);Q=Q.slice(0,60);saveQ();
+ msgEl.innerHTML='<div class="verdict" style="background:rgba(0,0,0,.3)">⏳ שולח…</div>';
+ return post(data).then(function(st){rec.st=st;saveQ();msgEl.innerHTML='<div class="verdict ok">✅ נשלח בהצלחה · מספר: '+esc(data.id)+'</div>';renderMine();return true})
+  .catch(function(e){renderMine();msgEl.innerHTML='<div class="verdict no">📥 נשמר במכשיר ('+esc(data.id)+') ויישלח אוטומטית '+(e==='noep'?'כשחיבור טבלת הדיווחים יוגדר באתר':'כשיחזור החיבור לאינטרנט')+'.</div>';return true})}
+function renderMine(){var el=$('#mine'),L=Q.filter(function(r){return r.kind!=='result'});resSync();if(!el)return;el.innerHTML=L.length?L.slice(0,12).map(function(r){return '<div class="sent"><span>'+(r.kind==='defect'?'⚠️':'📦')+' '+esc(r.label)+' · <small>'+esc(r.id)+'</small></span><em style="color:'+(r.st==='wait'?'var(--y)':'var(--acc)')+'">'+(r.st==='wait'?'ממתין לשליחה':'נשלח ✓')+'</em></div>'}).join(''):'<p style="color:var(--mute)">עדיין אין.</p>'}
+function nowStr(){return new Date().toLocaleString('he-IL')}
+var ME;try{ME=JSON.parse(localStorage.getItem('hamama-safety-me')||'{}')}catch(e){ME={}}ME={name:ME.name,phone:ME.phone,shoe:ME.shoe,cloth:ME.cloth};
+function gName(){try{return localStorage.getItem('hamama-user-name')||''}catch(e){return ''}}
+if(gName())ME.name=gName();
+function saveMe(){try{localStorage.setItem('hamama-safety-me',JSON.stringify(ME));if(ME.name)localStorage.setItem('hamama-user-name',ME.name)}catch(e){}}
+window.addEventListener('storage',function(e){if(e.key==='hamama-user-name'&&e.newValue){ME.name=e.newValue;['#dForm','#oForm'].forEach(function(id){$(id).name.value=ME.name});$('#tName').value=ME.name;$('#declName').value=ME.name;markName();syncResult()}});
+function fillMe(){['#dForm','#oForm'].forEach(function(id){var g=$(id);['name','phone'].forEach(function(k){if(!g[k].value&&ME[k])g[k].value=ME[k]})});if(ME.name){$('#tName').value=ME.name;if(!$('#declName').value)$('#declName').value=ME.name}markName()}
+function markName(){$('#tName').classList.toggle('need',!ME.name)}
+function rememberMe(f){var had=ME.name;ME.name=f.name.value.trim();ME.phone=f.phone.value.trim();saveMe();['#dForm','#oForm'].forEach(function(id){$(id).name.value=ME.name});$('#declName').value=ME.name;fillMe();if(ME.name!==had)syncResult()}
+['#dForm','#oForm'].forEach(function(id){var f=$(id);['name','phone'].forEach(function(k){if(ME[k])f[k].value=ME[k]})});
+/* דיווח */
+var DF=$('#dForm'),SEV='';
+DF.dtype.innerHTML+=DTYPES.map(function(t){return '<option>'+esc(t)+'</option>'}).join('');
+$$('#sev button').forEach(function(b){b.onclick=function(){SEV=b.dataset.v;$$('#sev button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});$('#sevAlert').innerHTML=SEV==='מסכן חיים'?'<div class="alert">🔴 מפגע מסכן חיים: עוצרים את העבודה, מרחיקים אנשים ומדווחים מיד גם בטלפון למדריך או למנהל העבודה. בחירום: 101 · 102 · 103.</div>':''}});
+DF.onsubmit=function(e){e.preventDefault();var miss=[];if(!DF.name.value.trim())miss.push('שם');if(!DF.loc.value.trim())miss.push('מיקום');if(!DF.dtype.value)miss.push('סוג');if(!SEV)miss.push('חומרה');if(!DF.desc.value.trim())miss.push('תיאור');
+ if(miss.length){$('#dMsg').innerHTML='<div class="verdict no">חסר: '+miss.join(', ')+'</div>';return}rememberMe(DF);
+ var d={kind:'defect',id:rid('D'),ts:nowStr(),name:DF.name.value.trim(),phone:DF.phone.value.trim(),loc:DF.loc.value.trim(),dtype:DF.dtype.value,sev:SEV,desc:DF.desc.value.trim(),act:DF.act.value.trim(),fenced:DF.fenced.checked?'כן':'לא'};
+ submitRec(d,$('#dMsg'),d.dtype+' · '+d.sev).then(function(){DF.loc.value='';DF.desc.value='';DF.act.value='';DF.dtype.value='';DF.fenced.checked=false;SEV='';$$('#sev button').forEach(function(x){x.setAttribute('aria-pressed',false)});$('#sevAlert').innerHTML=''})};
+/* הזמנה */
+var OF=$('#oForm'),CART={};
+$('#oShoe').innerHTML+=SIZES.shoe.map(function(x){return '<option>'+x+'</option>'}).join('');$('#oCloth').innerHTML+=SIZES.cloth.map(function(x){return '<option>'+x+'</option>'}).join('');
+if(ME.shoe)$('#oShoe').value=ME.shoe;if(ME.cloth)$('#oCloth').value=ME.cloth;
+function defSize(t){return t==='shoe'?$('#oShoe').value:t==='cloth'?$('#oCloth').value:''}
+function catRender(){var open=$$('#cat details[open]').map(function(d){return d.dataset.c});
+ $('#cat').innerHTML=CATALOG.map(function(c,ci){var n=0;c[2].forEach(function(it,ii){var k=ci+'.'+ii;if(CART[k])n+=CART[k].q});
+  return '<details class="cat" data-c="'+ci+'"'+(open.indexOf(String(ci))>=0?' open':'')+'><summary>'+c[0]+' '+esc(c[1])+(n?' <span class="cnt">'+n+'</span>':'')+'</summary>'+c[2].map(function(it,ii){var k=ci+'.'+ii,v=CART[k],q=v?v.q:0;
+   return '<div class="it'+(q?' on':'')+'"><span class="nm">'+esc(it[0])+'</span>'+(it[1]?'<select data-k="'+k+'" aria-label="מידה"><option value="">מידה</option>'+SIZES[it[1]].map(function(x){return '<option'+(v&&v.s===x?' selected':'')+'>'+x+'</option>'}).join('')+'</select>':'')+'<div class="qty"><button type="button" data-k="'+k+'" data-d="-1" aria-label="פחות">−</button><b>'+q+'</b><button type="button" data-k="'+k+'" data-d="1" aria-label="עוד">+</button></div></div>'}).join('')+'</details>'}).join('');
+ $$('#cat .qty button').forEach(function(b){b.onclick=function(){var k=b.dataset.k,p=k.split('.'),it=CATALOG[+p[0]][2][+p[1]],v=CART[k]||{q:0,s:defSize(it[1])};v.q=Math.max(0,Math.min(99,v.q+ +b.dataset.d));if(v.q)CART[k]=v;else delete CART[k];catRender()}});
+ $$('#cat select').forEach(function(sl){sl.onchange=function(){var k=sl.dataset.k;if(!CART[k]){var p=k.split('.');CART[k]={q:1,s:sl.value}}else CART[k].s=sl.value;catRender()}});
+ var ks=Object.keys(CART);$('#cart').innerHTML=ks.length?'<b>🧾 סיכום ההזמנה ('+ks.reduce(function(a,k){return a+CART[k].q},0)+' פריטים)</b><ul style="margin:6px 0 0;padding-inline-start:20px">'+ks.map(function(k){var p=k.split('.'),it=CATALOG[+p[0]][2][+p[1]];return '<li>'+esc(it[0])+(it[1]?' · מידה: '+(CART[k].s?esc(CART[k].s):'<span style="color:var(--r)">לא נבחרה</span>'):'')+' · כמות: '+CART[k].q+'</li>'}).join('')+'</ul>':'<span style="color:var(--mute)">לא נבחרו פריטים. פתחו קטגוריה והוסיפו עם +.</span>'}
+$('#oShoe').onchange=$('#oCloth').onchange=function(){Object.keys(CART).forEach(function(k){var p=k.split('.'),t=CATALOG[+p[0]][2][+p[1]][1];if((t==='shoe'||t==='cloth')&&!CART[k].s)CART[k].s=defSize(t)});catRender()};
+$('#oClear').onclick=function(){CART={};catRender();$('#oMsg').innerHTML=''};
+OF.onsubmit=function(e){e.preventDefault();var ks=Object.keys(CART),miss=[];if(!OF.name.value.trim())miss.push('שם המזמין');if(!ks.length)miss.push('פריטים');
+ var nos=ks.filter(function(k){var p=k.split('.');return CATALOG[+p[0]][2][+p[1]][1]&&!CART[k].s});if(nos.length)miss.push('מידה ל-'+nos.length+' פריטים');
+ if(miss.length){$('#oMsg').innerHTML='<div class="verdict no">חסר: '+miss.join(', ')+'</div>';return}rememberMe(OF);ME.shoe=$('#oShoe').value;ME.cloth=$('#oCloth').value;try{localStorage.setItem('hamama-safety-me',JSON.stringify(ME))}catch(e){}
+ var items=ks.map(function(k){var p=k.split('.'),c=CATALOG[+p[0]],it=c[2][+p[1]];return {cat:c[1],item:it[0],size:CART[k].s||'',qty:CART[k].q}});
+ var d={kind:'order',id:rid('O'),ts:nowStr(),name:OF.name.value.trim(),phone:OF.phone.value.trim(),urg:OF.urg.value,notes:OF.notes.value.trim(),items:items};
+ submitRec(d,$('#oMsg'),'הזמנה · '+items.reduce(function(a,i){return a+i.qty},0)+' פריטים').then(function(){CART={};OF.notes.value='';catRender()})};
+catRender();
+
+/* ---------- תוצאות הלומדות לטבלת המעקב ---------- */
+function trainee(){return {name:ME.name||(S.decl&&S.decl.n)||'',phone:ME.phone||''}}
+if(!S.uid){S.uid='T-'+Date.now().toString(36).toUpperCase()+Math.random().toString(36).slice(2,5).toUpperCase();save()}
+S.pend=S.pend||[];
+function gaps(){var g=[],not=[];SMODS.forEach(function(m){var v=S.m[m.id];if(v==null)not.push(m.t);else if(v<80)g.push('נכשל: '+m.t+' ('+v+'%)')});
+ if(not.length)g.push('טרם הושלמו ('+not.length+'): '+not.join(', '));
+ if(S.exam==null)g.push('מבחן מסכם: טרם נבחן');else if(S.exam<80)g.push('מבחן מסכם: '+S.exam+'% (נדרש 80%)');if(!S.decl)g.push('הצהרת חניך לא נחתמה');return g}
+function summary(){var t=SMODS.filter(function(m){return S.m[m.id]!=null}),avg=t.length?Math.round(t.reduce(function(a,m){return a+S.m[m.id]},0)/t.length):'';
+ return {status:allDone()&&S.decl?'הוסמך':'בתהליך',passed:nPassed(),avg:avg,exam:S.exam==null?'':S.exam,decl:S.decl?'כן · '+S.decl.d:'לא',gaps:gaps().join('\n'),mods:SMODS.map(function(m){return S.m[m.id]==null?'':S.m[m.id]})}}
+/* att: {unit,score,wrong:[שאלות]} – ניסיון שהסתיים. בלי שם הוא נשמר וממתין עד שיוזן שם. */
+function syncResult(att){if(att){S.pend.push({unit:att.unit,score:att.score,wrong:att.wrong.length,gaps:att.wrong.map(function(q){return '• '+q[0]}).join('\n'),key:S.uid+'-'+Date.now().toString(36),ts:nowStr()});save()}
+ var t=trainee();if(!t.name){markName();return}var started=Object.keys(S.m).length||S.exam!=null||S.decl;if(!started)return;
+ var list=S.pend.length?S.pend.splice(0):[null];save();
+ list.forEach(function(a){var d={kind:'result',id:S.uid,tid:S.uid,ts:a?a.ts:nowStr(),name:t.name,phone:t.phone,sum:summary(),att:a};
+  if(!a)Q=Q.filter(function(r){return !(r.kind==='result'&&r.st==='wait'&&!r.data.att)});
+  var rec={id:a?a.key:S.uid,kind:'result',ts:d.ts,st:'wait',data:d,label:'תוצאות'};Q.unshift(rec);Q=Q.slice(0,80);saveQ();resSync();
+  post(d).then(function(st){rec.st=st;saveQ();resSync()}).catch(function(){resSync()})})}
+function resSync(){var e=$('#tSync');if(!e)return;var r=Q.filter(function(x){return x.kind==='result'})[0],w=Q.some(function(x){return x.kind==='result'&&x.st==='wait'});e.textContent=!r?'':w?'⏳ ממתין לשליחה':'✓ מעודכן בטבלה';e.style.color=w?'var(--y)':'var(--acc)'}
+$('#tName').onchange=function(){var v=$('#tName').value.trim();if(v.length<2){toast('נא למלא שם מלא');return}ME.name=v;saveMe();['#dForm','#oForm'].forEach(function(id){$(id).name.value=v});$('#declName').value=v;markName();syncResult();toast('השם נשמר ✓')};
+fillMe();
+renderMine();
+tool();render();
+})();
+</script>
+</body>
+</html>
