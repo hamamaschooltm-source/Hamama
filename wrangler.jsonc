@@ -1,0 +1,12 @@
+{
+  // קמפוס חממ"ה – הגדרות פריסה ל-Cloudflare Workers
+  "name": "hamama",
+  "main": "src/worker.js",
+  "compatibility_date": "2025-06-01",
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"]
+  },
+  "observability": { "enabled": true }
+}

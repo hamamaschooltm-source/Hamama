@@ -16,6 +16,7 @@
 | `public/` | הקבצים שמוגשים לגולשים (האתר, וממשק הניהול בתיקייה `public/admin/`) |
 | `functions/api/notify.js` | Cloudflare Pages Function: שולח מייל למנהל (דרך Resend) על כל הרשמה חדשה |
 | `supabase/setup.sql` | כל הגדרות המסד: טבלאות, Trigger, הרשאות ופונקציות הניהול |
+| `wrangler.jsonc`, `src/worker.js` | פריסה כ-Cloudflare Worker: מגיש את `public/` ומפנה את `/api/notify` לפונקציית המייל |
 
 ---
 
@@ -29,7 +30,11 @@
    - Redirect URLs: `https://bis.apphamama.dev/**`
 3. **Authentication → Sign In / Providers → Email**: מומלץ לכבות את **Confirm email** (המנהל מאשר כל משתמש ידנית בכל מקרה).
 
-### 2. פרויקט Cloudflare Pages שמחובר ל-GitHub
+### 2. פרויקט Cloudflare שמחובר ל-GitHub
+
+**Workers (מומלץ):** Create application → From Git repository → `Hamama`. Project name: `hamama` (חייב להיות זהה ל-`name` ב-`wrangler.jsonc`). Build command: ריק. Deploy command: `npx wrangler deploy`. הסודות מוגדרים באותו מקום (Settings → Variables and Secrets).
+
+**לחלופין, Pages:**
 הפרויקט הקיים (`bis-apphamama`) הועלה ידנית, ואי אפשר לחבר אותו ל-GitHub בדיעבד. לכן פותחים פרויקט חדש:
 
 1. **Workers & Pages → Create → Pages → Connect to Git**, ובוחרים את המאגר `hamamaschooltm-source/Hamama`.
