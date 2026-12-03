@@ -150,7 +150,7 @@ pre{white-space:pre-wrap;word-break:break-all;direction:ltr;text-align:left;font
 <p class="msg" role="alert"></p>
 <button class="btn" type="submit">כניסה</button>
 </form>
-<p class="note center">שכחת סיסמה? מאפסים אותה באפליקציה הראשית, במסך ההתחברות. <a href="../" style="color:var(--green)">לאפליקציה</a></p>
+<p class="note center">שכחת סיסמה? מאפסים אותה באפליקציה הראשית, במסך ההתחברות. <a href="../" data-app style="color:var(--green)">לאפליקציה</a></p>
 </div>
 </div>
 </div>
@@ -160,7 +160,7 @@ pre{white-space:pre-wrap;word-break:break-all;direction:ltr;text-align:left;font
 <div style="font-size:44px">🚫</div>
 <h1 style="font-size:20px;margin:6px 0">אין לך הרשאה לממשק הניהול</h1>
 <p>מחובר/ת כ-<b class="ltr" id="deniedEm"></b><br>הממשק פתוח רק למנהלים ולסגל מאושרים. מנהל יכול להוסיף אותך לסגל.</p>
-<div class="acts2"><a class="btn sec" href="../" style="text-decoration:none">לאפליקציה</a><button class="btn" type="button" id="deniedOut">התנתקות</button></div>
+<div class="acts2"><a class="btn sec" href="../" data-app style="text-decoration:none">לאפליקציה</a><button class="btn" type="button" id="deniedOut">התנתקות</button></div>
 </div></div>
 </div>
 
@@ -172,7 +172,7 @@ pre{white-space:pre-wrap;word-break:break-all;direction:ltr;text-align:left;font
 <div class="hbtns">
 <button class="btn sec sm" type="button" id="bRefresh">↻ רענון</button>
 <button class="btn sec sm" type="button" id="bCsv">⬇︎ ייצוא לאקסל</button>
-<a class="btn sec sm" href="../" style="text-decoration:none">לאפליקציה</a>
+<a class="btn sec sm" href="../" data-app style="text-decoration:none">לאפליקציה</a>
 <button class="btn sec sm" type="button" id="bOut">התנתקות</button>
 </div>
 </header>
@@ -205,7 +205,9 @@ pre{white-space:pre-wrap;word-break:break-all;direction:ltr;text-align:left;font
 (function(){
 'use strict';
 var SB_URL='https://wyceomianzohukvsmgwz.supabase.co',SB_KEY='sb_publishable_PmwWFTGPL2WdhWiGE82bnw_-ySMSB4-';
-var APP_URL=new URL('../',location.href).href;
+/* כתובת אפליקציית המשתמשים: בכתובת נפרדת (admin.…) מפנים ל-bis.…, אחרת לתיקייה שמעל */
+var APP_URL=/^admin\./.test(location.hostname)?location.protocol+'//'+location.hostname.replace(/^admin\./,'bis.')+'/':new URL('../',location.href).href;
+Array.prototype.forEach.call(document.querySelectorAll('a[data-app]'),function(a){a.href=APP_URL});
 var sb=null,ME=null,ROWS=[],F='pend',busyLoad=null,loadedAt=0,openId=null;
 var $=function(id){return document.getElementById(id)};
 var EMRX=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;

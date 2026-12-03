@@ -9,7 +9,7 @@
 
 const DEFAULT_ADMIN = 'hamama.school.tm@gmail.com';
 const FROM = 'קמפוס חממ"ה <onboarding@resend.dev>';
-const ADMIN_APP = 'https://bis.apphamama.dev/admin/';
+const ADMIN_APP = 'https://admin.apphamama.dev/';
 
 function esc(s) {
   return String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
