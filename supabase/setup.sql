@@ -51,7 +51,7 @@ begin
   -- הבקשה נשלחת ברקע; אם היא נכשלת, ההרשמה עצמה ממשיכה כרגיל.
   begin
     perform net.http_post(
-      url     := 'https://bis.apphamama.dev/api/notify',
+      url     := 'https://admin.apphamama.dev/api/notify',
       body    := jsonb_build_object(
                    'id',         new.id,
                    'email',      new.email,

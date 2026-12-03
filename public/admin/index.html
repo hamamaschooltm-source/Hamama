@@ -150,7 +150,7 @@ pre{white-space:pre-wrap;word-break:break-all;direction:ltr;text-align:left;font
 <p class="msg" role="alert"></p>
 <button class="btn" type="submit">כניסה</button>
 </form>
-<p class="note center">שכחת סיסמה? מאפסים אותה באפליקציה הראשית, במסך ההתחברות. <a href="../" data-app style="color:var(--green)">לאפליקציה</a></p>
+<p class="note center">שכחת סיסמה? מנהל אחר יכול לקבוע לך סיסמה זמנית.</p>
 </div>
 </div>
 </div>
@@ -325,7 +325,7 @@ function card(r){
 /* ---------- כרטיס משתמש ---------- */
 function bar(p){p=Math.max(0,Math.min(100,+p||0));return '<div class="bar"><i style="width:'+p+'%"></i></div>'}
 function progHtml(S){
-  if(!S.any)return '<p class="note" style="margin:0">עדיין אין נתוני התקדמות. הם יופיעו אחרי שהמשתמש ייכנס לאפליקציה ויתחיל ללמוד.</p>';
+  if(!S.any)return '<p class="note" style="margin:0">אין נתוני התקדמות למשתמש הזה. ההתקדמות נשמרת כרגע במכשיר של המשתמש, ותופיע כאן כשאפליקציית המשתמשים תעודכן לגרסה עם סנכרון.</p>';
   var h='';
   function studyRow(t,o){return '<div class="prow"><div class="l"><b>'+t+'</b><span>'+o.p+'%</span></div>'+bar(o.p)+
     '<div class="s">'+o.done+' נושאים סומנו כנלמדו'+(o.wrong?' · '+o.wrong+' שאלות לחזרה':'')+
@@ -354,14 +354,13 @@ function openUser(id,refresh){
   if(A){
     h+='<div class="sec"><h3>פעולות</h3><div class="acts2">'+
       (r.approved?'<button type="button" class="btn danger" data-act="block"'+(self?' disabled':'')+'>חסימת גישה</button>':'<button type="button" class="btn" data-act="approve">✓ אישור גישה</button>')+
-      '<button type="button" class="btn sec" data-act="reset">שליחת קישור לאיפוס סיסמה</button>'+
       '<button type="button" class="btn warn" data-act="temppw">הגדרת סיסמה זמנית</button></div>'+
       (keepPw||'<div class="pwbox" id="pwBox" hidden></div>')+
       '<div class="rolebox"><label for="roleSel" style="flex-direction:row;align-items:center;gap:8px">תפקיד:</label><select id="roleSel">'+
         [['student','משתמש רגיל'],['staff','סגל (צפייה בלבד)'],['admin','מנהל (הרשאות מלאות)']].map(function(o){return '<option value="'+o[0]+'"'+(r.role===o[0]?' selected':'')+'>'+o[1]+'</option>'}).join('')+
       '</select><button type="button" class="btn sec sm" data-act="role">שמירת תפקיד</button></div>'+
-      '<p class="note">קישור לאיפוס נשלח למייל של המשתמש. סיסמה זמנית מנתקת אותו מכל המכשירים, ומוסרים לו אותה ישירות.</p></div>'}
-  else h+='<div class="sec"><p class="note" style="margin:0">הרשאת סגל: צפייה בלבד. אישור משתמשים, איפוס סיסמאות ושינוי תפקידים נעשים על ידי מנהל.</p></div>';
+      '<p class="note">שכח סיסמה? קובעים סיסמה זמנית ומוסרים אותה למשתמש. הוא מתנתק מכל המכשירים ונכנס איתה.</p></div>'}
+  else h+='<div class="sec"><p class="note" style="margin:0">הרשאת סגל: צפייה בלבד. אישור משתמשים, סיסמאות זמניות ושינוי תפקידים נעשים על ידי מנהל.</p></div>';
 
   h+='<div class="sec"><h3>התקדמות</h3>'+progHtml(S)+'</div>';
   h+='<div class="sec"><h3>פרטים</h3><dl class="kv">'+
