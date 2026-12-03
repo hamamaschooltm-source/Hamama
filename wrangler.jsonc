@@ -1,6 +1,6 @@
 {
   // קמפוס חממ"ה – הגדרות פריסה ל-Cloudflare Workers
-  "name": "hamama",
+  "name": "hamama-campus",
   "main": "src/worker.js",
   "compatibility_date": "2025-06-01",
   "assets": {

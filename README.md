@@ -32,7 +32,7 @@
 
 ### 2. פרויקט Cloudflare שמחובר ל-GitHub
 
-**Workers (מומלץ):** Create application → From Git repository → `Hamama`. Project name: `hamama` (חייב להיות זהה ל-`name` ב-`wrangler.jsonc`). Build command: ריק. Deploy command: `npx wrangler deploy`. הסודות מוגדרים באותו מקום (Settings → Variables and Secrets).
+**Workers (מומלץ):** Create application → From Git repository → `Hamama`. Project name: `hamama-campus` (חייב להיות זהה ל-`name` ב-`wrangler.jsonc`). Build command: ריק. Deploy command: `npx wrangler deploy`. הסודות מוגדרים באותו מקום (Settings → Variables and Secrets).
 
 **לחלופין, Pages:**
 הפרויקט הקיים (`bis-apphamama`) הועלה ידנית, ואי אפשר לחבר אותו ל-GitHub בדיעבד. לכן פותחים פרויקט חדש:
