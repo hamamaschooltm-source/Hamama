@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#06180F">
+<meta name="robots" content="noindex,nofollow">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="ניהול חממ״ה">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>ניהול · קמפוס חממ״ה</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+:root{--bg:#06180F;--card:#0C2A1C;--card2:#0F3626;--line:#1F5B41;--ink:#EAF4EC;--mute:#9DB9A8;--green:#2FBF71;--amber:#F2B233;--red:#F06E6E;--blue:#6FB7FF}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 'Heebo','Rubik',system-ui,-apple-system,'Segoe UI',Arial,sans-serif;-webkit-text-size-adjust:100%}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.ltr{direction:ltr;unicode-bidi:plaintext}
+
+/* מסכי כניסה */
+.screen{min-height:100vh;min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:calc(env(safe-area-inset-top,0px) + 24px) 18px calc(env(safe-area-inset-bottom,0px) + 24px);background:radial-gradient(120% 80% at 50% 30%,#0E3524 0,#06180F 60%,#020A06 100%)}
+.box{width:100%;max-width:400px}
+.box .hd{text-align:center;margin-bottom:16px}
+.box .hd img{width:84px;height:84px;border-radius:20px;display:block;margin:0 auto 10px}
+.box h1{margin:0;font:800 23px/1.25 'Rubik','Heebo',sans-serif}
+.box .hd p{margin:4px 0 0;color:var(--mute)}
+.panel{background:var(--card2);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 18px 50px rgba(0,0,0,.45)}
+form{display:flex;flex-direction:column;gap:12px;margin:0}
+label{display:flex;flex-direction:column;gap:6px;font-weight:700;font-size:15px}
+input[type=email],input[type=password],input[type=text],input[type=search],select{height:46px;padding:0 12px;border-radius:12px;border:1px solid var(--line);background:#06180F;outline:none}
+input[type=email],input[type=password]{direction:ltr;text-align:right}
+input:focus,select:focus{border-color:var(--green);box-shadow:0 0 0 3px rgba(47,191,113,.25)}
+.btn{height:46px;padding:0 16px;border:0;border-radius:12px;background:var(--green);color:#04110B;font-weight:800;display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap}
+.btn:disabled{opacity:.55;cursor:default}
+.btn.sec{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn.warn{background:var(--amber);color:#1c1300}
+.btn.danger{background:transparent;color:var(--red);border:1px solid rgba(240,110,110,.55)}
+.btn.sm{height:36px;padding:0 12px;font-size:14px;border-radius:10px}
+.msg{margin:0;font-size:15px;line-height:1.5;border-radius:10px}
+.msg:not(:empty){padding:10px 12px;background:rgba(220,60,60,.14);border:1px solid rgba(240,110,110,.45);color:#ffd6d6}
+.msg.ok:not(:empty){background:rgba(47,191,113,.14);border-color:rgba(47,191,113,.5);color:#d8ffe8}
+.center{text-align:center}
+.center p{color:var(--mute)}
+
+/* אפליקציה */
+#app{max-width:1100px;margin:0 auto;padding:calc(env(safe-area-inset-top,0px) + 10px) 14px calc(env(safe-area-inset-bottom,0px) + 30px)}
+header{display:flex;align-items:center;gap:10px;padding:6px 0 12px;border-bottom:1px solid var(--line);margin-bottom:14px;flex-wrap:wrap}
+header img{width:44px;height:44px;border-radius:12px}
+header .t{flex:1;min-width:150px}
+header h1{margin:0;font:800 19px/1.2 'Rubik','Heebo',sans-serif}
+header .who{font-size:13px;color:var(--mute);display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.hbtns{display:flex;gap:8px;flex-wrap:wrap}
+.badge{display:inline-flex;align-items:center;height:24px;padding:0 9px;border-radius:999px;font-size:13px;font-weight:700;white-space:nowrap}
+.b-pend{background:rgba(242,178,51,.16);color:var(--amber);border:1px solid rgba(242,178,51,.45)}
+.b-ok{background:rgba(47,191,113,.15);color:#7fe6ad;border:1px solid rgba(47,191,113,.45)}
+.b-block{background:rgba(240,110,110,.14);color:#ffb3b3;border:1px solid rgba(240,110,110,.45)}
+.b-admin{background:rgba(111,183,255,.14);color:#b9dcff;border:1px solid rgba(111,183,255,.45)}
+.b-staff{background:rgba(190,150,255,.14);color:#ddc9ff;border:1px solid rgba(190,150,255,.45)}
+.b-view{background:#0A2217;color:var(--mute);border:1px solid var(--line)}
+
+.stats{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-bottom:14px}
+.stat{text-align:right;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+button.stat:hover{border-color:var(--green)}
+.stat b{display:block;font:800 26px/1.1 'Rubik','Heebo',sans-serif}
+.stat span{color:var(--mute);font-size:14px}
+.stat.hot{border-color:rgba(242,178,51,.6);background:linear-gradient(160deg,#2a2208,#0C2A1C)}
+.stat.hot b{color:var(--amber)}
+
+.tools{display:flex;flex-direction:column;gap:10px;margin-bottom:12px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:2px;-webkit-overflow-scrolling:touch}
+.chip{height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:#0A2217;color:var(--mute);font-weight:700;font-size:14px;white-space:nowrap}
+.chip[aria-pressed="true"]{background:#145c33;color:#fff;border-color:#2a9a58}
+.chip i{font-style:normal;opacity:.8;margin-inline-start:4px}
+.row2{display:flex;gap:8px;flex-wrap:wrap}
+.row2 input{flex:1 1 220px;min-width:0}
+.row2 select{flex:0 1 210px}
+.upd{font-size:13px;color:var(--mute);margin:-4px 0 10px}
+
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:10px}
+.u{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:8px;text-align:right;width:100%}
+.u:hover{border-color:#2a9a58}
+.u .top{display:flex;align-items:flex-start;gap:8px}
+.u .nm{flex:1;min-width:0}
+.u .nm b{display:block;font-size:17px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.u .nm small{display:block;color:var(--mute);font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.u .bd{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.u .meta{font-size:13px;color:var(--mute)}
+.pchips{display:flex;gap:6px;flex-wrap:wrap}
+.pc{font-size:12.5px;padding:3px 8px;border-radius:8px;background:#06180F;border:1px solid var(--line);color:var(--ink)}
+.pc em{font-style:normal;color:var(--green);font-weight:700}
+.u .acts{display:flex;gap:8px}
+.empty{grid-column:1/-1;text-align:center;color:var(--mute);padding:40px 10px}
+
+/* כרטיס משתמש */
+#sheet{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.6);display:flex;justify-content:flex-start}
+#sheet .in{width:min(560px,100%);height:100%;overflow-y:auto;-webkit-overflow-scrolling:touch;background:var(--bg);border-inline-end:1px solid var(--line);padding:calc(env(safe-area-inset-top,0px) + 12px) 16px calc(env(safe-area-inset-bottom,0px) + 30px)}
+.sh{display:flex;align-items:flex-start;gap:10px;margin-bottom:12px}
+.sh .t{flex:1;min-width:0}
+.sh h2{margin:0;font:800 21px/1.3 'Rubik','Heebo',sans-serif;word-break:break-word}
+.sh .em{color:var(--mute);font-size:14px;word-break:break-all}
+.x{width:40px;height:40px;border-radius:12px;border:1px solid var(--line);background:#0A2217;font-size:20px;line-height:1}
+.sec{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:10px}
+.sec h3{margin:0 0 8px;font:800 16px/1.3 'Rubik','Heebo',sans-serif;display:flex;justify-content:space-between;gap:8px;align-items:center}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:14.5px}
+.kv dt{color:var(--mute)}
+.kv dd{margin:0;word-break:break-word}
+.acts2{display:flex;flex-wrap:wrap;gap:8px}
+.acts2 .btn{flex:1 1 160px}
+.rolebox{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px}
+.rolebox select{flex:1 1 160px}
+.pwbox{margin-top:10px;padding:12px;border-radius:12px;background:#06180F;border:1px dashed var(--amber)}
+.pwbox code{display:block;font:800 22px/1.3 ui-monospace,Menlo,Consolas,monospace;direction:ltr;text-align:center;letter-spacing:1px;margin:6px 0;color:var(--amber)}
+.note{font-size:13px;color:var(--mute);margin:8px 0 0}
+.bar{height:8px;border-radius:99px;background:#06180F;border:1px solid var(--line);overflow:hidden;margin:4px 0 2px}
+.bar i{display:block;height:100%;background:var(--green);border-radius:99px}
+.prow{margin-bottom:10px}
+.prow:last-child{margin-bottom:0}
+.prow .l{display:flex;justify-content:space-between;gap:8px;font-size:14.5px}
+.prow .l b{font-weight:700}
+.prow .s{font-size:13px;color:var(--mute)}
+.mods{display:grid;grid-template-columns:1fr auto;gap:2px 10px;font-size:13.5px;margin-top:6px}
+.mods .ok{color:#7fe6ad}.mods .no{color:var(--amber)}.mods .na{color:var(--mute)}
+details{margin-top:6px}
+summary{cursor:pointer;color:var(--mute);font-size:14px}
+pre{white-space:pre-wrap;word-break:break-all;direction:ltr;text-align:left;font-size:12px;background:#06180F;border:1px solid var(--line);border-radius:10px;padding:10px;max-height:320px;overflow:auto}
+
+#toast{position:fixed;inset-inline:0;bottom:calc(env(safe-area-inset-bottom,0px) + 18px);margin:auto;width:max-content;max-width:calc(100% - 32px);background:#0F3626;border:1px solid var(--green);color:var(--ink);padding:10px 16px;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.4);z-index:80;opacity:0;transform:translateY(10px);transition:.2s;pointer-events:none;font-weight:600}
+#toast.on{opacity:1;transform:none}
+#toast.err{border-color:var(--red)}
+@media (max-width:560px){.list{grid-template-columns:1fr}.stats{grid-template-columns:repeat(3,1fr);gap:8px}.stat{padding:10px}.stat b{font-size:22px}.stat span{font-size:12.5px;line-height:1.3;display:block}header .hbtns{width:100%;display:grid;grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+
+<!-- כניסה -->
+<div id="vLoading" class="screen"><p style="color:var(--mute)">טוען…</p></div>
+
+<div id="vLogin" class="screen" hidden>
+<div class="box">
+<div class="hd"><img src="icon-192.png" alt="" width="84" height="84"><h1>ממשק ניהול</h1><p>קמפוס חממ״ה · מנהלים וסגל</p></div>
+<div class="panel">
+<form id="fLogin" novalidate>
+<label>אימייל<input type="email" name="email" autocomplete="username" inputmode="email" required></label>
+<label>סיסמה<input type="password" name="password" autocomplete="current-password" required></label>
+<p class="msg" role="alert"></p>
+<button class="btn" type="submit">כניסה</button>
+</form>
+<p class="note center">שכחת סיסמה? מאפסים אותה באפליקציה הראשית, במסך ההתחברות. <a href="../" style="color:var(--green)">לאפליקציה</a></p>
+</div>
+</div>
+</div>
+
+<div id="vDenied" class="screen" hidden>
+<div class="box"><div class="panel center">
+<div style="font-size:44px">🚫</div>
+<h1 style="font-size:20px;margin:6px 0">אין לך הרשאה לממשק הניהול</h1>
+<p>מחובר/ת כ-<b class="ltr" id="deniedEm"></b><br>הממשק פתוח רק למנהלים ולסגל מאושרים. מנהל יכול להוסיף אותך לסגל.</p>
+<div class="acts2"><a class="btn sec" href="../" style="text-decoration:none">לאפליקציה</a><button class="btn" type="button" id="deniedOut">התנתקות</button></div>
+</div></div>
+</div>
+
+<!-- האפליקציה -->
+<div id="app" hidden>
+<header>
+<img src="icon-192.png" alt="" width="44" height="44">
+<div class="t"><h1>ניהול קמפוס חממ״ה</h1><div class="who"><span class="ltr" id="meEm"></span><span class="badge" id="meRole"></span></div></div>
+<div class="hbtns">
+<button class="btn sec sm" type="button" id="bRefresh">↻ רענון</button>
+<button class="btn sec sm" type="button" id="bCsv">⬇︎ ייצוא לאקסל</button>
+<a class="btn sec sm" href="../" style="text-decoration:none">לאפליקציה</a>
+<button class="btn sec sm" type="button" id="bOut">התנתקות</button>
+</div>
+</header>
+
+<section class="stats" id="stats" aria-label="סיכום"></section>
+
+<div class="tools">
+<div class="chips" id="chips" role="group" aria-label="סינון"></div>
+<div class="row2">
+<label class="sr" for="q">חיפוש</label><input type="search" id="q" placeholder="חיפוש לפי שם או אימייל" autocomplete="off">
+<label class="sr" for="sort">מיון</label>
+<select id="sort">
+<option value="new">הרשמה: החדשים קודם</option>
+<option value="act">פעילות אחרונה</option>
+<option value="prog">התקדמות: הגבוהה קודם</option>
+<option value="name">שם (א–ת)</option>
+</select>
+</div>
+</div>
+<p class="upd" id="upd"></p>
+<div class="list" id="list" aria-live="polite"></div>
+</div>
+
+<!-- כרטיס משתמש -->
+<div id="sheet" hidden role="dialog" aria-modal="true" aria-labelledby="sName"><div class="in" id="sheetIn"></div></div>
+<div id="toast" role="status"></div>
+
+<script src="../vendor/supabase.js"></script>
+<script>
+(function(){
+'use strict';
+var SB_URL='https://wyceomianzohukvsmgwz.supabase.co',SB_KEY='sb_publishable_PmwWFTGPL2WdhWiGE82bnw_-ySMSB4-';
+var APP_URL=new URL('../',location.href).href;
+var sb=null,ME=null,ROWS=[],F='pend',busyLoad=null,loadedAt=0,openId=null;
+var $=function(id){return document.getElementById(id)};
+var EMRX=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+/* ---------- עזרים ---------- */
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function toast(t,err){var e=$('toast');e.textContent=t;e.classList.toggle('err',!!err);e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(function(){e.classList.remove('on')},3200)}
+function show(v){['vLoading','vLogin','vDenied','app'].forEach(function(id){$(id).hidden=(id!==v)})}
+function ts(x){if(!x)return 0;var t=typeof x==='number'?x:Date.parse(x);return isNaN(t)?0:t}
+function ago(x){var t=ts(x);if(!t)return '—';var s=(Date.now()-t)/1000;
+  if(s<60)return 'עכשיו';if(s<3600){var m=Math.round(s/60);return m===1?'לפני דקה':'לפני '+m+' דקות'}
+  if(s<86400){var h=Math.round(s/3600);return h===1?'לפני שעה':h===2?'לפני שעתיים':'לפני '+h+' שעות'}
+  var d=Math.floor(s/86400);if(d===1)return 'אתמול';if(d===2)return 'שלשום';if(d<30)return 'לפני '+d+' ימים';
+  return new Date(t).toLocaleDateString('he-IL')}
+function dt(x){var t=ts(x);return t?new Date(t).toLocaleString('he-IL',{dateStyle:'short',timeStyle:'short'}):'—'}
+function he(e){var m=(e&&e.message)||'',c=(e&&e.code)||'';
+  if(/fetch|network|load failed/i.test(m)||navigator.onLine===false)return 'אין חיבור לאינטרנט.';
+  if(c==='invalid_credentials'||/invalid login credentials/i.test(m))return 'האימייל או הסיסמה שגויים.';
+  if(c==='email_not_confirmed'||/email not confirmed/i.test(m))return 'צריך קודם לאשר את כתובת האימייל.';
+  if(/rate limit|security purposes|too many/i.test(m))return 'יותר מדי ניסיונות. נסו שוב בעוד כמה דקות.';
+  if(c==='42501'||/אין הרשאה|permission denied/i.test(m))return 'אין לך הרשאה לפעולה הזו.';
+  if(c==='PGRST202'||/could not find the function/i.test(m))return 'צריך להריץ ב-Supabase את קובץ ה-SQL המעודכן (חלק ב).';
+  if(/[֐-׿]/.test(m))return m;          /* הודעות שגיאה בעברית מהמסד */
+  return 'משהו השתבש: '+(m||'שגיאה לא ידועה')}
+var isAdmin=function(){return ME&&ME.role==='admin'};
+
+/* ---------- פענוח ההתקדמות ---------- */
+var TITLES={campus:'בטיחות בעבודה',practice:'תרגול ולימוד',lab:'המעבדה הדיגיטלית',vr:'סימולטור VR',course:'קורס חשמלאי מוסמך',machines:'מכונות חשמל',installations:'מתקני חשמל',vaada:'הכנה לוועדה',hamam:'קורס חמ״מ',study:'חומרי לימוד · חשמלאי מוסמך'};
+var SMODS=[['culture','תרבות בטיחות ואחריות'],['risk','זיהוי מפגעים והערכת סיכונים'],['elec','בטיחות בחשמל'],['loto','נעילה ותיוג (LOTO)'],['height','עבודה בגובה'],['confined','מקום מוקף'],['hazmat','חומרים מסוכנים'],['fire','אש, עבודות חמות וחירום'],['ppe','ציוד מגן אישי'],['tools','כלים, מכונות והרמה'],['near','עבודה בסמוך לתשתיות פעילות'],['permit','היתרי עבודה ותדריך'],['aid','עזרה ראשונה ותגובה לאירוע']];
+var VRLV=[[0,'חשמלאי־עוזר'],[40,'חשמלאי מעשי'],[110,'חשמלאי מוסמך'],[220,'חשמלאי בודק'],[380,'חשמלאי ראשי']];
+function J(ls,k){var v=ls[k];if(v==null)return null;try{return JSON.parse(v)}catch(e){return v}}
+function cnt(o){return o&&typeof o==='object'?Object.keys(o).filter(function(k){return o[k]}).length:0}
+function summarize(r){
+  var ls=(r.progress&&r.progress.ls)||{},S={any:Object.keys(ls).length>0};
+  var P=J(ls,'hamama-progress')||{};
+  var st=J(ls,'study-elec-1');
+  if(P['study-elec-1']||st){S.study={p:(P['study-elec-1']||{}).p||0,t:(P['study-elec-1']||{}).t,done:st?cnt(st.d):0,wrong:st?cnt(st.w):0,qs:st&&st.qs||{}}}
+  var hm=J(ls,'hamam-study-1');
+  if(P['hamam-study-1']||hm){S.hamam={p:(P['hamam-study-1']||{}).p||0,t:(P['hamam-study-1']||{}).t,done:hm?cnt(hm.d):0,wrong:hm?cnt(hm.w):0,qs:hm&&hm.qs||{}}}
+  var sf=J(ls,'hamama-safety-1');
+  if(sf&&sf.m&&Object.keys(sf.m).length){var pass=SMODS.filter(function(m){return (sf.m[m[0]]||0)>=80}).length;S.safety={pass:pass,n:SMODS.length,m:sf.m}}
+  var va=J(ls,'vaada-8.1');
+  if(va&&(cnt(va.a)||(va.sims&&va.sims.length))){var sims=(va.sims||[]).filter(function(x){return x&&typeof x==='object'});
+    var best=sims.reduce(function(b,x){return Math.max(b,+x.p||0)},0),last=sims[sims.length-1];
+    S.vaada={answered:cnt(va.a),sims:sims,best:sims.length?best:null,last:last||null}}
+  var lab=J(ls,'elec222');
+  if(lab&&typeof lab==='object'){S.lab={score:lab.score,lv:lab.lv,cert:lab.cert||null}}
+  var vr=J(ls,'hm_calls');
+  if(vr&&typeof vr==='object'&&(vr.xp||vr.done)){var lv=0;VRLV.forEach(function(x,i){if((vr.xp||0)>=x[0])lv=i});S.vr={xp:vr.xp||0,done:vr.done||0,perfect:vr.perfect||0,shocks:vr.shocks||0,lvl:VRLV[lv][1]}}
+  var last=J(ls,'hamama-last');if(last&&last.f)S.last={t:TITLES[last.f]||last.f,at:last.t};
+  var me=J(ls,'hamama-safety-me');if(me&&typeof me==='object'&&(me.phone||me.shoe||me.cloth))S.me=me;
+  var parts=[];if(S.study)parts.push(S.study.p);if(S.hamam)parts.push(S.hamam.p);if(S.safety)parts.push(Math.round(100*S.safety.pass/S.safety.n));if(S.vaada&&S.vaada.best!=null)parts.push(S.vaada.best);
+  S.score=parts.length?Math.round(parts.reduce(function(a,b){return a+b},0)/parts.length):-1;
+  return S}
+
+function status(r){return r.approved?'ok':(r.approved_at?'block':'pend')}
+var ST_LBL={pend:['ממתין לאישור','b-pend'],ok:['מאושר','b-ok'],block:['חסום','b-block']};
+var ROLE_LBL={admin:['מנהל','b-admin'],staff:['סגל','b-staff'],student:['משתמש','b-view']};
+function activity(r){return Math.max(ts(r.progress_at),ts(r.last_sign_in_at))}
+
+/* ---------- טעינה ---------- */
+function load(quiet){
+  if(busyLoad)return busyLoad;
+  if(!quiet)$('upd').textContent='טוען…';
+  busyLoad=sb.rpc('admin_list_users').then(function(r){
+    if(r.error)throw r.error;
+    ROWS=(r.data||[]).map(function(x){x.S=summarize(x);x.st=status(x);x.act=activity(x);return x});
+    loadedAt=Date.now();render();if(openId)openUser(openId,true)
+  }).catch(function(e){$('upd').textContent='';toast(he(e),true)}).finally(function(){busyLoad=null});
+  return busyLoad}
+
+function counts(){var c={all:ROWS.length,pend:0,ok:0,block:0,staff:0,act7:0,new7:0},w=Date.now()-7*864e5;
+  ROWS.forEach(function(r){c[r.st]++;if(r.role!=='student')c.staff++;if(r.act>w)c.act7++;if(ts(r.created_at)>w)c.new7++});return c}
+
+function render(){
+  var c=counts();
+  $('stats').innerHTML=[
+    ['pend',c.pend,'ממתינים לאישור',c.pend>0],['ok',c.ok,'משתמשים מאושרים'],['all',c.all,'סה״כ רשומים'],
+    ['act7',c.act7,'פעילים ב-7 הימים האחרונים'],['new7',c.new7,'נרשמו ב-7 הימים האחרונים'],['staff',c.staff,'סגל ומנהלים']
+  ].map(function(s){var f=['pend','ok','all','staff'].indexOf(s[0])>=0;
+    return (f?'<button type="button" class="stat'+(s[3]?' hot':'')+'" data-f="'+s[0]+'">':'<div class="stat">')+'<b>'+s[1]+'</b><span>'+s[2]+'</span>'+(f?'</button>':'</div>')}).join('');
+  $('chips').innerHTML=[['pend','ממתינים',c.pend],['ok','מאושרים',c.ok],['block','חסומים',c.block],['staff','סגל ומנהלים',c.staff],['all','הכול',c.all]].map(function(x){
+    return '<button type="button" class="chip" data-f="'+x[0]+'" aria-pressed="'+(F===x[0])+'">'+x[1]+'<i>'+x[2]+'</i></button>'}).join('');
+  var q=$('q').value.trim().toLowerCase(),so=$('sort').value;
+  var L=ROWS.filter(function(r){
+    if(F==='staff'?r.role==='student':F!=='all'&&r.st!==F)return false;
+    return !q||(r.full_name||'').toLowerCase().indexOf(q)>=0||(r.email||'').toLowerCase().indexOf(q)>=0});
+  L.sort(function(a,b){
+    if(so==='act')return b.act-a.act;
+    if(so==='prog')return b.S.score-a.S.score;
+    if(so==='name')return (a.full_name||a.email||'').localeCompare(b.full_name||b.email||'','he');
+    return ts(b.created_at)-ts(a.created_at)});
+  $('list').innerHTML=L.length?L.map(card).join(''):'<div class="empty">'+(F==='pend'&&!q?'אין משתמשים שממתינים לאישור 👌':'לא נמצאו משתמשים')+'</div>';
+  $('upd').textContent='עודכן '+ago(loadedAt)+' · '+L.length+' מוצגים';
+}
+
+function chipsFor(S){var o=[];
+  if(S.study)o.push('לימוד חשמלאי <em>'+S.study.p+'%</em>');
+  if(S.hamam)o.push('חמ״מ <em>'+S.hamam.p+'%</em>');
+  if(S.safety)o.push('בטיחות <em>'+S.safety.pass+'/'+S.safety.n+'</em>');
+  if(S.vaada)o.push('ועדה '+(S.vaada.best!=null?'<em>'+S.vaada.best+'%</em>':'<em>'+S.vaada.answered+' שאלות</em>'));
+  if(S.lab&&S.lab.cert)o.push('מעבדה <em>🎓</em>');
+  if(S.vr)o.push('VR <em>'+S.vr.xp+' XP</em>');
+  return o.length?'<div class="pchips">'+o.map(function(x){return '<span class="pc">'+x+'</span>'}).join('')+'</div>':''}
+
+function card(r){
+  var st=ST_LBL[r.st],ro=ROLE_LBL[r.role]||ROLE_LBL.student;
+  return '<div class="u" role="button" tabindex="0" data-id="'+r.id+'">'+
+    '<div class="top"><div class="nm"><b>'+esc(r.full_name||'(ללא שם)')+'</b><small class="ltr">'+esc(r.email)+'</small></div>'+
+    '<div class="bd"><span class="badge '+st[1]+'">'+st[0]+'</span>'+(r.role!=='student'?'<span class="badge '+ro[1]+'">'+ro[0]+'</span>':'')+'</div></div>'+
+    '<div class="meta">נרשם '+ago(r.created_at)+' · פעילות אחרונה: '+ago(r.act)+'</div>'+chipsFor(r.S)+
+    (r.st==='pend'&&isAdmin()?'<div class="acts"><button type="button" class="btn sm" data-approve="'+r.id+'">✓ אישור</button></div>':'')+
+  '</div>'}
+
+/* ---------- כרטיס משתמש ---------- */
+function bar(p){p=Math.max(0,Math.min(100,+p||0));return '<div class="bar"><i style="width:'+p+'%"></i></div>'}
+function progHtml(S){
+  if(!S.any)return '<p class="note" style="margin:0">עדיין אין נתוני התקדמות. הם יופיעו אחרי שהמשתמש ייכנס לאפליקציה ויתחיל ללמוד.</p>';
+  var h='';
+  function studyRow(t,o){return '<div class="prow"><div class="l"><b>'+t+'</b><span>'+o.p+'%</span></div>'+bar(o.p)+
+    '<div class="s">'+o.done+' נושאים סומנו כנלמדו'+(o.wrong?' · '+o.wrong+' שאלות לחזרה':'')+
+    (Object.keys(o.qs).length?' · מבחני פרקים: '+Object.keys(o.qs).map(function(k){return o.qs[k]+'%'}).join(', '):'')+
+    (o.t?' · עודכן '+ago(o.t):'')+'</div></div>'}
+  if(S.study)h+=studyRow('חומרי לימוד · חשמלאי מוסמך',S.study);
+  if(S.hamam)h+=studyRow('קורס חמ״מ',S.hamam);
+  if(S.safety){h+='<div class="prow"><div class="l"><b>בטיחות בעבודה</b><span>'+S.safety.pass+' מתוך '+S.safety.n+' פרקים עברו</span></div>'+bar(100*S.safety.pass/S.safety.n)+
+    '<details><summary>ציון לפי פרק</summary><div class="mods">'+SMODS.map(function(m){var v=S.safety.m[m[0]];
+      return '<span>'+m[1]+'</span><span class="'+(v==null?'na':v>=80?'ok':'no')+'">'+(v==null?'—':v+'%'+(v>=80?' ✓':''))+'</span>'}).join('')+'</div></details></div>'}
+  if(S.vaada){var v=S.vaada;h+='<div class="prow"><div class="l"><b>הכנה לוועדה</b><span>'+(v.best!=null?'ציון הכי גבוה '+v.best+'%':'')+'</span></div>'+(v.best!=null?bar(v.best):'')+
+    '<div class="s">'+v.answered+' שאלות נענו · '+v.sims.length+' מבחני דמה'+(v.last?' · אחרון: '+(+v.last.p||0)+'% ('+(v.last.n||'?')+' שאלות, '+(v.last.d?new Date(v.last.d).toLocaleDateString('he-IL'):'')+')':'')+'</div></div>'}
+  if(S.lab){var l=S.lab;h+='<div class="prow"><div class="l"><b>המעבדה הדיגיטלית</b><span>'+(l.cert?'🎓 עבר מבחן ('+l.cert.pct+'%)':'')+'</span></div><div class="s">ניקוד '+(l.score!=null?l.score:'—')+' · שלב '+((+l.lv||0)+1)+(l.cert&&l.cert.date?' · תעודה מ-'+esc(l.cert.date):'')+'</div></div>'}
+  if(S.vr){var r=S.vr;h+='<div class="prow"><div class="l"><b>סימולטור VR</b><span>'+r.lvl+'</span></div><div class="s">'+r.xp+' XP · '+r.done+' קריאות הושלמו · '+r.perfect+' מושלמות · '+r.shocks+' התחשמלויות</div></div>'}
+  if(S.last)h+='<p class="note">הכלי האחרון שנפתח: <b>'+esc(S.last.t)+'</b> '+ago(S.last.at)+'</p>';
+  return h}
+
+function openUser(id,refresh){
+  var r=ROWS.find(function(x){return x.id===id});if(!r){closeSheet();return}
+  openId=id;var S=r.S,st=ST_LBL[r.st],ro=ROLE_LBL[r.role]||ROLE_LBL.student,self=ME&&ME.id===r.id,A=isAdmin();
+  var keepPw=refresh&&$('pwBox')&&!$('pwBox').hidden?$('pwBox').outerHTML:'';
+  var h='<div class="sh"><div class="t"><h2 id="sName">'+esc(r.full_name||'(ללא שם)')+'</h2><div class="em ltr">'+esc(r.email)+'</div>'+
+    '<div style="display:flex;gap:6px;margin-top:6px;flex-wrap:wrap"><span class="badge '+st[1]+'">'+st[0]+'</span><span class="badge '+ro[1]+'">'+ro[0]+'</span>'+(self?'<span class="badge b-view">זה את/ה</span>':'')+'</div></div>'+
+    '<button type="button" class="x" id="sClose" aria-label="סגירה">✕</button></div>';
+
+  if(A){
+    h+='<div class="sec"><h3>פעולות</h3><div class="acts2">'+
+      (r.approved?'<button type="button" class="btn danger" data-act="block"'+(self?' disabled':'')+'>חסימת גישה</button>':'<button type="button" class="btn" data-act="approve">✓ אישור גישה</button>')+
+      '<button type="button" class="btn sec" data-act="reset">שליחת קישור לאיפוס סיסמה</button>'+
+      '<button type="button" class="btn warn" data-act="temppw">הגדרת סיסמה זמנית</button></div>'+
+      (keepPw||'<div class="pwbox" id="pwBox" hidden></div>')+
+      '<div class="rolebox"><label for="roleSel" style="flex-direction:row;align-items:center;gap:8px">תפקיד:</label><select id="roleSel">'+
+        [['student','משתמש רגיל'],['staff','סגל (צפייה בלבד)'],['admin','מנהל (הרשאות מלאות)']].map(function(o){return '<option value="'+o[0]+'"'+(r.role===o[0]?' selected':'')+'>'+o[1]+'</option>'}).join('')+
+      '</select><button type="button" class="btn sec sm" data-act="role">שמירת תפקיד</button></div>'+
+      '<p class="note">קישור לאיפוס נשלח למייל של המשתמש. סיסמה זמנית מנתקת אותו מכל המכשירים, ומוסרים לו אותה ישירות.</p></div>'}
+  else h+='<div class="sec"><p class="note" style="margin:0">הרשאת סגל: צפייה בלבד. אישור משתמשים, איפוס סיסמאות ושינוי תפקידים נעשים על ידי מנהל.</p></div>';
+
+  h+='<div class="sec"><h3>התקדמות</h3>'+progHtml(S)+'</div>';
+  h+='<div class="sec"><h3>פרטים</h3><dl class="kv">'+
+    '<dt>נרשם</dt><dd>'+dt(r.created_at)+'</dd>'+
+    '<dt>אושר</dt><dd>'+(r.approved_at?dt(r.approved_at):'—')+'</dd>'+
+    '<dt>כניסה אחרונה</dt><dd>'+(r.last_sign_in_at?dt(r.last_sign_in_at)+' ('+ago(r.last_sign_in_at)+')':'—')+'</dd>'+
+    '<dt>סנכרון אחרון</dt><dd>'+(r.progress_at?dt(r.progress_at)+' ('+ago(r.progress_at)+')':'—')+'</dd>'+
+    '<dt>מכשיר</dt><dd>'+esc(r.device||'—')+'</dd>'+
+    '<dt>אימות מייל</dt><dd>'+(r.email_confirmed_at?'✓ '+dt(r.email_confirmed_at):'לא אומת')+'</dd>'+
+    (S.me?'<dt>טלפון</dt><dd class="ltr" style="text-align:right">'+esc(S.me.phone||'—')+'</dd><dt>מידות ציוד</dt><dd>'+esc([S.me.shoe&&'נעליים '+S.me.shoe,S.me.cloth&&'ביגוד '+S.me.cloth].filter(Boolean).join(' · ')||'—')+'</dd>':'')+
+    '</dl></div>';
+  if(r.progress&&r.progress.ls)h+='<div class="sec"><details><summary>כל הנתונים הגולמיים ('+Object.keys(r.progress.ls).length+' רשומות)</summary><pre>'+esc(JSON.stringify(rawParsed(r.progress.ls),null,1))+'</pre></details></div>';
+  if(A&&!self&&r.role!=='admin')h+='<div class="sec"><h3>מחיקה</h3><p class="note" style="margin:0 0 8px">מוחק את החשבון, הפרופיל וכל נתוני ההתקדמות. אי אפשר לבטל.</p><button type="button" class="btn danger" data-act="delete" style="width:100%">מחיקת המשתמש</button></div>';
+
+  var sc=$('sheetIn').scrollTop;
+  $('sheetIn').innerHTML=h;$('sheet').hidden=false;document.body.style.overflow='hidden';
+  if(refresh)$('sheetIn').scrollTop=sc;else{$('sheetIn').scrollTop=0;$('sClose').focus()}
+}
+function rawParsed(ls){var o={};Object.keys(ls).sort().forEach(function(k){try{o[k]=JSON.parse(ls[k])}catch(e){o[k]=ls[k]}});return o}
+function closeSheet(){$('sheet').hidden=true;document.body.style.overflow='';openId=null}
+
+/* ---------- פעולות מנהל ---------- */
+function rowById(id){return ROWS.find(function(x){return x.id===id})}
+function setBusy(b,on,t){if(!b)return;if(on){b.dataset.t=b.textContent;b.textContent=t||'…';b.disabled=true}else{b.textContent=b.dataset.t||b.textContent;b.disabled=false}}
+function updProfile(id,patch,okMsg,btn){
+  setBusy(btn,true,'שומר…');
+  return sb.from('profiles').update(patch).eq('id',id).select('id').then(function(r){
+    if(r.error)throw r.error;if(!r.data||!r.data.length)throw {code:'42501'};
+    toast(okMsg);return load(true)
+  }).catch(function(e){toast(he(e),true)}).finally(function(){setBusy(btn,false)})}
+function genPw(){var a='abcdefghjkmnpqrstuvwxyz',d='23456789',o='';var r=new Uint32Array(8);crypto.getRandomValues(r);
+  for(var i=0;i<8;i++){var set=i===0?'ABCDEFGHJKLMNPQRSTUVWXYZ':i>=5?d:a;o+=set[r[i]%set.length]}return o}
+
+function act(kind,btn){
+  var r=rowById(openId);if(!r)return;var nm=r.full_name||r.email;
+  if(kind==='approve')return updProfile(r.id,{approved:true},'הגישה של '+nm+' אושרה',btn);
+  if(kind==='block'){if(!confirm('לחסום את הגישה של '+nm+'?\nהאפליקציה תינעל אצלו בבדיקה הבאה.'))return;return updProfile(r.id,{approved:false},'הגישה של '+nm+' נחסמה',btn)}
+  if(kind==='role'){var v=$('roleSel').value;if(v===r.role){toast('התפקיד לא השתנה');return}
+    var lbl={student:'משתמש רגיל',staff:'סגל (צפייה בלבד)',admin:'מנהל עם הרשאות מלאות'}[v];
+    if(!confirm('לשנות את התפקיד של '+nm+' ל'+lbl+'?'))return;
+    var patch={role:v};if(v!=='student'&&!r.approved)patch.approved=true;
+    return updProfile(r.id,patch,'התפקיד עודכן',btn)}
+  if(kind==='reset'){if(!confirm('לשלוח ל-'+r.email+' קישור לאיפוס הסיסמה?'))return;
+    setBusy(btn,true,'שולח…');
+    return sb.auth.resetPasswordForEmail(r.email,{redirectTo:APP_URL+'?reset=1'}).then(function(x){if(x.error)throw x.error;toast('הקישור נשלח ל-'+r.email)})
+      .catch(function(e){toast(he(e),true)}).finally(function(){setBusy(btn,false)})}
+  if(kind==='temppw'){
+    var pw=prompt('הסיסמה הזמנית עבור '+nm+' (אפשר לשנות). המשתמש ינותק מכל המכשירים.',genPw());
+    if(pw==null)return;pw=pw.trim();if(pw.length<6){toast('הסיסמה צריכה להכיל 6 תווים לפחות',true);return}
+    setBusy(btn,true,'מעדכן…');
+    return sb.rpc('admin_set_password',{target:r.id,new_password:pw}).then(function(x){
+      if(x.error)throw x.error;
+      var b=$('pwBox');b.hidden=false;
+      b.innerHTML='<b>הסיסמה הזמנית של '+esc(nm)+':</b><code>'+esc(pw)+'</code><div class="acts2"><button type="button" class="btn sm" id="pwCopy">העתקה</button></div><p class="note">מוסרים אותה למשתמש. אחרי הכניסה הוא יכול לבחור סיסמה משלו דרך "שכחתי סיסמה".</p>';
+      $('pwCopy').onclick=function(){copy(pw)};toast('הסיסמה עודכנה')
+    }).catch(function(e){toast(he(e),true)}).finally(function(){setBusy(btn,false)})}
+  if(kind==='delete'){
+    var typed=prompt('המחיקה סופית ולא ניתנת לביטול.\nכדי לאשר, הקלידו את האימייל של המשתמש:\n'+r.email);
+    if(typed==null)return;if(typed.trim().toLowerCase()!==String(r.email).toLowerCase()){toast('האימייל לא תואם. המשתמש לא נמחק.',true);return}
+    setBusy(btn,true,'מוחק…');
+    return sb.rpc('admin_delete_user',{target:r.id}).then(function(x){if(x.error)throw x.error;toast(nm+' נמחק');closeSheet();return load(true)})
+      .catch(function(e){toast(he(e),true)}).finally(function(){setBusy(btn,false)})}
+}
+function copy(t){(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){toast('הועתק')},function(){prompt('העתיקו:',t)})}
+
+/* ---------- ייצוא ---------- */
+function csv(){
+  var H=['שם מלא','אימייל','סטטוס','תפקיד','נרשם','אושר','כניסה אחרונה','פעילות אחרונה','מכשיר','לימוד חשמלאי %','קורס חמ״מ %','בטיחות: פרקים שעברו','ועדה: ציון הכי גבוה','ועדה: מבחני דמה','מעבדה: ניקוד','מעבדה: תעודה','VR XP','VR קריאות','טלפון'];
+  var q=function(v){v=v==null?'':String(v);return /[",\n\r]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
+  var L=[H.join(',')];
+  ROWS.forEach(function(r){var S=r.S;L.push([r.full_name,r.email,ST_LBL[r.st][0],(ROLE_LBL[r.role]||ROLE_LBL.student)[0],dt(r.created_at),r.approved_at?dt(r.approved_at):'',r.last_sign_in_at?dt(r.last_sign_in_at):'',r.act?dt(r.act):'',r.device||'',
+    S.study?S.study.p:'',S.hamam?S.hamam.p:'',S.safety?S.safety.pass+'/'+S.safety.n:'',S.vaada&&S.vaada.best!=null?S.vaada.best:'',S.vaada?S.vaada.sims.length:'',S.lab?S.lab.score:'',S.lab&&S.lab.cert?S.lab.cert.pct+'%':'',S.vr?S.vr.xp:'',S.vr?S.vr.done:'',S.me&&S.me.phone||''].map(q).join(','))});
+  var blob=new Blob(['﻿'+L.join('\r\n')],{type:'text/csv;charset=utf-8'}),a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);a.download='hamama-users-'+new Date().toISOString().slice(0,10)+'.csv';document.body.appendChild(a);a.click();
+  setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},1500)}
+
+/* ---------- כניסה ---------- */
+async function boot(){
+  var r;try{r=await sb.auth.getSession()}catch(e){r={data:{}}}
+  var s=r.data&&r.data.session;
+  if(!s){show('vLogin');setTimeout(function(){$('fLogin').email.focus()},50);return}
+  var p;try{p=await sb.from('profiles').select('id,email,full_name,role,approved').eq('id',s.user.id).maybeSingle()}catch(e){p={error:e}}
+  if(p.error){show('vLogin');var f=$('fLogin');f.querySelector('.msg').textContent=he(p.error);return}
+  var d=p.data;
+  if(!d||!d.approved||(d.role!=='admin'&&d.role!=='staff')){$('deniedEm').textContent=s.user.email||'';show('vDenied');return}
+  ME=d;$('meEm').textContent=d.email||s.user.email;
+  var rb=$('meRole');rb.textContent=d.role==='admin'?'מנהל':'סגל · צפייה בלבד';rb.className='badge '+(d.role==='admin'?'b-admin':'b-staff');
+  show('app');load()}
+
+function logout(){var done=function(){location.reload()};try{sb.auth.signOut({scope:'local'}).then(done,done)}catch(e){done()};setTimeout(done,2500)}
+
+function wire(){
+  $('fLogin').addEventListener('submit',function(e){
+    e.preventDefault();var f=this,m=f.querySelector('.msg'),b=f.querySelector('button');
+    var em=f.email.value.trim().toLowerCase(),pw=f.password.value;
+    if(!EMRX.test(em)){m.textContent='כתובת האימייל לא תקינה.';return}
+    if(!pw){m.textContent='צריך להזין סיסמה.';return}
+    m.textContent='';setBusy(b,true,'מתחבר…');
+    sb.auth.signInWithPassword({email:em,password:pw}).then(function(r){
+      if(r.error){m.textContent=he(r.error);return}f.password.value='';return boot()
+    },function(e){m.textContent=he(e)}).finally(function(){setBusy(b,false)})});
+  $('deniedOut').onclick=logout;$('bOut').onclick=logout;
+  $('bRefresh').onclick=function(){load()};
+  $('bCsv').onclick=function(){if(!ROWS.length){toast('אין נתונים לייצוא',true);return}csv()};
+  $('q').addEventListener('input',render);$('sort').addEventListener('change',render);
+  document.addEventListener('click',function(e){
+    var t=e.target;
+    var f=t.closest('[data-f]');if(f&&!t.closest('#sheet')){F=f.dataset.f;render();if(f.classList.contains('stat'))$('list').scrollIntoView({behavior:'smooth',block:'start'});return}
+    var ap=t.closest('[data-approve]');if(ap){e.stopPropagation();openId=ap.dataset.approve;var r=rowById(openId);openId=null;
+      if(r)updProfile(r.id,{approved:true},'הגישה של '+(r.full_name||r.email)+' אושרה',ap);return}
+    var u=t.closest('.u[data-id]');if(u){openUser(u.dataset.id);return}
+    if(t.id==='sClose'||t.id==='sheet'){closeSheet();return}
+    var a=t.closest('[data-act]');if(a&&!a.disabled){act(a.dataset.act,a);return}
+  });
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Escape'&&!$('sheet').hidden)closeSheet();
+    if((e.key==='Enter'||e.key===' ')&&e.target.classList&&e.target.classList.contains('u')){e.preventDefault();openUser(e.target.dataset.id)}});
+  setInterval(function(){if(!document.hidden&&ME)load(true)},60000);
+  setInterval(function(){if(ME&&loadedAt)$('upd').textContent=$('upd').textContent.replace(/^עודכן [^·]+/,'עודכן '+ago(loadedAt)+' ')},30000);
+  document.addEventListener('visibilitychange',function(){if(!document.hidden&&ME&&Date.now()-loadedAt>30000)load(true)});
+}
+
+if(!window.supabase){show('vLogin');$('fLogin').querySelector('.msg').textContent='אין חיבור לאינטרנט. ממשק הניהול דורש חיבור.';return}
+sb=supabase.createClient(SB_URL,SB_KEY,{auth:{flowType:'pkce',persistSession:true,autoRefreshToken:true,detectSessionInUrl:false}});
+sb.auth.onAuthStateChange(function(ev){if(ev==='SIGNED_OUT'&&ME)location.reload()});
+wire();boot();
+})();
+</script>
+</body>
+</html>

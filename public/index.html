@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ביה״ס חממ״ה להכשרות טכנולוגיות – קמפוס חממ״ה</title>
 <meta name="theme-color" content="#06180F">
-<meta name="build" content="182f318903">
-<script>/* כניסה למערכת: התוכן מוסתר עד שמתברר שהמשתמש מחובר ומאושר */(function(){var ok=false;try{var a=JSON.parse(localStorage.getItem('hamama-auth')||'null');ok=!!(a&&a.approved&&localStorage.getItem('sb-wyceomianzohukvsmgwz-auth-token'))}catch(e){}if(!ok)document.documentElement.classList.add('hm-lock')})()</script>
+<meta name="build" content="2e29241ac6">
+<script>/* כניסה למערכת: התוכן מוסתר עד שמתברר שהמשתמש מחובר ומאושר */(function(){var ok=false;try{var a=JSON.parse(localStorage.getItem('hamama-auth')||'null');ok=!!(a&&a.approved&&localStorage.getItem('sb-wyceomianzohukvsmgwz-auth-token'))&&!/[?&](code|reset)=/.test(location.search)}catch(e){}if(!ok)document.documentElement.classList.add('hm-lock')})()</script>
 <meta name="color-scheme" content="dark">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -705,6 +705,9 @@ html.hm-lock #auth{display:flex}
 #auth .au-state .au-btn{width:100%}
 #auth .au-state .au-btn+.au-btn{margin-top:10px}
 #auth .au-foot{text-align:center;margin-top:14px;color:var(--mute,#9DB9A8);font-size:13px}
+#auth .au-link{align-self:center;background:none;border:0;padding:8px;color:var(--green,#2FBF71);font:700 15px/1.2 'Heebo',sans-serif;text-decoration:underline;cursor:pointer}
+#auth form .au-state{margin-bottom:2px}
+#auth form .au-state p{margin-bottom:4px}
 #auth [hidden]{display:none!important}
 /* שורת חשבון בדף הבית */
 #acct{flex:0 0 100%;width:100%;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px 10px;margin:0;font-size:14px;color:var(--mute,#9DB9A8)}
@@ -746,6 +749,7 @@ html.hm-lock #auth{display:flex}
 <label>סיסמה<input type="password" name="password" autocomplete="current-password" required></label>
 <p class="au-msg" role="alert"></p>
 <button type="submit" class="au-btn">כניסה</button>
+<button type="button" class="au-link" id="auForgotBtn">שכחתי סיסמה</button>
 </form>
 <form id="auSignup" role="tabpanel" aria-labelledby="auTabSignup" novalidate hidden>
 <label>שם מלא<input type="text" name="full_name" autocomplete="name" maxlength="60" required></label>
@@ -755,6 +759,22 @@ html.hm-lock #auth{display:flex}
 <button type="submit" class="au-btn">הרשמה</button>
 </form>
 </div>
+
+<form id="auForgot" novalidate hidden>
+<div class="au-state"><div class="ic" aria-hidden="true">🔑</div><h2>איפוס סיסמה</h2><p>נשלח קישור לכתובת האימייל שלך. הקישור יפתח את האפליקציה במסך בחירת סיסמה חדשה.</p></div>
+<label>אימייל<input type="email" name="email" autocomplete="username" inputmode="email" required></label>
+<p class="au-msg" role="alert"></p>
+<button type="submit" class="au-btn">שליחת קישור לאיפוס</button>
+<button type="button" class="au-link" id="auForgotBack">חזרה להתחברות</button>
+</form>
+
+<form id="auNewPw" novalidate hidden>
+<div class="au-state"><div class="ic" aria-hidden="true">🔒</div><h2>בחירת סיסמה חדשה</h2><p>הסיסמה תחליף את הסיסמה הקודמת שלך.</p></div>
+<label>סיסמה חדשה <small>לפחות 6 תווים</small><input type="password" name="password" autocomplete="new-password" minlength="6" required></label>
+<label>הקלדה חוזרת<input type="password" name="password2" autocomplete="new-password" minlength="6" required></label>
+<p class="au-msg" role="alert"></p>
+<button type="submit" class="au-btn">שמירת הסיסמה</button>
+</form>
 
 <div id="auConfirm" class="au-state" hidden>
 <div class="ic" aria-hidden="true">📧</div>
@@ -1077,7 +1097,7 @@ body.imm #abar,body.imm nav[aria-label="ניווט ראשי"]{display:none!impor
 </dialog>
 </section>
 
-<p class="foot">ביה״ס חממ״ה · הכשרות טכנולוגיות. אחרי שמירה במכשיר הכלים זמינים גם בלי אינטרנט. הכניסה הראשונה, הסרטון, סרטוני ההעשרה, הכתבות והקישורים החיצוניים דורשים חיבור.<br><span id="ver">גרסה 182f318903</span> · <button id="chk" class="lnk" type="button">בדיקת עדכון</button> · <button id="tourAgain" class="lnk" type="button">הדרכה על האפליקציה</button> · <button id="offAgain" class="lnk" type="button">שימוש בלי אינטרנט</button> · <button id="logoutF" class="lnk" type="button">התנתקות</button> <span id="chkR" role="status"></span></p>
+<p class="foot">ביה״ס חממ״ה · הכשרות טכנולוגיות. אחרי שמירה במכשיר הכלים זמינים גם בלי אינטרנט. הכניסה הראשונה, הסרטון, סרטוני ההעשרה, הכתבות והקישורים החיצוניים דורשים חיבור.<br><span id="ver">גרסה 2e29241ac6</span> · <button id="chk" class="lnk" type="button">בדיקת עדכון</button> · <button id="tourAgain" class="lnk" type="button">הדרכה על האפליקציה</button> · <button id="offAgain" class="lnk" type="button">שימוש בלי אינטרנט</button> · <button id="logoutF" class="lnk" type="button">התנתקות</button> <span id="chkR" role="status"></span></p>
 </div>
 </div>
 <div id="courses" class="pane hide"><div class="wrap">
@@ -1142,19 +1162,21 @@ body.imm #abar,body.imm nav[aria-label="ניווט ראשי"]{display:none!impor
 <script type="application/json" id="reelsData">{"version":2,"items":[{"id":"r003","type":"fact","cat":"electric","tag":"#טבע_וחשמל","title":"ברק: כ־30,000 מעלות","description":"טמפרטורת ערוץ הברק מגיעה לכ־30,000°C, פי חמישה בערך ממשטח השמש. זרם הברק מגיע לעשרות אלפי אמפר, ולכן מתקנים מוגנים בכליא ברק והארקה.","sc":"bolt","k":"30,000°","dur":11.9},{"id":"r005","type":"fact","cat":"electric","tag":"#מושגים_מתקדמים","title":"מקדם הספק (cosφ)","description":"בעומסים השראתיים (מנועים, שנאים) הזרם נושא רכיב ראקטיבי שלא עושה עבודה אך מעמיס על הכבלים. קבלים מקרבים את cosφ ל־1 ומקטינים זרם והפסדים.","icon":"📈","sc":"wave","k":"cosφ","dur":12.3},{"id":"r007","type":"quiz","cat":"electric","tag":"#חידה","title":"חידה: מי תאיר חזק יותר?","description":"נורת 100W ונורת 40W (שתיהן ל־230V) מחוברות בטור לרשת. איזו מהן תאיר יותר?","icon":"❓","answer":"נורת ה־40W: ההתנגדות שלה גבוהה יותר, ובטור עובר אותו זרם בשתיהן, ולכן ההספק עליה (I²R) גדול יותר.","sc":"quiz","k":"?","dur":9.9,"ad":9.0},{"id":"r009","type":"fact","cat":"electric","tag":"#שנאים","title":"למה שנאי מזמזם?","description":"ברשת של 50Hz הליבה רועדת ב־100Hz, כי השדה המגנטי משנה כיוון 100 פעמים בשנייה. הליבה עשויה פחים מבודדים כדי להקטין זרמי מערבולת.","sc":"transformer","k":"100Hz","dur":11.9},{"id":"r010","type":"quiz","cat":"electric","tag":"#חידה","title":"חידה: חוט שנחתך לשניים","description":"חוט נחושת נחתך לשני חלקים שווים, ושני החלקים מחוברים במקביל. איך משתנה ההתנגדות לעומת החוט המקורי?","icon":"❓","answer":"היא יורדת לרבע: כל חצי הוא R/2, ושניים כאלה במקביל נותנים R/4.","sc":"quiz","k":"?","dur":10.7,"ad":7.1},{"id":"r012","type":"fact","cat":"electric","tag":"#פיזיקה","title":"האלקטרונים איטיים","description":"האלקטרונים במוליך נעים לאט (פחות ממילימטר בשנייה), אבל השדה החשמלי מתפשט במהירות שהיא חלק גדול ממהירות האור. הנורה נדלקת מיד כי השדה מתפשט, ולא האלקטרונים עצמם.","sc":"circuit","k":"mm/s","dur":13.0},{"id":"r014","type":"fact","cat":"electric","tag":"#מושגים_מתקדמים","title":"אפקט העור","description":"בזרם חילופין הזרם נוטה לזרום בשכבה החיצונית של המוליך. בנחושת ב־50Hz עומק החדירה הוא כ־9 מ״מ, ולכן במוליכים עבים מאוד משתמשים בגידים מבודדים או בצורות מיוחדות.","icon":"🧲","sc":"wave","k":"f↑","dur":13.0},{"id":"r015","type":"fact","cat":"electric","tag":"#אנרגיה_סולארית","title":"דוד שמש ותא פוטו־וולטאי","description":"בישראל חוק משנות ה־80 מחייב דוד שמש בבניינים חדשים. תא פוטו־וולטאי הוא חצי־מוליך שהופך אור לחשמל זרם ישר, ואינוורטר הופך אותו לזרם חילופין.","sc":"solar","dur":12.6},{"id":"r017","type":"quiz","cat":"electric","tag":"#חידה","title":"חידה: כוכב","description":"שלוש נורות זהות של 230V מחוברות בחיבור כוכב לרשת תלת־פאזית של 400V. מה המתח על כל נורה?","icon":"❓","answer":"230V: מתח הפאזה שווה למתח הקו חלקי √3 (400/1.73).","sc":"quiz","k":"?","dur":10.3,"ad":6.0},{"id":"r018","type":"fact","cat":"electric","tag":"#מנועים","title":"מהירות סינכרונית","description":"בשדה מסתובב: מהירות סינכרונית = 120·f/p. ב־4 קטבים וב־50Hz זה 1500 סל״ד. מנוע אסינכרוני מסתובב מעט לאט יותר, והפער נקרא החלקה.","sc":"motor","k":"3000","dur":11.2},{"id":"r019","type":"fact","cat":"electric","tag":"#טיפים_מהשטח","title":"לא מודדים התנגדות על מעגל חי","description":"מד התנגדות מזרים זרם קטן משלו. בחיבור למעגל שיש עליו מתח אפשר לשרוף את המכשיר ולסכן אתכם. מנתקים, בודקים שאין מתח, ורק אז מודדים נגד או רציפות.","icon":"🧰","sc":"meter","k":"Ω","dur":14.8},{"id":"r023","type":"quiz","cat":"electric","tag":"#חידה","title":"חידה: כמה זרם בתנור?","description":"תנור חימום של 2,000W מחובר ל־230V. כמה אמפר הוא מושך?","icon":"❓","answer":"I = P/U = 2000/230 ≈ 8.7A.","sc":"quiz","k":"?","dur":8.4,"ad":5.2}]}</script>
 <script src="vendor/supabase.js"></script>
 <script>
-/* ===== כניסה למערכת (Supabase): הרשמה, התחברות ואישור מנהל =====
+/* ===== כניסה למערכת (Supabase): הרשמה, התחברות, אישור מנהל, איפוס סיסמה וסנכרון התקדמות =====
    משתמש חדש נרשם → פרופיל עם approved=false → מסך "ממתין לאישור".
    רק כש-approved=true האפליקציה נפתחת. הסטטוס האחרון נשמר במכשיר (hamama-auth),
-   כדי שמשתמש מאושר יוכל להמשיך לעבוד גם בלי אינטרנט. */
+   כדי שמשתמש מאושר יוכל להמשיך לעבוד גם בלי אינטרנט.
+   ההתקדמות (הנתונים שהכלים שומרים במכשיר) מסונכרנת לטבלה user_progress,
+   כך שממשק הניהול רואה אותה, והיא חוזרת למשתמש כשהוא נכנס ממכשיר אחר. */
 var HMAUTH=(function(){
 'use strict';
 var SB_URL='https://wyceomianzohukvsmgwz.supabase.co',
     SB_KEY='sb_publishable_PmwWFTGPL2WdhWiGE82bnw_-ySMSB4-',
     TOK='sb-wyceomianzohukvsmgwz-auth-token',
-    LK='hamama-auth',NK='hamama-user-name',
+    LK='hamama-auth',NK='hamama-user-name',SK='hamama-sync',
     root=document.documentElement,
     unlocked=!root.classList.contains('hm-lock'),
-    waiting=[],sb=null,state='',lastCheck=0,checking=null,pollT=0;
+    waiting=[],sb=null,state='',lastCheck=0,checking=null,pollT=0,recovering=false;
 var EMRX=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 function $a(id){return document.getElementById(id)}
 function getC(){try{return JSON.parse(localStorage.getItem(LK)||'null')}catch(e){return null}}
@@ -1162,16 +1184,61 @@ function setC(o){try{o?localStorage.setItem(LK,JSON.stringify(o)):localStorage.r
 function hasTok(){try{return !!localStorage.getItem(TOK)}catch(e){return false}}
 function isNet(e){return navigator.onLine===false||!!(e&&(e.name==='AuthRetryableFetchError'||e.status===0||/fetch|network|load failed|timeout/i.test(e.message||'')))}
 
+/* ---------- סנכרון התקדמות ---------- */
+/* כל מה שהכלים שומרים במכשיר, חוץ מהגדרות תצוגה, נתוני כניסה, תורים זמניים ותמונות */
+var EXR=/^(sb-|hamama-auth$|hamama-sync$|hamama-intro$|hamama-tour|hamama-offline$|hamama-feed-auto$|hamama-tip-|hamama-patch$|hamama-study-open$|hamama-vr-intro|hm-gfx|elec_logo$|elec_ph$|hamama-safety-queue$|hamama-lead-queue$)/;
+var uidNow=null,pushing=null,syncOn=false;
+function syncKeys(){var a=[];try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k&&!EXR.test(k))a.push(k)}}catch(e){}return a.sort()}
+function snap(){var o={};syncKeys().forEach(function(k){try{var v=localStorage.getItem(k);if(v!=null&&v.length<=60000)o[k]=v}catch(e){}});return o}
+function hsh(s){var h=5381;for(var i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))|0;return (h>>>0).toString(36)+'.'+s.length.toString(36)}
+function getS(){try{return JSON.parse(localStorage.getItem(SK)||'null')}catch(e){return null}}
+function setS(o){try{o?localStorage.setItem(SK,JSON.stringify(o)):localStorage.removeItem(SK)}catch(e){}}
+function clearLocal(){syncKeys().forEach(function(k){try{localStorage.removeItem(k)}catch(e){}})}
+function dev(){var u=navigator.userAgent,m=false;try{m=matchMedia('(display-mode: standalone)').matches||navigator.standalone}catch(e){}
+  return (/iPhone|iPad|iPod/.test(u)?'iOS':/Android/.test(u)?'Android':/Macintosh/.test(u)?'Mac':/Windows/.test(u)?'Windows':'אחר')+(m?' · אפליקציה':' · דפדפן')}
+function synced(){var s=getS();return !!(s&&s.uid===uidNow&&s.h===hsh(JSON.stringify(snap())))}
+function push(force){
+  if(!sb||!uidNow||!unlocked)return Promise.resolve(false);
+  if(pushing)return pushing;
+  pushing=(async function(){
+    var ls=snap(),j=JSON.stringify(ls),h=hsh(j),s=getS()||{};
+    if(!force&&s.uid===uidNow&&s.h===h)return true;              /* אין שינוי מאז הסנכרון האחרון */
+    if(j.length>1400000)return false;
+    var r=await sb.from('user_progress').upsert({user_id:uidNow,data:{v:1,ls:ls},device:dev(),updated_at:new Date().toISOString()});
+    if(r.error)return false;
+    setS({uid:uidNow,h:h,t:Date.now()});return true
+  })().catch(function(){return false}).finally(function(){pushing=null});
+  return pushing}
+/* כניסה ראשונה של המשתמש במכשיר: מחזירים את ההתקדמות שלו מהשרת.
+   מחזיר true אם הנתונים במכשיר השתנו (ואז טוענים את הדף מחדש). */
+async function prepare(uid){
+  var s=getS(),changed=false;
+  if(s&&s.uid===uid){uidNow=uid;return false}
+  if(s&&s.uid&&s.uid!==uid){clearLocal();setS(null);changed=true}       /* נתונים של משתמש קודם במכשיר */
+  var r;try{r=await sb.from('user_progress').select('data').eq('user_id',uid).maybeSingle()}catch(e){r={error:e}}
+  uidNow=uid;
+  if(r.error)return changed;                                                /* ננסה שוב בכניסה הבאה */
+  var ls=(r.data&&r.data.data&&r.data.data.ls)||{};
+  Object.keys(ls).forEach(function(k){if(EXR.test(k)||typeof ls[k]!=='string')return;try{if(localStorage.getItem(k)==null){localStorage.setItem(k,ls[k]);changed=true}}catch(e){}});
+  setS({uid:uid,h:'',t:Date.now()});
+  return changed}
+function startSync(){
+  setTimeout(function(){push()},4000);
+  if(syncOn)return;syncOn=true;
+  setInterval(function(){if(!document.hidden)push()},90000);
+  document.addEventListener('visibilitychange',function(){if(document.hidden)push()});
+  window.addEventListener('pagehide',function(){push()})}
+
 /* ---------- תצוגה ---------- */
-var VIEWS=['auLoading','auForms','auConfirm','auPending','auError'];
+var VIEWS=['auLoading','auForms','auForgot','auNewPw','auConfirm','auPending','auError'];
 function view(v){state=v;VIEWS.forEach(function(id){$a(id).hidden=(id!==v)});
   if(v==='auPending')startPoll();else stopPoll();
-  if(v==='auForms')setTimeout(function(){var f=$a('auLogin').hidden?$a('auSignup'):$a('auLogin');var i=f.querySelector('input');if(i&&!document.activeElement.closest('#auth form'))i.focus({preventScroll:true})},60)}
+  if(v==='auForms'||v==='auForgot'||v==='auNewPw')setTimeout(function(){var f=v==='auForms'?($a('auLogin').hidden?$a('auSignup'):$a('auLogin')):$a(v);var i=f.querySelector('input');if(i&&!(document.activeElement&&document.activeElement.closest&&document.activeElement.closest('#auth form')))i.focus({preventScroll:true})},60)}
 function lock(v){
   if(unlocked){location.reload();return}          /* מצב השתנה בזמן שימוש (התנתקות / ביטול אישור): טוענים מחדש למסך נקי */
   root.classList.add('hm-lock');view(v)}
 function unlock(){
-  stopPoll();root.classList.remove('hm-lock');unlocked=true;acct();
+  stopPoll();root.classList.remove('hm-lock');unlocked=true;acct();startSync();
   var w=waiting;waiting=[];w.forEach(function(f){try{f()}catch(e){}})}
 function ready(cb){unlocked?cb():waiting.push(cb)}
 function msg(f,t,ok){var m=f.querySelector('.au-msg');m.textContent=t||'';m.classList.toggle('ok',!!ok)}
@@ -1187,10 +1254,12 @@ function he(e){
   if(c==='invalid_credentials'||/invalid login credentials/i.test(m))return 'האימייל או הסיסמה שגויים.';
   if(c==='email_not_confirmed'||/email not confirmed/i.test(m))return 'צריך קודם לאשר את כתובת האימייל דרך הקישור שנשלח אליך.';
   if(c==='user_already_exists'||c==='email_exists'||/already registered/i.test(m))return 'כתובת האימייל הזו כבר רשומה. אפשר להתחבר בלשונית "התחברות".';
+  if(c==='same_password'||/different from the old/i.test(m))return 'הסיסמה החדשה צריכה להיות שונה מהקודמת.';
   if(c==='weak_password'||/password should/i.test(m))return 'הסיסמה חלשה מדי. בחרו סיסמה של 6 תווים לפחות.';
   if(c==='email_address_invalid'||/invalid format|unable to validate email/i.test(m))return 'כתובת האימייל לא תקינה.';
   if(/rate limit|security purposes|too many/i.test(m)||/rate_limit/.test(c))return 'יותר מדי ניסיונות. נסו שוב בעוד כמה דקות.';
   if(c==='signup_disabled'||/signups not allowed/i.test(m))return 'ההרשמה סגורה כרגע.';
+  if(c==='session_not_found'||/session missing|auth session/i.test(m))return 'הקישור כבר לא בתוקף. בקשו קישור חדש לאיפוס הסיסמה.';
   return 'משהו השתבש. נסו שוב בעוד רגע.'}
 
 /* ---------- בדיקת סטטוס ---------- */
@@ -1205,29 +1274,35 @@ function check(){
         if(c0&&c0.approved){unlock();return}
         lock(c0?'auPending':'auError');if(c0){$a('auPendEm').textContent=c0.email||'';pendMsg('אין חיבור לאינטרנט כרגע.')}return}
       setC(null);lock('auForms');return}
+    if(recovering){lock('auNewPw');return}          /* חזרה מקישור איפוס סיסמה: קודם בוחרים סיסמה חדשה */
     var u=s.user,c=getC(),meta=(u.user_metadata&&u.user_metadata.full_name)||'';
     lastCheck=Date.now();$a('auPendEm').textContent=u.email||'';
     var res;
     try{res=await sb.from('profiles').select('approved,full_name').eq('id',u.id).maybeSingle()}catch(e){res={error:e}}
     if(res.error){
-      if(c&&c.uid===u.id&&c.approved){unlock();return}
+      if(c&&c.uid===u.id&&c.approved){uidNow=u.id;unlock();return}
       lock('auPending');pendMsg(isNet(res.error)?'אין חיבור לאינטרנט כרגע.':'לא הצלחנו לבדוק את הסטטוס כרגע. נסו שוב בעוד רגע.');return}
     var p=res.data,ok=!!(p&&p.approved),name=(p&&p.full_name)||meta;
     setC({uid:u.id,email:u.email,name:name,approved:ok,t:Date.now()});
     if(ok){
+      var changed=false;try{changed=await prepare(u.id)}catch(e){uidNow=u.id}
       try{if(name&&!localStorage.getItem(NK))localStorage.setItem(NK,name)}catch(e){}
+      if(changed){location.reload();return}         /* ההתקדמות שוחזרה מהשרת: טוענים מחדש כדי שהכלים יציגו אותה */
       unlock()}
     else{lock('auPending');pendMsg('')}
   })().finally(function(){checking=null});
   return checking}
 
 function logout(){
-  var c=getC();
-  try{if(c&&c.name&&localStorage.getItem(NK)===c.name)localStorage.removeItem(NK)}catch(e){}
-  setC(null);
-  var done=function(){location.reload()};
-  try{sb?sb.auth.signOut({scope:'local'}).then(done,done):done()}catch(e){done()}
-  setTimeout(done,2500)}
+  var go=async function(){
+    var ok=await Promise.race([push(),new Promise(function(r){setTimeout(function(){r(false)},4000)})]);
+    /* אם ההתקדמות שמורה בשרת, מנקים אותה מהמכשיר (חשוב במחשב משותף). אם לא, משאירים אותה כדי שלא תאבד. */
+    if(ok||synced()){clearLocal();setS(null)}
+    else{var c=getC();try{if(c&&c.name&&localStorage.getItem(NK)===c.name)localStorage.removeItem(NK)}catch(e){}}
+    setC(null);
+    try{if(sb)await Promise.race([sb.auth.signOut({scope:'local'}),new Promise(function(r){setTimeout(r,2500)})])}catch(e){}
+    location.reload()};
+  go().catch(function(){setC(null);location.reload()})}
 
 /* שורת "מחובר/ת כ..." עם כפתור התנתקות, מתחת לברכה בדף הבית */
 function acct(){
@@ -1235,7 +1310,7 @@ function acct(){
   var a=$a('acct');if(!a){a=document.createElement('div');a.id='acct';g.parentNode.insertBefore(a,g.nextSibling)}
   var c=getC();a.textContent='';
   var sp=document.createElement('span');sp.className='em';sp.textContent=(c&&c.email)||'';
-  var b=document.createElement('button');b.type='button';b.textContent='התנתקות';b.addEventListener('click',logout);
+  var b=document.createElement('button');b.type='button';b.textContent='התנתקות';b.addEventListener('click',function(){b.disabled=true;b.textContent='מתנתק…';logout()});
   a.appendChild(sp);a.appendChild(b)}
 
 /* ---------- טפסים ---------- */
@@ -1249,10 +1324,12 @@ function wire(){
   $a('auTabLogin').addEventListener('click',function(){tab('login')});
   $a('auTabSignup').addEventListener('click',function(){tab('signup')});
   $a('auToLogin').addEventListener('click',function(){view('auForms');tab('login')});
-  $a('auLogoutP').addEventListener('click',logout);
+  $a('auLogoutP').addEventListener('click',function(){this.disabled=true;logout()});
   $a('auRetry').addEventListener('click',function(){if(!window.supabase){location.reload();return}view('auLoading');init2()});
   $a('auRecheck').addEventListener('click',function(){var b=this;busy(b,true,'בודק…');pendMsg('');check().finally(function(){busy(b,false);if(state==='auPending'&&!$a('auPendMsg').textContent)pendMsg('החשבון עדיין ממתין לאישור.')})});
-  var lf=$a('logoutF');if(lf)lf.addEventListener('click',logout);
+  var lf=$a('logoutF');if(lf)lf.addEventListener('click',function(){lf.disabled=true;logout()});
+  $a('auForgotBtn').addEventListener('click',function(){var em=$a('auLogin').email.value.trim();$a('auForgot').email.value=em;msg($a('auForgot'),'');view('auForgot')});
+  $a('auForgotBack').addEventListener('click',function(){view('auForms');tab('login')});
 
   $a('auLogin').addEventListener('submit',function(e){
     e.preventDefault();var f=this,b=f.querySelector('button[type=submit]');
@@ -1283,6 +1360,31 @@ function wire(){
       if(s){view('auLoading');check()}
       else{$a('auConfirmEm').textContent=em;view('auConfirm')}
     },function(err){busy(b,false);msg(f,he(err))})});
+
+  $a('auForgot').addEventListener('submit',function(e){
+    e.preventDefault();var f=this,b=f.querySelector('button[type=submit]');
+    var em=f.email.value.trim().toLowerCase();
+    if(!EMRX.test(em)){msg(f,'כתובת האימייל לא תקינה.');f.email.focus();return}
+    if(!sb){msg(f,he({status:0}));return}
+    msg(f,'');busy(b,true,'שולח…');
+    sb.auth.resetPasswordForEmail(em,{redirectTo:location.origin+location.pathname+'?reset=1'}).then(function(r){
+      busy(b,false);
+      if(r.error&&(isNet(r.error)||/rate|security purposes/i.test(r.error.message||''))){msg(f,he(r.error));return}
+      /* לא מגלים אם הכתובת רשומה או לא */
+      msg(f,'אם הכתובת רשומה במערכת, נשלח אליה קישור לאיפוס. בדקו את תיבת המייל (גם בספאם).',true)
+    },function(err){busy(b,false);msg(f,he(err))})});
+
+  $a('auNewPw').addEventListener('submit',function(e){
+    e.preventDefault();var f=this,b=f.querySelector('button[type=submit]');
+    var p1=f.password.value,p2=f.password2.value;
+    if(p1.length<6){msg(f,'הסיסמה צריכה להכיל 6 תווים לפחות.');f.password.focus();return}
+    if(p1!==p2){msg(f,'שתי הסיסמאות לא זהות.');f.password2.focus();return}
+    msg(f,'');busy(b,true,'שומר…');
+    sb.auth.updateUser({password:p1}).then(function(r){
+      busy(b,false);
+      if(r.error){msg(f,he(r.error));return}
+      f.password.value='';f.password2.value='';recovering=false;view('auLoading');check()
+    },function(err){busy(b,false);msg(f,he(err))})});
 }
 
 /* ---------- הפעלה ---------- */
@@ -1290,25 +1392,28 @@ function init2(){
   if(!window.supabase||!supabase.createClient){
     var c=getC();if(c&&c.approved&&hasTok()){unlock();return}
     lock('auError');return}
-  if(!sb)sb=supabase.createClient(SB_URL,SB_KEY,{auth:{flowType:'pkce',persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
-  /* חזרה מקישור האימות במייל (?code=...) או משגיאה בקישור */
   var q=new URLSearchParams(location.search),hadCode=q.has('code'),qErr=q.get('error_description')||q.get('error');
+  if(q.get('reset')==='1'&&hadCode)recovering=true;
+  if(!sb){
+    sb=supabase.createClient(SB_URL,SB_KEY,{auth:{flowType:'pkce',persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+    sb.auth.onAuthStateChange(function(ev){
+      if(ev==='PASSWORD_RECOVERY'){recovering=true;setTimeout(function(){if(!unlocked)view('auNewPw');else location.reload()},0)}
+      if(ev==='SIGNED_OUT'){setC(null);setTimeout(function(){if(unlocked)location.reload();else view('auForms')},0)}});
+    document.addEventListener('visibilitychange',function(){if(!document.hidden&&(unlocked||state==='auPending')&&Date.now()-lastCheck>60000)check()});
+    window.addEventListener('online',function(){if(state==='auPending'||state==='auError')check();if(unlocked)push()});
+  }
+  /* חזרה מקישור במייל (?code=...) או משגיאה בקישור */
   check().then(function(){
-    if(hadCode||qErr){
-      try{['code','error','error_code','error_description'].forEach(function(k){q.delete(k)});var qs=q.toString();history.replaceState(history.state,'',location.pathname+(qs?'?'+qs:'')+location.hash)}catch(e){}
-      if(state==='auForms'){tab('login');msg($a('auLogin'),qErr?'הקישור מהמייל כבר לא בתוקף. אם כבר אישרתם את המייל, אפשר להתחבר.':'כתובת האימייל אומתה. אפשר להתחבר עכשיו.',!qErr)}
+    if(hadCode||qErr||q.has('reset')){
+      try{['code','error','error_code','error_description','reset'].forEach(function(k){q.delete(k)});var qs=q.toString();history.replaceState(history.state,'',location.pathname+(qs?'?'+qs:'')+location.hash)}catch(e){}
+      if(state==='auForms'){tab('login');msg($a('auLogin'),qErr?'הקישור מהמייל כבר לא בתוקף. אפשר להתחבר, או לבקש קישור חדש.':(recovering?'הקישור לאיפוס נפתח במכשיר אחר. בקשו קישור חדש מהמכשיר הזה.':'כתובת האימייל אומתה. אפשר להתחבר עכשיו.'),!qErr&&!recovering);recovering=false}
     }
   });
-  if(!init2.on){init2.on=1;
-    sb.auth.onAuthStateChange(function(ev){if(ev==='SIGNED_OUT'){setC(null);setTimeout(function(){if(unlocked)location.reload();else view('auForms')},0)}});
-    document.addEventListener('visibilitychange',function(){if(!document.hidden&&(unlocked||state==='auPending')&&Date.now()-lastCheck>60000)check()});
-    window.addEventListener('online',function(){if(state==='auPending'||state==='auError')check()});
-  }
 }
 wire();
 if(!unlocked)view('auLoading');
 init2();
-return {ready:ready,logout:logout,check:check,user:getC};
+return {ready:ready,logout:logout,check:check,user:getC,sync:push};
 })();
 </script>
 
@@ -2171,7 +2276,7 @@ function legacyCopy(t){var a=document.createElement('textarea');a.value=t;a.setA
 })();
 
 /* ---------- עדכון אוטומטי ---------- */
-var BUILD='182f318903',reg=null,shown=false,applying=false,CTL0=navigator.serviceWorker&&navigator.serviceWorker.controller;
+var BUILD='2e29241ac6',reg=null,shown=false,applying=false,CTL0=navigator.serviceWorker&&navigator.serviceWorker.controller;
 function showUpd(){if(shown)return;shown=true;$('#upd').hidden=false}
 function check(manual){
   var r=$('#chkR');

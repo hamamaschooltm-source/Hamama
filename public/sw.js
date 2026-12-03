@@ -1,5 +1,5 @@
 /* קמפוס חממ"ה – Service Worker. נוצר אוטומטית בכל build (אין לערוך ידנית).
-   גרסה: 182f318903  –  קובץ זה משתנה בכל פריסה, ולכן הדפדפן מתקין אותו אוטומטית.
+   גרסה: 2e29241ac6  –  קובץ זה משתנה בכל פריסה, ולכן הדפדפן מתקין אותו אוטומטית.
 
    שלוש שכבות מטמון:
    1. hamama-<BUILD>   – דף הבית, קבצים קטנים והכלים עצמם (apps/*.htm). מתחלף בכל גרסה.
@@ -9,7 +9,7 @@
 
    הורדה לשימוש בלי אינטרנט מתבצעת רק כשהדף מבקש אותה (הודעה hm:'warm' / hm:'pack'),
    והדף מבקש אותה רק בהסכמת המשתמש או ב-WiFi/מחשב (ראו index.html → OFF). */
-const BUILD = '182f318903';
+const BUILD = '2e29241ac6';
 const CACHE = 'hamama-' + BUILD;
 const PCACHE = 'hamama-packs';
 const VCACHE = 'vaada-assets-v1';
@@ -249,6 +249,7 @@ self.addEventListener('fetch', e => {
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
   if (url.origin !== location.origin) return;
+  if (url.pathname.startsWith(ROOT + 'admin/')) return;              // ממשק הניהול: תמיד מהרשת, מחוץ למטמון האפליקציה
   if (url.searchParams.has('verify')) return;                     // דף בדיקת הפריסה: תמיד ישירות מהשרת, בלי מטמון
   if (url.pathname.endsWith('/version.json')) return;            // תמיד מהרשת
   if (url.pathname.endsWith('/deploy-manifest.json')) return;    // תמיד מהרשת

@@ -9,7 +9,7 @@
 
 const DEFAULT_ADMIN = 'hamama.school.tm@gmail.com';
 const FROM = 'קמפוס חממ"ה <onboarding@resend.dev>';
-const SUPABASE_EDITOR = 'https://supabase.com/dashboard/project/wyceomianzohukvsmgwz/editor';
+const ADMIN_APP = 'https://bis.apphamama.dev/admin/';
 
 function esc(s) {
   return String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -51,11 +51,10 @@ export async function onRequestPost({ request, env }) {
     <tr><td><b>מועד ההרשמה:</b></td><td>${esc(when)}</td></tr>
   </table>
   <p>המשתמש/ת ממתין/ה לאישור ולא יכול/ה לגשת לתוכן עד שתאשר/י.</p>
-  <p><b>לאישור:</b> פותחים את טבלת <b>profiles</b> ב-Supabase ומסמנים את <b>approved</b> כ-<b>true</b> בשורה של המשתמש.</p>
-  <p><a href="${SUPABASE_EDITOR}" style="display:inline-block;background:#145c33;color:#fff;padding:10px 18px;border-radius:8px;text-decoration:none;font-weight:bold">פתיחת הטבלה ב-Supabase</a></p>
+  <p><a href="${ADMIN_APP}" style="display:inline-block;background:#145c33;color:#fff;padding:10px 18px;border-radius:8px;text-decoration:none;font-weight:bold">לאישור בממשק הניהול</a></p>
 </div>`;
 
-  const text = `נרשם/ה משתמש/ת חדש/ה לקמפוס חממ"ה\nשם מלא: ${name}\nאימייל: ${email}\nמועד: ${when}\n\nלאישור: Supabase → Table Editor → profiles → approved = true\n${SUPABASE_EDITOR}`;
+  const text = `נרשם/ה משתמש/ת חדש/ה לקמפוס חממ"ה\nשם מלא: ${name}\nאימייל: ${email}\nמועד: ${when}\n\nלאישור בממשק הניהול: ${ADMIN_APP}`;
 
   const r = await fetch('https://api.resend.com/emails', {
     method: 'POST',
