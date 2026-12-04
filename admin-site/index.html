@@ -132,6 +132,25 @@ pre{white-space:pre-wrap;word-break:break-all;direction:ltr;text-align:left;font
 #toast{position:fixed;inset-inline:0;bottom:calc(env(safe-area-inset-bottom,0px) + 18px);margin:auto;width:max-content;max-width:calc(100% - 32px);background:#0F3626;border:1px solid var(--green);color:var(--ink);padding:10px 16px;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.4);z-index:80;opacity:0;transform:translateY(10px);transition:.2s;pointer-events:none;font-weight:600}
 #toast.on{opacity:1;transform:none}
 #toast.err{border-color:var(--red)}
+
+/* v3: לשוניות וכלים */
+.tabs{display:flex;gap:6px;overflow-x:auto;margin:0 0 14px;padding-bottom:2px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.tabs button{flex:none;height:40px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:#0A2217;color:var(--mute);font-weight:700;font-size:14.5px;white-space:nowrap}
+.tabs button[aria-selected="true"]{background:#145c33;color:#fff;border-color:#2a9a58}
+.tabs button i{font-style:normal;background:var(--amber);color:#1c1300;border-radius:99px;padding:0 6px;margin-inline-start:4px;font-size:12px}.tabs button i:empty{display:none}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+.tb{width:100%;border-collapse:collapse;font-size:14px;min-width:720px}.tb th,.tb td{padding:8px 10px;text-align:right;border-bottom:1px solid rgba(31,91,65,.6);vertical-align:top}
+.tb th button{background:none;border:0;color:var(--mute);font-weight:700;padding:0}.tb th button.on{color:var(--ink)}
+.tb td small{display:block;color:var(--mute);font-size:12px}.tb tr[data-uid]{cursor:pointer}.tb tr[data-uid]:hover{background:#0F3626}.tb tr.warn td:first-child{box-shadow:inset -4px 0 0 var(--red)}
+.tb .bar{width:90px}.mute{color:var(--mute)}.no{color:var(--red)}.ok{color:#7fe6ad}.hot{color:var(--amber);font-weight:700;font-size:13px;white-space:nowrap}
+.qrow{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-top:1px solid rgba(31,91,65,.6)}.qrow:first-of-type{border-top:0}
+.qrow .qt{flex:1;min-width:0}.qrow .qt small{display:block;color:var(--mute);font-size:12.5px}.qrow .qt b{display:block;font-weight:600;line-height:1.5}.qrow .qt p{margin:4px 0 0;font-size:14px}
+.qrow .qa{display:flex;flex-direction:column;gap:6px;align-items:flex-end;flex:none}
+.frm{display:flex;flex-direction:column;gap:10px}.frm textarea,.sec textarea{min-height:70px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:#06180F;color:var(--ink);font:inherit;resize:vertical}
+.frm input[type=date],.frm input[type=number],.sec input[type=text],.sec input[type=search]{height:44px;padding:0 12px;border-radius:12px;border:1px solid var(--line);background:#06180F;color:var(--ink)}
+.lbl{font-weight:700;font-size:15px}.pick{display:flex;flex-wrap:wrap;gap:6px 14px;margin:4px 0}.ck2{flex-direction:row!important;align-items:center;gap:6px!important;font-weight:400!important;font-size:14.5px!important}
+.logl{display:flex;flex-direction:column;font-size:14px}.logl div{display:grid;grid-template-columns:130px 140px 120px 1fr;gap:8px;padding:6px 0;border-top:1px solid rgba(31,91,65,.6)}
+@media (max-width:640px){.logl div{grid-template-columns:1fr;gap:0}}
 @media (max-width:560px){.list{grid-template-columns:1fr}.stats{grid-template-columns:repeat(3,1fr);gap:8px}.stat{padding:10px}.stat b{font-size:22px}.stat span{font-size:12.5px;line-height:1.3;display:block}header .hbtns{width:100%;display:grid;grid-template-columns:1fr 1fr}}
 </style>
 </head>
@@ -177,6 +196,10 @@ pre{white-space:pre-wrap;word-break:break-all;direction:ltr;text-align:left;font
 </div>
 </header>
 
+<nav class="tabs" role="tablist" aria-label="מסכים">
+<button type="button" data-tab="users" aria-selected="true">👥 משתמשים</button><button type="button" data-tab="class" aria-selected="false">📊 כיתה ומוכנות</button><button type="button" data-tab="qs" aria-selected="false">❓ שאלות<i></i></button><button type="button" data-tab="coh" aria-selected="false">🧑‍🎓 מחזורים</button><button type="button" data-tab="ann" aria-selected="false">📢 הודעות</button><button type="button" data-tab="asg" aria-selected="false">📌 משימות</button><button type="button" data-tab="log" aria-selected="false">🕘 יומן</button><button type="button" data-tab="set" aria-selected="false">⚙️ הגדרות</button>
+</nav>
+<div class="tpane" id="t-users">
 <section class="stats" id="stats" aria-label="סיכום"></section>
 
 <div class="tools">
@@ -194,6 +217,8 @@ pre{white-space:pre-wrap;word-break:break-all;direction:ltr;text-align:left;font
 </div>
 <p class="upd" id="upd"></p>
 <div class="list" id="list" aria-live="polite"></div>
+</div>
+<div class="tpane" id="t-class" hidden></div><div class="tpane" id="t-qs" hidden></div><div class="tpane" id="t-coh" hidden></div><div class="tpane" id="t-ann" hidden></div><div class="tpane" id="t-asg" hidden></div><div class="tpane" id="t-log" hidden></div><div class="tpane" id="t-set" hidden></div>
 </div>
 
 <!-- כרטיס משתמש -->
@@ -279,7 +304,7 @@ function load(quiet){
   busyLoad=sb.rpc('admin_list_users').then(function(r){
     if(r.error)throw r.error;
     ROWS=(r.data||[]).map(function(x){x.S=summarize(x);x.st=status(x);x.act=activity(x);return x});
-    loadedAt=Date.now();render();if(openId)openUser(openId,true)
+    loadedAt=Date.now();render();renderTab();if(openId&&!$('sheet').hidden&&rowById(openId))openUser(openId,true)
   }).catch(function(e){$('upd').textContent='';toast(he(e),true)}).finally(function(){busyLoad=null});
   return busyLoad}
 
@@ -370,7 +395,9 @@ function openUser(id,refresh){
       '<p class="note">שכח סיסמה? קובעים סיסמה זמנית ומוסרים אותה למשתמש. הוא מתנתק מכל המכשירים ונכנס איתה.</p></div>'}
   else h+='<div class="sec"><p class="note" style="margin:0">הרשאת סגל: צפייה בלבד. אישור משתמשים, סיסמאות זמניות ושינוי תפקידים נעשים על ידי מנהל.</p></div>';
 
+  if(A&&r.role==='student')h+=accessHtml(r);
   h+='<div class="sec"><h3>התקדמות</h3>'+progHtml(S)+'</div>';
+  h+=certHtml(r);
   h+='<div class="sec"><h3>פרטים</h3><dl class="kv">'+
     '<dt>נרשם</dt><dd>'+dt(r.created_at)+'</dd>'+
     '<dt>אושר</dt><dd>'+(r.approved_at?dt(r.approved_at):'—')+'</dd>'+
@@ -404,6 +431,7 @@ function genPw(){var a='abcdefghjkmnpqrstuvwxyz',d='23456789',o='';var r=new Uin
 
 function act(kind,btn){
   var r=rowById(openId);if(!r)return;var nm=r.full_name||r.email;
+  if(kind==='access')return saveAccess(btn);
   if(kind==='approve')return updProfile(r.id,{approved:true},'הגישה של '+nm+' אושרה',btn);
   if(kind==='block'){if(!confirm('לחסום את הגישה של '+nm+'?\nהאפליקציה תינעל אצלו בבדיקה הבאה.'))return;return updProfile(r.id,{approved:false},'הגישה של '+nm+' נחסמה',btn)}
   if(kind==='role'){var v=$('roleSel').value;if(v===r.role){toast('התפקיד לא השתנה');return}
@@ -456,7 +484,7 @@ async function boot(){
   if(!d||!d.approved||(d.role!=='admin'&&d.role!=='staff')){$('deniedEm').textContent=s.user.email||'';show('vDenied');return}
   ME=d;$('meEm').textContent=d.email||s.user.email;
   var rb=$('meRole');rb.textContent=d.role==='admin'?'מנהל':'סגל · צפייה בלבד';rb.className='badge '+(d.role==='admin'?'b-admin':'b-staff');
-  show('app');load()}
+  show('app');var t0='users';try{t0=localStorage.getItem('hmadm-tab')||'users'}catch(e){}load().then(function(){loadExtra(true);setTab(t0)})}
 
 function logout(){var done=function(){location.reload()};try{sb.auth.signOut({scope:'local'}).then(done,done)}catch(e){done()};setTimeout(done,2500)}
 
@@ -490,6 +518,249 @@ function wire(){
   setInterval(function(){if(ME&&loadedAt)$('upd').textContent=$('upd').textContent.replace(/^עודכן [^·]+/,'עודכן '+ago(loadedAt)+' ')},30000);
   document.addEventListener('visibilitychange',function(){if(!document.hidden&&ME&&Date.now()-loadedAt>30000)load(true)});
 }
+
+/* ===================== ממשק ניהול v3: כיתה, שאלות, מחזורים, הודעות, משימות, יומן, הגדרות ===================== */
+var CRS={elec:{t:'חשמלאי מוסמך',k:'study-elec-1'},hamam:{t:'קורס חמ״מ',k:'hamam-study-1',eng:1},hvac:{t:'קירור ומיזוג אוויר',k:'hvac-study-1',eng:1},svc:{t:'מכשור אלקטרוני',k:'svc-study-1',eng:1},vaada:{t:'הכנה לוועדה',k:'vaada-8.1'}};
+var CK=Object.keys(CRS),ENG=CK.filter(function(k){return CRS[k].eng});
+var TAB='users',COH=[],ANN=[],ASG=[],FIX=[],REP=[],LOG=[],SET={},REMLOG=[],QI={},extraAt=0,extraBusy=null;
+var CB={c:'svc',h:'all',sort:'risk',dir:1},HQ={c:'svc',h:'all',q:''};
+function lsOf(r){return (r.progress&&r.progress.ls)||{}}
+function cohName(id){var c=COH.find(function(x){return x.id===id});return c?c.name:''}
+function effCourses(r){if(r.courses)return r.courses;var c=COH.find(function(x){return x.id===r.cohort_id});return c&&c.courses&&c.courses.length?c.courses:null}
+function effUntil(r){var c=COH.find(function(x){return x.id===r.cohort_id}),a=r.access_until?ts(r.access_until):0,b=c&&c.ends_at?ts(c.ends_at):0;return a&&b?Math.min(a,b):a||b}
+function students(h){return ROWS.filter(function(r){return r.role==='student'&&r.approved&&(h==='all'||(h==='none'?!r.cohort_id:r.cohort_id===h))})}
+function inCourse(r,c){var e=effCourses(r);return !e||e.indexOf(c)>=0}
+function dnum(d){var t=ts(d);return t?Math.floor((Date.now()-t)/864e5):null}
+function dateIn(v){return v?new Date(v+'T23:59:00').toISOString():null}
+function dateOut(x){var t=ts(x);if(!t)return '';var d=new Date(t);return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
+function qidx(c){if(QI[c])return Promise.resolve(QI[c]);return fetch('q/'+c+'.json',{cache:'no-cache'}).then(function(r){if(!r.ok)throw r.status;return r.json()}).then(function(j){QI[c]=j;return j}).catch(function(){QI[c]={mods:[],ex:{}};return QI[c]})}
+function qget2(c,id){var I=QI[c];if(!I)return null;var p=String(id).split('.');if(p[0][0]==='X'){var e=I.ex[p[0].slice(1)];return e&&e.q[+p[1]]}var m=I.mods[+p[0]];return m&&m.q[+p[1]]}
+function qwhere(c,id){var I=QI[c];if(!I)return '';var p=String(id).split('.');if(p[0][0]==='X'){var e=I.ex[p[0].slice(1)];return e?e.t+' · שאלה '+(+p[1]+1):''}var m=I.mods[+p[0]];return m?m.ic+' '+m.t+' · שאלה '+(+p[1]+1):''}
+function strip(s){return String(s==null?'':s).replace(/<[^>]+>/g,'')}
+/* ---------- סטטיסטיקה לתלמיד בקורס ---------- */
+function cstat(r,c){var ls=lsOf(r),P=J(ls,'hamama-progress')||{},o={has:false};
+  if(c==='vaada'){var va=J(ls,'vaada-8.1');if(va&&typeof va==='object'){var sims=(va.sims||[]).filter(function(x){return x&&typeof x==='object'});o.has=true;o.p=null;o.best=sims.length?Math.max.apply(null,sims.map(function(x){return +x.p||0})):null;o.last=sims.length?+sims[sims.length-1].p||0:null;o.mocks=sims.length;o.wrong=0}
+    o.ready=o.best==null?null:o.best>=70&&o.last>=60?2:o.best>=60?1:0;return o}
+  var S=J(ls,CRS[c].k);if(!S&&!P[CRS[c].k])return o;S=S&&typeof S==='object'?S:{};o.has=true;o.p=(P[CRS[c].k]||{}).p||0;
+  o.wrong=cnt(S.w);o.w=S.w||{};o.qs=S.qs||{};o.ex=S.ex||{};var ev=Object.keys(o.ex).map(function(k){return o.ex[k]});o.mocks=ev.length;
+  o.best=ev.length?Math.max.apply(null,ev.map(function(x){return x.b||0})):null;var lt=ev.slice().sort(function(a,b){return (b.t||0)-(a.t||0)})[0];o.last=lt?lt.l:null;
+  var nm=QI[c]&&QI[c].mods.length||0;o.nm=nm;o.mp=Object.keys(o.qs).filter(function(k){return o.qs[k]>=60}).length;o.cov=nm?o.mp/nm:null;
+  if(!CRS[c].eng){o.ready=null;return o}
+  o.ready=(o.best==null&&!Object.keys(o.qs).length)?null:(o.best!=null&&o.best>=70&&(o.cov==null||o.cov>=.8))?2:((o.best!=null&&o.best>=60)||(o.cov!=null&&o.cov>=.6))?1:0;return o}
+var RDY=['<span class="badge b-block">לא מוכן</span>','<span class="badge b-pend">כמעט</span>','<span class="badge b-ok">מוכן</span>'];
+/* ---------- משימות ---------- */
+function taskTargets(t){return ROWS.filter(function(r){if(r.role!=='student'||!r.approved)return false;
+  if(t.course!=='general'&&!inCourse(r,t.course))return false;
+  return t.target_type==='all'||(t.target_type==='user'&&t.target===r.id)||(t.target_type==='cohort'&&t.target===r.cohort_id)||(t.target_type==='course'&&inCourse(r,t.target))})}
+function taskDone(t,r){var ls=lsOf(r);
+  if(t.kind==='custom'){var D=J(ls,'hamama-tasks-done')||{};return !!D[t.id]}
+  var S=CRS[t.course]?J(ls,CRS[t.course].k):null;if(!S||typeof S!=='object')return false;
+  if(t.kind==='quiz')return S.qs&&S.qs[t.ref]>=60;
+  if(t.kind==='mock')return !!(S.ex&&S.ex[t.ref]&&S.ex[t.ref].b>=60);return false}
+/* ---------- טעינת נתונים נוספים ---------- */
+function loadExtra(force){
+  if(extraBusy)return extraBusy;if(!force&&Date.now()-extraAt<30000)return Promise.resolve();
+  var q=function(t,o){return sb.from(t).select('*').order(o||'created_at',{ascending:false}).limit(500)};
+  extraBusy=Promise.all([q('cohorts'),q('announcements'),q('assignments'),q('question_fixes','updated_at'),q('question_reports'),sb.from('audit_log').select('*').order('created_at',{ascending:false}).limit(200),sb.from('app_settings').select('*'),sb.from('reminder_log').select('*').order('sent_at',{ascending:false}).limit(100)])
+   .then(function(R){var e=R.find(function(x){return x.error});if(e)throw e.error;
+     COH=R[0].data||[];ANN=R[1].data||[];ASG=R[2].data||[];FIX=R[3].data||[];REP=R[4].data||[];LOG=R[5].data||[];
+     SET={};(R[6].data||[]).forEach(function(x){SET[x.k]=x.v});REMLOG=R[7].data||[];extraAt=Date.now();renderTab()})
+   .catch(function(e){toast(he(e),true)}).finally(function(){extraBusy=null});
+  return extraBusy}
+function setTab(t){TAB=t;document.querySelectorAll('.tabs [data-tab]').forEach(function(b){b.setAttribute('aria-selected',b.dataset.tab===t)});
+  document.querySelectorAll('.tpane').forEach(function(p){p.hidden=p.id!=='t-'+t});
+  try{localStorage.setItem('hmadm-tab',t)}catch(e){}renderTab();loadExtra()}
+function renderTab(){try{
+  if(TAB==='class')renderClass();else if(TAB==='qs')renderQs();else if(TAB==='coh')renderCoh();else if(TAB==='ann')renderAnn();else if(TAB==='asg')renderAsg();else if(TAB==='log')renderLog();else if(TAB==='set')renderSet();
+  var nr=REP.filter(function(x){return x.status==='open'}).length,b=document.querySelector('[data-tab="qs"] i');if(b)b.textContent=nr?nr:'';
+  }catch(e){console.error(e)}}
+function opts(list,sel){return list.map(function(o){return '<option value="'+esc(o[0])+'"'+(o[0]===sel?' selected':'')+'>'+esc(o[1])+'</option>'}).join('')}
+function cohOpts(sel,extra){return opts([['all','כל התלמידים'],['none','ללא מחזור']].concat(COH.map(function(c){return [c.id,c.name]})),sel)}
+function crsOpts(sel,list){return opts((list||CK).map(function(k){return [k,CRS[k].t]}),sel)}
+/* ---------- 1+3. לוח כיתה ומוכנות לבחינה ---------- */
+function renderClass(){var el=$('t-class');if(!QI[CB.c]){el.innerHTML='<p class="upd">טוען את מבנה הקורס…</p>';qidx(CB.c).then(renderClass);return}
+  var L=students(CB.h).filter(function(r){return inCourse(r,CB.c)}).map(function(r){var o=cstat(r,CB.c),d=dnum(r.act);
+    var T=ASG.filter(function(t){return (t.course===CB.c||t.course==='general')&&taskTargets(t).indexOf(r)>=0}),td=T.filter(function(t){return taskDone(t,r)}).length;
+    var risk=(o.has?0:3)+(d==null||d>14?3:d>7?2:0)+(o.ready===0?2:o.ready===1?1:0);return {r:r,o:o,d:d,T:T.length,td:td,risk:risk}});
+  var so=CB.sort,k=function(x){return so==='name'?(x.r.full_name||x.r.email||''):so==='p'?(x.o.p||0):so==='best'?(x.o.best==null?-1:x.o.best):so==='act'?(x.d==null?9999:x.d):so==='wrong'?(x.o.wrong||0):x.risk};
+  L.sort(function(a,b){var A=k(a),B=k(b);return (typeof A==='string'?A.localeCompare(B,'he'):(B-A))*(so==='name'||so==='act'?-1:1)*CB.dir});
+  if(so==='name')L.reverse();
+  var n=L.length,act=L.filter(function(x){return x.d!=null&&x.d<=7}).length,rd=L.filter(function(x){return x.o.ready===2}).length,avg=n?Math.round(L.reduce(function(a,x){return a+(x.o.p||0)},0)/n):0;
+  var h='<div class="row2" style="margin-bottom:10px"><select id="cbC">'+crsOpts(CB.c)+'</select><select id="cbH">'+cohOpts(CB.h)+'</select><button class="btn sec sm" id="cbCsv" type="button">⬇︎ ייצוא</button></div>'+
+   '<div class="stats"><div class="stat"><b>'+n+'</b><span>תלמידים בקורס</span></div><div class="stat"><b>'+avg+'%</b><span>התקדמות ממוצעת</span></div><div class="stat"><b>'+act+'</b><span>פעילים השבוע</span></div><div class="stat"><b>'+rd+'</b><span>מוכנים לבחינה</span></div></div>';
+  var th=function(k2,t){return '<th><button type="button" data-cbs="'+k2+'"'+(CB.sort===k2?' class="on"':'')+'>'+t+(CB.sort===k2?(CB.dir>0?' ▾':' ▴'):'')+'</button></th>'};
+  h+='<div class="tw"><table class="tb"><thead><tr>'+th('name','תלמיד')+th('p','התקדמות')+(CRS[CB.c].eng?'<th>בחני תחום</th>':'')+th('best','מבחני דמה')+th('wrong','שגויות')+th('act','פעילות')+'<th>משימות</th>'+th('risk','מוכנות')+'</tr></thead><tbody>'+
+   (L.map(function(x){var o=x.o,r=x.r,warn=x.risk>=4;
+     return '<tr class="'+(warn?'warn':'')+'" data-uid="'+r.id+'"><td><b>'+esc(r.full_name||r.email)+'</b><small>'+esc(cohName(r.cohort_id)||'')+'</small></td>'+
+      '<td>'+(o.has&&o.p!=null?o.p+'%'+bar(o.p):o.has?'—':'<span class="mute">לא התחיל</span>')+'</td>'+
+      (CRS[CB.c].eng?'<td>'+(o.nm?o.mp+'/'+o.nm:'—')+'</td>':'')+
+      '<td>'+(o.best!=null?'הכי גבוה <b>'+o.best+'</b> · אחרון '+o.last+' <small>('+o.mocks+')</small>':'—')+'</td>'+
+      '<td>'+(o.wrong||0)+'</td><td>'+(x.d==null?'—':x.d===0?'היום':'לפני '+x.d+' ימים')+'</td>'+
+      '<td>'+(x.T?x.td+'/'+x.T:'—')+'</td><td>'+(o.ready==null?'—':RDY[o.ready])+'</td></tr>'}).join('')||'<tr><td colspan="8" class="mute">אין תלמידים בסינון הזה</td></tr>')+
+   '</tbody></table></div><p class="note">מוכן = ציון הכי גבוה במבחן דמה 70 ומעלה ו־80% מבחני התחומים עברו (60+). כמעט = מבחן דמה 60+ או 60% מהתחומים. שורה אדומה: לא נכנס יותר משבוע או רחוק מהבחינה.</p>';
+  el.innerHTML=h;
+  $('cbC').onchange=function(){CB.c=this.value;renderClass()};$('cbH').onchange=function(){CB.h=this.value;renderClass()};
+  $('cbCsv').onclick=function(){var H=['תלמיד','אימייל','מחזור','התקדמות %','בחני תחום','מבחן דמה הכי גבוה','מבחן דמה אחרון','שגויות','ימים מפעילות','משימות','מוכנות'],qq=function(v){v=v==null?'':String(v);return /[",\n\r]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
+    var rows=[H.join(',')].concat(L.map(function(x){var o=x.o;return [x.r.full_name,x.r.email,cohName(x.r.cohort_id),o.p,o.nm?o.mp+'/'+o.nm:'',o.best,o.last,o.wrong,x.d,x.T?x.td+'/'+x.T:'',o.ready==null?'':['לא מוכן','כמעט','מוכן'][o.ready]].map(qq).join(',')}));
+    dl('class-'+CB.c+'.csv','﻿'+rows.join('\r\n'),'text/csv;charset=utf-8')}}
+function dl(name,txt,type){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:type}));a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},1500)}
+/* ---------- 2+10+11. שאלות קשות, דיווחים ועריכה ---------- */
+function renderQs(){var el=$('t-qs'),c=HQ.c;if(!QI[c]){el.innerHTML='<p class="upd">טוען שאלות…</p>';qidx(c).then(renderQs);return}
+  var S=students(HQ.h).filter(function(r){return inCourse(r,c)}),cnts={},nwith=0;
+  S.forEach(function(r){var o=cstat(r,c);if(!o.has)return;nwith++;Object.keys(o.w||{}).forEach(function(id){if(o.w[id])cnts[id]=(cnts[id]||0)+1})});
+  var top=Object.keys(cnts).sort(function(a,b){return cnts[b]-cnts[a]}).slice(0,30);
+  var openR=REP.filter(function(x){return x.status==='open'}),fx=FIX.filter(function(f){return f.course===c});
+  var h='<div class="row2" style="margin-bottom:10px"><select id="hqC">'+crsOpts(c,ENG)+'</select><select id="hqH">'+cohOpts(HQ.h)+'</select></div>';
+  h+='<div class="sec"><h3>🚩 דיווחים של תלמידים <span class="badge '+(openR.length?'b-pend':'b-view')+'">'+openR.length+' פתוחים</span></h3>'+
+   (openR.length?openR.map(function(x){var u=rowById(x.user_id),q=QI[x.course]?qget2(x.course,x.qid):null;
+     return '<div class="qrow"><div class="qt"><small>'+esc(CRS[x.course]?CRS[x.course].t:x.course)+' · '+esc(qwhere(x.course,x.qid)||x.qid)+' · '+esc(u?(u.full_name||u.email):'תלמיד')+' · '+ago(x.created_at)+'</small><b>'+esc(q?strip(q[0]):x.qtext||'')+'</b><p>💬 '+esc(x.note||'(בלי הערה)')+'</p></div>'+
+      '<div class="qa">'+(isAdmin()?'<button class="btn sm" type="button" data-qedit="'+esc(x.course+'|'+x.qid)+'" data-rep="'+x.id+'">✏️ עריכה</button><button class="btn sec sm" type="button" data-rst="fixed|'+x.id+'">✓ טופל</button><button class="btn sec sm" type="button" data-rst="dismissed|'+x.id+'">דחייה</button>':'')+'</div></div>'}).join(''):'<p class="note" style="margin:0">אין דיווחים פתוחים.</p>')+'</div>';
+  h+='<div class="sec"><h3>📉 השאלות הקשות ביותר <small class="mute">'+nwith+' תלמידים עם נתונים</small></h3>'+
+   (top.length?top.map(function(id){var q=qget2(c,id),pc=nwith?Math.round(100*cnts[id]/nwith):0;if(!q)return '';
+     return '<div class="qrow"><div class="qt"><small>'+esc(qwhere(c,id))+'</small><b>'+esc(strip(q[0]))+'</b><p class="ok">✓ '+esc(strip(q[1][q[2]]))+'</p></div><div class="qa"><span class="hot">'+cnts[id]+' תלמידים · '+pc+'%</span>'+(isAdmin()?'<button class="btn sec sm" type="button" data-qedit="'+esc(c+'|'+id)+'">✏️</button>':'')+'</div></div>'}).join(''):'<p class="note" style="margin:0">עדיין אין מספיק נתונים. השאלות שתלמידים טעו בהן ועדיין לא תיקנו יופיעו כאן.</p>')+'</div>';
+  h+='<div class="sec"><h3>🔎 חיפוש ועריכת שאלה</h3><input type="search" id="hqS" placeholder="מילה מתוך השאלה" value="'+esc(HQ.q)+'" style="width:100%"><div id="hqR"></div></div>';
+  h+='<div class="sec"><h3>✏️ תיקונים פעילים בקורס <span class="badge b-view">'+fx.length+'</span></h3>'+(fx.length?fx.map(function(f){var q=qget2(c,f.qid);
+     return '<div class="qrow"><div class="qt"><small>'+esc(qwhere(c,f.qid))+' · עודכן '+ago(f.updated_at)+(f.hidden?' · <b class="no">מוסתרת</b>':'')+'</small><b>'+esc(f.fix&&f.fix.q?f.fix.q:q?strip(q[0]):f.qid)+'</b>'+(f.note?'<p>📝 '+esc(f.note)+'</p>':'')+'</div><div class="qa">'+(isAdmin()?'<button class="btn sec sm" type="button" data-qedit="'+esc(c+'|'+f.qid)+'">✏️</button><button class="btn danger sm" type="button" data-qdel="'+esc(c+'|'+f.qid)+'">ביטול</button>':'')+'</div></div>'}).join(''):'<p class="note" style="margin:0">אין תיקונים. תיקון נכנס לתוקף אצל התלמידים בכניסה הבאה לקורס, בלי עדכון גרסה.</p>')+'</div>';
+  el.innerHTML=h;$('hqC').onchange=function(){HQ.c=this.value;renderQs()};$('hqH').onchange=function(){HQ.h=this.value;renderQs()};
+  var sr=function(){HQ.q=$('hqS').value.trim();var t=HQ.q,out=[];if(t.length>=2){var I=QI[c];I.mods.forEach(function(m,mi){m.q.forEach(function(q,qi){if(out.length<20&&strip(q[0]).indexOf(t)>=0)out.push(mi+'.'+qi)})});
+      Object.keys(I.ex).forEach(function(n){I.ex[n].q.forEach(function(q,qi){if(out.length<20&&strip(q[0]).indexOf(t)>=0)out.push('X'+n+'.'+qi)})})}
+    $('hqR').innerHTML=out.map(function(id){var q=qget2(c,id);return '<div class="qrow"><div class="qt"><small>'+esc(qwhere(c,id))+'</small><b>'+esc(strip(q[0]))+'</b></div><div class="qa">'+(isAdmin()?'<button class="btn sec sm" type="button" data-qedit="'+esc(c+'|'+id)+'">✏️</button>':'')+'</div></div>'}).join('')||(t.length>=2?'<p class="note">לא נמצאו שאלות.</p>':'')};
+  $('hqS').oninput=sr;sr()}
+function qEdit(c,id,repId){qidx(c).then(function(){var q=qget2(c,id);if(!q){toast('השאלה לא נמצאה',true);return}
+  var f=FIX.find(function(x){return x.course===c&&x.qid===id})||{fix:{},hidden:false},x=f.fix||{},img=q[3]?APP_URL+q[3]:'';
+  var h='<div class="sh"><div class="t"><h2>עריכת שאלה</h2><div class="em">'+esc(CRS[c].t)+' · '+esc(qwhere(c,id))+'</div></div><button type="button" class="x" id="sClose" aria-label="סגירה">✕</button></div>'+
+   '<div class="sec">'+(img?'<img src="'+esc(img)+'" alt="" style="max-width:100%;background:#fff;border-radius:10px;margin-bottom:8px">':'')+
+   '<label>נוסח השאלה<textarea id="qeQ" rows="3">'+esc(x.q||strip(q[0]))+'</textarea></label>'+
+   [0,1,2,3].map(function(i){return '<label>תשובה '+'אבגד'[i]+'׳<input type="text" id="qeO'+i+'" value="'+esc(x.o&&x.o[i]!=null?x.o[i]:strip(q[1][i]))+'"></label>'}).join('')+
+   '<label>התשובה הנכונה<select id="qeA">'+[0,1,2,3].map(function(i){var a=x.a!=null?+x.a:q[2];return '<option value="'+i+'"'+(a===i?' selected':'')+'>'+'אבגד'[i]+'׳'+(i===q[2]?' (במקור)':'')+'</option>'}).join('')+'</select></label>'+
+   '<label>הסבר שיוצג אחרי התשובה<textarea id="qeE" rows="2">'+esc(x.e!=null?x.e:strip(q[4]||''))+'</textarea></label>'+
+   '<label style="flex-direction:row;align-items:center;gap:8px"><input type="checkbox" id="qeH"'+(f.hidden?' checked':'')+'> להסתיר את השאלה מהתרגול ומהמבחנים</label>'+
+   '<label>הערה פנימית (לא מוצגת לתלמידים)<input type="text" id="qeN" value="'+esc(f.note||'')+'" maxlength="500"></label>'+
+   '<div class="acts2" style="margin-top:10px"><button class="btn" type="button" id="qeSave">שמירה</button></div><p class="note">'+(q[1].length===4&&/^תשובה [אבגד]׳$/.test(q[1][0])?'בשאלה הזו התשובות מופיעות באיור, ולכן הכפתורים מסומנים א׳–ד׳. אפשר לתקן בעיקר את התשובה הנכונה ואת ההסבר.':'שדות שלא שונו נשארים כמו במקור.')+'</p></div>';
+  $('sheetIn').innerHTML=h;$('sheet').hidden=false;document.body.style.overflow='hidden';openId=null;
+  $('qeSave').onclick=function(){var b=this,nx={},o0=strip(q[0]),oo=q[1].map(strip);
+    var vq=$('qeQ').value.trim();if(vq&&vq!==o0)nx.q=vq;
+    var vo=[0,1,2,3].map(function(i){return $('qeO'+i).value.trim()});if(vo.some(function(v,i){return v&&v!==oo[i]}))nx.o=vo.map(function(v,i){return v!==oo[i]?v:''});
+    var va=+$('qeA').value;if(va!==q[2])nx.a=va;var ve=$('qeE').value.trim();if(ve!==strip(q[4]||''))nx.e=ve;
+    var hid=$('qeH').checked,note=$('qeN').value.trim();setBusy(b,true,'שומר…');
+    var pr=(!Object.keys(nx).length&&!hid)?sb.from('question_fixes').delete().eq('course',c).eq('qid',id):sb.from('question_fixes').upsert({course:c,qid:id,fix:nx,hidden:hid,note:note||null,updated_at:new Date().toISOString()});
+    pr.then(function(r){if(r.error)throw r.error;return repId?sb.from('question_reports').update({status:'fixed'}).eq('id',repId):null})
+     .then(function(r){if(r&&r.error)throw r.error;toast('השאלה עודכנה. התלמידים יקבלו את התיקון בכניסה הבאה.');closeSheet();return loadExtra(true)})
+     .catch(function(e){toast(he(e),true)}).finally(function(){setBusy(b,false)})}})}
+/* ---------- 4. מחזורים ---------- */
+function renderCoh(){var el=$('t-coh'),A=isAdmin();
+  var h=(A?'<div class="sec"><h3>מחזור חדש</h3>'+cohForm({})+'</div>':'');
+  h+=COH.length?COH.map(function(c){var M=ROWS.filter(function(r){return r.cohort_id===c.id}),exp=c.ends_at&&ts(c.ends_at)<Date.now();
+    return '<div class="sec"><h3>'+esc(c.name)+' <span class="badge '+(exp?'b-block':'b-ok')+'">'+(c.ends_at?(exp?'הסתיים ':'עד ')+new Date(c.ends_at).toLocaleDateString('he-IL'):'ללא תאריך סיום')+'</span></h3>'+
+     '<div class="pchips">'+(c.courses&&c.courses.length?c.courses.map(function(k){return '<span class="pc">'+esc(CRS[k]?CRS[k].t:k)+'</span>'}).join(''):'<span class="pc">כל הקורסים</span>')+'</div>'+
+     '<p class="note">'+M.length+' משתמשים'+(M.length?': '+M.slice(0,12).map(function(r){return esc(r.full_name||r.email)}).join(', ')+(M.length>12?' ועוד…':''):'')+'</p>'+
+     (A?'<details><summary>עריכה והוספת תלמידים</summary>'+cohForm(c)+'<div class="pick">'+ROWS.filter(function(r){return r.role==='student'}).map(function(r){return '<label class="ck2"><input type="checkbox" data-cm="'+c.id+'" value="'+r.id+'"'+(r.cohort_id===c.id?' checked':'')+'> '+esc(r.full_name||r.email)+(r.cohort_id&&r.cohort_id!==c.id?' <small class="mute">('+esc(cohName(r.cohort_id))+')</small>':'')+'</label>'}).join('')+'</div><div class="acts2"><button class="btn sec sm" type="button" data-cmsave="'+c.id+'">שמירת שיוך התלמידים</button><button class="btn danger sm" type="button" data-cdel="'+c.id+'">מחיקת המחזור</button></div></details>':'')+'</div>'}).join(''):'<p class="empty">עוד אין מחזורים.</p>';
+  el.innerHTML=h}
+function cohForm(c){var id=c.id||'new';return '<div class="frm" data-cf="'+id+'"><label>שם המחזור<input type="text" name="name" maxlength="80" value="'+esc(c.name||'')+'" placeholder="לדוגמה: מכשור אלקטרוני – מחזור דצמבר 2026"></label>'+
+  '<div class="lbl">קורסים שהתלמידים במחזור יראו (בלי סימון = כל הקורסים)</div><div class="pick">'+CK.map(function(k){return '<label class="ck2"><input type="checkbox" name="crs" value="'+k+'"'+(c.courses&&c.courses.indexOf(k)>=0?' checked':'')+'> '+CRS[k].t+'</label>'}).join('')+'</div>'+
+  '<label>תאריך סיום הגישה (לא חובה)<input type="date" name="ends" value="'+dateOut(c.ends_at)+'"></label><button class="btn sm" type="button" data-csave="'+id+'">'+(c.id?'שמירת שינויים':'יצירת מחזור')+'</button></div>'}
+function frmVals(sel){var f=document.querySelector(sel),o={};f.querySelectorAll('input,select,textarea').forEach(function(i){if(i.type==='checkbox'){(o[i.name]=o[i.name]||[]);if(i.checked)o[i.name].push(i.value)}else o[i.name]=i.value.trim()});return o}
+/* ---------- 7. הודעות ---------- */
+function targetSel(pre){return '<label>למי<select name="tt" data-tsw="'+pre+'">'+opts([['all','כל התלמידים'],['course','תלמידי קורס'],['cohort','מחזור'],['user','תלמיד אחד']],'all')+'</select></label>'+
+  '<label data-tw="'+pre+'" hidden>בחירה<select name="tg"></select></label>'}
+function fillTarget(pre){var s=document.querySelector('[data-tsw="'+pre+'"]'),w=document.querySelector('[data-tw="'+pre+'"]'),g=w.querySelector('select'),v=s.value;w.hidden=v==='all';
+  g.innerHTML=v==='course'?crsOpts(null):v==='cohort'?opts(COH.map(function(c){return [c.id,c.name]})):v==='user'?opts(ROWS.filter(function(r){return r.role==='student'}).map(function(r){return [r.id,r.full_name||r.email]})):''}
+function tgName(tt,tg){return tt==='all'?'כל התלמידים':tt==='course'?'קורס: '+(CRS[tg]?CRS[tg].t:tg):tt==='cohort'?'מחזור: '+(cohName(tg)||'?'):(function(){var r=rowById(tg);return 'תלמיד: '+(r?(r.full_name||r.email):'?')})()}
+function renderAnn(){var el=$('t-ann'),A=isAdmin();
+  var h=A?'<div class="sec"><h3>הודעה חדשה</h3><div class="frm" id="annF"><label>כותרת<input type="text" name="title" maxlength="120" placeholder="לדוגמה: מבחן דמה ביום שלישי"></label><label>תוכן<textarea name="body" rows="3" maxlength="2000"></textarea></label>'+targetSel('ann')+'<label>להציג עד (לא חובה)<input type="date" name="exp"></label><button class="btn sm" type="button" id="annGo">פרסום</button></div><p class="note">ההודעה מופיעה בראש דף הבית באפליקציה. כל תלמיד יכול להסתיר אותה אצלו.</p></div>':'';
+  h+=ANN.length?ANN.map(function(a){var exp=a.expires_at&&ts(a.expires_at)<Date.now();return '<div class="sec"><h3>📢 '+esc(a.title)+(exp?' <span class="badge b-view">פג תוקף</span>':'')+'</h3>'+(a.body?'<p style="white-space:pre-wrap;margin:0 0 6px">'+esc(a.body)+'</p>':'')+'<p class="note">'+esc(tgName(a.target_type,a.target))+' · פורסם '+ago(a.created_at)+(a.expires_at?' · עד '+new Date(a.expires_at).toLocaleDateString('he-IL'):'')+'</p>'+(A?'<button class="btn danger sm" type="button" data-adel="'+a.id+'">מחיקה</button>':'')+'</div>'}).join(''):'<p class="empty">אין הודעות.</p>';
+  el.innerHTML=h;if(A)fillTarget('ann')}
+/* ---------- 8. משימות ---------- */
+function refOpts(c,kind){var I=QI[c];if(kind==='quiz')return opts((I?I.mods:[]).map(function(m,i){return [String(i),m.ic+' '+m.t]}));
+  if(kind==='mock')return opts(Object.keys((I&&I.ex)||{}).map(function(n){return [n,I.ex[n].t]}));return ''}
+function renderAsg(){var el=$('t-asg'),A=isAdmin();
+  var h=A?'<div class="sec"><h3>משימה חדשה</h3><div class="frm" id="asgF"><label>כותרת<input type="text" name="title" maxlength="160" placeholder="לדוגמה: לסיים את תחום הזרם החילופין"></label>'+
+   '<label>קורס<select name="course">'+crsOpts('svc').replace('</option>','</option>')+'<option value="general">כללי</option></select></label>'+
+   '<label>סוג<select name="kind">'+opts([['quiz','לעבור בוחן תחום (60+)'],['mock','לעבור מבחן דמה (60+)'],['custom','משימה חופשית (התלמיד מסמן שביצע)']],'quiz')+'</select></label>'+
+   '<label data-refw>מה<select name="ref"></select></label>'+targetSel('asg')+'<label>תאריך יעד<input type="date" name="due"></label><button class="btn sm" type="button" id="asgGo">הקצאה</button></div><p class="note">המשימות מופיעות לתלמידים בדף הבית עם סימון ✓ אוטומטי כשהן מתבצעות.</p></div>':'';
+  h+=ASG.length?ASG.map(function(t){var T=taskTargets(t),D=T.filter(function(r){return taskDone(t,r)}),late=t.due_at&&ts(t.due_at)<Date.now();
+    return '<div class="sec"><h3>📌 '+esc(t.title)+' <span class="badge '+(D.length===T.length&&T.length?'b-ok':late?'b-block':'b-pend')+'">'+D.length+'/'+T.length+' ביצעו</span></h3>'+
+     '<p class="note">'+esc(CRS[t.course]?CRS[t.course].t:'כללי')+' · '+esc(tgName(t.target_type,t.target))+(t.due_at?' · יעד '+new Date(t.due_at).toLocaleDateString('he-IL'):'')+'</p>'+bar(T.length?100*D.length/T.length:0)+
+     '<details><summary>מי ביצע ומי לא</summary><div class="mods">'+T.map(function(r){var d=taskDone(t,r);return '<span>'+esc(r.full_name||r.email)+'</span><span class="'+(d?'ok':'no')+'">'+(d?'✓ בוצע':'עדיין לא')+'</span>'}).join('')+'</div></details>'+
+     (A?'<button class="btn danger sm" type="button" data-tdel="'+t.id+'" style="margin-top:8px">מחיקה</button>':'')+'</div>'}).join(''):'<p class="empty">אין משימות.</p>';
+  el.innerHTML=h;if(A){fillTarget('asg');var f=$('asgF'),up=function(){var c=f.querySelector('[name=course]').value,k=f.querySelector('[name=kind]').value,w=f.querySelector('[data-refw]');
+    if(k==='custom'||c==='general'||!CRS[c]||!CRS[c].eng){w.hidden=true;if(c==='general'||!CRS[c]||!CRS[c].eng)f.querySelector('[name=kind]').value='custom';return}
+    w.hidden=false;qidx(c).then(function(){f.querySelector('[name=ref]').innerHTML=refOpts(c,k)})};
+    f.querySelector('[name=course]').onchange=up;f.querySelector('[name=kind]').onchange=up;up()}}
+/* ---------- 12. יומן ---------- */
+var ACT={profile:'עדכון משתמש',temp_password:'סיסמה זמנית',delete_user:'מחיקת משתמש',reminders:'נשלחו תזכורות'};
+function logTxt(x){var d=x.details||{},a=x.action,p=a.split(':');
+  if(a==='profile'){var o=[];if('approved' in d)o.push(d.approved?'אושר':'נחסם');if(d.role)o.push('תפקיד: '+({student:'משתמש',staff:'סגל',admin:'מנהל'}[d.role]||d.role));if('cohort' in d)o.push('מחזור: '+(cohName(d.cohort)||'ללא'));if('courses' in d)o.push('קורסים: '+(d.courses?d.courses.map(function(k){return CRS[k]?CRS[k].t:k}).join(', '):'לפי המחזור'));if('until' in d)o.push('תוקף: '+(d.until?new Date(d.until).toLocaleDateString('he-IL'):'ללא'));return esc(d.name||'')+' · '+o.join(' · ')}
+  if(a==='reminders')return d.count+' תלמידים (לא נכנסו '+d.days+' ימים)';
+  if(p.length===2){var T={cohorts:'מחזור',announcements:'הודעה',assignments:'משימה',question_fixes:'תיקון שאלה',app_settings:'הגדרות'}[p[0]]||p[0],O={insert:'נוסף/ה',update:'עודכן/ה',delete:'נמחק/ה'}[p[1]]||p[1];return T+' '+O+(d.name?': '+esc(d.name):'')+(d.course&&CRS[d.course]?' ('+CRS[d.course].t+')':'')}
+  return esc(d.name||'')}
+function renderLog(){var el=$('t-log');el.innerHTML='<div class="sec"><h3>🕘 יומן פעולות <small class="mute">200 האחרונות</small></h3>'+(LOG.length?'<div class="logl">'+LOG.map(function(x){var u=rowById(x.actor);
+  return '<div><span class="mute">'+dt(x.created_at)+'</span><b>'+esc(u?(u.full_name||u.email):x.actor?'?':'מערכת')+'</b><span>'+esc(ACT[x.action]||'')+'</span><span>'+logTxt(x)+'</span></div>'}).join('')+'</div>':'<p class="note">היומן ריק.</p>')+'</div>'}
+/* ---------- 9. הגדרות ותזכורות ---------- */
+function renderSet(){var el=$('t-set'),A=isAdmin(),r=SET.remind||{};
+  el.innerHTML='<div class="sec"><h3>✉️ תזכורות אוטומטיות</h3><div class="frm" id="remF">'+
+   '<label style="flex-direction:row;align-items:center;gap:8px"><input type="checkbox" name="enabled"'+(r.enabled?' checked':'')+(A?'':' disabled')+'> להפעיל תזכורת יומית (בבוקר, 08:35 בשעון חורף)</label>'+
+   '<label>לשלוח למי שלא נכנס במשך (ימים)<input type="number" name="days" min="2" max="60" value="'+(r.days||7)+'"'+(A?'':' disabled')+'></label>'+
+   '<label style="flex-direction:row;align-items:center;gap:8px"><input type="checkbox" name="students"'+(r.students!==false?' checked':'')+(A?'':' disabled')+'> מייל תזכורת לכל תלמיד</label>'+
+   '<label style="flex-direction:row;align-items:center;gap:8px"><input type="checkbox" name="digest"'+(r.digest!==false?' checked':'')+(A?'':' disabled')+'> סיכום למנהל עם רשימת התלמידים</label>'+
+   (A?'<div class="acts2"><button class="btn sm" type="button" id="remSave">שמירה</button><button class="btn sec sm" type="button" id="remNow">שליחה עכשיו</button></div>':'')+'</div>'+
+   '<p class="note">כל תלמיד מקבל לכל היותר תזכורת אחת בכל תקופה. שליחת מיילים לתלמידים דורשת דומיין מאומת ב־Resend; עד אז מגיע רק הסיכום למנהל.</p>'+
+   (REMLOG.length?'<details><summary>תזכורות אחרונות ('+REMLOG.length+')</summary><div class="mods">'+REMLOG.map(function(x){var u=rowById(x.user_id);return '<span>'+esc(u?(u.full_name||u.email):'?')+'</span><span class="na">'+dt(x.sent_at)+'</span>'}).join('')+'</div></details>':'')+'</div>';
+  if(!A)return;
+  $('remSave').onclick=function(){var b=this,v=frmVals('#remF'),nv={enabled:v.enabled.length>0,days:Math.max(2,Math.min(60,+v.days||7)),students:v.students.length>0,digest:v.digest.length>0};setBusy(b,true,'שומר…');
+    sb.from('app_settings').update({v:nv,updated_at:new Date().toISOString()}).eq('k','remind').select('k').then(function(x){if(x.error)throw x.error;toast('ההגדרות נשמרו');return loadExtra(true)}).catch(function(e){toast(he(e),true)}).finally(function(){setBusy(b,false)})};
+  $('remNow').onclick=function(){var b=this;if(!confirm('לשלוח עכשיו תזכורות לכל מי שלא נכנס בתקופה שנקבעה?'))return;setBusy(b,true,'שולח…');
+    sb.rpc('run_reminders',{force:true}).then(function(x){if(x.error)throw x.error;toast(x.data?'נשלחו תזכורות ל־'+x.data+' תלמידים':'אין תלמידים שצריכים תזכורת כרגע');return loadExtra(true)}).catch(function(e){toast(he(e),true)}).finally(function(){setBusy(b,false)})}}
+/* ---------- 5+6. שיוך קורסים, מחזור ותוקף בכרטיס המשתמש ---------- */
+function accessHtml(r){var e=effCourses(r),u=effUntil(r);
+  return '<div class="sec"><h3>🎓 מחזור, קורסים ותוקף</h3><div class="frm" id="accF">'+
+   '<label>מחזור<select name="coh">'+opts([['','ללא מחזור']].concat(COH.map(function(c){return [c.id,c.name]})),r.cohort_id||'')+'</select></label>'+
+   '<label style="flex-direction:row;align-items:center;gap:8px"><input type="checkbox" name="own"'+(r.courses?' checked':'')+'> קורסים אישיים לתלמיד (במקום הקורסים של המחזור)</label>'+
+   '<div class="pick" data-ownw'+(r.courses?'':' hidden')+'>'+CK.map(function(k){return '<label class="ck2"><input type="checkbox" name="crs" value="'+k+'"'+(r.courses&&r.courses.indexOf(k)>=0?' checked':'')+'> '+CRS[k].t+'</label>'}).join('')+'</div>'+
+   '<label>הגישה בתוקף עד (לא חובה)<input type="date" name="until" value="'+dateOut(r.access_until)+'"></label>'+
+   '<button class="btn sm" type="button" data-act="access">שמירה</button></div>'+
+   '<p class="note">בפועל רואה: '+(e?e.map(function(k){return CRS[k]?CRS[k].t:k}).join(', '):'כל הקורסים')+(u?' · עד '+new Date(u).toLocaleDateString('he-IL')+(u<Date.now()?' <b class="no">(פג)</b>':''):'')+'</p></div>'}
+function certHtml(r){var L=CK.map(function(c){var o=cstat(r,c);return [c,o]}).filter(function(x){return x[1].has});if(!L.length)return '';
+  return '<div class="sec"><h3>🏅 תעודת סיום פנימית</h3><div class="acts2">'+L.map(function(x){return '<button class="btn sec sm" type="button" data-cert="'+x[0]+'">'+esc(CRS[x[0]].t)+(x[1].ready===2?' ✓':'')+'</button>'}).join('')+'</div><p class="note">נפתחת תעודה להדפסה או לשמירה כ־PDF. זו תעודה פנימית של בית הספר ולא תחליף לתעודה הממשלתית.</p></div>'}
+function cert(r,c){var o=cstat(r,c),nm=r.full_name||r.email,d=new Date().toLocaleDateString('he-IL',{day:'numeric',month:'long',year:'numeric'}),logo=APP_URL+'course-'+c+'.webp',w=window.open('','_blank');
+  if(!w){toast('הדפדפן חסם חלון חדש',true);return}
+  var det=[o.p!=null?'התקדמות בחומר הלימוד: '+o.p+'%':'',o.best!=null?'ציון הכי גבוה במבחני הדמה: '+o.best:'',o.nm?'בחני תחום שעברו: '+o.mp+' מתוך '+o.nm:''].filter(Boolean).join(' · ');
+  w.document.write('<!DOCTYPE html><html lang="he" dir="rtl"><head><meta charset="utf-8"><title>תעודה – '+esc(nm)+'</title><style>@page{size:A4 landscape;margin:0}body{margin:0;font-family:Heebo,Rubik,Arial,sans-serif;color:#10291c;background:#eef3ef}'+
+   '.c{width:297mm;height:210mm;box-sizing:border-box;padding:16mm;background:#fff;margin:0 auto;position:relative}.f{height:100%;box-sizing:border-box;border:3px solid #145c33;outline:8px solid #e5c56b;outline-offset:-14px;border-radius:6px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:10mm}'+
+   'img.l{height:30mm;margin-bottom:4mm}h1{font-size:34pt;margin:0;color:#145c33}h2{font-size:15pt;margin:2mm 0 8mm;font-weight:400}.n{font-size:30pt;font-weight:800;border-bottom:2px solid #e5c56b;padding:0 10mm 2mm;margin:2mm 0}.t{font-size:16pt;margin:6mm 0 2mm}.d{font-size:12pt;color:#40584a;margin-top:3mm}'+
+   '.s{display:flex;justify-content:space-between;width:80%;margin-top:14mm;font-size:12pt}.s div{border-top:1px solid #10291c;padding-top:2mm;width:40%}.ft{position:absolute;bottom:20mm;left:0;right:0;text-align:center;font-size:9pt;color:#7a8b80}@media print{body{background:#fff}.np{display:none}}'+
+   '.np{position:fixed;top:10px;left:10px;padding:10px 18px;font-size:15px;background:#145c33;color:#fff;border:0;border-radius:8px;cursor:pointer}</style></head><body><button class="np" onclick="print()">הדפסה / שמירה כ־PDF</button><div class="c"><div class="f">'+
+   '<img class="l" src="'+logo+'" alt="">'+'<h1>תעודת סיום</h1><h2>ביה״ס חממ״ה להכשרות טכנולוגיות</h2><div>מוענקת בזאת ל</div><div class="n">'+esc(nm)+'</div><div class="t">על סיום קורס <b>'+esc(CRS[c].t)+'</b> בקמפוס הדיגיטלי</div>'+(det?'<div class="d">'+esc(det)+'</div>':'')+'<div class="d">'+d+'</div>'+
+   '<div class="s"><div>מדריך/ת הקורס</div><div>מנהל/ת בית הספר</div></div></div><div class="ft">תעודה פנימית של ביה״ס חממ״ה. אינה מחליפה תעודת גמר של משרד העבודה.</div></div></body></html>');w.document.close()}
+/* ---------- אירועים ---------- */
+document.addEventListener('click',function(e){var t=e.target;
+  var tb=t.closest('.tabs [data-tab]');if(tb){setTab(tb.dataset.tab);return}
+  var s=t.closest('[data-cbs]');if(s){var k=s.dataset.cbs;if(CB.sort===k)CB.dir=-CB.dir;else{CB.sort=k;CB.dir=1}renderClass();return}
+  var tr=t.closest('tr[data-uid]');if(tr){openUser(tr.dataset.uid);return}
+  var qe=t.closest('[data-qedit]');if(qe){var p=qe.dataset.qedit.split('|');qEdit(p[0],p[1],qe.dataset.rep);return}
+  var qd=t.closest('[data-qdel]');if(qd){var p2=qd.dataset.qdel.split('|');if(!confirm('לבטל את התיקון ולהחזיר את השאלה למקור?'))return;sb.from('question_fixes').delete().eq('course',p2[0]).eq('qid',p2[1]).then(function(x){if(x.error)throw x.error;toast('התיקון בוטל');return loadExtra(true)}).catch(function(er){toast(he(er),true)});return}
+  var rs=t.closest('[data-rst]');if(rs){var p3=rs.dataset.rst.split('|');sb.from('question_reports').update({status:p3[0]}).eq('id',p3[1]).then(function(x){if(x.error)throw x.error;toast(p3[0]==='fixed'?'סומן כטופל':'הדיווח נדחה');return loadExtra(true)}).catch(function(er){toast(he(er),true)});return}
+  var cs=t.closest('[data-csave]');if(cs){var id=cs.dataset.csave,v=frmVals('[data-cf="'+id+'"]');if(!v.name){toast('צריך שם למחזור',true);return}
+    var row={name:v.name,courses:v.crs||[],ends_at:dateIn(v.ends)};setBusy(cs,true,'שומר…');
+    (id==='new'?sb.from('cohorts').insert(row):sb.from('cohorts').update(row).eq('id',id)).then(function(x){if(x.error)throw x.error;toast(id==='new'?'המחזור נוצר':'המחזור עודכן');return Promise.all([loadExtra(true),load(true)])}).catch(function(er){toast(he(er),true)}).finally(function(){setBusy(cs,false)});return}
+  var cm=t.closest('[data-cmsave]');if(cm){var cid=cm.dataset.cmsave,ch=[].slice.call(document.querySelectorAll('[data-cm="'+cid+'"]')),ops=[];
+    ch.forEach(function(i){var r=rowById(i.value);if(!r)return;if(i.checked&&r.cohort_id!==cid)ops.push(sb.from('profiles').update({cohort_id:cid}).eq('id',r.id));if(!i.checked&&r.cohort_id===cid)ops.push(sb.from('profiles').update({cohort_id:null}).eq('id',r.id))});
+    if(!ops.length){toast('לא היו שינויים');return}setBusy(cm,true,'שומר…');Promise.all(ops).then(function(R){var er=R.find(function(x){return x.error});if(er)throw er.error;toast('השיוך עודכן ('+ops.length+')');return load(true)}).catch(function(er){toast(he(er),true)}).finally(function(){setBusy(cm,false)});return}
+  var cd=t.closest('[data-cdel]');if(cd){if(!confirm('למחוק את המחזור? התלמידים יישארו, בלי מחזור.'))return;sb.from('cohorts').delete().eq('id',cd.dataset.cdel).then(function(x){if(x.error)throw x.error;toast('המחזור נמחק');return Promise.all([loadExtra(true),load(true)])}).catch(function(er){toast(he(er),true)});return}
+  if(t.id==='annGo'){var a=frmVals('#annF');if(!a.title){toast('צריך כותרת',true);return}setBusy(t,true,'מפרסם…');
+    sb.from('announcements').insert({title:a.title,body:a.body||'',target_type:a.tt,target:a.tt==='all'?null:a.tg,expires_at:dateIn(a.exp)}).then(function(x){if(x.error)throw x.error;toast('ההודעה פורסמה');return loadExtra(true)}).catch(function(er){toast(he(er),true)}).finally(function(){setBusy(t,false)});return}
+  var ad=t.closest('[data-adel]');if(ad){if(!confirm('למחוק את ההודעה?'))return;sb.from('announcements').delete().eq('id',ad.dataset.adel).then(function(x){if(x.error)throw x.error;toast('ההודעה נמחקה');return loadExtra(true)}).catch(function(er){toast(he(er),true)});return}
+  if(t.id==='asgGo'){var g=frmVals('#asgF');if(!g.title){toast('צריך כותרת',true);return}var kind=g.course==='general'||!CRS[g.course]||!CRS[g.course].eng?'custom':g.kind;setBusy(t,true,'שומר…');
+    sb.from('assignments').insert({title:g.title,course:g.course,kind:kind,ref:kind==='custom'?null:g.ref,due_at:dateIn(g.due),target_type:g.tt,target:g.tt==='all'?null:g.tg}).then(function(x){if(x.error)throw x.error;toast('המשימה הוקצתה');return loadExtra(true)}).catch(function(er){toast(he(er),true)}).finally(function(){setBusy(t,false)});return}
+  var td=t.closest('[data-tdel]');if(td){if(!confirm('למחוק את המשימה?'))return;sb.from('assignments').delete().eq('id',td.dataset.tdel).then(function(x){if(x.error)throw x.error;toast('המשימה נמחקה');return loadExtra(true)}).catch(function(er){toast(he(er),true)});return}
+  var ce=t.closest('[data-cert]');if(ce){var rr=rowById(openId);if(rr)qidx(ce.dataset.cert).then(function(){cert(rr,ce.dataset.cert)});return}
+},true);
+document.addEventListener('change',function(e){var t=e.target;if(t.dataset&&t.dataset.tsw)fillTarget(t.dataset.tsw);
+  if(t.name==='own'&&t.closest('#accF')){document.querySelector('#accF [data-ownw]').hidden=!t.checked}});
+function saveAccess(btn){var r=rowById(openId);if(!r)return;var v=frmVals('#accF'),own=v.own.length>0;
+  var patch={cohort_id:v.coh||null,courses:own?(v.crs||[]):null,access_until:dateIn(v.until)};
+  if(own&&!patch.courses.length&&!confirm('לא סומן אף קורס. התלמיד לא יראה אף קורס. להמשיך?'))return;
+  return updProfile(r.id,patch,'הגישה של '+(r.full_name||r.email)+' עודכנה',btn)}
 
 if(!window.supabase){show('vLogin');$('fLogin').querySelector('.msg').textContent='אין חיבור לאינטרנט. ממשק הניהול דורש חיבור.';return}
 sb=supabase.createClient(SB_URL,SB_KEY,{auth:{flowType:'pkce',persistSession:true,autoRefreshToken:true,detectSessionInUrl:false}});

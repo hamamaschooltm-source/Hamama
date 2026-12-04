@@ -234,7 +234,7 @@ bdi[dir=ltr]{unicode-bidi:isolate;direction:ltr}
  <div class="qtext" id="qText"></div>
  <div class="opts" id="qOpts"></div>
  <div id="qExp"></div>
- <div class="qnav"><span></span><button class="btn" id="qNext">הבאה ←</button></div>
+ <div class="qnav"><button class="btn sec" id="qRep" type="button" title="דיווח למדריך על טעות בשאלה">🚩 טעות בשאלה?</button><button class="btn" id="qNext">הבאה ←</button></div>
 </section>
 
 <section id="sum" class="scr">
@@ -701,6 +701,23 @@ DG.meg=function(){return svg('<rect x="40" y="70" width="130" height="150" rx="1
 DG.law=DG.shock;DG.fuse=DG.mcb;
 
 function diag(k,ic){if(k&&DG[k])return DG[k]();return svg('<circle cx="200" cy="150" r="96" fill="none" stroke="'+G+'" stroke-width="4" class="draw"/><circle cx="200" cy="150" r="120" fill="none" stroke="'+Y+'" stroke-width="2" stroke-dasharray="6 10" class="flow"/><text x="200" y="182" font-size="90" text-anchor="middle" class="pop">'+(ic||'⚡')+'</text>')}
+
+/* ===== תיקוני שאלות מהמדריך + דיווח על טעות (דרך ממשק הניהול) ===== */
+var QCRS=String(A.key||'').split('-')[0];
+function qfixApply(){var cx=null;try{cx=JSON.parse(localStorage.getItem('hamama-ctx')||'null')}catch(e){}
+ var F=(cx&&cx.fixes)||[],sig=JSON.stringify(F.filter(function(f){return f.c===QCRS}));if(sig===qfixApply.s)return;qfixApply.s=sig;
+ F.forEach(function(f){if(f.c!==QCRS)return;var q;try{q=qget(f.q)}catch(e){q=null}if(!q)return;
+  if(!q._o)q._o=[q[0],q[1].slice(),q[2],q[3]];var o=q._o,x=f.f||{};
+  q[0]=x.q!=null&&x.q!==''?String(x.q):o[0];q[1]=o[1].map(function(v,i){return x.o&&x.o[i]!=null&&x.o[i]!==''?String(x.o[i]):v});
+  q[2]=x.a!=null&&x.a!==''?+x.a:o[2];q[3]=x.e!=null&&x.e!==''?String(x.e):o[3];q._h=!!f.h})}
+var _sqz=startQuiz;startQuiz=function(list,title,mi){try{qfixApply()}catch(e){}var L=(list||[]).filter(function(id){var q=qget(id);return q&&!q._h});return _sqz(L.length?L:list,title,mi)};
+(function(){var b=$('#qRep');if(!b)return;b.onclick=function(){if(!QZ||!QZ.list)return;var id=QZ.list[QZ.i],q=qget(id);
+ var n=prompt('מה לדעתך לא נכון בשאלה הזו? (התשובה, הניסוח, האיור…)\nהדיווח יישלח למדריך.','');if(n==null)return;
+ var Q=[];try{Q=JSON.parse(localStorage.getItem('hamama-qreport-queue')||'[]')}catch(e){}
+ Q.push({c:QCRS,q:id,t:String(q[0]).replace(/<[^>]+>/g,'').slice(0,600),n:String(n).slice(0,1000),at:Date.now()});
+ try{localStorage.setItem('hamama-qreport-queue',JSON.stringify(Q.slice(-50)))}catch(e){}
+ try{if(parent&&parent.HMAUTH&&parent.HMAUTH.sync)parent.HMAUTH.sync(true)}catch(e){}
+ toast('תודה! הדיווח נשלח למדריך.')}})();
 renderHome();
 })();
 </script>
