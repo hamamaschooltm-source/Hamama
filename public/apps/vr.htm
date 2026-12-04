@@ -2439,6 +2439,44 @@ setTimeout(()=>{try{if(typeof planFor!=='function'||typeof N7==='undefined')retu
  /* תזכורת מוקדמת יותר וברורה: מה המצב ולאן ללכת */
  let lastN=0;setInterval(()=>{try{if(tut<TUT.length||(typeof LK!=='undefined'&&LK.m))return;const n=needStep();if(n&&secs-lastN>30){lastN=secs;toast('⚠️ '+n.msg+'\nהחיצים הירוקים מובילים לשם.','#e67e22',6000);snd('beep');try{FORCE=nowT6()+12;ROUTE=null}catch(e){}}}catch(e){}},2000);
 }catch(e){console.warn('needs0',e)}},0);
+
+/* ===== טלפון: "🛒 הזמנה מהירה" – קנייה בלחיצה אחת מכל מקום, בלי ללכת לשלט ובלי תפריטים ===== */
+setTimeout(()=>{try{if(MODE!=='phone')return;const D=document;
+ const st=D.createElement('style');st.textContent='#qs-btn{position:fixed;z-index:31;top:calc(env(safe-area-inset-top) + 2vmin);right:calc(env(safe-area-inset-right) + 3vmin + 52vmin);height:11vmin;max-height:56px;min-width:11vmin;padding:0 10px;border-radius:14px;background:rgba(241,196,15,.9);color:#000;border:2px solid #fff;font:700 max(12px,2.4vmin)/1 system-ui,sans-serif;display:flex;align-items:center;gap:4px;pointer-events:auto}#qs-btn .dot{min-width:18px;height:18px;border-radius:9px;background:#e74c3c;color:#fff;font-size:12px;display:none;align-items:center;justify-content:center;padding:0 4px}#qs-btn.need .dot{display:inline-flex}#qs-btn.need{animation:qsP 1.2s infinite}@keyframes qsP{50%{box-shadow:0 0 0 6px rgba(241,196,15,.35)}}'+
+ '#qs{position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.55);display:none;align-items:flex-end;justify-content:center;pointer-events:auto}#qs.on{display:flex}#qs .sh{width:min(720px,100vw);max-height:calc(100vh - 60px);overflow:auto;background:#0f1d27;color:#fff;border-radius:18px 18px 0 0;padding:12px 14px 18px;direction:rtl;font:15px/1.45 system-ui,Arial,sans-serif;box-shadow:0 -6px 24px rgba(0,0,0,.5)}'+
+ '#qs h3{margin:0;font-size:18px}#qs .hd{display:flex;align-items:center;gap:10px;position:sticky;top:-12px;background:#0f1d27;padding:4px 0 8px}#qs .hd .w{margin-inline-start:auto;color:#f1c40f;font-weight:700}#qs .x{min-width:44px;min-height:40px;border-radius:12px;border:1px solid #456;background:#1b2e3c;color:#fff;font-size:18px}'+
+ '#qs .cd{background:#162836;border:1px solid #2c4a5e;border-radius:14px;padding:10px 12px;margin-top:10px}#qs .cd b.t{display:block;font-size:16px}#qs .nd{color:#9fd3e6;font-size:13px;margin:2px 0 6px}#qs .it{display:flex;align-items:center;gap:8px;padding:6px 0;border-top:1px solid #23394a}#qs .it:first-of-type{border-top:0}#qs .it .nm{flex:1;unicode-bidi:isolate}#qs .it .pr{color:#2ecc71;font-weight:700;white-space:nowrap}#qs .it .tag{color:#f1c40f;font-size:12px;white-space:nowrap}'+
+ '#qs .bb{min-width:92px;min-height:42px;border-radius:12px;border:0;background:#2ecc71;color:#06210f;font-weight:800;font-size:15px}#qs .bb[disabled]{background:#3a4a55;color:#9aa}#qs .ok{color:#2ecc71;font-weight:700}#qs .mu{color:#9ab;font-size:13px}body.qs-open .hm-sb,body.qs-open #hm-gfx,body.qs-open #qs-btn,body.qs-open #ph13-tut{visibility:hidden!important}';
+ D.head.appendChild(st);
+ const b=D.createElement('button');b.id='qs-btn';b.type='button';b.innerHTML='🛒 הזמנה <span class="dot">!</span>';b.setAttribute('aria-label','הזמנה מהירה של חומרים וכלים');D.body.appendChild(b);
+ const ov=D.createElement('div');ov.id='qs';ov.setAttribute('role','dialog');ov.setAttribute('aria-label','הזמנה מהירה');ov.innerHTML='<div class="sh"></div>';D.body.appendChild(ov);const sh=ov.firstChild;
+ const esc=x=>String(x).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'})[c]);
+ let ACT=[];
+ const hOK=t=>{const pg=MAT[t.id],n=inv[pg]||0;if(!(n>0))return false;const sp=SPEC22[t.id];let L=[];try{L=(window.__spec22&&window.__spec22.ITEMS()[pg])||[]}catch(e){}return !sp||L.length<n||L.some(x=>sp.ok(x))};
+ const needs=()=>{const out=[];try{open().filter(t=>MAT[t.id]).forEach(t=>{if(!hOK(t))out.push(t)})}catch(e){console.warn('qs-needs',e)}return out};
+ const toolNeed=()=>{try{const n=open()[0];return n&&!owned[n.tool]?n:null}catch(e){return null}};
+ function render(){ACT=[];let h='<div class="hd"><h3>🛒 הזמנה מהירה</h3><span class="w">ארנק: '+money+' ₪</span><button class="x" data-a="close" aria-label="סגירה">✕</button></div>';
+  const nt=needs(),tn=toolNeed();
+  if(tn){h+='<div class="cd"><b class="t">🧰 כלי למשימה "'+esc(tn.n)+'"</b><div class="it"><span class="nm">'+esc(TL[tn.tool])+'</span><span class="pr">'+PR[tn.tool]+' ₪</span><button class="bb" data-a="'+ACT.length+'"'+(money<PR[tn.tool]?' disabled':'')+'>קנה עכשיו</button></div>'+(money<PR[tn.tool]?'<div class="mu">חסרים '+(PR[tn.tool]-money)+' ₪. הרוויח באופני הכוח, בדיג או בקריאות שירות.</div>':'')+'</div>';const k=tn.tool;ACT.push(()=>{buy(k)})}
+  nt.slice(0,3).forEach((t,ti)=>{const pg=MAT[t.id],sc=secByPg[pg];if(!sc)return;const sp=SPEC22[t.id];
+   const L=sc[3].filter(it=>!sp||sp.ok(it[1])).sort((a,c)=>price(sc,a)-price(sc,c)).slice(0,4);
+   h+='<div class="cd"><b class="t">'+(ti===0?'⭐ למשימה הבאה: ':'למשימה: ')+esc(t.n)+'</b><div class="nd">צריך: '+esc(sp?sp.need:nm(pg))+'</div>';
+   const ord=(ORD||[]).find(o=>o.pg===pg);if(ord){h+='<div class="ok">✔ הוזמן: '+esc(ord.n)+'. השליח דני בדרך אליך.</div></div>';return}
+   L.forEach((it,i)=>{const pr=price(sc,it);h+='<div class="it"><bdi class="nm">'+esc(it[1])+'</bdi>'+(i===0?'<span class="tag">הכי משתלם</span>':'')+'<span class="pr">'+pr+' ₪</span><button class="bb" data-a="'+ACT.length+'"'+(money<pr?' disabled':'')+'>הזמן</button></div>';ACT.push(()=>{buyItem(sc,it)})});
+   if(!L.length)h+='<div class="mu">אין פריט מתאים ברשימה. נסה את הקטלוג המלא בשלט.</div>';h+='</div>'});
+  if(!tn&&!nt.length)h+='<div class="cd"><span class="ok">✔ יש לך את כל מה שצריך למשימות הפתוחות.</span></div>';
+  try{if(ORD.length)h+='<div class="cd"><b class="t">🚚 בדרך אליך</b><div class="mu">השליח דני מביא: '+esc(ORD.map(o=>o.n).join(', '))+'. הוא יגיע אליך, אין צורך ללכת.</div></div>'}catch(e){}
+  try{if(invN.length)h+='<div class="cd"><b class="t">🎒 התיק שלי ('+invN.length+')</b><div class="mu">'+esc(invN.slice(-6).join(' · '))+'</div></div>'}catch(e){}
+  h+='<div class="mu" style="margin-top:10px">ההזמנה נשלחת מיד, והשליח דני מביא אותה אליך. הקטלוג המלא עדיין זמין בשלט הראשי.</div>';
+  if(sh.__h!==h){sh.__h=h;sh.innerHTML=h}}
+ const open1=()=>{render();ov.classList.add('on');D.body.classList.add('qs-open');snd('tick')},close1=()=>{ov.classList.remove('on');D.body.classList.remove('qs-open')};
+ b.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();open1()});
+ ov.addEventListener('pointerdown',e=>{e.stopPropagation();if(e.target===ov)return close1();const a=e.target.closest('[data-a]');if(!a||a.disabled)return;e.preventDefault();if(a.dataset.a==='close')return close1();const f=ACT[+a.dataset.a];if(f){try{f()}catch(err){console.warn('qs',err)}setTimeout(render,60)}});
+ window.__qsOpen=open1;
+ setInterval(()=>{try{const n=needs().length+(toolNeed()?1:0);b.classList.toggle('need',n>0&&!ORD.length&&tut>=TUT.length&&!!done.plan);b.querySelector('.dot').textContent=n||'!';if(ov.classList.contains('on'))render()}catch(e){}},1500);
+ /* ההנחיה מפנה לכפתור במקום לשלט */
+ const _pfQ=planFor;planFor=function(){const p=_pfQ();try{if(p)p.forEach(x=>{if(x.k==='mat'){x.tgt=null;x.msg='צריך חומר למשימה. לחץ על הכפתור הצהוב "🛒 הזמנה" בראש המסך ובחר "הזמן". השליח דני יביא לך.'}else if(x.k==='tool'){x.tgt=null;x.msg='צריך '+TL[(open()[0]||{}).tool]+'. לחץ על "🛒 הזמנה" בראש המסך ו"קנה עכשיו".'}})}catch(e){}return p};
+}catch(e){console.warn('qs0',e)}},0);
 /* ---- לוח ההדרכה הכתום: טקסט תואם למה שיש בעולם ---- */
 (function(){const w=' (הלוח הכתום הגדול על עמוד, מימין לשלט הראשי)';
 try{const i=TUT.findIndex(t=>t.id==='test');if(i>=0){const f=()=>{const t=TUT[i].t;if(t.indexOf('הלוח הכתום הגדול')<0)TUT[i].t=t.replace('לוח ההדרכה הכתום','לוח ההדרכה הכתום'+w)};f()}}catch(e){console.warn('mod14',e)}})();
