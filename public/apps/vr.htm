@@ -648,7 +648,7 @@ if(tn){o.rotation.y-=tn*2.4*dt;tutAcc.t+=Math.abs(tn)*2.4*dt}
 if(Math.abs(ry)>.6&&Math.abs(st.rx)<.5)heightOff=Math.max(-1.1,Math.min(.6,heightOff-ry*.8*dt));
 o.position.y=heightOff+(window.__FY||0);
 if(mx||mz){const c=cam.getObject3D('camera');if(c){c.getWorldDirection(dv);let fx=dv.x,fz=dv.z;const l=Math.hypot(fx,fz)||1;fx/=l;fz/=l;const p=o.position,sp=SPD*dt*FAT7,ox=p.x,oz=p.z;
-p.x=clamp(p.x+(fx*-mz-fz*mx)*sp,-49,30);p.z=clamp(p.z+(fz*-mz+fx*mx)*sp,-38,24);resolve(p);const mv=Math.hypot(p.x-ox,p.z-oz);if(mv<sp*.35&&bumpOk())snd('bump');tutAcc.m+=mv;if(mv>sp*.35){step.t=(step.t||0)+dt;if(step.t>.5){step.t=0;snd('step',surf(p))}}}}
+{const nx=p.x+(fx*-mz-fz*mx)*sp,nz=p.z+(fz*-mz+fx*mx)*sp;if(window.__walk){const q=window.__walk(nx,nz,ox,oz);p.x=q[0];p.z=q[1]}else{p.x=clamp(nx,-49,30);p.z=clamp(nz,-38,24)}}resolve(p);const mv=Math.hypot(p.x-ox,p.z-oz);if(mv<sp*.35&&bumpOk())snd('bump');tutAcc.m+=mv;if(mv>sp*.35){step.t=(step.t||0)+dt;if(step.t>.5){step.t=0;snd('step',surf(p))}}}}
 if(tut===0&&tutAcc.m>3)tutStep('move');if(tut===1&&tutAcc.t>.9)tutStep('turn');if(tut===2&&Math.abs(heightOff)>.25)tutStep('crouch');
 resolve(o.position);doors(dt);updateBody()}
 
@@ -2604,6 +2604,178 @@ setTimeout(()=>{try{if(MODE!=='phone')return;const D=document;
   if(key!==lastH){if(lastH){ob.classList.remove('fl');void ob.offsetWidth;ob.classList.add('fl')}lastH=key;ob.querySelector('.ht').textContent=head;ob.querySelector('.ms').textContent=msg;const g=ob.querySelector('.go');g.hidden=!go;if(go)g.textContent=go[0];ob.querySelector('.pm').textContent=head.replace('🎯 ','').split(' · ')[0]||'משימה'}
   ob.querySelectorAll('.wp').forEach(e=>{if(e.__w!==w){e.__w=w;e.innerHTML=w}})}catch(e){if(!ob.__e){ob.__e=1;console.warn('obj',e)}}},250);
 }catch(e){console.warn('board0',e)}},0);
+
+/* =====================================================================
+   ממשלת האי: מניעת חפיפות, קופה ומס, עובדי אי, פרויקטי בינוי, הרחבת האי, הסגנית, דגל ועצמאות
+   ===================================================================== */
+setTimeout(()=>{try{
+ const D=document,V3=new THREE.Vector3(),B3=new THREE.Box3(),T3=new THREE.Box3();
+ /* ---------- א. מניעת חפיפות: סריקת שטחים תפוסים בעולם ---------- */
+ function scanFP(){const L=[];const sc0=D.querySelector('a-scene');[...sc0.children].forEach(e=>{const o=e.object3D;if(!o||!o.visible||e.tagName==='A-ASSETS'||e.id==='rig')return;
+   B3.makeEmpty();let n=0;o.traverse(m=>{if(m.isMesh&&m.visible&&m.geometry){if(!m.geometry.boundingBox)m.geometry.computeBoundingBox();T3.copy(m.geometry.boundingBox).applyMatrix4(m.matrixWorld);if(isFinite(T3.min.x)){B3.union(T3);n++}}});
+   if(!n)return;const sx=B3.max.x-B3.min.x,sz=B3.max.z-B3.min.z,sy=B3.max.y-B3.min.y;if(sx>24||sz>24||sx*sz<1.2||sy<.9||B3.min.y>1.2||B3.max.y<.5)return;
+   L.push({x0:B3.min.x,x1:B3.max.x,z0:B3.min.z,z1:B3.max.z,el:e})});return L}
+ const hit=(L,x,z,w,d,m)=>{m=m||.5;const a={x0:x-w/2-m,x1:x+w/2+m,z0:z-d/2-m,z1:z+d/2+m};return L.some(b=>Math.min(a.x1,b.x1)-Math.max(a.x0,b.x0)>0&&Math.min(a.z1,b.z1)-Math.max(a.z0,b.z0)>0)};
+ window.__fpHit=(x,z,w,d)=>hit(scanFP(),x,z,w,d);
+ /* בתים: רק במגרש פנוי שלא נוגע בשדות אנרגיה או במבנים קיימים */
+ try{const _fs=freeSlot;freeSlot=function(stageHouse){const N=HSLOT.cols*HSLOT.rows,L=scanFP(),ok=k=>{if(ISL.usedHouse[k])return false;const p=hpos(k);if(hit(L,p.x,p.z,4.2,3.7,.4))return false;
+    for(const t of ['solar','wind','battery'])for(const q of PLOTS[t])if(Math.abs(q[0]-p.x)<3.6&&Math.abs(q[1]-p.z)<3.2)return false;return true};
+   if(stageHouse){for(let k=0;k<4;k++)if(ok(k))return k}for(let k=4;k<N;k++)if(ok(k))return k;for(let k=0;k<N;k++)if(ok(k))return k;return -1}}catch(e){console.warn('fp-house',e)}
+ /* מבני אנרגיה ושירות: המגרש הבא הפנוי באמת */
+ try{const _pb=placeB;placeB=function(t){try{if(t!=='house'&&PLOTS[t]){const n=ISL.blds.filter(b=>b.t===t).length,P=PLOTS[t];if(P[n]){const L=scanFP(),used=ISL.blds.map(b=>[b.x,b.z]);
+    const free=q=>!used.some(u=>Math.abs(u[0]-q[0])<.5&&Math.abs(u[1]-q[1])<.5)&&!hit(L,q[0],q[1],2.4,1.8,.3);
+    if(!free(P[n])){const j=P.findIndex((q,i)=>i>n&&free(q));if(j>0){const tmp=P[n];P[n]=P[j];P[j]=tmp}}}}}catch(e){}return _pb(t)}}catch(e){console.warn('fp-plot',e)}
+
+ /* ---------- ב. מצב הממשלה ---------- */
+ const GOV=window.__GOV={tr:300,tax:10,w:{b:0,m:0,s:0,h:0},q:[],built:[],cells:[],sug:null,sugT:0,dec:{},log:[],xpop:0,tick:0,flag:null,indep:false,name:'',hb:0,unpaid:0};
+ const WK={b:{n:'בנאים',ic:'👷',pay:15,d:'בונים את הפרויקטים בתור. כל בנאי מקדם את הבנייה.'},m:{n:'תחזוקה וניקיון',ic:'🧹',pay:10,d:'שומרים על האי נקי ומטופח: שביעות רצון עולה.'},s:{n:'ביטחון והצלה',ic:'🚓',pay:12,d:'ביטחון אישי ובטיחות בדרכים.'},h:{n:'צוות בריאות',ic:'🩺',pay:14,d:'מטפלים בתושבים: פחות חולים, יותר שמחה.'}};
+ /* ---------- ג. הרחבות יבשה ---------- */
+ const LAND={n:{on:0,n:'האי הצפוני',cx:0,cz:-63,rx:30,rz:12,br:{x0:-2,x1:2,z0:-52,z1:-36},box:{x0:-28,x1:28,z0:-74,z1:-51}},
+            e:{on:0,n:'האי המזרחי',cx:70,cz:-10,rx:15,rz:19,br:{x0:28,x1:56,z0:-12,z1:-8},box:{x0:57,x1:83,z0:-27,z1:7}}};
+ (function mkCells(){for(let x=-24;x<=24;x+=8){[-56.5,-69.5].forEach(z=>GOV.cells.push({land:'n',x:x,z:z,used:Math.abs(x)<3&&z===-56.5?'road':null}))}
+  for(let z=-24;z<=4;z+=7){[63,77].forEach(x=>GOV.cells.push({land:'e',x:x,z:z,used:Math.abs(z+10)<3&&x===63?'road':null}))}})();
+ const inR=(r,x,z)=>x>=r.x0&&x<=r.x1&&z>=r.z0&&z<=r.z1;
+ window.__walk=(nx,nz,ox,oz)=>{const okp=(x,z)=>(x>=-49&&x<=30&&z>=-38&&z<=24)||Object.values(LAND).some(l=>l.on&&(inR(l.br,x,z)||inR(l.box,x,z)));
+  if(okp(nx,nz))return[nx,nz];if(okp(nx,oz))return[nx,oz];if(okp(ox,nz))return[ox,nz];return[ox,oz]};
+ const sand=()=>({shader:'standard',color:'#e8d6a2',roughness:1});
+ function buildLand(k){const l=LAND[k];if(l.on)return;l.on=1;
+  const g=E('a-entity',{position:'0 0 0'});l.g=g;
+  const el=(cx,cz,rx,rz,y,mat)=>{const e=E('a-circle',{rotation:'-90 0 0',position:cx+' '+y+' '+cz,radius:1,segments:40,material:mat,shadow:'receive:true'},g);e.setAttribute('scale',rx+' '+rz+' 1');e.addEventListener('loaded',()=>{try{e.object3D.traverse(m=>{m.frustumCulled=false})}catch(x){}});return e};
+  el(l.cx,l.cz,l.rx+4,l.rz+4,.02,sand());el(l.cx,l.cz,l.rx,l.rz,.04,MT('grass','12 6',.97,0));
+  const b=l.br;bx(g,[(b.x0+b.x1)/2,.05,(b.z0+b.z1)/2],[b.x1-b.x0,.06,b.z1-b.z0],'#b9a27a',0,1);
+  E('a-entity',{heb:{t:'🏝️ '+l.n,w:3,h:.4,bg:'rgba(20,70,110,.92)',c:'#fff',s:44},position:(k==='n'?'0 3 -50':'56 3 -10'),'look-at':'#cam'});
+  snd('fanfare');toast('נוספה יבשה חדשה: '+l.n+'!\nאפשר ללכת אליה בשביל, ולבנות בה כבישים ומקומות עבודה.','#2ecc71',8000)}
+ function buildRoad(k){const l=LAND[k];if(!l.on||l.road)return;l.road=1;const g=l.g,asp={shader:'standard',color:'#34383d',roughness:.95},ln={shader:'flat',color:'#f4f4f4'};
+  const seg=(x,z,w,d)=>{bx(g,[x,.08,z],[w,.04,d],asp,0,1);const L=Math.max(w,d),n=Math.floor(L/3);for(let i=0;i<n;i++){const t=-L/2+1.5+i*3;bx(g,w>d?[x+t,.105,z]:[x,.105,z+t],w>d?[1.4,.01,.12]:[.12,.01,1.4],ln,0,1)}};
+  if(k==='n'){seg(0,-44,4,16);seg(0,-63,52,4.4);seg(0,-57,4,8)}else{seg(42,-10,28,4.4);seg(70,-10,4,36);seg(63,-10,10,4.4)}
+  const lamp=(x,z)=>{bx(g,[x,1.6,z],[.06,3.2],'#555',.6,.4,null,'a-cylinder');bx(g,[x,3.25,z],[.18],'#fff6c8',0,.2,null,'a-sphere')};
+  if(k==='n')[-20,-10,10,20].forEach(x=>lamp(x,-60.4));else[-24,-16,0,8].forEach(z=>lamp(67.6,z));
+  snd('fanfare');toast('נסלל כביש ב'+l.n+'. עכשיו אפשר לבנות שם חניונים ומקומות עבודה.','#2ecc71',7000)}
+ /* ---------- ד. פרויקטים ---------- */
+ const PJ={
+  land_n:{n:'הרחבת האי צפונה',ic:'🏝️',c:900,pts:10,d:'יבשה חדשה ושביל אליה',ok:()=>!LAND.n.on,need:()=>null},
+  road_n:{n:'כביש באי הצפוני',ic:'🛣️',c:350,pts:6,d:'כביש, פסים ותאורת רחוב',ok:()=>LAND.n.on&&!LAND.n.road,need:()=>LAND.n.on?null:'קודם הרחבת האי צפונה'},
+  land_e:{n:'הרחבת האי מזרחה',ic:'🏝️',c:1100,pts:12,d:'עוד יבשה, מחוברת בכביש',ok:()=>!LAND.e.on,need:()=>LAND.n.road?null:'קודם כביש באי הצפוני'},
+  road_e:{n:'כביש באי המזרחי',ic:'🛣️',c:420,pts:7,d:'כביש גישה ושדרה',ok:()=>LAND.e.on&&!LAND.e.road,need:()=>LAND.e.on?null:'קודם הרחבת האי מזרחה'},
+  park:{n:'חניון',ic:'🅿️',c:250,pts:4,d:'מקומות חניה לרכבי התושבים · שמחה +2',cell:1,hap:2,col:'#5c6670'},
+  factory:{n:'מפעל קטן',ic:'🏭',c:600,pts:8,d:'8 מקומות עבודה · הכנסה לקופה',cell:1,jobs:8,inc:22,col:'#8e9aa6'},
+  rest:{n:'מסעדה',ic:'🍽️',c:350,pts:5,d:'4 מקומות עבודה · שמחה +3',cell:1,jobs:4,inc:10,hap:3,col:'#d35400'},
+  office:{n:'בניין משרדים',ic:'🏢',c:500,pts:7,d:'6 מקומות עבודה · הכנסה',cell:1,jobs:6,inc:18,col:'#5d8aa8'},
+  hotel:{n:'מלון',ic:'🏨',c:900,pts:10,d:'6 מקומות עבודה · תיירות',cell:1,jobs:6,inc:30,col:'#c0a062'},
+  apts:{n:'בניין מגורים',ic:'🏘️',c:700,pts:8,d:'מקום ל־8 תושבים חדשים (משלמי מס)',cell:1,pop:8,col:'#e3c9a8'},
+  garden:{n:'גן ציבורי',ic:'🌳',c:200,pts:3,d:'שמחה +4',cell:1,hap:4,col:'#3f8f4a'},
+  clinicx:{n:'מרכז רפואי',ic:'🏥',c:650,pts:8,d:'4 מקומות עבודה · בריאות ושמחה +3',cell:1,jobs:4,inc:6,hap:3,col:'#f4f4f4'}};
+ const roadsOk=()=>LAND.n.road||LAND.e.road;
+ const freeCell=()=>GOV.cells.find(c=>!c.used&&LAND[c.land].on&&LAND[c.land].road);
+ function canQ(id){const p=PJ[id];if(GOV.q.some(x=>x.id===id&&!p.cell))return 'כבר בתור';if(p.ok&&!p.ok())return 'כבר נבנה';{const nd=p.need&&p.need();if(nd)return nd}if(p.cell){if(!roadsOk())return 'קודם צריך יבשה חדשה עם כביש';const fr=GOV.cells.filter(c=>!c.used&&LAND[c.land].on&&LAND[c.land].road).length-GOV.q.filter(x=>PJ[x.id].cell).length;if(fr<=0)return 'אין מגרשים פנויים. הרחב את האי'}if(GOV.tr<p.c)return 'חסרים '+(p.c-GOV.tr)+' ₪ בקופת האי';return null}
+ function queue(id){const r=canQ(id);if(r){snd('deny');toast(r,'#e67e22',3500);return false}GOV.tr-=PJ[id].c;GOV.q.push({id:id,p:0});snd('cash');lg2('🏗️ נכנס לתור: '+PJ[id].n);
+  if(!GOV.w.b)toast('הפרויקט בתור, אבל אין בנאים! העסק בנאים בלשונית "עובדים".','#f1c40f',6000);else toast('הבנאים התחילו: '+PJ[id].n,'#2ecc71',3500);return true}
+ const lg2=t=>{GOV.log.unshift(t);GOV.log.length=Math.min(GOV.log.length,14)};
+ function placeProject(id){const p=PJ[id];if(id==='land_n')return buildLand('n');if(id==='land_e')return buildLand('e');if(id==='road_n')return buildRoad('n');if(id==='road_e')return buildRoad('e');
+  const c=freeCell();if(!c)return;c.used=id;const g=E('a-entity',{position:c.x+' 0 '+c.z});c.g=g;const W=5.6,Dd=5;
+  if(id==='park'){bx(g,[0,.03,0],[W+.6,.04,Dd+.6],'#4a5056',0,1);for(let i=0;i<4;i++){bx(g,[-2.1+i*1.4,.06,-.2],[.08,.01,2.2],{shader:'flat',color:'#fff'},0,1)}
+   ['#c0392b','#2980b9','#f1c40f'].forEach((cl,i)=>{const cx=-1.4+i*1.4;bx(g,[cx,.4,-.2],[1,.45,1.9],cl,.4,.4,null,null,1);bx(g,[cx,.75,-.3],[.85,.3,1],'#9fc6e0',.2,.2)});c.park=1}
+  else if(id==='garden'){bx(g,[0,.04,0],[W,.06,Dd],'#4caf50',0,1);[[-1.6,-1.2],[1.5,1],[1.4,-1.4],[-1.4,1.3]].forEach(([a,b])=>{bx(g,[a,.9,b],[.12,1.8],'#6b4a2b',0,.9,null,'a-cylinder');bx(g,[a,2,b],[.8],'#2e7d32',0,.9,null,'a-sphere')});bx(g,[0,.25,0],[1.6,.4,.4],'#8d6e63',0,.9)}
+  else{const H={factory:4.2,office:7,hotel:8.5,apts:6.5,rest:3.2,clinicx:4}[id]||4;bx(g,[0,H/2,0],[W-.6,H,Dd-.8],p.col,.1,.8,null,null,1);
+   for(let f=0;f<Math.floor(H/1.6);f++)[-1.6,0,1.6].forEach(x=>bx(g,[x,1+f*1.6,(Dd-.8)/2+.02],[.9,.7,.02],'#9fc6e0',.3,.1));
+   bx(g,[0,1,(Dd-.8)/2+.03],[1,2,.03],'#5b3a1e',0,.8);if(id==='factory'){bx(g,[1.8,H+1.2,-1],[.6,2.4],'#7f8c8d',.3,.6,null,'a-cylinder')}
+   if(id==='clinicx'){bx(g,[0,H+.3,(Dd-.8)/2],[1,.3,.1],'#e74c3c',0,.5);bx(g,[0,H+.3,(Dd-.8)/2],[.3,1,.1],'#e74c3c',0,.5)}}
+  try{col(c.x,c.z,W,Dd)}catch(e){}
+  E('a-entity',{heb:{t:p.ic+' '+p.n,w:2.4,h:.32,bg:'rgba(0,0,0,.75)',s:40},position:'0 '+({hotel:9.3,office:7.8,apts:7.3}[id]||4.6)+' 0','look-at':'#cam'},g);
+  if(p.pop)GOV.xpop+=p.pop;snd('fanfare');toast('הושלם: '+p.ic+' '+p.n+' ב'+LAND[c.land].n,'#2ecc71',6000)}
+ /* ---------- ה. מחזור כלכלי: כל 20 שניות ---------- */
+ const POP=()=>(ISL.pop||0)+GOV.xpop;
+ const JOBS=()=>GOV.built.reduce((a,id)=>a+(PJ[id].jobs||0),0);
+ const WAGES=()=>Object.keys(WK).reduce((a,k)=>a+GOV.w[k]*WK[k].pay,0);
+ function econ(){GOV.tick++;const pop=POP(),taxI=Math.round(pop*GOV.tax*.5),jobs=JOBS(),staff=jobs?Math.min(1,pop/jobs):0,biz=Math.round(GOV.built.reduce((a,id)=>a+(PJ[id].inc||0),0)*staff*(GOV.indep?1.1:1)),wage=WAGES();
+  GOV.last={taxI,biz,wage,staff};GOV.tr+=taxI+biz-wage;
+  if(GOV.tr<0){GOV.unpaid++;const k=['b','m','s','h'].filter(k=>GOV.w[k]>0)[0];if(GOV.unpaid>=2&&k){GOV.w[k]--;lg2('😟 עובד '+WK[k].n+' התפטר: לא קיבל משכורת');toast('אין כסף בקופה! עובד התפטר. העלה מס או הפחת עובדים.','#e74c3c',6000)}}else GOV.unpaid=0;
+  /* בנייה */
+  if(GOV.q.length&&GOV.w.b){const j=GOV.q[0];j.p+=GOV.w.b*(1+.15*GOV.w.m*0);if(j.p>=PJ[j.id].pts){GOV.q.shift();GOV.built.push(j.id);placeProject(j.id);lg2('✅ הושלם: '+PJ[j.id].n)}}
+  /* שמחה */
+  const hp=GOV.built.reduce((a,id)=>a+(PJ[id].hap||0),0);let hb=(10-GOV.tax)*.9+GOV.w.m*1.5+GOV.w.s*1+GOV.w.h*1.5+hp-(GOV.unpaid?10:0)+(GOV.indep?5:0);
+  if(pop>jobs+6&&GOV.tick>3)hb-=3;GOV.hb=Math.max(-30,Math.min(30,hb));
+  if(GOV.tick%3===0)deputy()}
+ setInterval(()=>{try{if(tut>=TUT.length&&done.plan)econ()}catch(e){console.warn('econ',e)}},20000);
+ try{const _st=simTick;simTick=function(q){const r=_st(q);try{if(ISL.pop)ISL.hap=Math.max(0,Math.min(100,Math.round(ISL.hap+GOV.hb)))}catch(e){}return r}}catch(e){}
+ /* ---------- ו. הסגנית מאיה: הצעות ---------- */
+ function deputy(){if(GOV.sug)return;const pop=POP(),S=[];const qd=id=>GOV.built.indexOf(id)>=0||GOV.q.some(x=>x.id===id);
+  if(!GOV.w.b&&GOV.tick>1)S.push({k:'hireb',t:'כדי שהאי יתפתח לבד, כדאי להעסיק שני בנאים. הם יבנו כל פרויקט שתאשר.',a:()=>{GOV.w.b+=2}});
+  if(!LAND.n.on&&!qd('land_n')&&pop>=6)S.push({k:'land_n',t:'האי מתמלא. מה דעתך להרחיב צפונה? יבשה חדשה תאפשר כבישים, חניה ומקומות עבודה.',a:()=>queue('land_n')});
+  if(LAND.n.on&&!qd('road_n'))S.push({k:'road_n',t:'באי הצפוני עוד אין כביש. בלי כביש אי אפשר לבנות שם.',a:()=>queue('road_n')});
+  if(roadsOk()&&!qd('park')&&GOV.built.filter(id=>PJ[id].cell).length>=1)S.push({k:'park',t:'התושבים מתלוננים שאין איפה לחנות. נבנה חניון?',a:()=>queue('park')});
+  if(roadsOk()&&pop>JOBS()+5)S.push({k:'jobs'+GOV.built.length,t:'יש '+(pop-JOBS())+' תושבים בלי עבודה. מפעל קטן ייתן 8 מקומות עבודה ויכניס כסף לקופה.',a:()=>queue('factory')});
+  if(ISL.hap<50&&GOV.tax>8)S.push({k:'taxdn'+GOV.tick,t:'שביעות הרצון נמוכה ('+ISL.hap+'%). הצעה: להוריד את המס ל־6%.',a:()=>{GOV.tax=6}});
+  if(GOV.tr<150&&GOV.tax<12&&ISL.hap>=60)S.push({k:'taxup'+GOV.tick,t:'הקופה כמעט ריקה, והתושבים מרוצים. אפשר להעלות מס ל־14%.',a:()=>{GOV.tax=14}});
+  if(roadsOk()&&ISL.hap<65&&!qd('garden'))S.push({k:'garden',t:'גן ציבורי ישפר את מצב הרוח באי.',a:()=>queue('garden')});
+  if(roadsOk()&&pop>=20&&!qd('apts'))S.push({k:'apts',t:'משפחות מבקשות לעבור לאי. בניין מגורים יביא 8 תושבים חדשים שמשלמים מס.',a:()=>queue('apts')});
+  if(LAND.n.road&&!LAND.e.on&&!qd('land_e')&&GOV.built.length>=5)S.push({k:'land_e',t:'הגיע הזמן להתרחב מזרחה, עם עוד מגרשים לבנייה.',a:()=>queue('land_e')});
+  if(indepOk().ok&&!GOV.indep)S.push({k:'indep',t:'האי עומד בכל התנאים לעצמאות! עצב דגל והכרז על מדינה.',a:()=>openG('flag')});
+  const s=S.find(x=>!GOV.dec[x.k]);if(s){GOV.sug=s;snd('beep');toast('💬 הסגנית מאיה: '+s.t+'\n(לחץ "🏛️ ממשלה" כדי לאשר)','#9b59b6',8000)}}
+ /* ---------- ז. עצמאות ---------- */
+ function indepOk(){const r=[['תושבים',POP(),40],['שביעות רצון',ISL.hap||0,60],['קופת האי',GOV.tr,1500],['פרויקטים שהושלמו',GOV.built.length,6]];return{ok:r.every(x=>x[1]>=x[2]),r}}
+ const FL={lay:'h3',c:['#1f6fb2','#ffffff','#2ecc71'],em:'☀️',name:''};
+ function flagCanvas(w,h){const c=D.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d'),[a,b,d]=FL.c;
+  if(FL.lay==='h3'){[a,b,d].forEach((cl,i)=>{x.fillStyle=cl;x.fillRect(0,i*h/3,w,h/3+1)})}
+  else if(FL.lay==='v3'){[a,b,d].forEach((cl,i)=>{x.fillStyle=cl;x.fillRect(i*w/3,0,w/3+1,h)})}
+  else if(FL.lay==='cross'){x.fillStyle=a;x.fillRect(0,0,w,h);x.fillStyle=b;x.fillRect(w*.28,0,w*.14,h);x.fillRect(0,h*.43,w,h*.14)}
+  else if(FL.lay==='circle'){x.fillStyle=a;x.fillRect(0,0,w,h);x.fillStyle=b;x.beginPath();x.arc(w/2,h/2,h*.3,0,7);x.fill()}
+  else{x.fillStyle=a;x.fillRect(0,0,w,h);x.fillStyle=b;x.beginPath();x.moveTo(0,0);x.lineTo(w*.45,h/2);x.lineTo(0,h);x.fill();x.fillStyle=d;x.fillRect(w*.45,h*.42,w*.55,h*.16)}
+  x.font=Math.round(h*.38)+'px sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText(FL.em,FL.lay==='tri'?w*.18:w/2,h/2);return c}
+ function declare(){const nm=(FL.name||'').trim();if(nm.length<2)return toast('תן שם למדינה','#e67e22');if(!indepOk().ok)return toast('עוד לא עומדים בכל התנאים','#e67e22');
+  GOV.indep=true;GOV.name=nm;GOV.flag=Object.assign({},FL);const url=flagCanvas(256,160).toDataURL();
+  [[3,-2],[-12,4],[0,-50],[56,-10],[14,10],[-30,-30]].forEach(([x,z],i)=>{if((i===2&&!LAND.n.on)||(i===3&&!LAND.e.on))return;bx(null,[x,3,z],[.07,6],'#ddd',.6,.3,null,'a-cylinder');
+   const f=E('a-plane',{position:(x+.9)+' 5.3 '+z,width:1.8,height:1.12,material:{src:url,side:'double',shader:'flat'},animation:'property:rotation;from:0 -8 0;to:0 8 0;dir:alternate;loop:true;dur:'+(1600+i*150)+';easing:easeInOutSine'})});
+  snd('fanfare');speak('מזל טוב! '+nm+' היא מדינה עצמאית.');toast('🎉 מזל טוב! הוכרזה מדינת '+nm+'!\nהדגל מתנוסס בכל האי. הכנסות המדינה עולות ב־10%.','#f1c40f',10000);lg2('🏳️ הוכרזה מדינת '+nm);render(true)}
+ /* ---------- ח. ממשק: כפתור "🏛️ ממשלה" ומסך ---------- */
+ if(MODE!=='phone')return;
+ const st=D.createElement('style');st.textContent='#gv-btn{position:fixed;z-index:31;top:calc(env(safe-area-inset-top) + 2vmin);right:calc(env(safe-area-inset-right) + 3vmin + 112vmin);height:11vmin;max-height:56px;padding:0 10px;border-radius:14px;background:rgba(60,30,90,.9);color:#fff;border:2px solid rgba(255,255,255,.75);font:700 max(12px,2.4vmin)/1 system-ui,sans-serif;pointer-events:auto}#gv-btn i{font-style:normal;display:none;background:#e74c3c;border-radius:9px;padding:1px 6px;margin-inline-start:4px;font-size:12px}#gv-btn.sg i{display:inline}'+
+ '#gv{position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.55);display:none;align-items:flex-end;justify-content:center;pointer-events:auto}#gv.on{display:flex}#gv .sh{width:min(780px,100vw);max-height:calc(100vh - 60px);display:flex;flex-direction:column;background:#141226;color:#fff;border-radius:18px 18px 0 0;direction:rtl;font:15px/1.5 system-ui,Arial,sans-serif}'+
+ '#gv .hd{display:flex;align-items:center;gap:8px;padding:10px 12px 4px}#gv .hd h3{margin:0;font-size:18px;flex:1}#gv .x{min-width:44px;min-height:40px;border-radius:12px;border:1px solid #556;background:#24203d;color:#fff;font-size:18px}#gv .kp{display:flex;gap:6px;flex-wrap:wrap;padding:0 12px 6px;font-size:13px}#gv .kp span{background:#24203d;border:1px solid #3b3566;border-radius:10px;padding:3px 8px}'+
+ '#gv .tabs{display:flex;gap:6px;overflow-x:auto;padding:0 12px 8px;flex-shrink:0}#gv .tabs button{flex:0 0 auto;min-height:38px;padding:0 12px;border-radius:19px;border:1px solid #3b3566;background:#24203d;color:#dde;font:600 14px system-ui,sans-serif}#gv .tabs button.on{background:#f1c40f;color:#000}'+
+ '#gv .bdy{overflow:auto;padding:4px 14px 18px}#gv .cd{background:#1e1b36;border:1px solid #3b3566;border-radius:14px;padding:10px 12px;margin-top:8px}#gv .row{display:flex;align-items:center;gap:8px;padding:6px 0;border-top:1px solid #2c2850}#gv .row:first-child{border-top:0}#gv .row .t{flex:1}#gv .row small{display:block;color:#aab;font-size:13px}'+
+ '#gv button.b{min-width:84px;min-height:42px;border-radius:12px;border:0;background:#2ecc71;color:#062;font:800 14px system-ui,sans-serif}#gv button.b.r{background:#e74c3c;color:#fff}#gv button.b.g{background:#3b3566;color:#fff}#gv button.b[disabled]{background:#3a3a4a;color:#889}#gv .bar{height:8px;background:#2c2850;border-radius:4px;overflow:hidden;margin-top:4px}#gv .bar b{display:block;height:100%;background:#f1c40f}'+
+ '#gv input[type=range]{width:100%}#gv input[type=text]{width:100%;min-height:40px;border-radius:10px;border:1px solid #3b3566;background:#0f0d20;color:#fff;font:16px system-ui;padding:0 10px}#gv .sw{display:flex;gap:6px;flex-wrap:wrap}#gv .sw button{width:38px;height:38px;border-radius:10px;border:2px solid #fff3}#gv .sw button.on{border-color:#f1c40f;box-shadow:0 0 0 2px #f1c40f}#gv .ch{min-height:38px;padding:0 10px;border-radius:10px;border:1px solid #3b3566;background:#24203d;color:#fff;font-size:15px}#gv .ch.on{background:#f1c40f;color:#000}'+
+ 'body.gv-open #hm-obj,body.gv-open #qs-btn,body.gv-open #bd-btn,body.gv-open #gv-btn,body.gv-open .hm-sb,body.gv-open #hm-gfx{visibility:hidden!important}';D.head.appendChild(st);
+ const btn=D.createElement('button');btn.id='gv-btn';btn.type='button';btn.innerHTML='🏛️ ממשלה<i>1</i>';D.body.appendChild(btn);
+ const ov=D.createElement('div');ov.id='gv';ov.innerHTML='<div class="sh"><div class="hd"><h3>🏛️ ממשלת האי</h3><button class="x" data-c aria-label="סגירה">✕</button></div><div class="kp"></div><div class="tabs"></div><div class="bdy"></div></div>';D.body.appendChild(ov);
+ const kp=ov.querySelector('.kp'),tb=ov.querySelector('.tabs'),bd=ov.querySelector('.bdy');let cur='home',ACT=[];
+ const esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'})[c]);
+ const TABS=[['home','🏠 סקירה'],['tax','💰 מס וקופה'],['wk','👷 עובדים'],['pj','🏗️ פרויקטים'],['flag','🏳️ עצמאות']];
+ const A=f=>{ACT.push(f);return ACT.length-1};
+ function body(){ACT=[];const pop=POP(),L=GOV.last||{taxI:Math.round(pop*GOV.tax*.5),biz:0,wage:WAGES()};let h='';
+  if(cur==='home'){if(GOV.sug)h+='<div class="cd" style="border-color:#9b59b6"><b>💬 הסגנית מאיה מציעה:</b><div style="margin:4px 0 8px">'+esc(GOV.sug.t)+'</div><button class="b" data-a="'+A(()=>{const s=GOV.sug;GOV.dec[s.k]=1;GOV.sug=null;s.a();lg2('👍 אושר: '+s.t.slice(0,40))})+'">אשר</button> <button class="b g" data-a="'+A(()=>{GOV.dec[GOV.sug.k]=1;GOV.sug=null})+'">לא עכשיו</button></div>';
+   else h+='<div class="cd">💬 הסגנית מאיה: "אין לי הצעה כרגע. אעדכן כשיהיה משהו חשוב."</div>';
+   h+='<div class="cd"><b>מה קורה באי</b><div class="row"><span class="t">תושבים</span><b>'+pop+'</b></div><div class="row"><span class="t">מקומות עבודה</span><b>'+JOBS()+'</b></div><div class="row"><span class="t">שביעות רצון</span><b>'+(ISL.hap||0)+'%</b></div><div class="row"><span class="t">בבנייה עכשיו</span><b>'+(GOV.q.length?esc(PJ[GOV.q[0].id].n):'—')+'</b></div>'+(GOV.q.length?'<div class="bar"><b style="width:'+Math.round(100*GOV.q[0].p/PJ[GOV.q[0].id].pts)+'%"></b></div>':'')+'</div>';
+   if(GOV.log.length)h+='<div class="cd"><b>יומן</b>'+GOV.log.slice(0,6).map(x=>'<div class="row"><span class="t">'+esc(x)+'</span></div>').join('')+'</div>'}
+  else if(cur==='tax'){h+='<div class="cd"><b>שיעור המס: '+GOV.tax+'%</b><input type="range" min="0" max="30" step="1" value="'+GOV.tax+'" data-tax><small style="color:#aab">מס גבוה = יותר כסף לקופה, פחות שמחה. מס נמוך = תושבים מרוצים, קופה קטנה.</small></div>'+
+   '<div class="cd"><b>קופת האי: '+GOV.tr+' ₪</b><div class="row"><span class="t">הכנסה ממס (כל 20 שניות)</span><b>+'+L.taxI+'</b></div><div class="row"><span class="t">הכנסה מעסקים</span><b>+'+L.biz+'</b></div><div class="row"><span class="t">משכורות</span><b>−'+L.wage+'</b></div><div class="row"><span class="t">מאזן</span><b style="color:'+(L.taxI+L.biz-L.wage>=0?'#2ecc71':'#e74c3c')+'">'+(L.taxI+L.biz-L.wage)+'</b></div></div>'+
+   '<div class="cd"><b>העברה מהארנק שלך ('+money+' ₪)</b><div class="row">'+[100,500].map(v=>'<button class="b g" data-a="'+A(()=>{if(money<v)return toast('אין מספיק בארנק','#e67e22');money-=v;GOV.tr+=v;snd('cash')})+'">העבר '+v+' ₪</button>').join(' ')+'</div></div>'}
+  else if(cur==='wk'){h+='<div class="cd"><small style="color:#aab">עובדי האי מקבלים משכורת מהקופה כל 20 שניות. אם אין כסף, הם מתפטרים.</small>'+Object.keys(WK).map(k=>{const w=WK[k];return '<div class="row"><span class="t">'+w.ic+' '+w.n+': <b>'+GOV.w[k]+'</b><small>'+w.d+' · '+w.pay+' ₪ לכל עובד</small></span><button class="b g" data-a="'+A(()=>{if(GOV.w[k]>0){GOV.w[k]--;snd('tick')}})+'">−</button><button class="b" data-a="'+A(()=>{GOV.w[k]++;snd('cash');lg2('🤝 הועסק: '+w.n)})+'">+ העסק</button></div>'}).join('')+'</div>'}
+  else if(cur==='pj'){if(GOV.q.length)h+='<div class="cd"><b>בתור לבנייה</b>'+GOV.q.map((j,i)=>'<div class="row"><span class="t">'+PJ[j.id].ic+' '+esc(PJ[j.id].n)+(i===0?'<div class="bar"><b style="width:'+Math.round(100*j.p/PJ[j.id].pts)+'%"></b></div>':'')+'</span></div>').join('')+(GOV.w.b?'':'<div style="color:#f1c40f">⚠️ אין בנאים: העסק בנאים בלשונית "עובדים"</div>')+'</div>';
+   h+='<div class="cd"><b>פרויקטים (מתשלום מקופת האי: '+GOV.tr+' ₪)</b>'+Object.keys(PJ).map(id=>{const p=PJ[id];if(p.ok&&!p.ok())return '';const r=canQ(id);return '<div class="row"><span class="t">'+p.ic+' '+esc(p.n)+' · '+p.c+' ₪<small>'+esc(p.d)+(r?' · '+esc(r):'')+'</small></span><button class="b" data-a="'+A(()=>queue(id))+'"'+(r?' disabled':'')+'>בנה</button></div>'}).join('')+'</div>'}
+  else if(cur==='flag'){const q=indepOk();if(GOV.indep)h+='<div class="cd" style="text-align:center"><b>🎉 מדינת '+esc(GOV.name)+'</b><div><img src="'+flagCanvas(240,150).toDataURL()+'" style="margin-top:8px;border-radius:6px;max-width:60%"></div></div>';
+   else{h+='<div class="cd"><b>תנאים לעצמאות</b>'+q.r.map(x=>'<div class="row"><span class="t">'+(x[1]>=x[2]?'✔️':'⏳')+' '+x[0]+'</span><b>'+Math.round(x[1])+' / '+x[2]+'</b></div>').join('')+'</div>';
+    const P=[['#1f6fb2','#ffffff','#2ecc71'],['#c0392b','#ffffff','#f1c40f'],['#000000','#e74c3c','#2ecc71'],['#2c3e50','#f39c12','#ecf0f1'],['#16a085','#f1c40f','#8e44ad']];
+    h+='<div class="cd"><b>עיצוב הדגל</b><div style="text-align:center;margin:8px 0"><img data-prev src="'+flagCanvas(240,150).toDataURL()+'" style="border-radius:6px;max-width:60%"></div>'+
+     '<div class="row"><span class="t">צורה</span></div><div class="sw" style="gap:6px">'+[['h3','פסים'],['v3','עמודות'],['cross','צלב'],['circle','עיגול'],['tri','משולש']].map(l=>'<button class="ch'+(FL.lay===l[0]?' on':'')+'" style="width:auto" data-a="'+A(()=>{FL.lay=l[0]})+'">'+l[1]+'</button>').join('')+'</div>'+
+     '<div class="row"><span class="t">צבעים</span></div><div class="sw">'+P.map(p=>'<button class="'+(FL.c.join()===p.join()?'on':'')+'" style="background:linear-gradient(90deg,'+p[0]+' 33%,'+p[1]+' 33% 66%,'+p[2]+' 66%)" data-a="'+A(()=>{FL.c=p.slice()})+'" aria-label="ערכת צבעים"></button>').join('')+'</div>'+
+     '<div class="row"><span class="t">סמל</span></div><div class="sw">'+['☀️','⚡','🌴','⚓','🏝️','⭐','🕊️'].map(e=>'<button class="ch'+(FL.em===e?' on':'')+'" data-a="'+A(()=>{FL.em=e})+'">'+e+'</button>').join('')+'</div>'+
+     '<div class="row"><span class="t">שם המדינה</span></div><input type="text" maxlength="24" data-nm placeholder="למשל: אי החשמל" value="'+esc(FL.name)+'">'+
+     '<div style="margin-top:10px"><button class="b" data-a="'+A(declare)+'"'+(q.ok?'':' disabled')+'>🏳️ הכרז על עצמאות</button>'+(q.ok?'':'<small style="color:#aab"> אפשר לעצב כבר עכשיו; ההכרזה תיפתח כשכל התנאים יתקיימו.</small>')+'</div></div>'}}
+  return h}
+ function render(force){kp.innerHTML='<span>💰 קופה '+GOV.tr+' ₪</span><span>🧾 מס '+GOV.tax+'%</span><span>👥 '+POP()+' תושבים</span><span>😊 '+(ISL.hap||0)+'%</span>'+(GOV.indep?'<span>🏳️ '+esc(GOV.name)+'</span>':'');
+  const th=TABS.map(t=>'<button data-t="'+t[0]+'"'+(t[0]===cur?' class="on"':'')+'>'+t[1]+(t[0]==='home'&&GOV.sug?' •':'')+'</button>').join('');if(tb.__h!==th){tb.__h=th;tb.innerHTML=th}
+  if(D.activeElement&&ov.contains(D.activeElement)&&D.activeElement.tagName==='INPUT'&&!force)return;const h=body();if(bd.__h!==h||force){bd.__h=h;bd.innerHTML=h}}
+ const openG=t=>{if(t)cur=t;render(true);ov.classList.add('on');D.body.classList.add('gv-open');snd('tick')},closeG=()=>{ov.classList.remove('on');D.body.classList.remove('gv-open')};window.__govOpen=openG;
+ btn.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();openG()});
+ ov.addEventListener('pointerdown',e=>{e.stopPropagation();if(e.target===ov)return closeG();if(e.target.closest('[data-c]')){e.preventDefault();return closeG()}const t=e.target.closest('[data-t]');if(t){cur=t.dataset.t;snd('tick');return render(true)}
+  const a=e.target.closest('[data-a]');if(a&&!a.disabled){e.preventDefault();try{const f=ACT[+a.dataset.a];f&&f()}catch(err){console.warn('gv',err)}setTimeout(()=>render(true),60)}},{passive:false});
+ ov.addEventListener('input',e=>{if(e.target.matches('[data-tax]')){GOV.tax=+e.target.value;render()}if(e.target.matches('[data-nm]')){FL.name=e.target.value}});
+ ov.addEventListener('change',e=>{if(e.target.matches('[data-tax]')){GOV.tax=+e.target.value;snd('tick');render(true)}});
+ setInterval(()=>{btn.classList.toggle('sg',!!GOV.sug);btn.style.display=(tut>=TUT.length&&done.plan)?'':'none';if(ov.classList.contains('on'))render()},1000);
+ if(/[?&]qa=1/.test(location.search))window.__govqa={GOV,PJ,LAND,econ,queue,placeProject,buildLand,buildRoad,deputy,indepOk,declare,FL,scanFP};
+}catch(e){console.warn('gov0',e)}},0);
 /* ---- לוח ההדרכה הכתום: טקסט תואם למה שיש בעולם ---- */
 (function(){const w=' (הלוח הכתום הגדול על עמוד, מימין לשלט הראשי)';
 try{const i=TUT.findIndex(t=>t.id==='test');if(i>=0){const f=()=>{const t=TUT[i].t;if(t.indexOf('הלוח הכתום הגדול')<0)TUT[i].t=t.replace('לוח ההדרכה הכתום','לוח ההדרכה הכתום'+w)};f()}}catch(e){console.warn('mod14',e)}})();
