@@ -2419,7 +2419,7 @@ if(h!==last){last=h;c.innerHTML=h;c.style.display=h?'block':'none'}}catch(e){}},
   if(!n&&stage===0&&done.el&&!done.fl2)return 'הקבלן בונה קומה שנייה. בינתיים אפשר לסיים משימות אחרות';}catch(e){}
   return _h2()}},0);
  if(/[?&]qa=1/.test(location.search))window.__vrqa={st:()=>({stage,FY:window.__FY,built:F2.built,roof:F2.roof,done:Object.assign({},done),tool,money,open:open().map(t=>t.id),hint:hint(),pos:[rig.object3D.position.x,rig.object3D.position.y,rig.object3D.position.z]}),
-  set:(k)=>{done[k]=1;ref()},build,lift:window.__lift,act:k=>act(k),work:id=>work(T.find(t=>t.id===id)),setTool:k=>{owned[k]=1;tool=k},skipTut:()=>{tut=TUT.length},law:()=>{try{lawOK=true}catch(e){}},secs:()=>secs,plan:()=>{done.plan=1},tp:(x,z)=>{rig.object3D.position.set(x,(window.__FY||0),z)},need:(e,f)=>{N7.en=e;N7.food=f},money:m=>{money=m},plan1:()=>{const p=planFor();return p&&p.map(x=>[x.k,x.msg,x.tgt&&[x.tgt.x,x.tgt.z]])}};
+  set:(k)=>{done[k]=1;ref()},build,lift:window.__lift,act:k=>act(k),work:id=>work(T.find(t=>t.id===id)),setTool:k=>{owned[k]=1;tool=k},skipTut:()=>{tut=TUT.length},law:()=>{try{lawOK=true}catch(e){}},secs:()=>secs,plan:()=>{done.plan=1},tp:(x,z)=>{rig.object3D.position.set(x,(window.__FY||0),z)},need:(e,f)=>{N7.en=e;N7.food=f},money:m=>{money=m},ev:c=>eval(c),plan1:()=>{const p=planFor();return p&&p.map(x=>[x.k,x.msg,x.tgt&&[x.tgt.x,x.tgt.z]])}};
 }catch(e){console.warn('floor2',e)}})();
 
 /* ===== צרכים קריטיים (אוכל / שינה) קודמים לכל משימה: החיצים מובילים לשם ===== */
@@ -2538,7 +2538,8 @@ setTimeout(()=>{try{if(MODE!=='phone')return;const D=document;
   const k=e.target.closest('[data-k]');if(k){e.preventDefault();try{act(k.dataset.k)}catch(err){console.warn('bd-act',err)}setTimeout(render,120);setTimeout(render,500)}},{passive:false});
  setInterval(()=>{if(ov.classList.contains('on'))render()},800);
  /* --- ג. ההנחיה: צעדים שהפנו ללוח בעולם מפנים עכשיו ל"📋 לוח" --- */
- const tabIn=m=>{const f=HUBT.find(t=>PNL[t[0]]&&m.indexOf(t[1])>=0);return f?f[0]:null};
+ const ALI=[['לוח עיר האי','civ'],['לוח העיר','civ'],['לוח היישוב','isl'],['מרכז היישוב','isl'],['סיכום וסיום','fin'],['חוק החשמל','law'],['קריאות שירות','calls'],['שוק','eco']];
+ const tabIn=m=>{const a=ALI.find(x=>m.indexOf(x[0])>=0&&PNL[x[1]]);if(a)return a[1];const f=HUBT.find(t=>PNL[t[0]]&&m.indexOf(t[1])>=0);return f?f[0]:null};
  const _pfB=planFor;planFor=function(){const p=_pfB();try{if(p)p.forEach(x=>{const m=String(x.msg||'');const tg=x.tgt;const nearHub=tg&&typeof tg.x==='number'&&Math.abs(tg.x-HUB.x)<3&&Math.abs(tg.z-HUB.z)<2;
    if(nearHub||/לוח האי|בלוח משמאל|פתח את "/.test(m)){x.tgt=null;x.tab=tabIn(m)||'tasks';if(m.indexOf('📋')<0)x.msg=m.replace(/גש ללוח האי ו?/,'').replace(/פתח את /,'לחץ "📋 לוח" ← ')+(/📋/.test(x.msg)?'':' (בכפתור "📋 לוח" בראש המסך)')}})}catch(e){}return p};
  /* --- ד. כרטיס "מה עושים עכשיו": חץ כיוון ומרחק, כפתור פעולה, אפשר להקטין ולהחזיר --- */
@@ -2552,18 +2553,51 @@ setTimeout(()=>{try{if(MODE!=='phone')return;const D=document;
   camO.getWorldDirection(V);const fx=V.x,fz=V.z,fl=Math.hypot(fx,fz)||1,p=rig.object3D.position,dx=tg.x-p.x,dz=tg.z-p.z,dist=Math.hypot(dx,dz);if(dist<1.6)return '<i>📍</i> כאן';
   const a=Math.atan2((fx/fl)*dz-(fz/fl)*dx,(fx/fl)*dx+(fz/fl)*dz)*180/Math.PI;return '<i style="transform:rotate('+Math.round(a)+'deg)">⬆</i> '+Math.round(dist)+' מ׳'}catch(e){return ''}}
  const fix=m=>{m=String(m);try{if(window.LOCX)m=window.LOCX(m)}catch(e){}return m.replace(/כוון אל הדגם הצהוב ולחץ/g,'כוון את העיגול אל הדגם הצהוב ולחץ "פעולה" (או גע בו)').replace(/ליד הלוח הזה/g,'ליד הכניסה').replace(/\(כוון אליה ולחץ A\)/g,'(כוון אליה ולחץ "דבר")')};
+ /* חיבור מבנה לחשמל: כל התנאים, אחד-אחד, עם כפתור לכל דבר שאפשר לעשות במקום */
+ function connPlan(){try{const un=ISL.blds.find(b=>!b.conn&&b.btn);if(!un)return null;const nm2=BT[un.t].n;
+  if(!owned.PLIERS)return{msg:'כדי לחבר את '+nm2+' צריך צבת מבודדת.',go:['🛒 קנה צבת · '+PR.PLIERS+' ₪',()=>buy('PLIERS')]};
+  if(mainOn)return{msg:'לפני עבודה מכבים את המפסק הראשי. לך לפי החיצים ללוח הראשי בבית, כוון אל הידית ולחץ "פעולה".',tg:zt(2,'המפסק הראשי',MS)};
+  if(everLive&&!tested){if(tool!=='TESTER'&&tool!=='FLUKE')return{msg:'בודקים שאין מתח לפני שנוגעים. קודם החזק בודק מתח.',go:['✋ החזק בודק מתח',()=>{tool='TESTER';try{showHeld()}catch(e){}snd('switch');try{ref()}catch(e){}}]};
+   const e=D.querySelector('[data-k="tp"]');return{msg:'בדוק היעדר מתח: לך לפי החיצים לנקודת הבדיקה ליד הלוח הראשי, כוון אליה ולחץ "פעולה".',tg:e?objT('נקודת בדיקה',e):zt(2,'נקודת בדיקה')}}
+  if(!(inv[101]>0)){if(ORD.some(o=>o.pg===101))return{msg:'נעל הכבל בדרך. השליח דני יגיע אליך, חכה רגע.'};const sc2=secByPg[101],ch=sc2&&sc2[3].slice().sort((a,b)=>price(sc2,a)-price(sc2,b))[0];return{msg:'לחיבור צריך נעל כבל (מחבר לקצה המוליך).',go:['🛒 הזמן נעל כבל'+(ch?' · '+price(sc2,ch)+' ₪':''),()=>ensureMat(101)]}}
+  if(!wire||wire.role!=='L'){const wi=WIRES.findIndex(w=>w[2]==='L');return{msg:'מחברים במוליך חום (פאזה).',go:['🧵 קח מוליך חום',()=>act('wc:'+wi)]}}
+  return{msg:'הכול מוכן! לך לפי החיצים אל הכפתור הכתום ליד '+nm2+', כוון אליו ולחץ "פעולה".',tg:objT('חבר '+nm2,un.btn)}}catch(e){return null}}
+ const _ptC=pickTarget;pickTarget=function(){try{if(window.__cardSet&&(window.__cardTg||window.__cardGo||!MAN))return window.__cardTg}catch(e){}return _ptC()};
+ /* "🧭 לאן?": פותח את הכרטיס, מדליק חיצים ומקריא את הצעד */
+ const _hmC=helpMe;helpMe=function(){try{if(MIN)setMin(false);FORCE=nowS()+14;ROUTE=null;ob.classList.remove('fl');void ob.offsetWidth;ob.classList.add('fl');snd('beep');const m=ob.querySelector('.ms').textContent;if(m){try{speak(m)}catch(e){}return}}catch(e){}return _hmC()};window.__helpMe=helpMe;
+ st.textContent+='#hm-obj.fl{animation:hmF 1s 2}@keyframes hmF{50%{box-shadow:0 0 0 6px rgba(241,196,15,.6);transform:translateX(-50%) scale(1.04)}}';
  let lastH='';
  setInterval(()=>{try{let head='',msg='',tg=null,go=null;
   if(tut<TUT.length){head='הדרכה · שלב '+(tut+1)+' מתוך '+TUT.length;msg=String(TUT[tut].t).replace(/^\d+\.\s*/,'')}
-  else{let pl=null;try{pl=planFor()}catch(e){}if(pl&&pl.length){msg=pl[0].msg;tg=pl[0].tgt;head='🎯 מה עושים עכשיו'+(pl.length>1?' · שלב 1 מתוך '+pl.length:'');if(pl[0].tab)go=['📋 פתח את הלוח',()=>openB(pl[0].tab)]}
+  else{let pl=null,fs=null;try{fs=(window.__mod&&window.__mod.faultStep14)?window.__mod.faultStep14():null}catch(e){}if(fs){msg=fs.msg;tg=fs.tgt;head='⚠️ תקלה לתיקון';try{const tk=Object.keys(TL).find(k=>k!=='NONE'&&msg.indexOf(TL[k]+' (')>=0||msg.indexOf('אחוז ב'+TL[k])>=0);
+    if(tk&&/אחוז ב/.test(msg)){msg=msg.replace(/: אחוז ב.*$/,': צריך '+TL[tk]+' ביד.');go=['✋ החזק '+TL[tk],()=>{tool=tk;try{showHeld()}catch(e){}snd('switch');try{ref()}catch(e){}}];tg=null}
+    else if(tk&&/קנה בחנות/.test(msg)){msg=msg.replace(/: קנה בחנות.*$/,': צריך '+TL[tk]+'.');go=['🛒 קנה '+TL[tk]+' · '+PR[tk]+' ₪',()=>buy(tk)];tg=null}
+    msg=msg.replace('כוון אל הסמן ולחץ','לך לפי החיצים, כוון אל הסמן ולחץ "פעולה"').replace('מדוד עם הפלוק בסמנים בצבע תכלת','לך לפי החיצים לסמן התכלת, כוון אליו ולחץ "פעולה" כדי למדוד').replace('הפעל את המפסק הראשי','לך לפי החיצים והפעל את המפסק הראשי').replace('נתק את המפסק הראשי','לך לפי החיצים ונתק את המפסק הראשי').replace('בדוק היעדר מתח בנקודת הבדיקה לפני שנוגעים בתקלה.','לפני שנוגעים בתקלה בודקים שאין מתח: לך לפי החיצים לנקודת הבדיקה ליד הלוח הראשי, כוון אליה ולחץ "פעולה".')}catch(e){}}else try{pl=planFor()}catch(e){}if(pl&&pl.length){msg=pl[0].msg;tg=pl[0].tgt;head='🎯 מה עושים עכשיו'+(pl.length>1?' · שלב 1 מתוך '+pl.length:'');if(pl[0].tab)go=['📋 פתח את הלוח',()=>openB(pl[0].tab)]}
+   try{const s0=pl&&pl[0],n0=open()[0],up=(window.__FY||0)>0,lack=c=>money<c?' (חסרים '+(c-money)+' ₪: דווש באופני הכוח, דוג או קטוף קוקוס)':'';
+    if(s0){const K=s0.k;
+     if(K==='pwr'&&!/חבר את/.test(s0.msg)){const c=cost('solar');msg='החשמל באי נגמר. בנה שדה סולארי בלחיצה על הכפתור, ואחר כך לך לחבר אותו (החיצים יובילו).'+lack(c);go=['☀️ בנה שדה סולארי · '+c+' ₪',()=>placeB('solar')];tg=null}
+     else if(K==='pwr'){const c=connPlan();if(c){msg=c.msg;tg=c.tg;go=c.go}}
+     else if(K==='house'){const c=cost('house');msg='הגיעו תושבים חדשים ואין להם בית. בנה בית בלחיצה על הכפתור, ואחר כך חבר אותו לחשמל.'+lack(c);go=['🏠 בנה בית · '+c+' ₪',()=>placeB('house')];tg=null}
+     else if(K==='civ'){const st=SITES.find(x=>s0.msg.indexOf('"'+x.n+'"')>=0);if(st){msg='שפר את חיי התושבים: בנה "'+st.n+'" בלחיצה על הכפתור.'+(st.paid?'':lack(st.c));go=['🏛️ בנה '+st.n+' · '+st.c+' ₪',()=>act('civ:buy:'+st.id)];tg=null}}
+     else if(K==='quiz'){msg='ענה על שאלת ידע כדי לחבר חשמל לבניין.';go=['❓ לשאלת הידע',()=>openB('civ')];tg=null}
+     else if(K==='lift'){go=[up?'🛗 רד לקומה 1':'🛗 עלה לקומה 2',()=>window.__lift(up?'dn':'up')];if(up)msg='המשימה הבאה בקומה 1. לחץ על הכפתור כדי לרדת במעלית.'}
+     else if(K==='wire'&&n0){const r=ROLE[n0.id],wi=WIRES.findIndex(w=>w[2]===r);if(wi>=0){msg='המשימה צריכה מוליך '+RN[r]+'. חום = פאזה, כחול = אפס, צהוב־ירוק = הארקה. בחר אותו בכפתור (או בשולחן העבודה).';go=['🧵 קח מוליך '+WIRES[wi][0],()=>act('wc:'+wi)]}}
+     else if(K==='equip'&&n0){const k=n0.tool;msg='כדי לבצע את "'+n0.n+'" צריך '+TL[k]+' ביד.';go=['✋ החזק '+TL[k],()=>{tool=k;try{showHeld()}catch(e){}snd('switch');try{ref()}catch(e){}}];tg=null}
+     else if(K==='fin'){msg='סיימת את כל השלבים! לחץ כדי לראות סיכום והישגים.';go=['🏁 סיכום וסיום',()=>openB('fin')];tg=null}
+     else if(K==='main'){msg='צריך להפעיל את המפסק הראשי (הידית בלוח הראשי בתוך הבית). לך לפי החיצים, כוון אל הידית ולחץ "פעולה".'}
+     else if(K==='earn'){msg=s0.msg.replace('שב על האופניים ודווש','לך לפי החיצים לאופני הכוח, לחץ "פעולה" כדי לשבת, ודווש')}
+    }}catch(e){}
    if(!msg){try{msg=hint()}catch(e){}head='🎯 מה עושים עכשיו'}
-   if(!tg&&!(pl&&pl.length)&&!/📋|🛒|דנה/.test(msg)){try{const n=open()[0];if(n&&n.box&&n.box.object3D){const q=new THREE.Vector3();n.box.object3D.getWorldPosition(q);tg={x:q.x,z:q.z}}}catch(e){}}}
+   if(/לחצן כתום|הכפתור הכתום/.test(msg)){const c=connPlan();if(c){msg=c.msg;tg=c.tg||null;go=c.go||null}}
+   if(!tg&&!done.plan){try{const g=NPCR.arch;if(g)tg=objT('האדריכלית דנה',g)}catch(e){}}
+   if(!tg&&!fs&&!ORD.length&&!(pl&&pl.length)&&!/📋|🛒|דנה/.test(msg)){try{const n=open()[0];if(n&&n.box&&n.box.object3D){tg=zt(n.z,n.n,n.box)}}catch(e){}}}
   if(msg==='סיימת הכול')msg='';msg=fix(msg);if(msg.length>190)msg=msg.slice(0,188)+'…';
   if(!go&&/🛒/.test(msg)&&window.__qsOpen)go=['🛒 פתח הזמנה',()=>window.__qsOpen()];
   if(!go&&/📋/.test(msg))go=['📋 פתח את הלוח',()=>openB((msg.match(/חוק החשמל/)?'law':null))];
+  window.__cardSet=tut>=TUT.length&&!!msg;window.__cardTg=tg||null;window.__cardGo=!!go;
   const w=wp(tg),key=head+'|'+msg+'|'+(go?go[0]:'');ACTN=go?go[1]:null;
   ob.style.display=msg?'block':'none';
-  if(key!==lastH){lastH=key;ob.querySelector('.ht').textContent=head;ob.querySelector('.ms').textContent=msg;const g=ob.querySelector('.go');g.hidden=!go;if(go)g.textContent=go[0];ob.querySelector('.pm').textContent=head.replace('🎯 ','').split(' · ')[0]||'משימה'}
+  if(key!==lastH){if(lastH){ob.classList.remove('fl');void ob.offsetWidth;ob.classList.add('fl')}lastH=key;ob.querySelector('.ht').textContent=head;ob.querySelector('.ms').textContent=msg;const g=ob.querySelector('.go');g.hidden=!go;if(go)g.textContent=go[0];ob.querySelector('.pm').textContent=head.replace('🎯 ','').split(' · ')[0]||'משימה'}
   ob.querySelectorAll('.wp').forEach(e=>{if(e.__w!==w){e.__w=w;e.innerHTML=w}})}catch(e){if(!ob.__e){ob.__e=1;console.warn('obj',e)}}},250);
 }catch(e){console.warn('board0',e)}},0);
 /* ---- לוח ההדרכה הכתום: טקסט תואם למה שיש בעולם ---- */
