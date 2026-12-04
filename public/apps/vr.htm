@@ -2709,6 +2709,7 @@ setTimeout(()=>{try{
   if(!GOV.w.b&&GOV.tick>1)S.push({k:'hireb',t:'כדי שהאי יתפתח לבד, כדאי להעסיק שני בנאים. הם יבנו כל פרויקט שתאשר.',a:()=>{GOV.w.b+=2}});
   if(!LAND.n.on&&!qd('land_n')&&pop>=6)S.push({k:'land_n',t:'האי מתמלא. מה דעתך להרחיב צפונה? יבשה חדשה תאפשר כבישים, חניה ומקומות עבודה.',a:()=>queue('land_n')});
   if(LAND.n.on&&!qd('road_n'))S.push({k:'road_n',t:'באי הצפוני עוד אין כביש. בלי כביש אי אפשר לבנות שם.',a:()=>queue('road_n')});
+  try{if(roadsOk()&&!qd('clinicx')&&window.__life&&__life.ST.treated>=2)S.push({k:'clinicx',t:'תושבים חולים צועדים עד ד״ר מאיה. מרכז רפואי ביבשה החדשה יטפל בהם קרוב לבית, ויוסיף מקומות עבודה ושמחה.',a:()=>queue('clinicx')})}catch(e){}
   if(roadsOk()&&!qd('park')&&GOV.built.filter(id=>PJ[id].cell).length>=1)S.push({k:'park',t:'התושבים מתלוננים שאין איפה לחנות. נבנה חניון?',a:()=>queue('park')});
   if(roadsOk()&&pop>JOBS()+5)S.push({k:'jobs'+GOV.built.length,t:'יש '+(pop-JOBS())+' תושבים בלי עבודה. מפעל קטן ייתן 8 מקומות עבודה ויכניס כסף לקופה.',a:()=>queue('factory')});
   if(ISL.hap<50&&GOV.tax>8)S.push({k:'taxdn'+GOV.tick,t:'שביעות הרצון נמוכה ('+ISL.hap+'%). הצעה: להוריד את המס ל־6%.',a:()=>{GOV.tax=6}});
@@ -2911,7 +2912,7 @@ setTimeout(()=>{try{
  const free=v=>v&&v.h&&!v.__pin&&!v.sl&&!v.sit&&!v.hid&&!v.b21&&!v.__life&&!(v.fixed&&['nurse','cop','fire','teacher'].includes(v.k))&&STAFF.indexOf(v.k)<0&&v.h.getAttribute('visible')!==false;
  const eatSpots=()=>{const L=[[14.9,10.9,'מטבח המחנה']];try{if(ECO.own.smoke)L.push([20.2,7.9,'מעשנת הדגים']);if(ECO.own.lemon)L.push([23.6,-3.9,'דוכן המשקאות'])}catch(e){}return L};
  const clinics=()=>{const L=[];try{const h=SITES.find(s=>s.id==='hospital');if(h&&h.on)L.push([h.x,h.z+4.4,'בית החולים',1])}catch(e){}
-  try{ISL.blds.filter(b=>b.t==='clinic'&&b.conn).forEach(b=>L.push([b.x,b.z+2.4,'המרפאה',1]))}catch(e){}L.push([10.6,16.7,'ד״ר מאיה',0]);return L};
+  try{ISL.blds.filter(b=>b.t==='clinic'&&b.conn).forEach(b=>L.push([b.x,b.z+2.4,'המרפאה',1]))}catch(e){}try{(window.__GOV&&__GOV.cells||[]).filter(c=>c.used==='clinicx').forEach(c=>L.push([c.x,c.z+2.9,'המרכז הרפואי',1]))}catch(e){}L.push([10.6,16.7,'ד״ר מאיה',0]);return L};
  const near=(v,L)=>{const p=v.h.object3D.position;return L.slice().sort((a,b)=>Math.hypot(a[0]-p.x,a[1]-p.z)-Math.hypot(b[0]-p.x,b[1]-p.z))[0]};
  function visit(v,d,stay,s1,s2,kind,sp){v.__life=kind;const back=v.last,jit=[d[0]+(Math.random()-.5)*1.6,d[1]+(Math.random()-.5)*.8];goto7(v,[jit],sp);const path=v.last;say7(v,s1,4);JOBS.push({v,d:jit,stay,s2,kind,back,path,t:0,ph:'go'})}
  function end(j,i,ok){const v=j.v;v.__life=null;JOBS.splice(i,1);if(ok){try{say7(v,j.s2,3.6);talkAnim(v,2)}catch(e){}if(j.kind==='eat'){ST.ate++;v.ateT=nowS2()}else{ST.treated++;v.sickT=nowS2()}}if(j.back&&v.last===j.path)try{goto7(v,j.back[0],j.back[1])}catch(e){}}
