@@ -642,7 +642,7 @@ if(Math.abs(ry)>.6&&Math.abs(st.rx)<.5)heightOff=Math.max(-1.1,Math.min(.6,heigh
 o.position.y=heightOff;
 if(mx||mz){const c=cam.getObject3D('camera');if(c){c.getWorldDirection(dv);let fx=dv.x,fz=dv.z;const l=Math.hypot(fx,fz)||1;fx/=l;fz/=l;const p=o.position,sp=SPD*dt*FAT7,ox=p.x,oz=p.z;
 p.x=clamp(p.x+(fx*-mz-fz*mx)*sp,-49,30);p.z=clamp(p.z+(fz*-mz+fx*mx)*sp,-38,24);resolve(p);const mv=Math.hypot(p.x-ox,p.z-oz);if(mv<sp*.35&&bumpOk())snd('bump');tutAcc.m+=mv;if(mv>sp*.35){step.t=(step.t||0)+dt;if(step.t>.5){step.t=0;snd('step',surf(p))}}}}
-if(tut===0&&tutAcc.m>4)tutStep('move');if(tut===1&&tutAcc.t>.9)tutStep('turn');if(tut===2&&Math.abs(heightOff)>.25)tutStep('crouch');
+if(tut===0&&tutAcc.m>3)tutStep('move');if(tut===1&&tutAcc.t>.9)tutStep('turn');if(tut===2&&Math.abs(heightOff)>.25)tutStep('crouch');
 resolve(o.position);doors(dt);updateBody()}
 
 /* =====================================================================
@@ -2360,6 +2360,11 @@ const RP=[ // [regex, pc, phone]
 window.LOCX=function(t){if(MODE==='quest'||typeof t!=='string')return t;if(!/Trigger|Grip|\bA\b|\bX\b|סטיק|\[B\]|ולחץ Y|לחץ Y/.test(t))return t;const i=MODE==='phone'?2:1;for(const r of RP)t=t.replace(r[0],r[i]);return t};
 const _sp14=speak;speak=function(t){return _sp14(window.LOCX(t))};
 })();
+/* ---- טלפון: כרטיס הדרכה גדול וקריא במסך (הלוח בעולם קטן מדי בטלפון) ---- */
+(function(){if(MODE!=='phone')return;try{const D=document,c=D.createElement('div');c.id='ph13-tut';
+c.style.cssText='position:fixed;top:calc(env(safe-area-inset-top) + 54px);left:50%;transform:translateX(-50%);z-index:30;max-width:min(58vw,520px);padding:8px 14px;border-radius:14px;background:rgba(8,20,30,.82);border:1.5px solid #f1c40f;color:#fff;font:600 15px/1.45 system-ui,Arial,sans-serif;direction:rtl;text-align:right;display:none;pointer-events:none;box-shadow:0 4px 18px rgba(0,0,0,.4)';
+D.body.appendChild(c);let last='';setInterval(()=>{try{let h='';if(tut<TUT.length){h='<div style="color:#f1c40f;font-size:12px;margin-bottom:2px">הדרכה · שלב '+(tut+1)+' מתוך '+TUT.length+'</div>'+String(TUT[tut].t).replace(/^\d+\.\s*/,'').replace(/</g,'&lt;')}
+if(h!==last){last=h;c.innerHTML=h;c.style.display=h?'block':'none'}}catch(e){}},400)}catch(e){console.warn('ph-tut',e)}})();
 /* ---- לוח ההדרכה הכתום: טקסט תואם למה שיש בעולם ---- */
 (function(){const w=' (הלוח הכתום הגדול על עמוד, מימין לשלט הראשי)';
 try{const i=TUT.findIndex(t=>t.id==='test');if(i>=0){const f=()=>{const t=TUT[i].t;if(t.indexOf('הלוח הכתום הגדול')<0)TUT[i].t=t.replace('לוח ההדרכה הכתום','לוח ההדרכה הכתום'+w)};f()}}catch(e){console.warn('mod14',e)}})();
@@ -4689,7 +4694,7 @@ ready(function(M){
  /* רמז: כשמול העין יש שלט עם הרבה טקסט – כפתור "קרא" מהבהב */
  setInterval(function(){try{var b=best(6,14);rb.classList.toggle('hint',!!(b&&b.t.length>45))}catch(e){}},700);
  /* תוויות ברורות לכפתורים */
- var lab={put:'↩ החזר',tool:'🔁 כלי הבא',talk:'💬 דבר',crh:'⤓ גובה'};Object.keys(lab).forEach(function(k){var b=D.getElementById('ph13-'+k);if(b)b.innerHTML=lab[k]});
+ var lab={put:'↩ החזר',tool:'🔁 כלי הבא',talk:'💬 דבר',crh:'⤓ התכופף'};Object.keys(lab).forEach(function(k){var b=D.getElementById('ph13-'+k);if(b)b.innerHTML=lab[k]});
 });
 })();
 </script>

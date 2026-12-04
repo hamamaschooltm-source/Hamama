@@ -92,13 +92,15 @@ svg{display:block;width:100%;height:auto}
 @keyframes bpop{0%{transform:translate(-50%,-50%) scale(.3);opacity:0}15%{transform:translate(-50%,-50%) scale(1.15);opacity:1}25%{transform:translate(-50%,-50%) scale(1)}85%{opacity:1}100%{opacity:0}}
 @media (prefers-reduced-motion:reduce){#boom{animation:none!important;background:none}.bz{animation:none!important}}
 [class*="netlify"],[id*="netlify"],.netlify-badge,#netlify-modal-root{display:none!important;visibility:hidden!important;opacity:0!important;pointer-events:none!important}
+header .score,header .fuse{white-space:nowrap}
+@media (max-width:400px){header .fuse{font-size:.8rem;letter-spacing:-2px}#shopBtn{font-size:0;padding:8px 10px}#shopBtn::before{content:'🛒';font-size:1.25rem}#sndBtn{min-width:36px!important}}
 </style>
 </head>
 <body>
 <header>
   <div class="hs"><span class="score"><span id="score">0</span> ⭐</span><span class="fuse" id="fuse" title="פיוזים"></span></div>
   <div class="hs" style="text-align:center"><b id="wname" style="color:var(--text)"></b><span id="lvn"></span></div>
-  <button class="ghost" id="menuBtn" aria-label="תפריט">☰</button><button id="shopBtn">🛒 חנות</button>
+  <button class="ghost" id="sndBtn" aria-label="צליל" aria-pressed="true" style="min-width:40px">🔊</button><button class="ghost" id="menuBtn" aria-label="תפריט">☰</button><button id="shopBtn">🛒 חנות</button>
 </header>
 <main>
   <div class="prog"><i id="pg"></i></div><div class="wn" id="wn"></div>
@@ -198,19 +200,21 @@ function render(){
   $('pg').style.width=(S.lv/N*100)+'%';$('wname').textContent=W.n;$('lvn').textContent=`שלב ${S.lv+1} מתוך ${N}`;$('wn').textContent=W.tl?`⏱ אירוע חירום: ${W.tl} שניות לפתרון`:'';
   if(S.exam)$('wn').textContent='📝 מבחן: שאלה '+(S.exam.i+1)+' מתוך '+S.exam.n+(W.tl?' · ⏱ '+W.tl+' שניות':'');mentor(S.lv===W.s?`ברוך הבא ל${W.n}. ${TIPS[w]||''}`:TIPS[(S.lv+w)%TIPS.length]);
   st.innerHTML=`<div class="card"><h2>${cur.t.t}</h2><p>${cur.t.d.replace('{p}',cur.p)}</p>
-  <div class="bn">${cur.t.em?'🚨 שאלת חירום: בחר מהרשימה את הפעולה הנכונה':'🖐️ משימת שטח מעשית: גרור את הכלי המתאים מסרגל הכלים למטה אל אזור התקלה!'}</div><div id="zone">${scene(cur.t.v)}</div><div id="tm"><i></i></div><div id="fb"></div>
+  <div class="bn">${cur.t.em?'🚨 שאלת חירום: בחר מהרשימה את הפעולה הנכונה':'🖐️ משימת שטח: גררו את הכלי המתאים מסרגל הכלים למטה אל התמונה, או הקישו על כלי ואז על התמונה.'}</div><div id="zone">${scene(cur.t.v)}</div><div id="tm"><i></i></div><div id="fb"></div>
   <div class="row"><button class="ghost" id="hintBtn">🧠 רמז (${S.hints})</button><button id="next" hidden>${S.lv===N-1?'סיום':'לשלב הבא'}</button></div>
   <div class="stat" id="st"></div></div>`;
   stat();$('zone').onclick=()=>{if(S.sel)useTool(S.sel)};
   $('next').onclick=nextLv;
-  $('hintBtn').onclick=()=>{if(S.solved)return;if(S.exam){fb('info','במבחן אין רמזים');return}if(S.hints>0){S.hints--;fb('info','🧠 תדריך: '+cur.t.h);$('hintBtn').textContent=`🧠 רמז (${S.hints})`;save()}else openShop()};
+  $('hintBtn').onclick=()=>{if(S.solved)return;if(S.exam){fb('info','במבחן אין רמזים');return}if(S.hints>0){S.hints--;fb('info','🧠 תדריך: '+cur.t.h);$('hintBtn').textContent=`🧠 רמז (${S.hints})`;save()}else{fb('info','אין לך רמזים כרגע. אפשר לקנות "תדריך מהנדס" בחנות.');openShop()}};
   S.solved=false;S.chk=0;S.err=0;if(cur.t.em)buildEm();if(W.tl)timer(W.tl);
 }
 function stat(){const s=$('st');if(s)s.textContent=`כפפות: ${S.gloves} · משטח בידוד: ${has('mat')?'יש':'אין'}`}
 function timer(sec){const t=$('tm');t.style.display='block';tleft=sec;const T=sec;
   tmr=setInterval(()=>{tleft-=.2;t.firstElementChild.style.width=Math.max(0,tleft/T*100)+'%';
     if(tleft<=0){tleft=T;hurt('⏱ נגמר הזמן! הלוח נשרף.',1)}},200)}
-function fb(c,h){const f=$('fb');f.className=c;f.innerHTML=h}
+(function(){const b=document.getElementById('sndBtn');if(!b)return;const r=()=>{b.textContent=LMUTE?'🔇':'🔊';b.setAttribute('aria-pressed',!LMUTE);b.setAttribute('aria-label',LMUTE?'הפעלת צליל':'השתקה')};setTimeout(r,0);b.onclick=()=>{LMUTE=!LMUTE;try{localStorage.setItem('elec222-mute',LMUTE?'1':'0')}catch(e){}r();if(!LMUTE)lsnd('ok')}})();
+function fb(c,h){const f=$('fb');f.className=c;f.innerHTML=h;if(c==='ok'||c==='bad')lsnd(c)}
+let LAC=null,LMUTE=(()=>{try{return localStorage.getItem('elec222-mute')==='1'}catch(e){return false}})();function lsnd(c){try{if(navigator.vibrate)navigator.vibrate(c==='ok'?18:[40,40,40])}catch(e){}if(LMUTE)return;try{LAC=LAC||new(window.AudioContext||window.webkitAudioContext)();if(LAC.state==='suspended')LAC.resume();const t=LAC.currentTime,seq=c==='ok'?[[660,0],[880,.09]]:[[220,0],[180,.12]];seq.forEach(([f,d])=>{const o=LAC.createOscillator(),g=LAC.createGain();o.type=c==='ok'?'triangle':'square';o.frequency.value=f;g.gain.setValueAtTime(.0001,t+d);g.gain.exponentialRampToValueAtTime(c==='ok'?.18:.08,t+d+.02);g.gain.exponentialRampToValueAtTime(.0001,t+d+.16);o.connect(g).connect(LAC.destination);o.start(t+d);o.stop(t+d+.18)})}catch(e){}}
 function hurt(msg,fuse){S.miss[cur.t.t]=(S.miss[cur.t.t]||0)+1;S.err=1;if(S.exam){fb('bad','⚠️ '+msg);return}
   if(fuse){if(S.gloves>0){S.gloves--;msg+='<br>🧤 הכפפות הגנו עליך. הפיוז נשמר.'}else{S.fuse--;msg+='<br>💥 פיוז נשרף!'}}
   else{S.score=Math.max(0,S.score-10);msg+='<br>−10 נקודות.'}
@@ -236,7 +240,7 @@ function drag(e,el){
     if(hz){row.scrollLeft-=ev.clientX-lx;lx=ev.clientX;return}
     if(mv){g.hidden=false;g.textContent=TOOLS[k].ic;g.style.left=ev.clientX+'px';g.style.top=ev.clientY+'px';const z=$('zone');if(z)z.classList.toggle('over',over(ev))}};
   const u=ev=>{cl();if(hz)return;
-    if(!mv){S.sel=S.sel===k?null:k;document.querySelectorAll('.tool').forEach(t=>{const on=t.dataset.t===S.sel;t.classList.toggle('sel',on);t.setAttribute('aria-pressed',on)})}else if(over(ev))useTool(k)};
+    if(!mv){S.sel=S.sel===k?null:k;document.querySelectorAll('.tool').forEach(t=>{const on=t.dataset.t===S.sel;t.classList.toggle('sel',on);t.setAttribute('aria-pressed',on)});const z=$('zone');if(z&&!S.solved){z.classList.toggle('over',!!S.sel);if(S.sel)fb('info','👆 נבחר: '+TOOLS[k].n+'. עכשיו הקישו על התמונה כדי להשתמש בו.');else fb('','')}}else if(over(ev))useTool(k)};
   el.addEventListener('pointermove',m);el.addEventListener('pointerup',u);el.addEventListener('pointercancel',cl);
 }
 const BT=['קפישטו!','חשמלזיציה!','חשמלאי טורבו!','מלך הזרם!','מר כבל עשה פה דאבל!','בדרך להיות חשמלאי עשיר!'];let bti=0;
