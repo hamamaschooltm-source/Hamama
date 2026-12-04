@@ -1,5 +1,5 @@
 /* קמפוס חממ"ה – Service Worker. נוצר אוטומטית בכל build (אין לערוך ידנית).
-   גרסה: eb3cf95b14  –  קובץ זה משתנה בכל פריסה, ולכן הדפדפן מתקין אותו אוטומטית.
+   גרסה: cf24f40dab  –  קובץ זה משתנה בכל פריסה, ולכן הדפדפן מתקין אותו אוטומטית.
 
    שלוש שכבות מטמון:
    1. hamama-<BUILD>   – דף הבית, קבצים קטנים והכלים עצמם (apps/*.htm). מתחלף בכל גרסה.
@@ -9,7 +9,7 @@
 
    הורדה לשימוש בלי אינטרנט מתבצעת רק כשהדף מבקש אותה (הודעה hm:'warm' / hm:'pack'),
    והדף מבקש אותה רק בהסכמת המשתמש או ב-WiFi/מחשב (ראו index.html → OFF). */
-const BUILD = 'eb3cf95b14';
+const BUILD = 'cf24f40dab';
 const CACHE = 'hamama-' + BUILD;
 const PCACHE = 'hamama-packs';
 const VCACHE = 'vaada-assets-v1';

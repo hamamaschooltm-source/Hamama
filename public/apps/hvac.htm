@@ -214,6 +214,7 @@ bdi[dir=ltr]{unicode-bidi:isolate;direction:ltr}
   <button class="tile" data-go="exam"><span class="ic">📝</span><b>מבחן מסכם</b><small>30 שאלות אקראיות מכל 14 התחומים, עם ציון</small></button>
   <button class="tile" data-go="cards"><span class="ic">🃏</span><b>כרטיסיות: חזרה בחשמל ונוסחאון</b><small>102 שאלות ותשובות במתקנים ומכונות, ערכים ומושגים</small></button>
   <button class="tile" data-go="tools"><span class="ic">🧮</span><b>נוסחאון, מחשבונים וקישורים</b><small>המרות, כמות קרר מותרת, הנפקת רישיון</small></button>
+  <button class="tile" data-go="lab"><span class="ic">🔬</span><b>מעבדה: מחזור הקירור ותקלות</b><small>תרשים מונפש, אבחון לפי מדי לחץ ומשחק זיהוי</small></button>
   <button class="tile" data-go="search"><span class="ic">🔎</span><b>חיפוש בחומר</b><small>מצאו כל מושג בכל הנושאים</small></button>
   <button class="tile" data-go="wrong"><span class="ic">❌</span><b>שאלות לחזרה</b><small id="wrN">שאלות שטעיתם בהן</small></button>
  </div>
@@ -311,6 +312,64 @@ bdi[dir=ltr]{unicode-bidi:isolate;direction:ltr}
  </div>
 </section>
 
+<section id="lab" class="scr">
+ <div class="top"><button class="back" data-home>→ לבית</button><h2>מעבדה: מחזור הקירור ואבחון תקלות</h2></div>
+
+ <div class="lb-tabs" role="tablist">
+  <button class="on" data-lt="cyc" role="tab">🔄 מחזור הקירור</button>
+  <button data-lt="flt" role="tab">🩺 אבחון תקלות</button>
+  <button data-lt="game" role="tab">🎯 זהה את התקלה</button>
+ </div>
+
+ <div class="lb-card">
+  <div class="lb-mode" id="lbModeRow">
+   <button class="on" data-md="cool">❄️ קירור</button><button data-md="heat">🔥 חימום (משאבת חום)</button>
+  </div>
+  <svg id="lbSvg" viewBox="0 0 360 300" role="img" aria-label="תרשים מחזור קירור">
+   <defs>
+    <pattern id="lbFin" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M0 4h8" stroke="#2a5a3f" stroke-width="1"/></pattern>
+   </defs>
+   <path id="lbPath" d="M310 218 V60 H50 V250 H288" fill="none" stroke="#1d4a30" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/>
+   <path d="M310 218 V60 H50 V155" fill="none" stroke="#5a1f26" stroke-width="3" opacity=".9"/>
+   <path d="M50 155 V250 H288" fill="none" stroke="#1d3d5a" stroke-width="3" opacity=".9"/>
+   <g id="lbDots"></g>
+   <!-- מעבה -->
+   <g class="lb-cmp" data-c="cond"><rect x="90" y="40" width="180" height="40" rx="8" fill="url(#lbFin)" stroke="#ff8a4c" stroke-width="2"/><rect x="90" y="40" width="180" height="40" rx="8" fill="#ff8a4c" opacity=".08"/><text x="180" y="30" text-anchor="middle" id="lbCondT">מעבה · יחידה חיצונית</text></g>
+   <!-- מאייד -->
+   <g class="lb-cmp" data-c="evap"><rect x="90" y="230" width="160" height="40" rx="8" fill="url(#lbFin)" stroke="#4cc3ff" stroke-width="2"/><rect x="90" y="230" width="160" height="40" rx="8" fill="#4cc3ff" opacity=".08"/><text x="170" y="290" text-anchor="middle" id="lbEvapT">מאייד · יחידה פנימית</text></g>
+   <!-- מדחס -->
+   <g class="lb-cmp" data-c="comp"><circle cx="310" cy="240" r="24" fill="#0f3320" stroke="#ffd23f" stroke-width="2.5"/><path d="M298 240a12 12 0 1 1 24 0" fill="none" stroke="#ffd23f" stroke-width="2"/><text x="310" y="245" text-anchor="middle" font-size="11" fill="#ffd23f">M</text><text x="310" y="285" text-anchor="middle">מדחס</text></g>
+   <!-- ויסות -->
+   <g class="lb-cmp" data-c="txv"><rect x="30" y="135" width="75" height="40" fill="transparent"/><path d="M38 143 L62 167 L62 143 L38 167 Z" fill="#0f3320" stroke="#c8a2ff" stroke-width="2.5"/><text x="68" y="152">ויסות</text></g>
+   <!-- מדי לחץ -->
+   <g class="lb-cmp" data-c="hp"><circle cx="245" cy="140" r="26" fill="#071d11" stroke="#ff5a6a" stroke-width="2"/><text x="245" y="160" text-anchor="middle" font-size="9" fill="#ff5a6a">לחץ גבוה</text><line id="lbNdH" x1="245" y1="140" x2="245" y2="120" stroke="#ff5a6a" stroke-width="3" stroke-linecap="round"/><circle cx="245" cy="140" r="3" fill="#ff5a6a"/></g>
+   <g class="lb-cmp" data-c="lp"><circle cx="175" cy="140" r="26" fill="#071d11" stroke="#4cc3ff" stroke-width="2"/><text x="175" y="160" text-anchor="middle" font-size="9" fill="#4cc3ff">לחץ נמוך</text><line id="lbNdL" x1="175" y1="140" x2="175" y2="120" stroke="#4cc3ff" stroke-width="3" stroke-linecap="round"/><circle cx="175" cy="140" r="3" fill="#4cc3ff"/></g>
+   <!-- נקודות מצב -->
+   <g class="lb-st" data-s="1"><circle cx="270" cy="250" r="9"/><text x="270" y="254" text-anchor="middle">1</text></g>
+   <g class="lb-st" data-s="2"><circle cx="310" cy="110" r="9"/><text x="310" y="114" text-anchor="middle">2</text></g>
+   <g class="lb-st" data-s="3"><circle cx="50" cy="100" r="9"/><text x="50" y="104" text-anchor="middle">3</text></g>
+   <g class="lb-st" data-s="4"><circle cx="50" cy="200" r="9"/><text x="50" y="204" text-anchor="middle">4</text></g>
+  </svg>
+  <div class="lb-leg"><span><i style="background:#ff5a6a"></i>גז חם, לחץ גבוה</span><span><i style="background:#ffa24c"></i>נוזל, לחץ גבוה</span><span><i style="background:#4c8dff"></i>תערובת, לחץ נמוך</span><span><i style="background:#7fe3ff"></i>גז קר, לחץ נמוך</span></div>
+  <div class="lb-info" id="lbInfo"></div>
+ </div>
+
+ <div id="lbFlt" class="lb-card" hidden>
+  <label class="lb-lbl" for="lbFSel">בחרו מצב או תקלה, וראו מה מראים המכשירים:</label>
+  <select id="lbFSel"></select>
+  <div id="lbFTbl"></div>
+  <div id="lbFTxt" class="lb-info"></div>
+  <p class="muted" style="font-size:12px;margin:8px 0 0">אלה מגמות אופייניות ללימוד. באבחון בשטח משווים לערכי היצרן, לטמפרטורת הסביבה ולעומס בפועל.</p>
+ </div>
+
+ <div id="lbGame" class="lb-card" hidden>
+  <div class="row" style="justify-content:space-between;align-items:center"><b>מה התקלה לפי הקריאות?</b><span class="pill" id="lbScore">0 / 0</span></div>
+  <div id="lbGTbl"></div>
+  <div class="opts" id="lbGOpts"></div>
+  <div id="lbGExp"></div>
+  <div class="row" style="margin-top:10px"><button class="btn" id="lbGNext">שאלה הבאה ←</button></div>
+ </div>
+</section>
 <section id="module" class="scr">
  <div class="top"><button class="back" data-home>→ לבית</button><h2 id="mT"></h2></div>
  <div class="row" style="margin-bottom:10px"><button class="btn" id="mQuiz">📝 תרגול: 20 שאלות</button><button class="btn sec" id="mAll">📚 כל השאלות</button><button class="btn sec" id="mPlay">🎬 כל השיעורים ברצף</button></div>
@@ -389,7 +448,7 @@ var cur='home';
 function show(id){$$('.scr').forEach(function(s){s.classList.toggle('on',s.id===id)});cur=id;window.scrollTo(0,0);if(id!=='player')stopPlayer()}
 function home(){show('home');renderHome()}
 document.addEventListener('click',function(e){var t=e.target.closest('[data-go],[data-home]');if(!t)return;if(t.hasAttribute('data-home'))return home();go(t.dataset.go)});
-function go(k){if(k==='tools'){show('tools');return}if(k==='next'){var n=ALLT.filter(function(x){return !S.d[tk(x[0],x[1])]})[0]||ALLT[0];return openTopic(n[0],n[1])}
+function go(k){if(k==='tools'){show('tools');return}if(k==='lab'){LAB_OPEN({show:show,S:S,save:save});return}if(k==='next'){var n=ALLT.filter(function(x){return !S.d[tk(x[0],x[1])]})[0]||ALLT[0];return openTopic(n[0],n[1])}
  if(k==='exam')return startQuiz(shuffle(QALL).slice(0,30),'מבחן מסכם');if(k==='cards'){fcStart();return show('cards')}if(k==='search'){show('search');$('#sQ').focus();return runSearch()}
  if(k==='wrong'){var w=QALL.filter(function(x){return S.w[x]});if(!w.length){toast('אין שאלות לחזרה 👏');return}return startQuiz(shuffle(w),'שאלות לחזרה')}}
 function pct(){return Math.round(100*ALLT.filter(function(x){return S.d[tk(x[0],x[1])]}).length/ALLT.length)}
@@ -572,5 +631,105 @@ function mx(){var a=parseFloat($('#mx1').value),t1=parseFloat($('#mt1').value),b
 ['#mx1','#mt1','#mx2','#mt2'].forEach(function(s){$(s).addEventListener('input',mx)});mx();
 })();
 </script>
+
+<style>
+#lab [hidden]{display:none!important}
+.lb-tabs{display:flex;gap:6px;margin-bottom:10px;overflow-x:auto}
+.lb-tabs button,.lb-mode button{flex:1 0 auto;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--mute);font:inherit;font-weight:700;cursor:pointer}
+.lb-tabs button.on,.lb-mode button.on{background:var(--panel2);color:var(--txt);border-color:var(--acc)}
+.lb-card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:12px;margin-bottom:12px}
+.lb-mode{display:flex;gap:6px;margin-bottom:6px}
+#lbSvg{width:100%;max-width:520px;display:block;margin:0 auto;direction:ltr}
+#lbSvg text{fill:var(--txt);font-size:12px;font-weight:700;font-family:inherit}
+#lbDots{pointer-events:none}.lb-cmp{cursor:pointer}.lb-cmp:hover>path,.lb-cmp:hover>circle,.lb-cmp:hover>rect[stroke],.lb-cmp.sel>path,.lb-cmp.sel>circle,.lb-cmp.sel>rect[stroke]{filter:drop-shadow(0 0 6px var(--acc))}
+.lb-st{cursor:pointer}.lb-st circle{fill:var(--acc2)}#lbSvg .lb-st text{fill:#03110a;font-size:11px}
+#lbNdH,#lbNdL{transition:transform .6s cubic-bezier(.3,1.5,.6,1)}
+.lb-leg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--mute);justify-content:center;margin:6px 0}
+.lb-leg i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-inline-end:5px;vertical-align:-1px}
+.lb-info{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-top:8px;line-height:1.6}
+.lb-info h4{margin:0 0 4px;color:var(--acc2);font-size:16px}.lb-info ul{margin:4px 0 0;padding-inline-start:18px}
+.lb-lbl{display:block;color:var(--mute);font-size:14px;margin-bottom:6px}
+#lbFSel{width:100%;padding:10px;border-radius:10px;background:var(--panel2);color:var(--txt);border:1px solid var(--line);font:inherit}
+.lb-ind{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:10px}
+.lb-ind div{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:8px 4px;text-align:center;font-size:11px;color:var(--mute)}
+.lb-ind b{display:block;font-size:22px;line-height:1.2}
+.lb-ind .up b{color:var(--bad)}.lb-ind .dn b{color:#4cc3ff}.lb-ind .ok b{color:var(--good)}
+@media (max-width:380px){.lb-ind{grid-template-columns:repeat(3,1fr)}}
+</style>
+<script>
+(function(){
+var $=function(s){return document.querySelector(s)},$$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
+var MODE='cool',RAF=0,T0=0,FAULT=0;
+var INFO={
+ comp:['מדחס','יונק גז קר בלחץ נמוך מהמאייד (נקודה 1), דוחס אותו ומוציא גז חם בלחץ גבוה (נקודה 2). זה "הלב" של המערכת. אסור שייכנס אליו נוזל, כי נוזל לא נדחס ועלול לשבור את השסתומים. לכן דורשים חימום-יתר ביניקה.'],
+ cond:['מעבה','הגז החם מוסר חום לסביבה ומתעבה לנוזל. בסוף המעבה הנוזל מתקרר עוד מתחת לטמפרטורת הרוויה. זה קירור-תת (Subcooling), והוא מבטיח שיגיע לוויסות נוזל מלא, בלי בועות.'],
+ txv:['התקן ויסות (התפשטות)','מוריד את הלחץ ואת טמפרטורת הרוויה של הנוזל, ומווסת כמה קרר נכנס למאייד. שסתום TXV שומר על חימום-יתר קבוע בעזרת נורה ביציאת המאייד. צינור קפילרה הוא ויסות קבוע ללא כיוונון.'],
+ evap:['מאייד','הקרר מתאדה בלחץ נמוך וסופג חום מהאוויר. כך נוצר הקירור. ביציאה הגז מתחמם עוד מעל טמפרטורת הרוויה. זה חימום-יתר (Superheat), והוא מבטיח שרק גז יחזור למדחס.'],
+ hp:['מד לחץ גבוה (אדום)','מחובר לצד הדחיסה או לקו הנוזל. מהלחץ קוראים את טמפרטורת העיבוי לפי טבלת לחץ-טמפרטורה של הקרר. מפחיתים ממנה את טמפרטורת הצינור ביציאת המעבה ומקבלים את הקירור-תת.'],
+ lp:['מד לחץ נמוך (כחול)','מחובר לקו היניקה. מהלחץ קוראים את טמפרטורת האידוי. מפחיתים אותה מטמפרטורת צינור היניקה ומקבלים את החימום-יתר.']
+};
+var ST={1:['נקודה 1 · כניסה למדחס','גז בלחץ נמוך, מחומם-יתר (מעל טמפרטורת האידוי).'],2:['נקודה 2 · יציאת מדחס','גז חם מאוד בלחץ גבוה (קו דחיסה).'],3:['נקודה 3 · יציאת מעבה','נוזל בלחץ גבוה, בקירור-תת.'],4:['נקודה 4 · אחרי הוויסות','תערובת נוזל וגז בלחץ נמוך וקרה. נכנסת למאייד.']};
+/* ערכים: 1 עולה, -1 יורד, 0 תקין */
+var IND=['לחץ יניקה','לחץ דחיסה','חימום-יתר','קירור-תת','זרם מדחס'];
+var F=[
+ ['מערכת תקינה',[0,0,0,0,0],'כל הקריאות בטווח של היצרן.',['זו נקודת הייחוס. תמיד משווים אליה.']],
+ ['חוסר בקרר (דליפה)',[-1,-1,1,-1,-1],'יש מעט קרר במערכת, ולכן המאייד "רעב". הגז מתחמם מוקדם, ובמעבה כמעט לא נשאר נוזל לקירור-תת.',['מאתרים ומתקנים את הדליפה לפני מילוי','אחרי תיקון: ואקום ומילוי לפי משקל, כמו בתווית היצרן','לא "מוסיפים קצת גז" בלי לתקן']],
+ ['עודף קרר',[1,1,-1,1,1],'יותר מדי נוזל נאגר במעבה, ולכן הקירור-תת גבוה. המאייד מוצף והחימום-יתר נמוך. יש סכנה שנוזל יחזור למדחס.',['שואבים קרר עודף למכל מחזור, לא משחררים לאוויר','ממלאים לפי משקל או לפי הקירור-תת שדורש היצרן']],
+ ['מעבה מלוכלך / מאוורר מעבה לא עובד',[1,1,0,0,1],'החום לא יוצא מהמעבה, ולכן לחץ וטמפרטורת העיבוי עולים. המדחס עובד קשה יותר והזרם עולה. החימום-יתר והקירור-תת נשארים בדרך כלל קרובים לתקין.',['ניקוי סוללת המעבה','בדיקת המאוורר, הקבל ואספקת המתח','בדיקה שאין חזרת אוויר חם (מרחק, הצללה)']],
+ ['זרימת אוויר נמוכה במאייד (מסנן סתום / מאוורר פנימי)',[-1,-1,-1,0,-1],'מעט חום מגיע למאייד, ולכן הקרר לא מספיק להתאדות. הלחץ הנמוך יורד, והמאייד עלול לקפוא. החימום-יתר נמוך, ויש סכנת חזרת נוזל.',['ניקוי או החלפת המסנן','בדיקת מאוורר פנימי ומהירות','בדיקת קרח על המאייד וניקוז']],
+ ['סתימה בקו הנוזל / מסנן-מייבש סתום / ויסות סגור',[-1,-1,1,1,-1],'הנוזל "תקוע" לפני הסתימה, ולכן הקירור-תת גבוה. המאייד לא מקבל מספיק קרר, ולכן החימום-יתר גבוה והלחץ הנמוך יורד. הלחץ הגבוה תקין או נמוך.',['מחפשים הפרש טמפרטורה או כפור על המסנן-מייבש','בדיקת שסתום הוויסות ונורת ה-TXV','החלפת המסנן-מייבש']],
+ ['מדחס לא יעיל (שסתומים פגומים)',[1,-1,0,-1,-1],'המדחס לא מצליח ליצור הפרש לחצים. הלחץ הנמוך גבוה מהרגיל, הלחץ הגבוה נמוך, והזרם נמוך מהצפוי.',['מוודאים קודם שהמילוי והזרימה תקינים','בדיקת זרם מול נתוני היצרן','בדיקת חזרת לחץ (השוואה מהירה) כשהמדחס נעצר']]
+];
+function ar(v){return v>0?['up','▲','גבוה']:v<0?['dn','▼','נמוך']:['ok','●','תקין']}
+function indHtml(v){return '<div class="lb-ind">'+IND.map(function(n,i){var a=ar(v[i]);return '<div class="'+a[0]+'"><b>'+a[1]+'</b>'+n+'<br>'+a[2]+'</div>'}).join('')+'</div>'}
+function info(h,b,lst){$('#lbInfo').innerHTML='<h4>'+h+'</h4><div>'+b+'</div>'+(lst?'<ul>'+lst.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul>':'')}
+function needles(v){var a=function(x){return x*55};$('#lbNdL').style.transform='rotate('+a(v[0])+'deg)';$('#lbNdH').style.transform='rotate('+a(v[1])+'deg)';
+ $('#lbNdL').style.transformOrigin='175px 140px';$('#lbNdH').style.transformOrigin='245px 140px'}
+/* תנועת הקרר */
+var P,L,N=30,dots=[];
+function col(f){var s=158/846,c=418/846,t=513/846;if(f<s)return '#ff5a6a';if(f<c)return mix('#ff5a6a','#ffa24c',(f-s)/(c-s));if(f<t)return '#ffa24c';if(f<t+0.02)return '#c8a2ff';return mix('#4c8dff','#7fe3ff',(f-t)/(1-t))}
+function mix(a,b,k){var p=function(h,i){return parseInt(h.substr(1+i*2,2),16)},r=[0,1,2].map(function(i){return Math.round(p(a,i)+(p(b,i)-p(a,i))*k)});return 'rgb('+r.join(',')+')'}
+function build(){P=$('#lbPath');L=P.getTotalLength();var g=$('#lbDots');g.innerHTML='';dots=[];for(var i=0;i<N;i++){var c=document.createElementNS('http://www.w3.org/2000/svg','circle');c.setAttribute('r','4');g.appendChild(c);dots.push(c)}}
+function frame(t){if(!document.getElementById('lab').classList.contains('on')){RAF=0;return}
+ var sp=FAULT===1?0.6:1,base=(t-T0)/7000*sp;
+ for(var i=0;i<N;i++){var f=(base+i/N)%1,pt=P.getPointAtLength(f*L);dots[i].setAttribute('cx',pt.x);dots[i].setAttribute('cy',pt.y);dots[i].setAttribute('fill',col(f));
+  dots[i].setAttribute('opacity',FAULT===1&&f>0.62&&f<0.95?(i%2?0.25:1):1)}
+ RAF=requestAnimationFrame(frame)}
+function start(){if(!P)build();if(!RAF){T0=performance.now();RAF=requestAnimationFrame(frame)}}
+function setMode(m){MODE=m;$$('#lbModeRow button').forEach(function(b){b.classList.toggle('on',b.dataset.md===m)});
+ $('#lbCondT').textContent=m==='cool'?'מעבה · יחידה חיצונית':'מעבה · יחידה פנימית';$('#lbEvapT').textContent=m==='cool'?'מאייד · יחידה פנימית':'מאייד · יחידה חיצונית';
+ if(m==='heat')info('מצב חימום (משאבת חום)','שסתום ארבע-דרכי (Reversing valve) מחליף את כיוון הזרימה. הגז החם מהמדחס נשלח עכשיו לסוללה הפנימית, שהופכת למעבה ומחממת את החדר. הסוללה החיצונית הופכת למאייד וסופגת חום מהאוויר בחוץ, גם כשקר.',['המדחס תמיד שולח את הגז החם למעבה. מה שמתחלף הוא איזו סוללה משמשת כמעבה','בחורף הסוללה החיצונית עלולה לקפוא, והמערכת מבצעת הפשרה (Defrost)']);
+ else info('מצב קירור','הסוללה הפנימית היא המאייד, והיא סופגת חום מהחדר. הסוללה החיצונית היא המעבה, והיא פולטת את החום החוצה. לחצו על כל רכיב או מספר בתרשים כדי ללמוד עליו.')}
+function tab(k){$$('.lb-tabs button').forEach(function(b){b.classList.toggle('on',b.dataset.lt===k)});
+ $('#lbFlt').hidden=k!=='flt';$('#lbGame').hidden=k!=='game';$('#lbModeRow').hidden=k!=='cyc';$('#lbInfo').hidden=k!=='cyc';
+ if(k==='cyc'){setFault(0,true);setMode(MODE)}if(k==='flt')setFault(+$('#lbFSel').value||1);if(k==='game'){setFault(0,true);if(!G.cur)newQ()}}
+function setFault(i,quiet){FAULT=i;needles(F[i][1]);if(quiet)return;$('#lbFTbl').innerHTML=indHtml(F[i][1]);
+ $('#lbFTxt').innerHTML='<h4>'+F[i][0]+'</h4><div>'+F[i][2]+'</div><ul>'+F[i][3].map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul>'}
+/* משחק */
+var CX=null,G={cur:null,n:0,c:0};
+function score(){$('#lbScore').textContent=G.c+' / '+G.n;try{if(CX){CX.S.lab={n:G.n,c:G.c};CX.save()}}catch(e){}}
+function newQ(){var k;do{k=1+Math.floor(Math.random()*(F.length-1))}while(G.cur&&k===G.cur.k&&F.length>2);
+ var others=[];for(var i=1;i<F.length;i++)if(i!==k)others.push(i);others.sort(function(){return Math.random()-.5});
+ var opts=[k].concat(others.slice(0,3)).sort(function(){return Math.random()-.5});G.cur={k:k,opts:opts,done:false};
+ $('#lbGTbl').innerHTML=indHtml(F[k][1]);$('#lbGExp').innerHTML='';
+ $('#lbGOpts').innerHTML=opts.map(function(o){return '<button data-o="'+o+'"><span>'+F[o][0]+'</span></button>'}).join('');score()}
+$('#lbGOpts').addEventListener('click',function(e){var b=e.target.closest('[data-o]');if(!b||G.cur.done)return;G.cur.done=true;var o=+b.dataset.o,k=G.cur.k,ok=o===k;
+ G.n++;if(ok)G.c++;score();$$('#lbGOpts button').forEach(function(x){var v=+x.dataset.o;if(v===k)x.classList.add('ok');else if(v===o)x.classList.add('no');x.disabled=true});needles(F[k][1]);
+ $('#lbGExp').innerHTML='<div class="exp '+(ok?'good':'bad')+'"><h3>'+(ok?'✓ נכון!':'✗ לא נכון · התשובה: '+F[k][0])+'</h3><div>'+F[k][2]+'</div></div>';if(navigator.vibrate)navigator.vibrate(ok?18:[40,40,40])});
+$('#lbGNext').onclick=newQ;
+/* חיבורים */
+$('#lbFSel').innerHTML=F.map(function(f,i){return '<option value="'+i+'"'+(i===1?' selected':'')+'>'+f[0]+'</option>'}).join('');
+$('#lbFSel').onchange=function(){setFault(+this.value)};
+$$('.lb-tabs button').forEach(function(b){b.onclick=function(){tab(b.dataset.lt)}});
+$$('#lbModeRow button').forEach(function(b){b.onclick=function(){setMode(b.dataset.md)}});
+$('#lbSvg').addEventListener('click',function(e){var c=e.target.closest('.lb-cmp'),s=e.target.closest('.lb-st');
+ $$('.lb-cmp').forEach(function(x){x.classList.remove('sel')});
+ if(c&&INFO[c.dataset.c]){c.classList.add('sel');var x=INFO[c.dataset.c],h=x[0];if(c.dataset.c==='cond'&&MODE==='heat')h+=' (עכשיו בתוך החדר)';if(c.dataset.c==='evap'&&MODE==='heat')h+=' (עכשיו בחוץ)';
+  if(!$('#lbInfo').hidden)info(h,x[1]);}
+ else if(s&&!$('#lbInfo').hidden){var y=ST[s.dataset.s];info(y[0],y[1])}});
+window.LAB_OPEN=function(cx){if(!CX){CX=cx;var sv=cx.S.lab;if(sv){G.n=sv.n||0;G.c=sv.c||0}}cx.show('lab');tab('cyc');start()};
+})();
+</script>
+
 </body>
 </html>
