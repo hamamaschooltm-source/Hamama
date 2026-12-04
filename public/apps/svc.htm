@@ -221,6 +221,7 @@ bdi[dir=ltr]{unicode-bidi:isolate;direction:ltr}
   <button class="tile" data-go="exams"><span class="ic">📋</span><b>מבחני דמה לשאלון 12236</b><small>5 מבחנים × 40 שאלות, שעתיים, ציון עובר 60</small></button>
   <button class="tile" data-go="cards"><span class="ic">🃏</span><b>כרטיסיות: נוסחאות ומושגים</b><small>56 כרטיסיות לשינון מהיר</small></button>
   <button class="tile" data-go="tools"><span class="ic">🧮</span><b>נוסחאון, מחשבונים ומידע על הבחינה</b><small>אוהם, טור ומקביל, עכבה, שנאי, מנוע, תלת־מופע</small></button>
+  <button class="tile" data-go="lab"><span class="ic">🔬</span><b>מעבדה: סקופ, יישור ומגבר שרת</b><small>ליסז׳ו, יישור וסינון, מעגלי מגבר שרת ומשחק אתגר</small></button>
   <button class="tile" data-go="search"><span class="ic">🔎</span><b>חיפוש בחומר</b><small>מצאו כל מושג בכל הנושאים</small></button>
   <button class="tile" data-go="wrong"><span class="ic">❌</span><b>שאלות לחזרה</b><small id="wrN">שאלות שטעיתם בהן</small></button>
  </div>
@@ -350,6 +351,59 @@ bdi[dir=ltr]{unicode-bidi:isolate;direction:ltr}
  <p class="muted" style="margin:0 0 10px">מבחנים במבנה הבחינה המקוונת: 40 שאלות מכל התחומים לפי משקלם. <b>מצב מבחן</b>: שעתיים, בלי משוב עד ההגשה, ציון עובר 60. <b>מצב תרגול</b>: משוב והסבר אחרי כל שאלה.</p>
  <div id="exList"></div>
 </section>
+<section id="lab" class="scr">
+ <div class="top"><button class="back" data-home>→ לבית</button><h2>מעבדה: סקופ, יישור ומגבר שרת</h2></div>
+ <div class="lb-tabs" role="tablist">
+  <button class="on" data-lt="scope" role="tab">📺 סקופ וליסז׳ו</button>
+  <button data-lt="rect" role="tab">🔌 יישור וסינון</button>
+  <button data-lt="op" role="tab">🔺 מגבר שרת</button>
+  <button data-lt="game" role="tab">🎯 אתגר</button>
+ </div>
+
+ <div class="lb-card" data-pane="scope">
+  <div class="lb-mode"><button class="on" data-sm="yt">Y–T (זמן)</button><button data-sm="xy">X–Y (ליסז׳ו)</button></div>
+  <canvas class="lb-cv" id="cvScope" width="720" height="440" aria-label="מסך הסקופ"></canvas>
+  <div class="lb-ctl">
+   <label>הפרש מופע φ: <b id="scPh">45°</b><input type="range" id="scPhR" min="0" max="180" step="5" value="45"></label>
+   <label>יחס תדרים CH2 : CH1<select id="scRat"><option value="1">1 : 1</option><option value="2">2 : 1</option><option value="1.5">3 : 2</option><option value="3">3 : 1</option></select></label>
+   <label>אמפליטודה CH2: <b id="scAm">100%</b><input type="range" id="scAmR" min="40" max="100" step="5" value="100"></label>
+  </div>
+  <div class="lb-info" id="scInfo"></div>
+ </div>
+
+ <div class="lb-card" data-pane="rect" hidden>
+  <div class="lb-mode"><button data-rm="none">ללא יישור</button><button class="on" data-rm="half">חד־דרכי</button><button data-rm="full">דו־דרכי (גשר)</button></div>
+  <canvas class="lb-cv" id="cvRect" width="720" height="440" aria-label="צורת המתח במוצא המיישר"></canvas>
+  <div class="lb-ctl">
+   <label>מתח שיא U<sub>max</sub>: <b id="rcU">17V</b><input type="range" id="rcUR" min="5" max="40" step="1" value="17"></label>
+   <label>קבל סינון: <b id="rcC">ללא</b><input type="range" id="rcCR" min="0" max="4" step="1" value="0"></label>
+   <label>זרם העומס: <b id="rcI">100mA</b><input type="range" id="rcIR" min="20" max="500" step="10" value="100"></label>
+  </div>
+  <div class="lb-meters"><div><small>DC במוצא (ממוצע)</small><b id="rcDC">–</b></div><div><small>אדוות שיא־לשיא</small><b id="rcRp">–</b></div><div><small>תדר האדוות</small><b id="rcF">–</b></div></div>
+  <div class="lb-info" id="rcInfo"></div>
+ </div>
+
+ <div class="lb-card" data-pane="op" hidden>
+  <div class="lb-mode lb-wrap"><button class="on" data-om="inv">מהפך</button><button data-om="non">לא מהפך</button><button data-om="cmp">משווה</button><button data-om="int">משלב</button><button data-om="dif">גוזר</button></div>
+  <svg class="lb-sch" id="opSch" viewBox="0 0 360 120" aria-hidden="true"></svg>
+  <canvas class="lb-cv" id="cvOp" width="720" height="380" aria-label="כניסה ומוצא של המגבר"></canvas>
+  <div class="lb-ctl">
+   <label id="opL1">R<sub>f</sub>: <b id="opRf">20kΩ</b><input type="range" id="opRfR" min="1" max="100" step="1" value="20"></label>
+   <label id="opL2">R<sub>in</sub>: <b id="opRi">10kΩ</b><input type="range" id="opRiR" min="1" max="100" step="1" value="10"></label>
+   <label>מתח כניסה (שיא): <b id="opVi">2V</b><input type="range" id="opViR" min="0.5" max="10" step="0.5" value="2"></label>
+  </div>
+  <div class="lb-info" id="opInfo"></div>
+ </div>
+
+ <div class="lb-card" data-pane="game" hidden>
+  <div class="lb-gh"><b id="gmQn">שאלה 1 / 6</b><span id="gmSc">ניקוד: 0</span><span id="gmBest"></span></div>
+  <canvas class="lb-cv" id="cvGame" width="720" height="400" aria-label="תמונת הסקופ לשאלה"></canvas>
+  <p class="lb-gq" id="gmQ"></p>
+  <div class="lb-opts" id="gmOpts"></div>
+  <div class="lb-info" id="gmFb"></div>
+  <div class="row" style="margin-top:8px"><button class="btn" id="gmNext" hidden>הבאה ←</button><button class="btn sec" id="gmNew">משחק חדש</button></div>
+ </div>
+</section>
 <section id="module" class="scr">
  <div class="top"><button class="back" data-home>→ לבית</button><h2 id="mT"></h2></div>
  <div class="row" style="margin-bottom:10px"><button class="btn" id="mQuiz">📝 תרגול: 20 שאלות</button><button class="btn sec" id="mAll">📚 כל השאלות</button><button class="btn sec" id="mPlay">🎬 כל השיעורים ברצף</button></div>
@@ -428,7 +482,7 @@ var cur='home';
 function show(id){$$('.scr').forEach(function(s){s.classList.toggle('on',s.id===id)});cur=id;window.scrollTo(0,0);if(id!=='player')stopPlayer()}
 function home(){show('home');renderHome()}
 document.addEventListener('click',function(e){var t=e.target.closest('[data-go],[data-home]');if(!t)return;if(t.hasAttribute('data-home'))return home();go(t.dataset.go)});
-function go(k){if(k==='exams'){show('exams');exRender();return}if(k==='tools'){show('tools');return}if(k==='next'){var n=ALLT.filter(function(x){return !S.d[tk(x[0],x[1])]})[0]||ALLT[0];return openTopic(n[0],n[1])}
+function go(k){if(k==='lab'){LAB_OPEN({show:show,S:S,save:save});return}if(k==='exams'){show('exams');exRender();return}if(k==='tools'){show('tools');return}if(k==='next'){var n=ALLT.filter(function(x){return !S.d[tk(x[0],x[1])]})[0]||ALLT[0];return openTopic(n[0],n[1])}
  if(k==='exam')return startQuiz(shuffle(QALL).slice(0,40),'מבחן מסכם');if(k==='cards'){fcStart();return show('cards')}if(k==='search'){show('search');$('#sQ').focus();return runSearch()}
  if(k==='wrong'){var w=QALL.concat(XALL).filter(function(x){return S.w[x]});if(!w.length){toast('אין שאלות לחזרה 👏');return}return startQuiz(shuffle(w),'שאלות לחזרה')}}
 function pct(){return Math.round(100*ALLT.filter(function(x){return S.d[tk(x[0],x[1])]}).length/ALLT.length)}
@@ -652,6 +706,136 @@ on(['#mtF','#mtP','#mtN'],function(){var F=v('#mtF'),p=v('#mtP'),n=v('#mtN');if(
 /* תלת־מופע */
 on(['#tpU','#tpI','#tpC'],function(){var U=v('#tpU'),I=v('#tpI'),c=v('#tpC');if(!(U>0&&I>=0&&c!=null&&c<=1)){$('#tpOut').textContent='';return}
  var S=Math.sqrt(3)*U*I,P=S*c,Q=S*Math.sqrt(1-c*c);$('#tpOut').innerHTML='P = '+f(P/1000,3)+'kW · Q = '+f(Q/1000,3)+'kVAR · S = '+f(S/1000,3)+'kVA<small>מתח מופעי '+f(U/Math.sqrt(3),1)+'V · במשולש זרם המופע '+f(I/Math.sqrt(3),2)+'A</small>'});
+})();
+</script>
+
+
+<style>
+.lb-tabs{display:flex;gap:6px;overflow-x:auto;margin-bottom:10px;scrollbar-width:none}.lb-tabs button{flex:0 0 auto;min-height:44px;padding:8px 14px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--txt);font:700 15px/1 inherit;cursor:pointer}
+.lb-tabs button.on{background:var(--acc);color:#04170c;border-color:var(--acc)}
+.lb-card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:12px}
+.lb-mode{display:flex;gap:6px;margin-bottom:10px}.lb-mode.lb-wrap{flex-wrap:wrap}.lb-mode button{flex:1;min-height:42px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);color:var(--txt);font:700 14px/1.2 inherit;cursor:pointer;padding:6px}
+.lb-mode button.on{border-color:var(--acc2);box-shadow:0 0 0 2px var(--acc2) inset;color:var(--acc2)}
+.lb-cv{display:block;width:100%;height:auto;border-radius:12px;background:#031a10;border:1px solid #1d4a30}
+.lb-sch{direction:ltr;display:block;width:100%;max-height:130px;margin-bottom:8px}
+.lb-ctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-top:10px}
+.lb-ctl label{display:block;font-size:14px;color:var(--mute)}.lb-ctl label input,.lb-ctl label select{display:block;margin-top:6px}.lb-ctl b{color:var(--acc2)}
+.lb-ctl input[type=range]{direction:ltr;width:100%;accent-color:#39ff7a;height:28px}.lb-ctl select{height:42px;border-radius:10px;background:var(--bg2);color:var(--txt);border:1px solid var(--line);padding:0 8px;font:600 15px inherit}
+.lb-info{margin-top:10px;background:var(--panel2);border-radius:12px;padding:10px 12px;line-height:1.6;font-size:15px}.lb-info:empty{display:none}.lb-info bdi{font-weight:700;color:var(--acc2)}
+.lb-meters{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}.lb-meters div{background:#031a10;border:1px solid #1d4a30;border-radius:12px;padding:8px;text-align:center}
+.lb-meters small{display:block;color:var(--mute);font-size:12px}.lb-meters b{font:800 20px/1.3 ui-monospace,monospace;color:#39ff7a}
+.lb-gh{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:8px}.lb-gh span{color:var(--mute)}
+.lb-gq{font-weight:700;font-size:17px;margin:10px 0 8px}
+.lb-opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}.lb-opts button{min-height:48px;border-radius:12px;border:1px solid var(--line);background:var(--panel2);color:var(--txt);font:700 15px/1.3 inherit;cursor:pointer;padding:6px}
+.lb-opts button.ok{background:#14532d;border-color:#39ff7a}.lb-opts button.no{background:#5a1a22;border-color:#ff5a6a}
+</style>
+<script>
+(function(){
+'use strict';
+var $=function(s){return document.querySelector(s)},$$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
+var CX=null,TAB='scope',RAF=0,T0=performance.now();
+function tab(t){TAB=t;$$('.lb-tabs button').forEach(function(b){b.classList.toggle('on',b.dataset.lt===t)});$$('#lab [data-pane]').forEach(function(p){p.hidden=p.dataset.pane!==t});
+ if(t==='game'&&!G.q)gNew();draw()}
+$$('.lb-tabs button').forEach(function(b){b.onclick=function(){tab(b.dataset.lt)}});
+function seg(sel,attr,cb){$$(sel).forEach(function(b){b.onclick=function(){$$(sel).forEach(function(x){x.classList.toggle('on',x===b)});cb(b.dataset[attr]);draw()}})}
+/* ---------- רשת סקופ ---------- */
+function grid(c,w,h,divx,divy){c.fillStyle='#031a10';c.fillRect(0,0,w,h);c.strokeStyle='rgba(57,255,122,.12)';c.lineWidth=1;
+ for(var i=1;i<divx;i++){c.beginPath();c.moveTo(i*w/divx,0);c.lineTo(i*w/divx,h);c.stroke()}for(var j=1;j<divy;j++){c.beginPath();c.moveTo(0,j*h/divy);c.lineTo(w,j*h/divy);c.stroke()}
+ c.strokeStyle='rgba(57,255,122,.3)';c.beginPath();c.moveTo(w/2,0);c.lineTo(w/2,h);c.moveTo(0,h/2);c.lineTo(w,h/2);c.stroke()}
+function trace(c,col,pts,wd){c.strokeStyle=col;c.lineWidth=wd||3;c.shadowColor=col;c.shadowBlur=8;c.beginPath();pts.forEach(function(p,i){if(i)c.lineTo(p[0],p[1]);else c.moveTo(p[0],p[1])});c.stroke();c.shadowBlur=0}
+function label(c,t,x,y,col){c.direction='ltr';c.textAlign='left';c.fillStyle=col||'#e9fff1';c.font='bold 22px system-ui,sans-serif';c.fillText(t,x,y)}
+/* ---------- 1. סקופ וליסז׳ו ---------- */
+var SC={m:'yt',ph:45,r:1,am:1};
+seg('[data-sm]','sm',function(v){SC.m=v});
+$('#scPhR').oninput=function(){SC.ph=+this.value;$('#scPh').textContent=SC.ph+'°';draw()};
+$('#scRat').onchange=function(){SC.r=+this.value;draw()};
+$('#scAmR').oninput=function(){SC.am=this.value/100;$('#scAm').textContent=this.value+'%';draw()};
+function drawScope(cv,o,anim){var c=cv.getContext('2d'),w=cv.width,h=cv.height,A=h*0.38,ph=o.ph*Math.PI/180,sh=anim?(performance.now()-T0)/1000*0.6:0;grid(c,w,h,10,8);
+ if(o.m==='yt'){var p1=[],p2=[];for(var x=0;x<=w;x+=3){var t=x/w*4*Math.PI+sh;p1.push([x,h/2-A*Math.sin(t)]);p2.push([x,h/2-A*o.am*Math.sin(o.r*t+ph)])}
+  trace(c,'#ffd23f',p1);trace(c,'#4fc3ff',p2);label(c,'CH1',12,30,'#ffd23f');label(c,'CH2',12,58,'#4fc3ff')}
+ else{var p=[],N=600;for(var i=0;i<=N;i++){var tt=i/N*2*Math.PI*(o.r%1?2:1);p.push([w/2+A*1.15*Math.sin(tt),h/2-A*o.am*Math.sin(o.r*tt+ph)])}trace(c,'#39ff7a',p);
+  if(o.r===1&&o.mark){c.setLineDash([8,6]);c.strokeStyle='#ff5a6a';c.lineWidth=2;var b=A*o.am,a=b*Math.sin(ph);c.beginPath();c.moveTo(w/2-12,h/2-a);c.lineTo(w/2-12,h/2+a);c.stroke();c.strokeStyle='#ffd23f';c.beginPath();c.moveTo(w/2+12,h/2-b);c.lineTo(w/2+12,h/2+b);c.stroke();c.setLineDash([]);
+   label(c,'a',w/2-40,h/2+8,'#ff5a6a');label(c,'b',w/2+20,h/2-b+24,'#ffd23f')}}}
+function infoScope(){var h;if(SC.m==='yt')h='שני ערוצים באותו מסך: CH2 מוזז ב־<bdi dir="ltr">'+SC.ph+'°</bdi> ביחס ל־CH1. בהפרש של 90° ערוץ אחד מגיע לשיא בדיוק כשהשני עובר באפס.';
+ else if(SC.r!==1)h='יחס תדרים <bdi dir="ltr">'+$('#scRat').selectedOptions[0].text+'</bdi>: מספר "הלולאות" בציר האנכי לעומת האופקי נותן את יחס התדרים. כך משווים תדר לא ידוע לתדר ייחוס.';
+ else{var s=Math.sin(SC.ph*Math.PI/180);h='שיטת ליסז׳ו: <bdi dir="ltr">sinφ = a / b</bdi>, כאשר a = חיתוך האליפסה עם הציר האנכי ו־b = הגובה המרבי. כאן <bdi dir="ltr">a/b = '+s.toFixed(2)+'</bdi> ולכן <bdi dir="ltr">φ ≈ '+SC.ph+'°</bdi>. '+(SC.ph===0||SC.ph===180?'בהפרש 0° או 180° מקבלים קו ישר.':SC.ph===90?'ב־90° (ובאמפליטודות שוות) מתקבל עיגול.':'')}
+ $('#scInfo').innerHTML=h}
+/* ---------- 2. יישור וסינון ---------- */
+var RC={m:'half',U:17,c:0,I:0.1},CAPS=[0,100,470,1000,2200];
+seg('[data-rm]','rm',function(v){RC.m=v});
+$('#rcUR').oninput=function(){RC.U=+this.value;$('#rcU').textContent=RC.U+'V';draw()};
+$('#rcCR').oninput=function(){RC.c=+this.value;$('#rcC').textContent=RC.c?CAPS[RC.c]+'µF':'ללא';draw()};
+$('#rcIR').oninput=function(){RC.I=this.value/1000;$('#rcI').textContent=this.value+'mA';draw()};
+function rectWave(o,n){var f=50,T=1/f,C=CAPS[o.c]*1e-6,vd=o.m==='full'?1.4:o.m==='half'?0.7:0,pts=[],v=0,dt=4*T/n,sum=0,mn=1e9,mx=-1e9;
+ for(var k=0;k<=n*2;k++){var t=k*dt,s=o.U*Math.sin(2*Math.PI*f*t),src=o.m==='none'?s:o.m==='half'?Math.max(0,s-vd):Math.max(0,Math.abs(s)-vd);
+  if(o.m==='none'||!C)v=src;else{if(src>=v)v=src;else v=Math.max(0,v-o.I/C*dt)}
+  if(k>=n){pts.push([k-n,v,s]);sum+=v;mn=Math.min(mn,v);mx=Math.max(mx,v)}}
+ return{p:pts,avg:sum/pts.length,rp:mx-mn,mx:mx}}
+function drawRect(cv,o){var c=cv.getContext('2d'),w=cv.width,h=cv.height,n=360,r=rectWave(o,n),Y=function(v){return h/2-v/Math.max(o.U,1)*h*0.42};grid(c,w,h,8,8);
+ trace(c,'rgba(255,210,63,.45)',r.p.map(function(q,i){return[i/n*w,Y(q[2])]}),2);trace(c,'#39ff7a',r.p.map(function(q,i){return[i/n*w,Y(q[1])]}),3);
+ c.setLineDash([6,6]);c.strokeStyle='#ff9f43';c.lineWidth=2;c.beginPath();c.moveTo(0,Y(r.avg));c.lineTo(w,Y(r.avg));c.stroke();c.setLineDash([]);
+ label(c,'IN',12,28,'#ffd23f');label(c,'OUT',12,56,'#39ff7a');label(c,'DC',w-50,Y(r.avg)-8,'#ff9f43');return r}
+function infoRect(r){$('#rcDC').textContent=(RC.m==='none'?0:r.avg).toFixed(2)+'V';$('#rcRp').textContent=RC.m==='none'?'–':r.rp.toFixed(2)+'V';$('#rcF').textContent=RC.m==='none'?'50Hz':RC.m==='half'?'50Hz':'100Hz';
+ var h;if(RC.m==='none')h='ללא יישור הממוצע של גל סינוס על מחזור שלם הוא <bdi dir="ltr">0</bdi>. ערך יעיל: <bdi dir="ltr">'+(RC.U*0.707).toFixed(1)+'V</bdi>.';
+ else if(!RC.c)h=(RC.m==='half'?'יישור חד־דרכי ללא קבל: <bdi dir="ltr">U_DC = U_max / π = '+(RC.U/Math.PI).toFixed(2)+'V</bdi>':'יישור דו־דרכי ללא קבל: <bdi dir="ltr">U_DC = 2·U_max / π = '+(2*RC.U/Math.PI).toFixed(2)+'V</bdi>')+' (בנוסחה התיאורטית; בסימולציה מופחת גם מפל המתח על הדיודות: '+(RC.m==='half'?'0.7V':'1.4V בגשר')+').';
+ else h='קבל סינון נטען לשיא ונפרק דרך העומס בין השיאים. קבל גדול יותר או זרם עומס קטן יותר ⇐ אדוות קטנה יותר, והמתח מתקרב לשיא. '+(RC.m==='full'?'ביישור דו־דרכי האדוות בתדר 100Hz, ולכן קטנה בערך בחצי.':'');
+ $('#rcInfo').innerHTML=h}
+/* ---------- 3. מגבר שרת ---------- */
+var OP={m:'inv',rf:20,ri:10,vi:2},VCC=12;
+seg('[data-om]','om',function(v){OP.m=v;schem()});
+$('#opRfR').oninput=function(){OP.rf=+this.value;$('#opRf').textContent=OP.rf+'kΩ';draw()};
+$('#opRiR').oninput=function(){OP.ri=+this.value;$('#opRi').textContent=OP.ri+'kΩ';draw()};
+$('#opViR').oninput=function(){OP.vi=+this.value;$('#opVi').textContent=OP.vi+'V';draw()};
+function schem(){var m=OP.m,s='<g stroke="#39ff7a" stroke-width="3" fill="none" stroke-linecap="round"><path d="M150 30 L150 90 L210 60 Z" fill="#06261a"/><path d="M210 60 H300"/><text x="156" y="48" fill="#e9fff1" stroke="none" font-size="16">−</text><text x="156" y="84" fill="#e9fff1" stroke="none" font-size="16">+</text>';
+ var R=function(x,y){return '<rect x="'+x+'" y="'+(y-7)+'" width="36" height="14" rx="3" fill="#06261a"/>'},Cp=function(x,y){return '<path d="M'+x+' '+(y-10)+' V'+(y+10)+' M'+(x+8)+' '+(y-10)+' V'+(y+10)+'"/>'};
+ if(m==='inv'||m==='int'||m==='dif'){s+='<path d="M20 42 H60 M96 42 H150 M120 42 V12 H180 M216 12 H250 V60"/>';s+=(m==='dif'?Cp(70,42)+'<path d="M60 42 H70 M78 42 H96"/>':R(60,42));s+=(m==='int'?Cp(195,12)+'<path d="M180 12 H195 M203 12 H216"/>':R(180,12));s+='<path d="M150 78 H130 V100"/><path d="M122 100 H138"/>'}
+ else if(m==='non'){s+='<path d="M20 78 H150 M150 42 H120 V100 M120 42 V12 H180 M216 12 H250 V60"/>'+R(102,100).replace('x="102"','x="102"')+R(180,12)+'<path d="M120 100 V112"/>'}
+ else{s+='<path d="M20 42 H150 M150 78 H110 V100"/><path d="M102 100 H118"/>'}
+ s+='<text x="10" y="'+(m==='non'?72:36)+'" fill="#ffd23f" stroke="none" font-size="15">Vin</text><text x="300" y="54" fill="#4fc3ff" stroke="none" font-size="15">Vout</text></g>';$('#opSch').innerHTML=s;
+ $('#opL1').style.display=m==='cmp'?'none':'';$('#opL2').style.display=m==='cmp'?'none':'';draw()}
+function opWave(o,n){var I=[],O=[],g=o.m==='inv'?-o.rf/o.ri:o.m==='non'?1+o.rf/o.ri:0,acc=0,dt=1/n,k=1/(o.ri*o.rf*0.02);
+ for(var i=0;i<=n;i++){var t=i/n*2,vi,vo;
+  if(o.m==='int'){vi=o.vi*(Math.floor(t*2)%2?-1:1);acc+=-vi*dt*6*(o.rf>0?10/o.ri:1)*(20/o.rf);vo=acc}
+  else if(o.m==='dif'){var ph=(t*2)%1;vi=o.vi*(ph<.5?4*ph-1:3-4*ph);vo=-(ph<.5?1:-1)*o.vi*(o.rf/o.ri)*0.8}
+  else{vi=o.vi*Math.sin(2*Math.PI*t);vo=o.m==='cmp'?(vi>0?VCC:-VCC):g*vi}
+  I.push(vi);O.push(Math.max(-VCC+0.5,Math.min(VCC-0.5,vo)))}
+ if(o.m==='int'){var mn=Math.min.apply(null,O),mx=Math.max.apply(null,O),mid=(mn+mx)/2;O=O.map(function(v){return Math.max(-VCC+0.5,Math.min(VCC-0.5,v-mid))})}
+ return{I:I,O:O,g:g}}
+function drawOp(cv,o){var c=cv.getContext('2d'),w=cv.width,h=cv.height,n=400,r=opWave(o,n),Y=function(v){return h/2-v/14*h*0.46};grid(c,w,h,10,8);
+ c.setLineDash([4,6]);c.strokeStyle='rgba(255,90,106,.6)';c.lineWidth=1.5;[VCC,-VCC].forEach(function(v){c.beginPath();c.moveTo(0,Y(v));c.lineTo(w,Y(v));c.stroke()});c.setLineDash([]);
+ trace(c,'#ffd23f',r.I.map(function(v,i){return[i/n*w,Y(v)]}),2.5);trace(c,'#4fc3ff',r.O.map(function(v,i){return[i/n*w,Y(v)]}),3);
+ label(c,'Vin',12,28,'#ffd23f');label(c,'Vout',12,56,'#4fc3ff');label(c,'±12V',w-80,Y(VCC)-6,'#ff5a6a');return r}
+function infoOp(r){var m=OP.m,h,clip=Math.abs(r.g*OP.vi)>=VCC-0.5;
+ if(m==='inv')h='מגבר מהפך: <bdi dir="ltr">A = −R_f / R_in = '+r.g.toFixed(2)+'</bdi>. המוצא הפוך במופע (180°) לכניסה.';
+ else if(m==='non')h='מגבר לא מהפך: <bdi dir="ltr">A = 1 + R_f / R_in = '+r.g.toFixed(2)+'</bdi>. המוצא באותו מופע כמו הכניסה.';
+ else if(m==='cmp')h='משווה (ללא משוב): הגבר "אין־סופי", ולכן כל הפרש קטן בין הכניסות מקפיץ את המוצא ל־<bdi dir="ltr">+Vcc</bdi> או ל־<bdi dir="ltr">−Vcc</bdi>. זה האופיין של מגבר אידיאלי.';
+ else if(m==='int')h='משלב (אינטגרטור): <b>קבל במשוב</b>, נגד בכניסה. גל מרובע בכניסה ⇐ גל משולש במוצא (המוצא הוא סכום הכניסה לאורך הזמן, בהיפוך).';
+ else h='גוזר (דיפרנציאטור): <b>קבל בכניסה</b>, נגד במשוב. גל משולש בכניסה ⇐ גל מרובע במוצא (המוצא פרופורציונלי לקצב השינוי של הכניסה).';
+ if((m==='inv'||m==='non')&&clip)h+=' <b style="color:#ff5a6a">המוצא נקטם ב־±12V</b> – מגבר אינו יכול לתת מתח גבוה ממתח ההזנה.';
+ $('#opInfo').innerHTML=h}
+/* ---------- 4. אתגר ---------- */
+var G={q:null,i:0,s:0,best:0,done:false};
+function shuf(a){for(var i=a.length-1;i>0;i--){var j=Math.random()*(i+1)|0,t=a[i];a[i]=a[j];a[j]=t}return a}
+function genQ(){var k=Math.random()*4|0,q;
+ if(k===0){var ph=[0,30,60,90,180][Math.random()*5|0];q={draw:function(cv){drawScope(cv,{m:'xy',ph:ph,r:1,am:1,mark:true})},t:'מה הפרש המופע בין שני הערוצים לפי צורת ליסז׳ו?',o:['0°','30°','60°','90°','180°'].filter(function(x){return x!==ph+'°'}).slice(0,3).concat([ph+'°']),a:ph+'°',e:'sinφ = a/b. קו ישר עולה = 0°, קו יורד = 180°, עיגול = 90°.'}}
+ else if(k===1){var r=[1,2,1.5,3][Math.random()*4|0],nm={1:'1 : 1',2:'2 : 1',1.5:'3 : 2',3:'3 : 1'};q={draw:function(cv){drawScope(cv,{m:'xy',ph:30,r:r,am:1})},t:'מה יחס התדרים (אנכי : אופקי) לפי צורת ליסז׳ו?',o:['1 : 1','2 : 1','3 : 2','3 : 1'],a:nm[r],e:'סופרים את נקודות המגע של הצורה עם הצלע העליונה לעומת הצלע הצדדית.'}}
+ else if(k===2){var md=['half','full'][Math.random()*2|0],cap=Math.random()<.5?0:3,U=[10,15,20][Math.random()*3|0],dc=md==='half'?U/Math.PI:2*U/Math.PI;
+  if(cap){q={draw:function(cv){drawRect(cv,{m:md,U:U,c:cap,I:0.1})},t:'מה תפקיד הרכיב שגרם למתח במוצא להיות כמעט קבוע?',o:['קבל סינון','דיודת זנר בטור','נגד עומס','שנאי מבדל'],a:'קבל סינון',e:'הקבל נטען לשיא ונפרק לאט דרך העומס – כך נשארת רק אדוות קטנה.'}}
+  else q={draw:function(cv){drawRect(cv,{m:md,U:U,c:0,I:0.1})},t:'מתח השיא '+U+'V. מה המתח הישר (הממוצע) במוצא, לפי הנוסחה?',o:shuf([(U/Math.PI).toFixed(1)+'V',(2*U/Math.PI).toFixed(1)+'V',(U*0.707).toFixed(1)+'V',U+'V']),a:dc.toFixed(1)+'V',e:md==='half'?'חד־דרכי: U_max / π.':'דו־דרכי: 2·U_max / π.'}}
+ else{var mo=['inv','non','int','dif'][Math.random()*4|0],nm2={inv:'מגבר מהפך',non:'מגבר לא מהפך',int:'משלב',dif:'גוזר'};q={draw:function(cv){drawOp(cv,{m:mo,rf:20,ri:10,vi:mo==='non'?2:3})},t:'איזה מעגל מגבר שרת מתאים לצורות הגל (צהוב = כניסה, כחול = מוצא)?',o:['מגבר מהפך','מגבר לא מהפך','משלב','גוזר'],a:nm2[mo],e:{inv:'המוצא מוגבר והפוך במופע.',non:'המוצא מוגבר ובאותו מופע.',int:'מרובע נכנס, משולש יוצא.',dif:'משולש נכנס, מרובע יוצא.'}[mo]}}
+ q.o=shuf(q.o.slice());return q}
+function gNew(){G.i=0;G.s=0;G.done=false;gNext()}
+function gNext(){G.i++;if(G.i>6){gEnd();return}G.q=genQ();G.ans=false;$('#gmQn').textContent='שאלה '+G.i+' / 6';$('#gmSc').textContent='ניקוד: '+G.s;$('#gmBest').textContent=G.best?'שיא: '+G.best+'/6':'';
+ G.q.draw($('#cvGame'));$('#gmQ').textContent=G.q.t;$('#gmFb').innerHTML='';$('#gmNext').hidden=true;
+ $('#gmOpts').innerHTML=G.q.o.map(function(o){return '<button type="button">'+o+'</button>'}).join('');
+ $$('#gmOpts button').forEach(function(b){b.onclick=function(){if(G.ans)return;G.ans=true;var ok=b.textContent===G.q.a;if(ok)G.s++;b.classList.add(ok?'ok':'no');
+  $$('#gmOpts button').forEach(function(x){if(x.textContent===G.q.a)x.classList.add('ok')});$('#gmFb').innerHTML=(ok?'✓ נכון! ':'✗ התשובה: <bdi dir="ltr">'+G.q.a+'</bdi>. ')+G.q.e;$('#gmSc').textContent='ניקוד: '+G.s;$('#gmNext').hidden=false;$('#gmNext').textContent=G.i===6?'סיום ✓':'הבאה ←'}})}
+function gEnd(){G.best=Math.max(G.best,G.s);if(CX){CX.S.lab={best:G.best};CX.save()}$('#gmQ').textContent='סיימת! '+G.s+' מתוך 6.';$('#gmOpts').innerHTML='';$('#gmFb').innerHTML=G.s>=5?'מצוין – אתה קורא סקופ כמו טכנאי.':'כדאי לחזור ללשוניות הסקופ, היישור והמגבר ולשחק עם הפקדים.';$('#gmNext').hidden=true;$('#gmBest').textContent='שיא: '+G.best+'/6'}
+$('#gmNext').onclick=gNext;$('#gmNew').onclick=gNew;
+/* ---------- ציור ---------- */
+function draw(){if(TAB==='scope'){drawScope($('#cvScope'),SC,true);infoScope()}else if(TAB==='rect'){infoRect(drawRect($('#cvRect'),RC))}else if(TAB==='op'){infoOp(drawOp($('#cvOp'),OP))}}
+function loop(){cancelAnimationFrame(RAF);var on=$('#lab').classList.contains('on');if(!on)return;if(TAB==='scope'&&SC.m==='yt')drawScope($('#cvScope'),SC,true);RAF=requestAnimationFrame(loop)}
+window.LAB_OPEN=function(cx){if(!CX){CX=cx;var sv=cx.S.lab;if(sv&&sv.best)G.best=sv.best}cx.show('lab');schem();tab(TAB);setTimeout(loop,50)};
 })();
 </script>
 
