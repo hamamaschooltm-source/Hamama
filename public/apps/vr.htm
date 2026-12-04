@@ -2566,6 +2566,9 @@ setTimeout(()=>{try{if(MODE!=='phone')return;const D=document;
  /* "🧭 לאן?": פותח את הכרטיס, מדליק חיצים ומקריא את הצעד */
  const _hmC=helpMe;helpMe=function(){try{if(MIN)setMin(false);FORCE=nowS()+14;ROUTE=null;ob.classList.remove('fl');void ob.offsetWidth;ob.classList.add('fl');snd('beep');const m=ob.querySelector('.ms').textContent;if(m){try{speak(m)}catch(e){}return}}catch(e){}return _hmC()};window.__helpMe=helpMe;
  st.textContent+='#hm-obj.fl{animation:hmF 1s 2}@keyframes hmF{50%{box-shadow:0 0 0 6px rgba(241,196,15,.6);transform:translateX(-50%) scale(1.04)}}';
+ /* השליח דני: אם לא הגיע תוך 20 שניות (נתקע בדרך) – ההזמנה נמסרת אוטומטית. אחרי 6 שניות אפשר לקחת מיד בכפתור */
+ let ordT=null;const deliverNow=()=>{try{if(!ORD.length)return;giveOrders();try{if(COUR&&COUR.object3D){const p=rig.object3D.position;COUR.object3D.position.set(p.x+1.2,0,p.z+1.2)}}catch(e){}}catch(e){console.warn('deliver',e)}};
+ setInterval(()=>{try{if(ORD.length){if(ordT==null)ordT=secs;else if(secs-ordT>=20){deliverNow();ordT=null}}else ordT=null}catch(e){}},1000);
  let lastH='';
  setInterval(()=>{try{let head='',msg='',tg=null,go=null;
   if(tut<TUT.length){head='הדרכה · שלב '+(tut+1)+' מתוך '+TUT.length;msg=String(TUT[tut].t).replace(/^\d+\.\s*/,'')}
@@ -2591,6 +2594,7 @@ setTimeout(()=>{try{if(MODE!=='phone')return;const D=document;
    if(/לחצן כתום|הכפתור הכתום/.test(msg)){const c=connPlan();if(c){msg=c.msg;tg=c.tg||null;go=c.go||null}}
    if(!tg&&!done.plan){try{const g=NPCR.arch;if(g)tg=objT('האדריכלית דנה',g)}catch(e){}}
    if(!tg&&!fs&&!ORD.length&&!(pl&&pl.length)&&!/📋|🛒|דנה/.test(msg)){try{const n=open()[0];if(n&&n.box&&n.box.object3D){tg=zt(n.z,n.n,n.box)}}catch(e){}}}
+  try{if(ORD.length&&tut>=TUT.length){const w=ordT==null?0:secs-ordT;msg='🚚 השליח דני בדרך אליך עם ההזמנה'+(w<20?' (עד '+(20-w)+' שניות)':'')+'.';tg=null;if(w>=6)go=['📦 קבל את ההזמנה עכשיו',deliverNow]}}catch(e){}
   if(msg==='סיימת הכול')msg='';msg=fix(msg);if(msg.length>190)msg=msg.slice(0,188)+'…';
   if(!go&&/🛒/.test(msg)&&window.__qsOpen)go=['🛒 פתח הזמנה',()=>window.__qsOpen()];
   if(!go&&/📋/.test(msg))go=['📋 פתח את הלוח',()=>openB((msg.match(/חוק החשמל/)?'law':null))];
