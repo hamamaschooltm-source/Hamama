@@ -2419,8 +2419,22 @@ if(h!==last){last=h;c.innerHTML=h;c.style.display=h?'block':'none'}}catch(e){}},
   if(!n&&stage===0&&done.el&&!done.fl2)return 'הקבלן בונה קומה שנייה. בינתיים אפשר לסיים משימות אחרות';}catch(e){}
   return _h2()}},0);
  if(/[?&]qa=1/.test(location.search))window.__vrqa={st:()=>({stage,FY:window.__FY,built:F2.built,roof:F2.roof,done:Object.assign({},done),tool,money,open:open().map(t=>t.id),hint:hint(),pos:[rig.object3D.position.x,rig.object3D.position.y,rig.object3D.position.z]}),
-  set:(k)=>{done[k]=1;ref()},build,lift:window.__lift,act:k=>act(k),work:id=>work(T.find(t=>t.id===id)),setTool:k=>{owned[k]=1;tool=k},skipTut:()=>{tut=TUT.length},law:()=>{try{lawOK=true}catch(e){}},secs:()=>secs,plan:()=>{done.plan=1},tp:(x,z)=>{rig.object3D.position.set(x,(window.__FY||0),z)}};
+  set:(k)=>{done[k]=1;ref()},build,lift:window.__lift,act:k=>act(k),work:id=>work(T.find(t=>t.id===id)),setTool:k=>{owned[k]=1;tool=k},skipTut:()=>{tut=TUT.length},law:()=>{try{lawOK=true}catch(e){}},secs:()=>secs,plan:()=>{done.plan=1},tp:(x,z)=>{rig.object3D.position.set(x,(window.__FY||0),z)},need:(e,f)=>{N7.en=e;N7.food=f},plan1:()=>{const p=planFor();return p&&p.map(x=>[x.k,x.msg,x.tgt&&[x.tgt.x,x.tgt.z]])}};
 }catch(e){console.warn('floor2',e)}})();
+
+/* ===== צרכים קריטיים (אוכל / שינה) קודמים לכל משימה: החיצים מובילים לשם ===== */
+setTimeout(()=>{try{if(typeof planFor!=='function'||typeof N7==='undefined')return;const _pfN=planFor;
+ const needStep=()=>{if(typeof LK!=='undefined'&&LK.m)return null;const up=(window.__FY||0)>0;
+  if(N7.en<15){const st=HOME.built?{k:'sleep',name:'המיטה בבית שלך',tgt:tg6('המיטה בבית',HOME.x-1.9,HOME.z+.6,[HOME.x-1.9,.6,HOME.z-1.2],'bed'),msg:'אתה עייף מאוד ('+Math.round(N7.en)+'% אנרגיה). לך לבית שלך לפי החיצים, כוון אל המיטה ולחץ "פעולה" כדי לישון.'}
+   :{k:'sleep',name:'הערסל בחוף',tgt:tg6('הערסל',-17,10.8,[-17,.6,10],'hm'),msg:'אתה עייף מאוד ('+Math.round(N7.en)+'% אנרגיה). אין לך עדיין בית, אז לך לערסל בחוף לפי החיצים, שכב בו ונוח עד שהאנרגיה תעלה.'};
+   if(up)st.msg='רד במעלית לקומה 1 ואז: '+st.msg;return st}
+  if(N7.food<15){const st={k:'eat',name:'מטבח המחנה',tgt:tg6('מחנה החוף',13,10.6,[13,1,13],'camp'),msg:'אתה רעב מאוד ('+Math.round(N7.food)+'% אוכל). לך למטבח המחנה בחוף לפי החיצים וקנה ארוחה (12 ₪)'+(HOME.built?', או אכול בבית שלך.':'.')};
+   if(up)st.msg='רד במעלית לקומה 1 ואז: '+st.msg;return st}
+  return null};
+ planFor=function(){const p=_pfN();try{const n=needStep();if(n){const st=[n].concat((p||[]).filter(x=>x.k!==n.k));st.forEach((x,i)=>{if(x.tgt)x.tgt.stepTxt='שלב '+(i+1)+' מתוך '+st.length});return st}}catch(e){console.warn('needs',e)}return p};
+ /* תזכורת מוקדמת יותר וברורה: מה המצב ולאן ללכת */
+ let lastN=0;setInterval(()=>{try{if(tut<TUT.length||(typeof LK!=='undefined'&&LK.m))return;const n=needStep();if(n&&secs-lastN>30){lastN=secs;toast('⚠️ '+n.msg+'\nהחיצים הירוקים מובילים לשם.','#e67e22',6000);snd('beep');try{FORCE=nowT6()+12;ROUTE=null}catch(e){}}}catch(e){}},2000);
+}catch(e){console.warn('needs0',e)}},0);
 /* ---- לוח ההדרכה הכתום: טקסט תואם למה שיש בעולם ---- */
 (function(){const w=' (הלוח הכתום הגדול על עמוד, מימין לשלט הראשי)';
 try{const i=TUT.findIndex(t=>t.id==='test');if(i>=0){const f=()=>{const t=TUT[i].t;if(t.indexOf('הלוח הכתום הגדול')<0)TUT[i].t=t.replace('לוח ההדרכה הכתום','לוח ההדרכה הכתום'+w)};f()}}catch(e){console.warn('mod14',e)}})();
