@@ -814,7 +814,7 @@ if(m&&specCheck(t,m))return;
 const b4=!!done[t.id];_work(t);if(!b4&&done[t.id]){if(m)inv[m]--,(i=>{if(i>=0)invN.splice(i,1)})(invN.findIndex(x=>x.indexOf(nm(m))===0)),spUse(m);lg('task',t.n);if(LAWT[t.id])setTimeout(()=>toast('בוצע: '+t.n+'\nלפי החוק: '+LAWT[t.id],'#2ecc71',6500),700);if(r)wire=null;simDraw()}};
 mainsw=function(){const was=mainOn;_mainsw();if(!was&&mainOn){lg('power','הופעל מפסק ראשי');faultOnPower()}if(was&&!mainOn)lg('power','נותק מפסק ראשי');simDraw()};
 testpt=function(){_testpt();if(tool==='TESTER'||tool==='FLUKE'){nTests++;if(!mainOn)lg('test','נבדק היעדר מתח')}};
-hint=function(){const n=open()[0];if(ORD.length)return 'ממתין לשליח דני עם ההזמנה (הוא בדרך אליך)';if(tut>=TUT.length&&!lawOK)return 'סיים את תדרוך חוק החשמל בלוח משמאל לכניסה';
+hint=function(){const n=open()[0];if(ORD.length)return 'ממתין לשליח דני עם ההזמנה (הוא בדרך אליך)';if(tut>=TUT.length&&!lawOK)return (MODE==='phone'?'סיים את תדרוך חוק החשמל: לחץ "📋 לוח" בראש המסך ← "חוק החשמל"':'סיים את תדרוך חוק החשמל בלוח משמאל לכניסה');
 const f=curFault14();if(f)return 'אתר תקלה במעגל "'+f.grp+'": בדוק עם פלוק את הסמנים בצבע תכלת';
 if(n&&MAT[n.id]&&!(inv[MAT[n.id]]>0)&&done.plan)return 'קנה בקטלוג: '+nm(MAT[n.id])+(SPEC22[n.id]?' – '+SPEC22[n.id].need:'')+' (לשונית קטלוג, "למשימה")';
 if(n&&ROLE[n.id]&&!wire&&done.plan)return 'בחר מוליך: '+RN[ROLE[n.id]];return _hint()};
@@ -2477,6 +2477,85 @@ setTimeout(()=>{try{if(MODE!=='phone')return;const D=document;
  /* ההנחיה מפנה לכפתור במקום לשלט */
  const _pfQ=planFor;planFor=function(){const p=_pfQ();try{if(p)p.forEach(x=>{if(x.k==='mat'){x.tgt=null;x.msg='צריך חומר למשימה. לחץ על הכפתור הצהוב "🛒 הזמנה" בראש המסך ובחר "הזמן". השליח דני יביא לך.'}else if(x.k==='tool'){x.tgt=null;x.msg='צריך '+TL[(open()[0]||{}).tool]+'. לחץ על "🛒 הזמנה" בראש המסך ו"קנה עכשיו".'}})}catch(e){}return p};
 }catch(e){console.warn('qs0',e)}},0);
+
+/* ===== טלפון: בלי לוחות תלת-ממד מסובכים. "📋 לוח" דיגיטלי, רשימת משימות, וכרטיס משימה עם חץ ומרחק ===== */
+setTimeout(()=>{try{if(MODE!=='phone')return;const D=document;
+ /* --- א. הסתרת לוח האי (כולל הלוחות החומים) והלוח הראשי מהעולם --- */
+ const hideHub=()=>{try{HUB.g.setAttribute('visible',false);HUB.g.object3D.position.y=-100;BD.setAttribute('visible',false);BD.object3D.position.y=-100;
+  Object.keys(PNL).forEach(k=>{const P=PNL[k];P.shown=false;P.g.setAttribute('visible',false);P.g.object3D.visible=false;P.g.object3D.position.y=-100;P.rows.concat(P.nav).forEach(o=>o.b.classList.remove('interactive'))});
+  HUB.tabs.forEach(t=>t.b.classList.remove('interactive'))}catch(e){console.warn('hub-hide',e)}};
+ HUB.set=function(id){HUB.cur=id;hideHub()};hideHub();
+ try{for(let i=COL.length-1;i>=0;i--){const c=COL[i];if(Math.abs(c.x-HUB.x)<.01&&Math.abs(c.z-HUB.z)<.01&&Math.abs(c.w-3.6)<.01)COL.splice(i,1)}}catch(e){}
+ const st=D.createElement('style');st.textContent=
+ '#ph13-tut{display:none!important}'+
+ '#bd-btn{position:fixed;z-index:31;top:calc(env(safe-area-inset-top) + 2vmin);right:calc(env(safe-area-inset-right) + 3vmin + 84vmin);height:11vmin;max-height:56px;padding:0 10px;border-radius:14px;background:rgba(20,40,60,.88);color:#fff;border:2px solid rgba(255,255,255,.75);font:700 max(12px,2.4vmin)/1 system-ui,sans-serif;pointer-events:auto}'+
+ '#bd{position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.55);display:none;align-items:flex-end;justify-content:center;pointer-events:auto}#bd.on{display:flex}'+
+ '#bd .sh{width:min(760px,100vw);max-height:calc(100vh - 60px);display:flex;flex-direction:column;background:#0f1d27;color:#fff;border-radius:18px 18px 0 0;direction:rtl;font:15px/1.5 system-ui,Arial,sans-serif;box-shadow:0 -6px 24px rgba(0,0,0,.5)}'+
+ '#bd .hd{display:flex;align-items:center;gap:8px;padding:10px 12px 6px}#bd .hd h3{margin:0;font-size:18px;flex:1}#bd .x{min-width:44px;min-height:40px;border-radius:12px;border:1px solid #456;background:#1b2e3c;color:#fff;font-size:18px}'+
+ '#bd .tabs{display:flex;gap:6px;overflow-x:auto;padding:0 12px 8px;flex-shrink:0;scrollbar-width:none}#bd .tabs button{flex:0 0 auto;min-height:38px;padding:0 12px;border-radius:19px;border:1px solid #2c4a5e;background:#162836;color:#cfe;font:600 14px system-ui,sans-serif}#bd .tabs button.on{background:#f1c40f;color:#000;border-color:#f1c40f}'+
+ '#bd .bdy{overflow:auto;padding:4px 14px 18px}#bd .txt{white-space:pre-wrap;background:#162836;border:1px solid #2c4a5e;border-radius:14px;padding:10px 12px}#bd .rows{display:flex;flex-direction:column;gap:6px;margin-top:10px}#bd .rows button{min-height:44px;border-radius:12px;border:0;background:#2c7a7b;color:#fff;font:600 15px system-ui,sans-serif;text-align:right;padding:8px 12px}#bd .nav{display:flex;gap:6px;margin-top:8px}#bd .nav button{flex:1;min-height:42px;border-radius:12px;border:0;background:#7a5a2c;color:#fff;font:700 14px system-ui,sans-serif}'+
+ '#bd .tk{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-top:1px solid #23394a}#bd .tk:first-child{border-top:0}#bd .tk .ic{font-size:18px;width:24px;text-align:center}#bd .tk .nm{flex:1}#bd .tk small{display:block;color:#9ab;font-size:13px}#bd .tk.now{background:rgba(46,204,113,.1);border-radius:10px;padding:8px}'+
+ '#hm-obj{position:fixed;z-index:30;top:calc(env(safe-area-inset-top) + 15vmin);left:50%;transform:translateX(-50%);max-width:min(60vw,560px);border-radius:14px;background:rgba(8,20,30,.84);border:1.5px solid #f1c40f;color:#fff;direction:rtl;font:600 15px/1.45 system-ui,Arial,sans-serif;box-shadow:0 4px 18px rgba(0,0,0,.4);pointer-events:auto;display:none}'+
+ '#hm-obj .in{display:flex;gap:8px;align-items:flex-start;padding:8px 12px}#hm-obj .tx{flex:1}#hm-obj .h{font-size:12px;color:#2ecc71;display:flex;gap:8px;align-items:center}#hm-obj .wp{color:#f1c40f;font-weight:800;white-space:nowrap}#hm-obj .wp i{display:inline-block;font-style:normal;transition:transform .25s}'+
+ '#hm-obj .mn{min-width:34px;min-height:34px;border-radius:10px;border:1px solid rgba(255,255,255,.3);background:transparent;color:#fff;font-size:16px}#hm-obj .go{margin-top:6px;min-height:36px;padding:0 12px;border-radius:10px;border:0;background:#f1c40f;color:#000;font:800 14px system-ui,sans-serif}'+
+ '#hm-obj.min{max-width:none}#hm-obj.min .tx,#hm-obj.min .go{display:none}#hm-obj .pill{display:none;padding:6px 12px;font-size:14px}#hm-obj.min .in{display:none}#hm-obj.min .pill{display:block}'+
+ 'body.qs-open #hm-obj,body.qs-open #bd-btn,body.bd-open #hm-obj,body.bd-open #qs-btn,body.bd-open #bd-btn,body.bd-open .hm-sb,body.bd-open #hm-gfx{visibility:hidden!important}';
+ D.head.appendChild(st);
+ const esc=x=>String(x==null?'':x).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'})[c]);
+ /* --- ב. "📋 לוח" דיגיטלי: כל לשוניות לוח האי, עם כפתורים אמיתיים --- */
+ const bb=D.createElement('button');bb.id='bd-btn';bb.type='button';bb.textContent='📋 לוח';bb.setAttribute('aria-label','לוח האי: משימות, חוק החשמל, מרכז היישוב ועוד');D.body.appendChild(bb);
+ const ov=D.createElement('div');ov.id='bd';ov.setAttribute('role','dialog');ov.innerHTML='<div class="sh"><div class="hd"><h3>📋 לוח האי</h3><button class="x" data-c="1" aria-label="סגירה">✕</button></div><div class="tabs"></div><div class="bdy"></div></div>';D.body.appendChild(ov);
+ const tabsEl=ov.querySelector('.tabs'),body=ov.querySelector('.bdy');let cur='tasks';
+ const TABS=[['tasks','✅ משימות']].concat(HUBT.filter(t=>t[0]==='main'||PNL[t[0]]).map(t=>[t[0],t[1]]));
+ const zn=t=>{try{return (Z[t.z]?Z[t.z].n:'')+(t.f2?' · קומה 2':'')}catch(e){return ''}};
+ const nmOf=id=>{const x=T.find(q=>q.id===id)||TEAM.find(q=>q.id===id);return x?x.n:(id==='fl2'?'בניית קומה שנייה':id)};
+ function tasksHtml(){let h='<div class="txt">'+esc(STG[stage]?STG[stage].t:'')+' · הושלמו '+T.filter(t=>done[t.id]).length+' מתוך '+T.length+'</div><div style="margin-top:8px">';const nx=open()[0];
+  T.forEach(t=>{const d=!!done[t.id],o=!d&&ok(t);const miss=t.need.filter(n=>!done[n]).map(nmOf);
+   h+='<div class="tk'+(nx&&nx.id===t.id?' now':'')+'"><span class="ic">'+(d?'✔️':o?'▶️':'🔒')+'</span><div class="nm">'+esc(t.n)+(t.pay?' · '+t.pay+' ₪':'')+'<small>'+(d?'הושלם':o?'אפשר לבצע עכשיו · '+esc(zn(t))+' · כלי: '+esc(TL[t.tool]||''):'מחכה ל: '+esc(miss.join(', ')))+'</small></div></div>'});
+  try{const tm=TEAM.filter(x=>!done[x.id]);if(tm.length)h+='<div class="tk"><span class="ic">👷</span><div class="nm">הצוות עובד במקביל<small>'+esc(tm.map(x=>x.who+': '+x.n).join(' · '))+'</small></div></div>'}catch(e){}
+  return h+'</div>'}
+ function panelHtml(id){if(id==='main'){let t='';try{const a=G.getAttribute('heb');t=a&&a.t||''}catch(e){}return '<div class="txt">'+esc(t)+'</div>'}
+  const P=PNL[id];if(!P)return '';let h='<div class="txt">'+esc(P.ct||'')+'</div>';const R=P.rows.filter(o=>o.c),N=P.nav.filter(o=>o.c);
+  if(R.length)h+='<div class="rows">'+R.map(o=>'<button data-k="'+esc(o.b.dataset.k)+'">'+esc(o.c)+'</button>').join('')+'</div>';
+  if(N.length)h+='<div class="nav">'+N.map(o=>'<button data-k="'+esc(o.b.dataset.k)+'">'+esc(o.c)+'</button>').join('')+'</div>';return h}
+ function render(){const th=TABS.map(t=>'<button data-t="'+t[0]+'"'+(t[0]===cur?' class="on"':'')+'>'+esc(t[1])+'</button>').join('');if(tabsEl.__h!==th){tabsEl.__h=th;tabsEl.innerHTML=th}
+  const h=cur==='tasks'?tasksHtml():panelHtml(cur);if(body.__h!==h){body.__h=h;body.innerHTML=h}}
+ const openB=tab=>{if(tab)cur=tab;render();ov.classList.add('on');D.body.classList.add('bd-open');snd('tick');try{const b=tabsEl.querySelector('.on');b&&b.scrollIntoView({inline:'center',block:'nearest'})}catch(e){}},closeB=()=>{ov.classList.remove('on');D.body.classList.remove('bd-open')};
+ window.__bdOpen=openB;
+ bb.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();openB()});
+ ov.addEventListener('pointerdown',e=>{e.stopPropagation();if(e.target===ov)return closeB();const c=e.target.closest('[data-c]');if(c){e.preventDefault();return closeB()}
+  const t=e.target.closest('[data-t]');if(t){cur=t.dataset.t;snd('tick');return render()}
+  const k=e.target.closest('[data-k]');if(k){e.preventDefault();try{act(k.dataset.k)}catch(err){console.warn('bd-act',err)}setTimeout(render,120);setTimeout(render,500)}},{passive:false});
+ setInterval(()=>{if(ov.classList.contains('on'))render()},800);
+ /* --- ג. ההנחיה: צעדים שהפנו ללוח בעולם מפנים עכשיו ל"📋 לוח" --- */
+ const tabIn=m=>{const f=HUBT.find(t=>PNL[t[0]]&&m.indexOf(t[1])>=0);return f?f[0]:null};
+ const _pfB=planFor;planFor=function(){const p=_pfB();try{if(p)p.forEach(x=>{const m=String(x.msg||'');const tg=x.tgt;const nearHub=tg&&typeof tg.x==='number'&&Math.abs(tg.x-HUB.x)<3&&Math.abs(tg.z-HUB.z)<2;
+   if(nearHub||/לוח האי|בלוח משמאל|פתח את "/.test(m)){x.tgt=null;x.tab=tabIn(m)||'tasks';if(m.indexOf('📋')<0)x.msg=m.replace(/גש ללוח האי ו?/,'').replace(/פתח את /,'לחץ "📋 לוח" ← ')+(/📋/.test(x.msg)?'':' (בכפתור "📋 לוח" בראש המסך)')}})}catch(e){}return p};
+ /* --- ד. כרטיס "מה עושים עכשיו": חץ כיוון ומרחק, כפתור פעולה, אפשר להקטין ולהחזיר --- */
+ const ob=D.createElement('div');ob.id='hm-obj';ob.innerHTML='<div class="in"><div class="tx"><div class="h"><span class="ht"></span><span class="wp"></span></div><div class="ms"></div><button class="go" type="button" hidden></button></div><button class="mn" type="button" aria-label="הסתרת ההנחיה">▴</button></div><div class="pill" role="button" aria-label="הצגת ההנחיה">🎯 <span class="pm">הצג משימה</span> <span class="wp"></span></div>';D.body.appendChild(ob);
+ let MIN=false;try{MIN=localStorage.getItem('vr-obj-min')==='1'}catch(e){}ob.classList.toggle('min',MIN);
+ const setMin=v=>{MIN=v;ob.classList.toggle('min',v);try{localStorage.setItem('vr-obj-min',v?'1':'0')}catch(e){}snd('tick')};
+ let ACTN=null;
+ ob.addEventListener('pointerdown',e=>{e.stopPropagation();if(e.target.closest('.mn')){e.preventDefault();return setMin(true)}if(e.target.closest('.pill')){e.preventDefault();return setMin(false)}if(e.target.closest('.go')&&ACTN){e.preventDefault();ACTN()}},{passive:false});
+ const V=new THREE.Vector3();let camO=null;
+ function wp(tg){try{if(!tg||typeof tg.x!=='number')return '';camO=camO||(D.querySelector('[camera]')&&D.querySelector('[camera]').getObject3D('camera'));if(!camO)return '';
+  camO.getWorldDirection(V);const fx=V.x,fz=V.z,fl=Math.hypot(fx,fz)||1,p=rig.object3D.position,dx=tg.x-p.x,dz=tg.z-p.z,dist=Math.hypot(dx,dz);if(dist<1.6)return '<i>📍</i> כאן';
+  const a=Math.atan2((fx/fl)*dz-(fz/fl)*dx,(fx/fl)*dx+(fz/fl)*dz)*180/Math.PI;return '<i style="transform:rotate('+Math.round(a)+'deg)">⬆</i> '+Math.round(dist)+' מ׳'}catch(e){return ''}}
+ const fix=m=>{m=String(m);try{if(window.LOCX)m=window.LOCX(m)}catch(e){}return m.replace(/כוון אל הדגם הצהוב ולחץ/g,'כוון את העיגול אל הדגם הצהוב ולחץ "פעולה" (או גע בו)').replace(/ליד הלוח הזה/g,'ליד הכניסה').replace(/\(כוון אליה ולחץ A\)/g,'(כוון אליה ולחץ "דבר")')};
+ let lastH='';
+ setInterval(()=>{try{let head='',msg='',tg=null,go=null;
+  if(tut<TUT.length){head='הדרכה · שלב '+(tut+1)+' מתוך '+TUT.length;msg=String(TUT[tut].t).replace(/^\d+\.\s*/,'')}
+  else{let pl=null;try{pl=planFor()}catch(e){}if(pl&&pl.length){msg=pl[0].msg;tg=pl[0].tgt;head='🎯 מה עושים עכשיו'+(pl.length>1?' · שלב 1 מתוך '+pl.length:'');if(pl[0].tab)go=['📋 פתח את הלוח',()=>openB(pl[0].tab)]}
+   if(!msg){try{msg=hint()}catch(e){}head='🎯 מה עושים עכשיו'}
+   if(!tg&&!(pl&&pl.length)&&!/📋|🛒|דנה/.test(msg)){try{const n=open()[0];if(n&&n.box&&n.box.object3D){const q=new THREE.Vector3();n.box.object3D.getWorldPosition(q);tg={x:q.x,z:q.z}}}catch(e){}}}
+  if(msg==='סיימת הכול')msg='';msg=fix(msg);if(msg.length>190)msg=msg.slice(0,188)+'…';
+  if(!go&&/🛒/.test(msg)&&window.__qsOpen)go=['🛒 פתח הזמנה',()=>window.__qsOpen()];
+  if(!go&&/📋/.test(msg))go=['📋 פתח את הלוח',()=>openB((msg.match(/חוק החשמל/)?'law':null))];
+  const w=wp(tg),key=head+'|'+msg+'|'+(go?go[0]:'');ACTN=go?go[1]:null;
+  ob.style.display=msg?'block':'none';
+  if(key!==lastH){lastH=key;ob.querySelector('.ht').textContent=head;ob.querySelector('.ms').textContent=msg;const g=ob.querySelector('.go');g.hidden=!go;if(go)g.textContent=go[0];ob.querySelector('.pm').textContent=head.replace('🎯 ','').split(' · ')[0]||'משימה'}
+  ob.querySelectorAll('.wp').forEach(e=>{if(e.__w!==w){e.__w=w;e.innerHTML=w}})}catch(e){if(!ob.__e){ob.__e=1;console.warn('obj',e)}}},250);
+}catch(e){console.warn('board0',e)}},0);
 /* ---- לוח ההדרכה הכתום: טקסט תואם למה שיש בעולם ---- */
 (function(){const w=' (הלוח הכתום הגדול על עמוד, מימין לשלט הראשי)';
 try{const i=TUT.findIndex(t=>t.id==='test');if(i>=0){const f=()=>{const t=TUT[i].t;if(t.indexOf('הלוח הכתום הגדול')<0)TUT[i].t=t.replace('לוח ההדרכה הכתום','לוח ההדרכה הכתום'+w)};f()}}catch(e){console.warn('mod14',e)}})();
@@ -2487,7 +2566,7 @@ setInterval(()=>{try{MODELS.forEach(m=>{if(m.box&&m.g&&m.g.parent&&m.box.object3
  if(tut>=TUT.length){
   if(!done.plan)s='דבר עם האדריכלית דנה בכניסה (כוון אליה ולחץ A)';
   else if(ORD.length)s='ממתין לשליח דני עם ההזמנה (הוא בדרך אליך)';
-  else if(!lawOK)s='סיים את תדרוך חוק החשמל בלוח משמאל לכניסה';
+  else if(!lawOK)s=(MODE==='phone'?'סיים את תדרוך חוק החשמל: לחץ "📋 לוח" בראש המסך ← "חוק החשמל"':'סיים את תדרוך חוק החשמל בלוח משמאל לכניסה');
   else{const f=curFault14();if(f)s='אתר תקלה במעגל "'+f.grp+'": בדוק עם פלוק את הסמנים בצבע תכלת';
    else{const n=open()[0];if(n){
     const pl=(typeof planFor==='function')?planFor():null;
