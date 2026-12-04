@@ -2419,7 +2419,7 @@ if(h!==last){last=h;c.innerHTML=h;c.style.display=h?'block':'none'}}catch(e){}},
   if(!n&&stage===0&&done.el&&!done.fl2)return 'הקבלן בונה קומה שנייה. בינתיים אפשר לסיים משימות אחרות';}catch(e){}
   return _h2()}},0);
  if(/[?&]qa=1/.test(location.search))window.__vrqa={st:()=>({stage,FY:window.__FY,built:F2.built,roof:F2.roof,done:Object.assign({},done),tool,money,open:open().map(t=>t.id),hint:hint(),pos:[rig.object3D.position.x,rig.object3D.position.y,rig.object3D.position.z]}),
-  set:(k)=>{done[k]=1;ref()},build,lift:window.__lift,act:k=>act(k),work:id=>work(T.find(t=>t.id===id)),setTool:k=>{owned[k]=1;tool=k},skipTut:()=>{tut=TUT.length},law:()=>{try{lawOK=true}catch(e){}},secs:()=>secs,plan:()=>{done.plan=1},tp:(x,z)=>{rig.object3D.position.set(x,(window.__FY||0),z)},need:(e,f)=>{N7.en=e;N7.food=f},plan1:()=>{const p=planFor();return p&&p.map(x=>[x.k,x.msg,x.tgt&&[x.tgt.x,x.tgt.z]])}};
+  set:(k)=>{done[k]=1;ref()},build,lift:window.__lift,act:k=>act(k),work:id=>work(T.find(t=>t.id===id)),setTool:k=>{owned[k]=1;tool=k},skipTut:()=>{tut=TUT.length},law:()=>{try{lawOK=true}catch(e){}},secs:()=>secs,plan:()=>{done.plan=1},tp:(x,z)=>{rig.object3D.position.set(x,(window.__FY||0),z)},need:(e,f)=>{N7.en=e;N7.food=f},money:m=>{money=m},plan1:()=>{const p=planFor();return p&&p.map(x=>[x.k,x.msg,x.tgt&&[x.tgt.x,x.tgt.z]])}};
 }catch(e){console.warn('floor2',e)}})();
 
 /* ===== צרכים קריטיים (אוכל / שינה) קודמים לכל משימה: החיצים מובילים לשם ===== */
@@ -2428,7 +2428,11 @@ setTimeout(()=>{try{if(typeof planFor!=='function'||typeof N7==='undefined')retu
   if(N7.en<15){const st=HOME.built?{k:'sleep',name:'המיטה בבית שלך',tgt:tg6('המיטה בבית',HOME.x-1.9,HOME.z+.6,[HOME.x-1.9,.6,HOME.z-1.2],'bed'),msg:'אתה עייף מאוד ('+Math.round(N7.en)+'% אנרגיה). לך לבית שלך לפי החיצים, כוון אל המיטה ולחץ "פעולה" כדי לישון.'}
    :{k:'sleep',name:'הערסל בחוף',tgt:tg6('הערסל',-17,10.8,[-17,.6,10],'hm'),msg:'אתה עייף מאוד ('+Math.round(N7.en)+'% אנרגיה). אין לך עדיין בית, אז לך לערסל בחוף לפי החיצים, שכב בו ונוח עד שהאנרגיה תעלה.'};
    if(up)st.msg='רד במעלית לקומה 1 ואז: '+st.msg;return st}
-  if(N7.food<15){const st={k:'eat',name:'מטבח המחנה',tgt:tg6('מחנה החוף',13,10.6,[13,1,13],'camp'),msg:'אתה רעב מאוד ('+Math.round(N7.food)+'% אוכל). לך למטבח המחנה בחוף לפי החיצים וקנה ארוחה (12 ₪)'+(HOME.built?', או אכול בבית שלך.':'.')};
+  if(N7.food<15){const f=Math.round(N7.food);let st;
+   const hasFood=typeof G6!=='undefined'&&['meat','egg','fish','veg','coco'].some(k=>G6[k]>0);
+   if(money>=12)st={k:'eat',name:'מטבח המחנה',tgt:tg6('מחנה החוף',13,10.6,[13,1,13],'camp'),msg:'אתה רעב מאוד ('+f+'% אוכל). לך למטבח המחנה בחוף לפי החיצים וקנה ארוחה (12 ₪)'+(HOME.built&&hasFood?', או אכול בבית מהאוכל שבתיק.':'.')};
+   else if(HOME.built&&hasFood)st={k:'eat',name:'הבית שלך',tgt:tg6('הבית שלך',HOME.x,HOME.z+2.6,[HOME.x,1,HOME.z],'homeEat'),msg:'אתה רעב מאוד ('+f+'% אוכל). יש לך אוכל בתיק: לך הביתה לפי החיצים ואכול שם, בחינם.'};
+   else{const b=nearBike6(),miss=12-Math.max(0,money);st={k:'earn',name:'אופני כוח – כסף לארוחה',tgt:tg6('אופני כוח',b.x,b.z-.6,[b.x,1,b.z],'bike'),msg:'אתה רעב מאוד ('+f+'%) ואין כסף לארוחה (חסרים '+miss+' ₪). לך לאופני הכוח לפי החיצים ודווש כדי להרוויח, או קטוף קוקוס ודוג במזח. אחר כך החיצים יובילו לאוכל.'}}
    if(up)st.msg='רד במעלית לקומה 1 ואז: '+st.msg;return st}
   return null};
  planFor=function(){const p=_pfN();try{const n=needStep();if(n){const st=[n].concat((p||[]).filter(x=>x.k!==n.k));st.forEach((x,i)=>{if(x.tgt)x.tgt.stepTxt='שלב '+(i+1)+' מתוך '+st.length});return st}}catch(e){console.warn('needs',e)}return p};
