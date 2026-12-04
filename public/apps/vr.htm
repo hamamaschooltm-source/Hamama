@@ -2272,7 +2272,7 @@ if(PH13.on)(function(){
  const root=D.createElement('div');root.id='ph13';
  root.innerHTML='<div id="ph13-look"></div><div id="ph13-cross"></div><div id="ph13-joy"><div id="ph13-knob"></div></div><div id="ph13-tip"></div>';
  B.appendChild(root);
- const rot=D.createElement('div');rot.id='ph13-rot';rot.innerHTML='<div>סובב את הטלפון לרוחב<br>📱↔️</div>';B.appendChild(rot);
+ const rot=D.createElement('div');rot.id='ph13-rot';rot.innerHTML='<div>סובב את הטלפון לרוחב<br>📱↔️<div style="font-size:14px;opacity:.8;margin-top:14px;max-width:80vw;line-height:1.5">המסך לא מסתובב? בטלו את נעילת הסיבוב:<br>אייפון: מרכז הבקרה ← 🔒 · אנדרואיד: הגדרות מהירות ← סיבוב אוטומטי</div></div>';B.appendChild(rot);
  const BT={};
  const mk=(id,txt,cls,css,fn,hold)=>{const b=D.createElement('div');b.className='ph13b '+cls;b.id='ph13-'+id;b.innerHTML=txt;Object.assign(b.style,css);root.appendChild(b);
   b.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();b.classList.add('dn');try{b.setPointerCapture(e.pointerId)}catch(_){}fn(e)});
@@ -2290,7 +2290,7 @@ if(PH13.on)(function(){
  const TOP='calc(env(safe-area-inset-top) + 2vmin)';
  mk('help','עזרה','ph13m',{right:R,top:TOP},()=>{try{helpMe()}catch(e){}});
  mk('mute','🔊','ph13m',{right:'calc('+R+' + 13vmin)',top:TOP},()=>{muted=!muted;if(typeof MG!=='undefined'&&MG)MG.gain.value=muted?0:.8;BT.mute.textContent=muted?'🔇':'🔊';toast(muted?'שמע כבוי':'שמע פועל','#3498db',1200)});
- mk('zone','אזור ▶','ph13m',{right:'calc('+R+' + 26vmin)',top:TOP},()=>{try{zcyc(1)}catch(e){}});
+ mk('zone','◀ אזור','ph13m',{right:'calc('+R+' + 26vmin)',top:TOP},()=>{try{zcyc(1)}catch(e){}});
  mk('gyro','ג׳יירו','ph13m',{right:'calc('+R+' + 39vmin)',top:TOP},async()=>{PH13.gyro=!PH13.gyro;if(PH13.gyro&&typeof DeviceOrientationEvent!=='undefined'&&DeviceOrientationEvent.requestPermission){try{await DeviceOrientationEvent.requestPermission()}catch(e){}}cam.setAttribute('look-controls','magicWindowTrackingEnabled',PH13.gyro);BT.gyro.style.background=PH13.gyro?'rgba(0,210,211,.8)':''; toast(PH13.gyro?'חיישן תנועה פועל':'חיישן תנועה כבוי','#3498db',1200)});
  mk('fs','⛶','ph13m',{right:'calc('+R+' + 52vmin)',top:TOP},()=>{try{D.fullscreenElement?D.exitFullscreen():D.documentElement.requestFullscreen()}catch(e){}});
  /* מבט וגרירה */
@@ -4345,7 +4345,7 @@ try{var fe=window.frameElement;if(fe&&!fe.classList.contains('on'))held.host=1}c
 @media (prefers-reduced-motion:reduce){#hx *{animation:none!important;transition:none!important}}
 </style>
 <div id="hx" role="dialog" aria-label="פתיח: סימולטור VR · בונים שכונה">
- <div class="bar"><button type="button" id="hxSnd" aria-pressed="false">🔇 צליל</button><button type="button" id="hxSkip">דלג ⏭</button></div>
+ <div class="bar"><button type="button" id="hxSnd" aria-pressed="false">🔇 צליל</button><button type="button" id="hxSkip">דלג <span style="display:inline-block;transform:scaleX(-1)">⏭</span></button></div>
 
  <!-- 1 · הסערה -->
  <section class="sc" id="hx1"><canvas id="hxRain"></canvas>
@@ -4695,6 +4695,17 @@ ready(function(M){
  setInterval(function(){try{var b=best(6,14);rb.classList.toggle('hint',!!(b&&b.t.length>45))}catch(e){}},700);
  /* תוויות ברורות לכפתורים */
  var lab={put:'↩ החזר',tool:'🔁 כלי הבא',talk:'💬 דבר',crh:'⤓ התכופף'};Object.keys(lab).forEach(function(k){var b=D.getElementById('ph13-'+k);if(b)b.innerHTML=lab[k]});
+ /* כפתורים משניים בתפריט "עוד" כדי לפנות את המסך */
+ try{var zb0=D.getElementById('ph13-zone');if(zb0){var host=zb0.parentNode,mb=D.createElement('div');mb.className='ph13b ph13m';mb.id='ph13-more';mb.textContent='⋯ עוד';var gy0=D.getElementById('ph13-gyro');mb.style.right=(gy0||zb0).style.right;mb.style.top=zb0.style.top;mb.setAttribute('role','button');mb.setAttribute('aria-expanded','false');host.appendChild(mb);
+  var pn=D.createElement('div');pn.id='ph13-mpanel';pn.hidden=true;host.appendChild(pn);
+  var st=D.createElement('style');st.textContent='#ph13-mpanel{position:fixed;z-index:40;top:calc(env(safe-area-inset-top) + 14vmin);right:calc(env(safe-area-inset-right) + 16vmin);background:rgba(8,20,30,.92);border:1.5px solid rgba(255,255,255,.25);border-radius:14px;padding:6px;display:flex;flex-direction:column;gap:6px;min-width:170px}#ph13-mpanel[hidden]{display:none}#ph13-mpanel .ph13b{position:static!important;width:auto!important;height:auto!important;max-width:none!important;max-height:none!important;direction:rtl;min-height:44px;display:flex!important;align-items:center;justify-content:flex-start;gap:8px;padding:8px 12px!important;border-radius:10px!important;font-size:15px!important;text-align:right}#ph13-mpanel .ph13b small{opacity:.8;font-size:13px}';D.head.appendChild(st);
+  var L={mute:'צליל',zone:'· קפיצה לאזור הבא',gyro:'· הסתכלות בהטיית הטלפון',fs:'מסך מלא'};
+  ['mute','zone','gyro','fs'].forEach(function(k){var b=D.getElementById('ph13-'+k);if(!b)return;pn.appendChild(b);var sm=D.createElement('small');sm.textContent=L[k];
+   var keep=function(){if(!b.querySelector('small'))b.appendChild(sm)};keep();new MutationObserver(keep).observe(b,{childList:true});
+   b.addEventListener('pointerup',function(){setTimeout(function(){pn.hidden=true;mb.setAttribute('aria-expanded','false')},150)})});
+  mb.addEventListener('pointerdown',function(e){e.preventDefault();e.stopPropagation();pn.hidden=!pn.hidden;mb.setAttribute('aria-expanded',String(!pn.hidden))});
+  var hb=D.getElementById('ph13-help');if(hb)hb.innerHTML='🧭 לאן?'}}catch(e){console.warn('ph-more',e)}
+
 });
 })();
 </script>

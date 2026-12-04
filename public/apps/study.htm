@@ -225,7 +225,7 @@ bdi[dir=ltr]{unicode-bidi:isolate;direction:ltr}
  <div class="top"><button class="back" id="plBack">→ חזרה</button><h2 id="plT"></h2></div>
  <div class="stage" id="stage"></div>
  <div class="lbar"><i id="plBar"></i></div>
- <div class="ctrl"><button id="plPrev">⏮</button><button id="plPlay">⏸ השהיה</button><button id="plNext">⏭</button><div class="dots" id="plDots"></div><button id="plTts" aria-pressed="false">🔈 הקראה</button></div>
+ <div class="ctrl"><button id="plPrev" aria-label="השקופית הקודמת" title="הקודם">⏭</button><button id="plPlay">⏸ השהיה</button><button id="plNext" aria-label="השקופית הבאה" title="הבא">⏮</button><div class="dots" id="plDots"></div><button id="plTts" aria-pressed="false">🔈 הקראה</button></div>
 </section>
 
 <section id="quiz" class="scr">
@@ -574,7 +574,7 @@ function renderQ(){var id=QZ.list[QZ.i],q=qget(id),m=MODS[+id.split('.')[0]];if(
 function paint(){var id=QZ.list[QZ.i],q=qget(id),a=QZ.ans[id];
  $$('#qOpts button').forEach(function(b){var k=+b.dataset.k;b.classList.remove('ok','no');if(a!=null){if(k===q[2])b.classList.add('ok');else if(k===a)b.classList.add('no');b.disabled=true}});
  $('#qExp').innerHTML=a==null?'':'<div class="exp '+(a===q[2]?'good':'bad')+'"><h3>'+(a===q[2]?'✓ נכון!':'✗ לא נכון · התשובה: '+fx(q[1][q[2]]))+'</h3><div>'+fx(q[3])+'</div></div>'}
-function answer(k){var id=QZ.list[QZ.i],q=qget(id);if(QZ.ans[id]!=null)return;QZ.ans[id]=k;if(k===q[2])delete S.w[id];else S.w[id]=1;save();paint();if(navigator.vibrate)navigator.vibrate(k===q[2]?18:[40,40,40]);
+function answer(k){var id=QZ.list[QZ.i],q=qget(id);if(QZ.ans[id]!=null)return;QZ.ans[id]=k;if(k===q[2])delete S.w[id];else S.w[id]=1;save();paint();qSnd(k===q[2]);if(navigator.vibrate)navigator.vibrate(k===q[2]?18:[40,40,40]);
  var h=$('#qHead');var c=0,t=0;QZ.list.forEach(function(x){if(QZ.ans[x]!=null){t++;if(QZ.ans[x]===qget(x)[2])c++}});var p=h.querySelector('[style*="39ff7a"]');if(p)p.textContent='✓ '+c+'/'+t;else h.insertAdjacentHTML('beforeend','<span class="pill" style="color:#39ff7a">✓ '+c+'/'+t+'</span>');
  setTimeout(function(){var e=$('#qExp');if(e.scrollIntoView)e.scrollIntoView({behavior:'smooth',block:'nearest'})},60)}
 $('#qNext').onclick=function(){if(QZ.i<QZ.list.length-1){QZ.i++;renderQ()}else finish()};
@@ -658,6 +658,14 @@ renderHome();
 function openReq(){var v=null;try{v=localStorage.getItem('hamama-study-open');if(v!=null)localStorage.removeItem('hamama-study-open')}catch(e){}if(v!=null&&MODS[+v])openModule(+v)}
 openReq();addEventListener('message',function(e){if(e.data&&e.data.hamama==='resume')setTimeout(openReq,0)});
 })();
+</script>
+<script>/* צליל משוב בבחנים (משותף לכל הקורסים, עם השתקה שנשמרת) */
+(function(){var K='hamama-qsnd-mute',ac=null;function m(){try{return localStorage.getItem(K)==='1'}catch(e){return false}}
+window.qSnd=function(ok){if(m())return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();var t=ac.currentTime,seq=ok?[[660,0],[880,.09]]:[[240,0],[190,.12]];
+seq.forEach(function(x){var o=ac.createOscillator(),g=ac.createGain();o.type=ok?'triangle':'square';o.frequency.value=x[0];g.gain.setValueAtTime(.0001,t+x[1]);g.gain.exponentialRampToValueAtTime(ok?.16:.06,t+x[1]+.02);g.gain.exponentialRampToValueAtTime(.0001,t+x[1]+.16);o.connect(g);g.connect(ac.destination);o.start(t+x[1]);o.stop(t+x[1]+.18)})}catch(e){}};
+function btn(){var top=document.querySelector('#quiz .top');if(!top||document.getElementById('qSndBtn'))return;var b=document.createElement('button');b.id='qSndBtn';b.type='button';b.style.cssText='margin-inline-start:auto;min-width:44px;min-height:40px;border-radius:12px;border:1px solid var(--line);background:transparent;color:inherit;font-size:18px;cursor:pointer';
+var r=function(){var x=m();b.textContent=x?'🔇':'🔊';b.setAttribute('aria-label',x?'הפעלת צלילים':'השתקת צלילים');b.setAttribute('aria-pressed',String(!x))};r();b.onclick=function(){try{localStorage.setItem(K,m()?'0':'1')}catch(e){}r();if(!m())qSnd(true)};top.appendChild(b)}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',btn);else btn()})();
 </script>
 </body>
 </html>

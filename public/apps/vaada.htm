@@ -495,7 +495,7 @@ mark{background:#ffd23f;color:#000;border-radius:3px}
  <div class="top"><button class="back" data-go="lessons">→ השיעורים</button><h2 id="plT"></h2></div>
  <div class="stage" id="stage"></div>
  <div class="lbar"><i id="plBar"></i></div>
- <div class="ctrl"><button id="plPrev">⏮</button><button id="plPlay">⏸ השהיה</button><button id="plNext">⏭</button><div class="dots" id="plDots"></div><button id="plTts" aria-pressed="false">🔈 הקראה</button></div>
+ <div class="ctrl"><button id="plPrev" aria-label="השקופית הקודמת" title="הקודם">⏭</button><button id="plPlay">⏸ השהיה</button><button id="plNext" aria-label="השקופית הבאה" title="הבא">⏮</button><div class="dots" id="plDots"></div><button id="plTts" aria-pressed="false">🔈 הקראה</button></div>
  <div class="row"><button class="btn" id="plPractice">לתרגול הנושא ←</button></div>
 </section>
 
@@ -703,7 +703,7 @@ function paint(){var n=QZ.list[QZ.i],q=Q[n],a=QZ.ans[n],reveal=QZ.mode==='learn'
  else ex.innerHTML=''}
 function esc(s){return String(s).replace(/[&<>]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})}
 function answer(k){var n=QZ.list[QZ.i],q=Q[n];
- if(QZ.mode==='learn'){if(QZ.ans[n])return;QZ.ans[n]=k;record(n,k===q.ans);paint();renderQ_head();if(navigator.vibrate)navigator.vibrate(k===q.ans?18:[40,40,40]);
+ if(QZ.mode==='learn'){if(QZ.ans[n])return;QZ.ans[n]=k;record(n,k===q.ans);paint();renderQ_head();qSnd(k===q.ans);if(navigator.vibrate)navigator.vibrate(k===q.ans?18:[40,40,40]);
   setTimeout(function(){var e=$('#qExp');if(e&&e.scrollIntoView)e.scrollIntoView({behavior:'smooth',block:'nearest'})},80)}
  else if(!QZ.done){QZ.ans[n]=k;paint();renderPal()}}
 function renderQ_head(){var c=0,t=0;QZ.list.forEach(function(m){if(QZ.ans[m]){t++;if(QZ.ans[m]===Q[m].ans)c++}});var p=$('#qHead');var x=p.querySelector('.pill[style*="39ff7a"]');var s='✓ '+c+'/'+t;if(x)x.textContent=s;else p.insertAdjacentHTML('beforeend','<span class="pill" style="color:#39ff7a">'+s+'</span>')}
@@ -837,6 +837,14 @@ function diagram(k){var f=DG[k];if(f)return f();var ic={rooms:'🏠',rules:'📏
 refreshHome();
 loadData().catch(function(){$('#qcount').textContent='—';toast('לא ניתן לטעון את המאגר. בדקו את החיבור ונסו שוב')});
 })();
+</script>
+<script>/* צליל משוב בבחנים (משותף לכל הקורסים, עם השתקה שנשמרת) */
+(function(){var K='hamama-qsnd-mute',ac=null;function m(){try{return localStorage.getItem(K)==='1'}catch(e){return false}}
+window.qSnd=function(ok){if(m())return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();var t=ac.currentTime,seq=ok?[[660,0],[880,.09]]:[[240,0],[190,.12]];
+seq.forEach(function(x){var o=ac.createOscillator(),g=ac.createGain();o.type=ok?'triangle':'square';o.frequency.value=x[0];g.gain.setValueAtTime(.0001,t+x[1]);g.gain.exponentialRampToValueAtTime(ok?.16:.06,t+x[1]+.02);g.gain.exponentialRampToValueAtTime(.0001,t+x[1]+.16);o.connect(g);g.connect(ac.destination);o.start(t+x[1]);o.stop(t+x[1]+.18)})}catch(e){}};
+function btn(){var top=document.querySelector('#quiz .top');if(!top||document.getElementById('qSndBtn'))return;var b=document.createElement('button');b.id='qSndBtn';b.type='button';b.style.cssText='margin-inline-start:auto;min-width:44px;min-height:40px;border-radius:12px;border:1px solid var(--line);background:transparent;color:inherit;font-size:18px;cursor:pointer';
+var r=function(){var x=m();b.textContent=x?'🔇':'🔊';b.setAttribute('aria-label',x?'הפעלת צלילים':'השתקת צלילים');b.setAttribute('aria-pressed',String(!x))};r();b.onclick=function(){try{localStorage.setItem(K,m()?'0':'1')}catch(e){}r();if(!m())qSnd(true)};top.appendChild(b)}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',btn);else btn()})();
 </script>
 </body>
 </html>
