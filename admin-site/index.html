@@ -235,7 +235,7 @@ function he(e){var m=(e&&e.message)||'',c=(e&&e.code)||'';
 var isAdmin=function(){return ME&&ME.role==='admin'};
 
 /* ---------- פענוח ההתקדמות ---------- */
-var TITLES={hvac:'קירור ומיזוג אוויר',campus:'בטיחות בעבודה',practice:'תרגול ולימוד',lab:'המעבדה הדיגיטלית',vr:'סימולטור VR',course:'קורס חשמלאי מוסמך',machines:'מכונות חשמל',installations:'מתקני חשמל',vaada:'הכנה לוועדה',hamam:'קורס חמ״מ',study:'חומרי לימוד · חשמלאי מוסמך'};
+var TITLES={hvac:'קירור ומיזוג אוויר',svc:'חשמלאי שירות מכשור אלקטרוני',campus:'בטיחות בעבודה',practice:'תרגול ולימוד',lab:'המעבדה הדיגיטלית',vr:'סימולטור VR',course:'קורס חשמלאי מוסמך',machines:'מכונות חשמל',installations:'מתקני חשמל',vaada:'הכנה לוועדה',hamam:'קורס חמ״מ',study:'חומרי לימוד · חשמלאי מוסמך'};
 var SMODS=[['culture','תרבות בטיחות ואחריות'],['risk','זיהוי מפגעים והערכת סיכונים'],['elec','בטיחות בחשמל'],['loto','נעילה ותיוג (LOTO)'],['height','עבודה בגובה'],['confined','מקום מוקף'],['hazmat','חומרים מסוכנים'],['fire','אש, עבודות חמות וחירום'],['ppe','ציוד מגן אישי'],['tools','כלים, מכונות והרמה'],['near','עבודה בסמוך לתשתיות פעילות'],['permit','היתרי עבודה ותדריך'],['aid','עזרה ראשונה ותגובה לאירוע']];
 var VRLV=[[0,'חשמלאי־עוזר'],[40,'חשמלאי מעשי'],[110,'חשמלאי מוסמך'],[220,'חשמלאי בודק'],[380,'חשמלאי ראשי']];
 function J(ls,k){var v=ls[k];if(v==null)return null;try{return JSON.parse(v)}catch(e){return v}}
@@ -249,6 +249,8 @@ function summarize(r){
   if(P['hamam-study-1']||hm){S.hamam={p:(P['hamam-study-1']||{}).p||0,t:(P['hamam-study-1']||{}).t,done:hm?cnt(hm.d):0,wrong:hm?cnt(hm.w):0,qs:hm&&hm.qs||{}}}
   var hv=J(ls,'hvac-study-1');
   if(P['hvac-study-1']||hv){S.hvac={p:(P['hvac-study-1']||{}).p||0,t:(P['hvac-study-1']||{}).t,done:hv?cnt(hv.d):0,wrong:hv?cnt(hv.w):0,qs:hv&&hv.qs||{}}}
+  var sv=J(ls,'svc-study-1');
+  if(P['svc-study-1']||sv){S.svc={p:(P['svc-study-1']||{}).p||0,t:(P['svc-study-1']||{}).t,done:sv?cnt(sv.d):0,wrong:sv?cnt(sv.w):0,qs:sv&&sv.qs||{}}}
   var sf=J(ls,'hamama-safety-1');
   if(sf&&sf.m&&Object.keys(sf.m).length){var pass=SMODS.filter(function(m){return (sf.m[m[0]]||0)>=80}).length;S.safety={pass:pass,n:SMODS.length,m:sf.m}}
   var va=J(ls,'vaada-8.1');
@@ -261,7 +263,7 @@ function summarize(r){
   if(vr&&typeof vr==='object'&&(vr.xp||vr.done)){var lv=0;VRLV.forEach(function(x,i){if((vr.xp||0)>=x[0])lv=i});S.vr={xp:vr.xp||0,done:vr.done||0,perfect:vr.perfect||0,shocks:vr.shocks||0,lvl:VRLV[lv][1]}}
   var last=J(ls,'hamama-last');if(last&&last.f)S.last={t:TITLES[last.f]||last.f,at:last.t};
   var me=J(ls,'hamama-safety-me');if(me&&typeof me==='object'&&(me.phone||me.shoe||me.cloth))S.me=me;
-  var parts=[];if(S.study)parts.push(S.study.p);if(S.hamam)parts.push(S.hamam.p);if(S.hvac)parts.push(S.hvac.p);if(S.safety)parts.push(Math.round(100*S.safety.pass/S.safety.n));if(S.vaada&&S.vaada.best!=null)parts.push(S.vaada.best);
+  var parts=[];if(S.study)parts.push(S.study.p);if(S.hamam)parts.push(S.hamam.p);if(S.hvac)parts.push(S.hvac.p);if(S.svc)parts.push(S.svc.p);if(S.safety)parts.push(Math.round(100*S.safety.pass/S.safety.n));if(S.vaada&&S.vaada.best!=null)parts.push(S.vaada.best);
   S.score=parts.length?Math.round(parts.reduce(function(a,b){return a+b},0)/parts.length):-1;
   return S}
 
@@ -310,6 +312,7 @@ function chipsFor(S){var o=[];
   if(S.study)o.push('לימוד חשמלאי <em>'+S.study.p+'%</em>');
   if(S.hamam)o.push('חמ״מ <em>'+S.hamam.p+'%</em>');
   if(S.hvac)o.push('קירור ומיזוג <em>'+S.hvac.p+'%</em>');
+  if(S.svc)o.push('מכשור אלקטרוני <em>'+S.svc.p+'%</em>');
   if(S.safety)o.push('בטיחות <em>'+S.safety.pass+'/'+S.safety.n+'</em>');
   if(S.vaada)o.push('ועדה '+(S.vaada.best!=null?'<em>'+S.vaada.best+'%</em>':'<em>'+S.vaada.answered+' שאלות</em>'));
   if(S.lab&&S.lab.cert)o.push('מעבדה <em>🎓</em>');
@@ -337,6 +340,7 @@ function progHtml(S){
   if(S.study)h+=studyRow('חומרי לימוד · חשמלאי מוסמך',S.study);
   if(S.hamam)h+=studyRow('קורס חמ״מ',S.hamam);
   if(S.hvac)h+=studyRow('קירור ומיזוג אוויר · דרג 1',S.hvac);
+  if(S.svc)h+=studyRow('חשמלאי שירות מכשור אלקטרוני',S.svc);
   if(S.safety){h+='<div class="prow"><div class="l"><b>בטיחות בעבודה</b><span>'+S.safety.pass+' מתוך '+S.safety.n+' פרקים עברו</span></div>'+bar(100*S.safety.pass/S.safety.n)+
     '<details><summary>ציון לפי פרק</summary><div class="mods">'+SMODS.map(function(m){var v=S.safety.m[m[0]];
       return '<span>'+m[1]+'</span><span class="'+(v==null?'na':v>=80?'ok':'no')+'">'+(v==null?'—':v+'%'+(v>=80?' ✓':''))+'</span>'}).join('')+'</div></details></div>'}
@@ -432,11 +436,11 @@ function copy(t){(navigator.clipboard?navigator.clipboard.writeText(t):Promise.r
 
 /* ---------- ייצוא ---------- */
 function csv(){
-  var H=['שם מלא','אימייל','סטטוס','תפקיד','נרשם','אושר','כניסה אחרונה','פעילות אחרונה','מכשיר','לימוד חשמלאי %','קורס חמ״מ %','קירור ומיזוג %','בטיחות: פרקים שעברו','ועדה: ציון הכי גבוה','ועדה: מבחני דמה','מעבדה: ניקוד','מעבדה: תעודה','VR XP','VR קריאות','טלפון'];
+  var H=['שם מלא','אימייל','סטטוס','תפקיד','נרשם','אושר','כניסה אחרונה','פעילות אחרונה','מכשיר','לימוד חשמלאי %','קורס חמ״מ %','קירור ומיזוג %','מכשור אלקטרוני %','בטיחות: פרקים שעברו','ועדה: ציון הכי גבוה','ועדה: מבחני דמה','מעבדה: ניקוד','מעבדה: תעודה','VR XP','VR קריאות','טלפון'];
   var q=function(v){v=v==null?'':String(v);return /[",\n\r]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
   var L=[H.join(',')];
   ROWS.forEach(function(r){var S=r.S;L.push([r.full_name,r.email,ST_LBL[r.st][0],(ROLE_LBL[r.role]||ROLE_LBL.student)[0],dt(r.created_at),r.approved_at?dt(r.approved_at):'',r.last_sign_in_at?dt(r.last_sign_in_at):'',r.act?dt(r.act):'',r.device||'',
-    S.study?S.study.p:'',S.hamam?S.hamam.p:'',S.hvac?S.hvac.p:'',S.safety?S.safety.pass+'/'+S.safety.n:'',S.vaada&&S.vaada.best!=null?S.vaada.best:'',S.vaada?S.vaada.sims.length:'',S.lab?S.lab.score:'',S.lab&&S.lab.cert?S.lab.cert.pct+'%':'',S.vr?S.vr.xp:'',S.vr?S.vr.done:'',S.me&&S.me.phone||''].map(q).join(','))});
+    S.study?S.study.p:'',S.hamam?S.hamam.p:'',S.hvac?S.hvac.p:'',S.svc?S.svc.p:'',S.safety?S.safety.pass+'/'+S.safety.n:'',S.vaada&&S.vaada.best!=null?S.vaada.best:'',S.vaada?S.vaada.sims.length:'',S.lab?S.lab.score:'',S.lab&&S.lab.cert?S.lab.cert.pct+'%':'',S.vr?S.vr.xp:'',S.vr?S.vr.done:'',S.me&&S.me.phone||''].map(q).join(','))});
   var blob=new Blob(['﻿'+L.join('\r\n')],{type:'text/csv;charset=utf-8'}),a=document.createElement('a');
   a.href=URL.createObjectURL(blob);a.download='hamama-users-'+new Date().toISOString().slice(0,10)+'.csv';document.body.appendChild(a);a.click();
   setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},1500)}
