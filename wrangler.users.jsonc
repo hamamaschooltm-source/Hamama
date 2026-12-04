@@ -1,0 +1,9 @@
+{
+  // אפליקציית המשתמשים: bis.apphamama.dev (פרויקט hamama-users)
+  // פקודת הפריסה בפרויקט הזה: npx wrangler deploy --config wrangler.users.jsonc
+  "name": "hamama-users",
+  "compatibility_date": "2025-06-01",
+  "assets": {
+    "directory": "./public"
+  }
+}

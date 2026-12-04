@@ -5,14 +5,24 @@
 | אפליקציה | כתובת | למי |
 |---|---|---|
 | **קמפוס חממ"ה** | `https://bis.apphamama.dev/` | חניכים וחניכות. הרשמה, התחברות וגישה לתוכן אחרי אישור מנהל |
-| **ממשק ניהול** | `https://admin.apphamama.dev/` (וגם `bis.apphamama.dev/admin/`) | מנהלים וסגל. אישור משתמשים, איפוס סיסמאות, התקדמות ונתונים |
+| **ממשק ניהול** | `https://admin.apphamama.dev/` | מנהלים וסגל. אישור משתמשים, איפוס סיסמאות, התקדמות ונתונים |
 
 כל אחת מהן אפשר להתקין בטלפון כאפליקציה נפרדת ("הוספה למסך הבית").
 
 ## מבנה המאגר
 
-| תיקייה | מה יש בה |
-|---|---|
+שתי האפליקציות נפרסות **בשני פרויקטים נפרדים** ב-Cloudflare, שניהם מתעדכנים מהמאגר הזה:
+
+| תיקייה / קובץ | מה יש בה | פרויקט ב-Cloudflare |
+|---|---|---|
+| `public/` + `wrangler.users.jsonc` | אפליקציית המשתמשים בלבד | **hamama-users** → `bis.apphamama.dev` |
+| `admin-site/` + `wrangler.jsonc` + `src/worker.js` | ממשק הניהול בלבד | **hamama-campus** → `admin.apphamama.dev` |
+| `functions/api/notify.js` | מייל למנהל על כל הרשמה חדשה (רץ בפרויקט הניהול) | hamama-campus |
+| `supabase/setup.sql` | כל הגדרות המסד | – |
+
+בפרויקט **hamama-users** פקודת הפריסה היא `npx wrangler deploy --config wrangler.users.jsonc`; בפרויקט **hamama-campus** פקודת ברירת המחדל (`npx wrangler deploy`).
+
+---|---|
 | `public/` | הקבצים שמוגשים לגולשים (האתר, וממשק הניהול בתיקייה `public/admin/`) |
 | `functions/api/notify.js` | Cloudflare Pages Function: שולח מייל למנהל (דרך Resend) על כל הרשמה חדשה |
 | `supabase/setup.sql` | כל הגדרות המסד: טבלאות, Trigger, הרשאות ופונקציות הניהול |

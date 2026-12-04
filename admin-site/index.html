@@ -200,13 +200,13 @@ pre{white-space:pre-wrap;word-break:break-all;direction:ltr;text-align:left;font
 <div id="sheet" hidden role="dialog" aria-modal="true" aria-labelledby="sName"><div class="in" id="sheetIn"></div></div>
 <div id="toast" role="status"></div>
 
-<script src="../vendor/supabase.js"></script>
+<script src="vendor/supabase.js"></script>
 <script>
 (function(){
 'use strict';
 var SB_URL='https://wyceomianzohukvsmgwz.supabase.co',SB_KEY='sb_publishable_PmwWFTGPL2WdhWiGE82bnw_-ySMSB4-';
 /* כתובת אפליקציית המשתמשים: בכתובת נפרדת (admin.…) מפנים ל-bis.…, אחרת לתיקייה שמעל */
-var APP_URL=/^admin\./.test(location.hostname)?location.protocol+'//'+location.hostname.replace(/^admin\./,'bis.')+'/':new URL('../',location.href).href;
+var APP_URL=/^admin\./.test(location.hostname)?location.protocol+'//'+location.hostname.replace(/^admin\./,'bis.')+'/':/^(127\.0\.0\.1|localhost)$/.test(location.hostname)?new URL('../',location.href).href:'https://bis.apphamama.dev/';
 Array.prototype.forEach.call(document.querySelectorAll('a[data-app]'),function(a){a.href=APP_URL});
 var sb=null,ME=null,ROWS=[],F='pend',busyLoad=null,loadedAt=0,openId=null;
 var $=function(id){return document.getElementById(id)};

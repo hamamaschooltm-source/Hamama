@@ -1,28 +1,20 @@
-/* קמפוס חממ"ה – Cloudflare Worker
-   מגיש את קבצי האתר מתיקיית public, ומטפל בכתובת /api/notify
+/* ממשק הניהול של קמפוס חממ"ה – Cloudflare Worker (פרויקט hamama-campus, admin.apphamama.dev)
+   מגיש את ממשק הניהול מתיקיית admin-site, ומטפל בכתובת /api/notify
    (מייל למנהל על הרשמה חדשה, דרך functions/api/notify.js).
-   ממשק הניהול (/admin/) זמין רק בכתובת admin.… ; בכל כתובת אחרת הוא חסום. */
+   אפליקציית המשתמשים נפרסת בפרויקט נפרד (hamama-users), ראו wrangler.users.jsonc. */
 import { onRequestPost as notify } from '../functions/api/notify.js';
 
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
-    const p = url.pathname;
-    const isAdminHost = url.hostname.startsWith('admin.');
-
-    if (p === '/api/notify') {
+    if (url.pathname === '/api/notify') {
       if (request.method !== 'POST') return new Response('method not allowed', { status: 405 });
       return notify({ request, env, ctx });
     }
-
-    if (isAdminHost) {
-      /* דף הבית של admin.… עובר ישר לממשק הניהול */
-      if (p === '/' || p === '/index.html') return Response.redirect(url.origin + '/admin/', 302);
-    } else if (p === '/admin' || p.startsWith('/admin/')) {
-      /* בכתובת של המשתמשים אין גישה לממשק הניהול */
-      return Response.redirect(url.origin + '/', 302);
+    /* קישורים ישנים לכתובת /admin/ */
+    if (url.pathname === '/admin' || url.pathname.startsWith('/admin/')) {
+      return Response.redirect(url.origin + '/', 301);
     }
-
     return env.ASSETS.fetch(request);
   }
 };
