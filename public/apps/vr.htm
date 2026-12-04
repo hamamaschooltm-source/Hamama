@@ -2485,6 +2485,16 @@ setTimeout(()=>{try{if(MODE!=='phone')return;const D=document;
   Object.keys(PNL).forEach(k=>{const P=PNL[k];P.shown=false;P.g.setAttribute('visible',false);P.g.object3D.visible=false;P.g.object3D.position.y=-100;P.rows.concat(P.nav).forEach(o=>o.b.classList.remove('interactive'))});
   HUB.tabs.forEach(t=>t.b.classList.remove('interactive'))}catch(e){console.warn('hub-hide',e)}};
  HUB.set=function(id){HUB.cur=id;hideHub()};hideHub();
+ /* שאריות: בסיס עגול ומשטח על הרצפה במקום הלוח, ועמוד העזרה החום ("תקוע?") – בטלפון יש "🧭 לאן?" */
+ const hideObj=e=>{try{e.setAttribute('visible',false);e.object3D.visible=false;e.querySelectorAll('.interactive').forEach(x=>x.classList.remove('interactive'));if(e.classList)e.classList.remove('interactive')}catch(err){}};
+ const sweep=()=>{try{const V=new THREE.Vector3();
+  D.querySelectorAll('a-ring').forEach(e=>{const o=e.object3D;if(!o)return;o.getWorldPosition(V);if(Math.hypot(V.x-HUB.x,V.z-HUB.z)<2.6&&V.y<.3&&V.y>-1)hideObj(e.parentNode&&e.parentNode!==sc&&e.parentNode.children.length<=3?e.parentNode:e)});
+  D.querySelectorAll('a-cylinder,a-plane').forEach(e=>{const o=e.object3D;if(!o||!o.visible)return;o.getWorldPosition(V);if(Math.hypot(V.x-HUB.x,V.z-HUB.z)>2.6||V.y<-1||V.y>.3)return;
+   const r=parseFloat(e.getAttribute('radius')),w=parseFloat(e.getAttribute('width')),h=parseFloat(e.getAttribute('height'));
+   if(e.tagName==='A-CYLINDER'&&Math.abs(r-.28)<.01)hideObj(e.parentNode&&e.parentNode.tagName==='A-ENTITY'&&e.parentNode!==sc?e.parentNode:e);
+   else if(e.tagName==='A-PLANE'&&Math.abs(w-4.2)<.05&&Math.abs(h-2.4)<.05)hideObj(e)});
+  D.querySelectorAll('[heb]').forEach(e=>{const a=e.getAttribute('heb');if(a&&typeof a.t==='string'&&a.t.indexOf('תקוע? לא יודע מה לעשות')===0&&e.parentNode)hideObj(e.parentNode)})}catch(err){console.warn('sweep',err)}};
+ sweep();setTimeout(sweep,1500);setTimeout(sweep,5000);
  try{for(let i=COL.length-1;i>=0;i--){const c=COL[i];if(Math.abs(c.x-HUB.x)<.01&&Math.abs(c.z-HUB.z)<.01&&Math.abs(c.w-3.6)<.01)COL.splice(i,1)}}catch(e){}
  const st=D.createElement('style');st.textContent=
  '#ph13-tut{display:none!important}'+
