@@ -1,5 +1,5 @@
 /* קמפוס חממ"ה – Service Worker. נוצר אוטומטית בכל build (אין לערוך ידנית).
-   גרסה: 5c8a97ba89  –  קובץ זה משתנה בכל פריסה, ולכן הדפדפן מתקין אותו אוטומטית.
+   גרסה: 8af88e4f62  –  קובץ זה משתנה בכל פריסה, ולכן הדפדפן מתקין אותו אוטומטית.
 
    שלוש שכבות מטמון:
    1. hamama-<BUILD>   – דף הבית, קבצים קטנים והכלים עצמם (apps/*.htm). מתחלף בכל גרסה.
@@ -9,7 +9,7 @@
 
    הורדה לשימוש בלי אינטרנט מתבצעת רק כשהדף מבקש אותה (הודעה hm:'warm' / hm:'pack'),
    והדף מבקש אותה רק בהסכמת המשתמש או ב-WiFi/מחשב (ראו index.html → OFF). */
-const BUILD = '5c8a97ba89';
+const BUILD = '8af88e4f62';
 const CACHE = 'hamama-' + BUILD;
 const PCACHE = 'hamama-packs';
 const VCACHE = 'vaada-assets-v1';
@@ -20,7 +20,7 @@ const ROOT = new URL(SCOPE).pathname;
 const META = SCOPE + '__hm/';   // מפתחות פנימיים במטמון החבילות (לא קבצים אמיתיים)
 // קבצים קטנים שנחוצים מיד (נשמרים בהתקנה)
 const STATIC = ['manifest.json', 'icon-192.png', 'icon-512.png', 'icon-maskable-192.png', 'icon-maskable-512.png', 'apple-touch-icon.png', 'logo_hamama.png', 'reels.json',
-  'gallery-1.jpg', 'gallery-2.jpg', 'gallery-3.jpg', 'gallery-4.jpg', 'gallery-5.jpg', 'video_home_poster.jpg', 'course-elec.webp', 'course-hamam.webp', 'course-hvac.webp', 'course-svc.webp', 'course-vaada.webp', 'sim-lab.webp', 'sim-vr.webp', 'apps/vr-assets/manifest.json', 'vendor/supabase.js',
+  'gallery-1.jpg', 'gallery-2.jpg', 'gallery-3.jpg', 'gallery-4.jpg', 'gallery-5.jpg', 'video_home_poster.jpg', 'course-elec.webp', 'course-hamam.webp', 'course-hvac.webp', 'course-svc.webp', 'course-vaada.webp', 'sim-lab.webp', 'sim-vr.webp', 'apps/vr-assets/manifest.json', 'vendor/supabase.js', 'notif.js', 'notif.css',
   'forms/ishur-haasakat-hashmalai.pdf', 'forms/ishur-haasakat-hashmalai.doc', 'forms/ishur-maasik-ptor-agra.pdf'];
 // הכלים לשימוש בלי אינטרנט. כל כלי = רשימת קבצים; נתיב שמסתיים ב-/ = כל הקבצים בתיקייה לפי deploy-manifest.json
 // .htm: מוגש ישירות, בלי הפניית pretty-URL של Cloudflare
@@ -352,3 +352,34 @@ async function fresh(req) {
     return (await cache.match(key)) || Response.error();
   }
 }
+
+// ===== התראות דחיפה (Web Push) =====
+self.addEventListener('push', e => {
+  let d = {};
+  try { d = e.data ? e.data.json() : {}; } catch (x) { d = { t: e.data ? e.data.text() : '' }; }
+  const scope = self.registration.scope;
+  e.waitUntil((async () => {
+    const cl = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
+    cl.forEach(c => { try { c.postMessage({ hm: 'push', d }); } catch (x) {} });
+    try { if (self.navigator.setAppBadge && d.n) await self.navigator.setAppBadge(d.n); } catch (x) {}
+    await self.registration.showNotification(d.t || 'קמפוס חממ"ה', {
+      body: d.b || '', icon: scope + 'icon-192.png', dir: 'rtl', lang: 'he',
+      tag: d.k === 'test' ? 'hm-test' : 'hm-' + (d.id || Date.now()), renotify: d.k === 'test',
+      data: { u: d.u || scope, id: d.id || null }
+    });
+  })());
+});
+self.addEventListener('notificationclick', e => {
+  e.notification.close();
+  const scope = self.registration.scope, nd = e.notification.data || {};
+  let u = nd.u || scope;
+  try { if (new URL(u).origin !== new URL(scope).origin) u = scope; } catch (x) { u = scope; }
+  e.waitUntil((async () => {
+    const cl = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
+    const same = cl.find(c => c.url.startsWith(scope));
+    if (same) { try { await same.focus(); } catch (x) {} same.postMessage({ hm: 'open', u, id: nd.id }); return; }
+    const url = new URL(u);
+    if (nd.id) url.searchParams.set('hn', nd.id);
+    await self.clients.openWindow(url.href);
+  })());
+});

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ביה״ס חממ״ה להכשרות טכנולוגיות – קמפוס חממ״ה</title>
 <meta name="theme-color" content="#06180F">
-<meta name="build" content="5c8a97ba89">
+<meta name="build" content="8af88e4f62">
 <script>/* כניסה למערכת: התוכן מוסתר עד שמתברר שהמשתמש מחובר ומאושר */(function(){var ok=false;try{var a=JSON.parse(localStorage.getItem('hamama-auth')||'null');ok=!!(a&&a.approved&&localStorage.getItem('sb-wyceomianzohukvsmgwz-auth-token'))&&!/[?&](code|reset)=/.test(location.search)}catch(e){}if(!ok)document.documentElement.classList.add('hm-lock')})()</script>
 <meta name="color-scheme" content="dark">
 <meta name="mobile-web-app-capable" content="yes">
@@ -687,6 +687,14 @@ dialog#staffDlg::backdrop{background:rgba(0,0,0,.7)}
 .hb-t a{flex:none;color:var(--green);font-weight:800;text-decoration:none;white-space:nowrap}
 .crsc.hm-off{display:none!important}
 </style>
+<link rel="stylesheet" href="notif.css">
+<script src="notif.js"></script>
+<style id="hn-pos">
+body:not([data-view="home"]) .hn-bell{top:calc(env(safe-area-inset-top,0px) + 6px);left:62px;width:40px;height:40px;box-shadow:none}
+body:not([data-view="home"]) #abT{padding-left:46px}
+html.hm-lock .hn-bell,body.imm .hn-bell{display:none!important}
+@media (orientation:landscape) and (max-height:500px){body:not([data-view="home"]) .hn-bell{top:calc(env(safe-area-inset-top,0px) + 4px);width:36px;height:36px}}
+</style>
 <style id="hm-auth-css">
 /* ===== כניסה למערכת: עד שהמשתמש מחובר ומאושר, תוכן האפליקציה מוסתר ===== */
 html.hm-lock body{overflow:hidden}
@@ -805,7 +813,8 @@ html.hm-lock #auth{display:flex}
 <h2>הבקשה שלך נרשמה וממתינה לאישור מנהל</h2>
 <p>מחובר/ת כ-<span class="who" id="auPendEm"></span><br>ברגע שהמנהל יאשר את החשבון, האפליקציה תיפתח עבורך.</p>
 <p class="au-msg" id="auPendMsg" role="status"></p>
-<button type="button" class="au-btn" id="auRecheck">בדיקה מחדש</button>
+<button type="button" class="au-btn" id="auNotifP" hidden>🔔 הודיעו לי כשהחשבון יאושר</button>
+<button type="button" class="au-btn sec" id="auRecheck">בדיקה מחדש</button>
 <button type="button" class="au-btn sec" id="auLogoutP">התנתקות</button>
 </div>
 
@@ -1115,7 +1124,7 @@ body.imm #abar,body.imm nav[aria-label="ניווט ראשי"]{display:none!impor
 </dialog>
 </section>
 
-<p class="foot">ביה״ס חממ״ה · הכשרות טכנולוגיות. אחרי שמירה במכשיר הכלים זמינים גם בלי אינטרנט. הכניסה הראשונה, הסרטון, סרטוני ההעשרה, הכתבות והקישורים החיצוניים דורשים חיבור.<br><span id="ver">גרסה 5c8a97ba89</span> · <button id="chk" class="lnk" type="button">בדיקת עדכון</button> · <button id="tourAgain" class="lnk" type="button">הדרכה על האפליקציה</button> · <button id="offAgain" class="lnk" type="button">שימוש בלי אינטרנט</button> · <button id="logoutF" class="lnk" type="button">התנתקות</button> <span id="chkR" role="status"></span></p>
+<p class="foot">ביה״ס חממ״ה · הכשרות טכנולוגיות. אחרי שמירה במכשיר הכלים זמינים גם בלי אינטרנט. הכניסה הראשונה, הסרטון, סרטוני ההעשרה, הכתבות והקישורים החיצוניים דורשים חיבור.<br><span id="ver">גרסה 8af88e4f62</span> · <button id="chk" class="lnk" type="button">בדיקת עדכון</button> · <button id="tourAgain" class="lnk" type="button">הדרכה על האפליקציה</button> · <button id="offAgain" class="lnk" type="button">שימוש בלי אינטרנט</button> · <button id="logoutF" class="lnk" type="button">התנתקות</button> <span id="chkR" role="status"></span></p>
 </div>
 </div>
 <div id="courses" class="pane hide"><div class="wrap">
@@ -1204,7 +1213,7 @@ function isNet(e){return navigator.onLine===false||!!(e&&(e.name==='AuthRetryabl
 
 /* ---------- סנכרון התקדמות ---------- */
 /* כל מה שהכלים שומרים במכשיר, חוץ מהגדרות תצוגה, נתוני כניסה, תורים זמניים ותמונות */
-var EXR=/^(sb-|hamama-auth$|hamama-sync$|hamama-intro$|hamama-tour|hamama-offline$|hamama-feed-auto$|hamama-tip-|hamama-patch$|hamama-study-open$|hamama-vr-intro|hm-gfx|elec_logo$|elec_ph$|hamama-safety-queue$|hamama-lead-queue$|hamama-ctx$|hamama-qreport-queue$)/;
+var EXR=/^(sb-|hamama-auth$|hamama-sync$|hamama-intro$|hamama-tour|hamama-offline$|hamama-feed-auto$|hamama-tip-|hamama-patch$|hamama-study-open$|hamama-vr-intro|hm-gfx|elec_logo$|elec_ph$|hamama-safety-queue$|hamama-lead-queue$|hamama-ctx$|hamama-qreport-queue$|hamama-notif-|hamama-push-)/;
 var uidNow=null,pushing=null,syncOn=false;
 function syncKeys(){var a=[];try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k&&!EXR.test(k))a.push(k)}}catch(e){}return a.sort()}
 function snap(){var o={};syncKeys().forEach(function(k){try{var v=localStorage.getItem(k);if(v!=null&&v.length<=60000)o[k]=v}catch(e){}});return o}
@@ -1274,11 +1283,21 @@ function lock(v){
   if(unlocked){location.reload();return}          /* מצב השתנה בזמן שימוש (התנתקות / ביטול אישור): טוענים מחדש למסך נקי */
   root.classList.add('hm-lock');view(v)}
 function unlock(){
-  stopPoll();root.classList.remove('hm-lock');unlocked=true;acct();startSync();
+  stopPoll();root.classList.remove('hm-lock');unlocked=true;acct();startSync();notif();
   var w=waiting;waiting=[];w.forEach(function(f){try{f()}catch(e){}})}
+/* התראות: פעמון בפינה ודחיפה למכשיר (notif.js) */
+function notif(){try{if(window.HMNotif&&sb)HMNotif.init({app:'users',client:function(){return sb},
+  pitch:'כדאי להפעיל התראות כדי לקבל הודעות מהמדריכים, משימות חדשות ותזכורות לפני תאריכי יעד.',emptyHint:'הודעות מהמדריכים, משימות ותזכורות'})}catch(e){}}
 function ready(cb){unlocked?cb():waiting.push(cb)}
 function msg(f,t,ok){var m=f.querySelector('.au-msg');m.textContent=t||'';m.classList.toggle('ok',!!ok)}
 function busy(b,on,label){if(on){b.dataset.t=b.textContent;b.textContent=label;b.disabled=true}else{if(b.dataset.t)b.textContent=b.dataset.t;b.disabled=false}}
+function pendNotif(){var b=$a('auNotifP');if(!b||b.dataset.w)return;b.dataset.w=1;
+  if(!window.HMNotif){b.hidden=true;return}
+  var paint=function(){HMNotif.state().then(function(st){b.hidden=st!=='off';if(st==='on')pendMsg('נשלח אליך עדכון ברגע שהחשבון יאושר.')})};
+  b.addEventListener('click',function(){if(!sb)return;busy(b,true,'מפעיל…');
+    HMNotif.init({app:'users',client:function(){return sb},headless:true});
+    HMNotif.enable().then(function(){busy(b,false);b.hidden=true;pendMsg('מעולה! נשלח אליך עדכון ברגע שהחשבון יאושר.')},function(e){busy(b,false);pendMsg(HMNotif.msg(e))})});
+  paint()}
 function pendMsg(t){$a('auPendMsg').textContent=t||''}
 function startPoll(){if(!pollT)pollT=setInterval(function(){if(!document.hidden)check()},45000)}
 function stopPoll(){if(pollT){clearInterval(pollT);pollT=0}}
@@ -1327,7 +1346,7 @@ function check(){
       try{if(name&&!localStorage.getItem(NK))localStorage.setItem(NK,name)}catch(e){}
       if(changed){location.reload();return}         /* ההתקדמות שוחזרה מהשרת: טוענים מחדש כדי שהכלים יציגו אותה */
       unlock()}
-    else{lock('auPending');pendMsg('')}
+    else{lock('auPending');pendMsg('');pendNotif()}
   })().finally(function(){checking=null});
   return checking}
 
@@ -1338,6 +1357,7 @@ function logout(){
     if(ok||synced()){clearLocal();setS(null)}
     else{var c=getC();try{if(c&&c.name&&localStorage.getItem(NK)===c.name)localStorage.removeItem(NK)}catch(e){}}
     setC(null);
+    try{if(window.HMNotif)await HMNotif.logout()}catch(e){}
     try{if(sb)await Promise.race([sb.auth.signOut({scope:'local'}),new Promise(function(r){setTimeout(r,2500)})])}catch(e){}
     location.reload()};
   go().catch(function(){setC(null);location.reload()})}
@@ -2359,7 +2379,7 @@ function legacyCopy(t){var a=document.createElement('textarea');a.value=t;a.setA
 })();
 
 /* ---------- עדכון אוטומטי ---------- */
-var BUILD='5c8a97ba89',reg=null,shown=false,applying=false,CTL0=navigator.serviceWorker&&navigator.serviceWorker.controller;
+var BUILD='8af88e4f62',reg=null,shown=false,applying=false,CTL0=navigator.serviceWorker&&navigator.serviceWorker.controller;
 function showUpd(){if(shown)return;shown=true;$('#upd').hidden=false}
 function check(manual){
   var r=$('#chkR');

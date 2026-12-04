@@ -153,6 +153,9 @@ pre{white-space:pre-wrap;word-break:break-all;direction:ltr;text-align:left;font
 @media (max-width:640px){.logl div{grid-template-columns:1fr;gap:0}}
 @media (max-width:560px){.list{grid-template-columns:1fr}.stats{grid-template-columns:repeat(3,1fr);gap:8px}.stat{padding:10px}.stat b{font-size:22px}.stat span{font-size:12.5px;line-height:1.3;display:block}header .hbtns{width:100%;display:grid;grid-template-columns:1fr 1fr}}
 </style>
+<link rel="stylesheet" href="notif.css">
+<script src="notif.js"></script>
+<style>.hbtns .hn-bell{order:-1}</style>
 </head>
 <body>
 
@@ -484,9 +487,14 @@ async function boot(){
   if(!d||!d.approved||(d.role!=='admin'&&d.role!=='staff')){$('deniedEm').textContent=s.user.email||'';show('vDenied');return}
   ME=d;$('meEm').textContent=d.email||s.user.email;
   var rb=$('meRole');rb.textContent=d.role==='admin'?'מנהל':'סגל · צפייה בלבד';rb.className='badge '+(d.role==='admin'?'b-admin':'b-staff');
-  show('app');var t0='users';try{t0=localStorage.getItem('hmadm-tab')||'users'}catch(e){}load().then(function(){loadExtra(true);setTab(t0)})}
+  show('app');var t0='users';try{t0=localStorage.getItem('hmadm-tab')||'users'}catch(e){}
+  var h0=location.hash.slice(1);if(h0&&document.querySelector('.tabs [data-tab="'+h0+'"]'))t0=h0;
+  try{if(window.HMNotif){HMNotif.init({app:'admin',client:function(){return sb},inline:true,sw:'sw.js',mount:document.querySelector('#app .hbtns'),
+    pitch:'כדאי להפעיל התראות כדי לדעת מיד על הרשמות חדשות, דיווחים על שאלות ודברים שממתינים לטיפול.',emptyHint:'הרשמות חדשות, דיווחים על שאלות ותזכורות לסגל',
+    go:function(u){var h=u.hash.slice(1);if(h&&document.querySelector('.tabs [data-tab="'+h+'"]')){try{closeSheet()}catch(e){}setTab(h);if(h==='users'){F='pend';try{load(true)}catch(e){}}return true}}});}}catch(e){}
+  load().then(function(){loadExtra(true);setTab(t0)})}
 
-function logout(){var done=function(){location.reload()};try{sb.auth.signOut({scope:'local'}).then(done,done)}catch(e){done()};setTimeout(done,2500)}
+function logout(){var done=function(){location.reload()};var so=function(){try{sb.auth.signOut({scope:'local'}).then(done,done)}catch(e){done()}};setTimeout(done,5000);if(window.HMNotif)HMNotif.logout().then(so,so);else so();return;try{sb.auth.signOut({scope:'local'}).then(done,done)}catch(e){done()};setTimeout(done,2500)}
 
 function wire(){
   $('fLogin').addEventListener('submit',function(e){
@@ -697,8 +705,18 @@ function logTxt(x){var d=x.details||{},a=x.action,p=a.split(':');
 function renderLog(){var el=$('t-log');el.innerHTML='<div class="sec"><h3>🕘 יומן פעולות <small class="mute">200 האחרונות</small></h3>'+(LOG.length?'<div class="logl">'+LOG.map(function(x){var u=rowById(x.actor);
   return '<div><span class="mute">'+dt(x.created_at)+'</span><b>'+esc(u?(u.full_name||u.email):x.actor?'?':'מערכת')+'</b><span>'+esc(ACT[x.action]||'')+'</span><span>'+logTxt(x)+'</span></div>'}).join('')+'</div>':'<p class="note">היומן ריק.</p>')+'</div>'}
 /* ---------- 9. הגדרות ותזכורות ---------- */
+var PUSHK=[['signup','👤 הרשמה חדשה ממתינה לאישור','למנהלים'],['reports','🚩 דיווח של תלמיד על טעות בשאלה','לסגל'],['pending','⏳ סיכום יומי של מה שממתין לטיפול','לסגל'],['deadline','📌 משימה שתאריך היעד שלה עבר','לסגל'],['approved','✅ החשבון אושר','לתלמיד'],['ann','📢 הודעה חדשה','לתלמידים שההודעה מיועדת להם'],['task','📌 משימה חדשה','לתלמידים שהמשימה מיועדת להם'],['due','⏰ תזכורת יום לפני תאריך היעד של משימה','לתלמידים'],['expiry','⌛ הגישה מסתיימת בעוד 3 ימים ומחר','לתלמיד, ולמנהלים סיכום'],['inactive','👋 תזכורת למי שלא נכנס (לפי מספר הימים של התזכורות במייל)','לתלמידים שהפעילו התראות']],PST=null;
+function pushSec(A){var p=SET.push||{};
+  return '<div class="sec"><h3>🔔 התראות</h3><p class="note" style="margin-top:0">התראות מופיעות בפעמון בשתי האפליקציות, ונשלחות כהתראת דחיפה לכל מכשיר שבו המשתמש הפעיל התראות. ההתראות היומיות נשלחות בבוקר (09:07 בשעון חורף).</p>'+
+   '<div class="frm" id="pushF">'+PUSHK.map(function(k){var on=p[k[0]]!=null?!!p[k[0]]:k[0]!=='inactive';return '<label style="flex-direction:row;align-items:center;gap:8px"><input type="checkbox" name="'+k[0]+'"'+(on?' checked':'')+(A?'':' disabled')+'> '+k[1]+' <small class="na">· '+k[2]+'</small></label>'}).join('')+
+   (A?'<div class="acts2"><button class="btn sm" type="button" id="pushSave">שמירה</button></div>':'')+'</div>'+
+   '<p class="note" id="pushStat">'+(PST?'מכשירים עם התראות פעילות: '+PST.users_people+' תלמידים ('+PST.users_devices+' מכשירים) · '+PST.admin_devices+' מכשירים בממשק הניהול · נשלחו בשבוע האחרון: '+PST.sent_7d:'')+'</p>'+
+   '<p class="note">כדי לקבל התראות בטלפון או במחשב הזה: לוחצים על הפעמון 🔔 למעלה ← "הפעלת התראות במכשיר הזה". תלמידים מפעילים את זה מהפעמון באפליקציה.</p></div>'}
+function pushWire(A){if(A&&!PST)sb.rpc('push_admin_stats').then(function(x){if(!x.error&&x.data){PST=x.data;var e=$('pushStat');if(e)e.textContent='מכשירים עם התראות פעילות: '+PST.users_people+' תלמידים ('+PST.users_devices+' מכשירים) · '+PST.admin_devices+' מכשירים בממשק הניהול · נשלחו בשבוע האחרון: '+PST.sent_7d}});
+  var b=$('pushSave');if(!b)return;b.onclick=function(){var nv={};PUSHK.forEach(function(k){nv[k[0]]=!!document.querySelector('#pushF [name="'+k[0]+'"]').checked});setBusy(b,true,'שומר…');
+    sb.from('app_settings').update({v:nv,updated_at:new Date().toISOString()}).eq('k','push').select('k').then(function(x){if(x.error)throw x.error;toast('הגדרות ההתראות נשמרו');return loadExtra(true)}).catch(function(e){toast(he(e),true)}).finally(function(){setBusy(b,false)})}}
 function renderSet(){var el=$('t-set'),A=isAdmin(),r=SET.remind||{};
-  el.innerHTML='<div class="sec"><h3>✉️ תזכורות אוטומטיות</h3><div class="frm" id="remF">'+
+  el.innerHTML=pushSec(A)+'<div class="sec"><h3>✉️ תזכורות אוטומטיות</h3><div class="frm" id="remF">'+
    '<label style="flex-direction:row;align-items:center;gap:8px"><input type="checkbox" name="enabled"'+(r.enabled?' checked':'')+(A?'':' disabled')+'> להפעיל תזכורת יומית (בבוקר, 08:35 בשעון חורף)</label>'+
    '<label>לשלוח למי שלא נכנס במשך (ימים)<input type="number" name="days" min="2" max="60" value="'+(r.days||7)+'"'+(A?'':' disabled')+'></label>'+
    '<label style="flex-direction:row;align-items:center;gap:8px"><input type="checkbox" name="students"'+(r.students!==false?' checked':'')+(A?'':' disabled')+'> מייל תזכורת לכל תלמיד</label>'+
@@ -706,7 +724,7 @@ function renderSet(){var el=$('t-set'),A=isAdmin(),r=SET.remind||{};
    (A?'<div class="acts2"><button class="btn sm" type="button" id="remSave">שמירה</button><button class="btn sec sm" type="button" id="remNow">שליחה עכשיו</button></div>':'')+'</div>'+
    '<p class="note">כל תלמיד מקבל לכל היותר תזכורת אחת בכל תקופה. שליחת מיילים לתלמידים דורשת דומיין מאומת ב־Resend; עד אז מגיע רק הסיכום למנהל.</p>'+
    (REMLOG.length?'<details><summary>תזכורות אחרונות ('+REMLOG.length+')</summary><div class="mods">'+REMLOG.map(function(x){var u=rowById(x.user_id);return '<span>'+esc(u?(u.full_name||u.email):'?')+'</span><span class="na">'+dt(x.sent_at)+'</span>'}).join('')+'</div></details>':'')+'</div>';
-  if(!A)return;
+  pushWire(A);if(!A)return;
   $('remSave').onclick=function(){var b=this,v=frmVals('#remF'),nv={enabled:v.enabled.length>0,days:Math.max(2,Math.min(60,+v.days||7)),students:v.students.length>0,digest:v.digest.length>0};setBusy(b,true,'שומר…');
     sb.from('app_settings').update({v:nv,updated_at:new Date().toISOString()}).eq('k','remind').select('k').then(function(x){if(x.error)throw x.error;toast('ההגדרות נשמרו');return loadExtra(true)}).catch(function(e){toast(he(e),true)}).finally(function(){setBusy(b,false)})};
   $('remNow').onclick=function(){var b=this;if(!confirm('לשלוח עכשיו תזכורות לכל מי שלא נכנס בתקופה שנקבעה?'))return;setBusy(b,true,'שולח…');
