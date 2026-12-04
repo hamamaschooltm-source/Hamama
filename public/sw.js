@@ -1,5 +1,5 @@
 /* קמפוס חממ"ה – Service Worker. נוצר אוטומטית בכל build (אין לערוך ידנית).
-   גרסה: a0fc12a1e8  –  קובץ זה משתנה בכל פריסה, ולכן הדפדפן מתקין אותו אוטומטית.
+   גרסה: d75243154a  –  קובץ זה משתנה בכל פריסה, ולכן הדפדפן מתקין אותו אוטומטית.
 
    שלוש שכבות מטמון:
    1. hamama-<BUILD>   – דף הבית, קבצים קטנים והכלים עצמם (apps/*.htm). מתחלף בכל גרסה.
@@ -9,7 +9,7 @@
 
    הורדה לשימוש בלי אינטרנט מתבצעת רק כשהדף מבקש אותה (הודעה hm:'warm' / hm:'pack'),
    והדף מבקש אותה רק בהסכמת המשתמש או ב-WiFi/מחשב (ראו index.html → OFF). */
-const BUILD = 'a0fc12a1e8';
+const BUILD = 'd75243154a';
 const CACHE = 'hamama-' + BUILD;
 const PCACHE = 'hamama-packs';
 const VCACHE = 'vaada-assets-v1';
@@ -20,7 +20,7 @@ const ROOT = new URL(SCOPE).pathname;
 const META = SCOPE + '__hm/';   // מפתחות פנימיים במטמון החבילות (לא קבצים אמיתיים)
 // קבצים קטנים שנחוצים מיד (נשמרים בהתקנה)
 const STATIC = ['manifest.json', 'icon-192.png', 'icon-512.png', 'icon-maskable-192.png', 'icon-maskable-512.png', 'apple-touch-icon.png', 'logo_hamama.png', 'reels.json',
-  'gallery-1.jpg', 'gallery-2.jpg', 'gallery-3.jpg', 'gallery-4.jpg', 'gallery-5.jpg', 'video_home_poster.jpg', 'course-elec.webp', 'course-hamam.webp', 'course-vaada.webp', 'sim-lab.webp', 'sim-vr.webp', 'apps/vr-assets/manifest.json', 'vendor/supabase.js',
+  'gallery-1.jpg', 'gallery-2.jpg', 'gallery-3.jpg', 'gallery-4.jpg', 'gallery-5.jpg', 'video_home_poster.jpg', 'course-elec.webp', 'course-hamam.webp', 'course-hvac.webp', 'course-vaada.webp', 'sim-lab.webp', 'sim-vr.webp', 'apps/vr-assets/manifest.json', 'vendor/supabase.js',
   'forms/ishur-haasakat-hashmalai.pdf', 'forms/ishur-haasakat-hashmalai.doc', 'forms/ishur-maasik-ptor-agra.pdf'];
 // הכלים לשימוש בלי אינטרנט. כל כלי = רשימת קבצים; נתיב שמסתיים ב-/ = כל הקבצים בתיקייה לפי deploy-manifest.json
 // .htm: מוגש ישירות, בלי הפניית pretty-URL של Cloudflare
@@ -33,6 +33,7 @@ const TOOLS = {
   installations: ['apps/installations.htm', 'apps/books/inst-q/', 'apps/books/inst-f/', 'apps/img/'],
   vaada: ['apps/vaada.htm', 'apps/vaada/data.json'],
   hamam: ['apps/hamam.htm'],
+  hvac: ['apps/hvac.htm', 'img/hvac/'],
   study: ['apps/study.htm'],
   vr: ['apps/vr.htm']
 };
