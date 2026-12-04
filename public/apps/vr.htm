@@ -2752,7 +2752,7 @@ setTimeout(()=>{try{
  function body(){ACT=[];const pop=POP(),L=GOV.last||{taxI:Math.round(pop*GOV.tax*.5),biz:0,wage:WAGES()};let h='';
   if(cur==='home'){if(GOV.sug)h+='<div class="cd" style="border-color:#9b59b6"><b>💬 הסגנית מאיה מציעה:</b><div style="margin:4px 0 8px">'+esc(GOV.sug.t)+'</div><button class="b" data-a="'+A(()=>{const s=GOV.sug;GOV.dec[s.k]=1;GOV.sug=null;s.a();lg2('👍 אושר: '+s.t.slice(0,40))})+'">אשר</button> <button class="b g" data-a="'+A(()=>{GOV.dec[GOV.sug.k]=1;GOV.sug=null})+'">לא עכשיו</button></div>';
    else h+='<div class="cd">💬 הסגנית מאיה: "אין לי הצעה כרגע. אעדכן כשיהיה משהו חשוב."</div>';
-   h+='<div class="cd"><b>מה קורה באי</b><div class="row"><span class="t">תושבים</span><b>'+pop+'</b></div><div class="row"><span class="t">מקומות עבודה</span><b>'+JOBS()+'</b></div><div class="row"><span class="t">שביעות רצון</span><b>'+(ISL.hap||0)+'%</b></div>'+(()=>{try{const T=window.__traffic;if(!T||!T.A.length)return roadsOk()?'':'<div class="row"><span class="t">🚗 תנועה</span><b>אחרי כביש ביבשה חדשה</b></div>';const dr=T.A.filter(a=>a.st==='in'||a.st==='back').length,pk=T.A.filter(a=>/walk|inside|out_car/.test(a.st)).length,wk=T.A.filter(a=>a.st==='inside').length;return '<div class="row"><span class="t">🚗 רכבים בנסיעה</span><b>'+dr+'</b></div><div class="row"><span class="t">🅿️ חונים · 🏢 בעבודה</span><b>'+pk+' · '+wk+'</b></div>'}catch(e){return ''}})()+'<div class="row"><span class="t">בבנייה עכשיו</span><b>'+(GOV.q.length?esc(PJ[GOV.q[0].id].n):'—')+'</b></div>'+(GOV.q.length?'<div class="bar"><b style="width:'+Math.round(100*GOV.q[0].p/PJ[GOV.q[0].id].pts)+'%"></b></div>':'')+'</div>';
+   h+='<div class="cd"><b>מה קורה באי</b><div class="row"><span class="t">תושבים</span><b>'+pop+'</b></div><div class="row"><span class="t">מקומות עבודה</span><b>'+JOBS()+'</b></div><div class="row"><span class="t">שביעות רצון</span><b>'+(ISL.hap||0)+'%</b></div>'+(()=>{try{const T=window.__traffic;if(!T||!T.A.length)return roadsOk()?'':'<div class="row"><span class="t">🚗 תנועה</span><b>אחרי כביש ביבשה חדשה</b></div>';const dr=T.A.filter(a=>a.st==='in'||a.st==='back').length,pk=T.A.filter(a=>/walk|inside|out_car/.test(a.st)).length,wk=T.A.filter(a=>a.st==='inside').length;return '<div class="row"><span class="t">🚗 רכבים בנסיעה</span><b>'+dr+'</b></div><div class="row"><span class="t">🅿️ חונים · 🏢 בעבודה</span><b>'+pk+' · '+wk+'</b></div>'}catch(e){return ''}})()+''+(()=>{try{const L=window.__life;if(!L)return '';const e=L.JOBS.filter(j=>j.kind==='eat').length,k=L.JOBS.filter(j=>j.kind==='sick').length;return '<div class="row"><span class="t">🍽️ אוכלים עכשיו · 🤒 בדרך לטיפול</span><b>'+e+' · '+k+'</b></div><div class="row"><span class="t">ארוחות · טיפולים (מתחילת המשחק)</span><b>'+L.ST.ate+' · '+L.ST.treated+'</b></div>'}catch(x){return ''}})()+'<div class="row"><span class="t">בבנייה עכשיו</span><b>'+(GOV.q.length?esc(PJ[GOV.q[0].id].n):'—')+'</b></div>'+(GOV.q.length?'<div class="bar"><b style="width:'+Math.round(100*GOV.q[0].p/PJ[GOV.q[0].id].pts)+'%"></b></div>':'')+'</div>';
    if(GOV.log.length)h+='<div class="cd"><b>יומן</b>'+GOV.log.slice(0,6).map(x=>'<div class="row"><span class="t">'+esc(x)+'</span></div>').join('')+'</div>'}
   else if(cur==='tax'){h+='<div class="cd"><b>שיעור המס: '+GOV.tax+'%</b><input type="range" min="0" max="30" step="1" value="'+GOV.tax+'" data-tax><small style="color:#aab">מס גבוה = יותר כסף לקופה, פחות שמחה. מס נמוך = תושבים מרוצים, קופה קטנה.</small></div>'+
    '<div class="cd"><b>קופת האי: '+GOV.tr+' ₪</b><div class="row"><span class="t">הכנסה ממס (כל 20 שניות)</span><b>+'+L.taxI+'</b></div><div class="row"><span class="t">הכנסה מעסקים</span><b>+'+L.biz+'</b></div><div class="row"><span class="t">משכורות</span><b>−'+L.wage+'</b></div><div class="row"><span class="t">מאזן</span><b style="color:'+(L.taxI+L.biz-L.wage>=0?'#2ecc71':'#e74c3c')+'">'+(L.taxI+L.biz-L.wage)+'</b></div></div>'+
@@ -2855,6 +2855,15 @@ setTimeout(()=>{try{
  const dests=k=>cellsOf(k).filter(c=>c.used!=='park');
  const parks=k=>cellsOf(k).filter(c=>c.used==='park');
  const A=[];let busySlots={};
+ /* חניון האי הראשי ליד היציאה לגשר הצפוני: הרכבים חונים בו כשהתושבים בבית */
+ let LOT=null;const LSL=[-2.1,-.4,1.3,3];
+ function buildLot(){if(LOT)return;LOT=1;const sc0=document.querySelector('a-scene').object3D,rb=(x,y,z,w,h,d,c)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),new THREE.MeshStandardMaterial({color:c,roughness:.95}));m.position.set(x,y,z);m.receiveShadow=true;m.frustumCulled=false;m.renderOrder=2;sc0.add(m)};
+  rb(.45,.03,-35.2,7.6,.04,4.6,'#3d4247');[-2.95,-1.25,.45,2.15,3.85].forEach(x=>rb(x,.055,-34.6,.08,.01,2.6,'#f4f4f4'));
+  try{const T3=THREE;sc0.children.forEach(o=>{if(!o.visible||!o.el||o.el.id==='rig')return;const b=new T3.Box3().setFromObject(o);if(b.isEmpty())return;const z=b.getSize(new T3.Vector3()),c=b.getCenter(new T3.Vector3());if(z.y>2.5&&z.x<6&&z.z<6&&c.x>-3.5&&c.x<4.5&&c.z>-42&&c.z<-32.5)o.visible=false})}catch(e){}
+  try{const M=new THREE.Matrix4(),P=new THREE.Vector3(),Q=new THREE.Quaternion(),S=new THREE.Vector3(),Z=new THREE.Matrix4().makeScale(0,0,0);sc0.traverse(o=>{if(!o.isInstancedMesh)return;let ch=0;for(let i=0;i<o.count;i++){o.getMatrixAt(i,M);M.premultiply(o.matrixWorld);M.decompose(P,Q,S);if(P.x>-3.5&&P.x<4.5&&P.z>-44&&P.z<-32.5){o.setMatrixAt(i,Z);ch=1}}if(ch){o.instanceMatrix.needsUpdate=true;try{o.computeBoundingSphere()}catch(e){}}})}catch(e){}
+  try{for(let i=COL.length-1;i>=0;i--){const c=COL[i];if(c.w<1.6&&c.d<1.6&&c.x>-3.5&&c.x<4.5&&c.z>-44&&c.z<-32.5)COL.splice(i,1)}}catch(e){}
+  try{E('a-entity',{heb:{t:'🅿️ חניון התושבים',w:1.6,h:.26,bg:'rgba(20,60,110,.92)',c:'#fff',s:40},position:'.45 2.2 -32.6','look-at':'#cam'})}catch(e){}}
+ const slotOf=a=>[LSL[a.i%LSL.length],-34.6];
  function mkAgent(i){const g=document.createElement('a-entity');document.querySelector('a-scene').appendChild(g);g.setAttribute('visible',false);
   let car;try{car=carSmooth18(g,0,0,0,0,KINDS[i%KINDS.length],COLS[(i*3)%COLS.length])}catch(e){car=E('a-entity',{},g);bx(car,[0,.65,0],[1.8,1.1,4.2],COLS[i%COLS.length],.2,.4)}
   let h=null;try{h=human({pts:'0,0,0',mode:'walk',skin:SK2[i%SK2.length],shirt:SH2[i%SH2.length],pants:'#2b3340',hair:i%2?'#222':'#5a3a22',fem:i%2?0:1,sleeve:1});h.setAttribute('walker',{pts:'0,0,0|0,0,0',mode:'walk',sp:1.25});h.setAttribute('visible',false)}catch(e){console.warn('tr human',e)}
@@ -2870,6 +2879,7 @@ setTimeout(()=>{try{
    const sx=p.x+(s?1.4:0),pz=p.z-.2,side=P.carSide(p);end=[sx,pz];a.carPath=P.carPath(p,side).concat([[sx,side[1]],[sx,pz]]);
    walk=[[sx+.9,pz],P.walkSide(p),P.walkSide(c)].concat(P.door(c))}
   else a.carPath=P.carPath(c,end);
+  if(k==='n'&&LOT){const q=slotOf(a);a.carPath=[q,[q[0],-37.6],[1,-37.6]].concat(a.carPath.slice(1))}
   a.walk=walk;a.parkKey=parkKey;a.k=k;a.c=c;return true}
  function place(a,p,q){const o=a.g.object3D;o.position.set(p[0],0,p[1]);if(q){o.rotation.y=Math.atan2(q[0]-p[0],q[1]-p[1])}}
  function drive(a,dt){const P=a.path;if(!P||a.pi>=P.length-1)return true;const o=a.g.object3D,q=P[a.pi+1],dx=q[0]-o.position.x,dz=q[1]-o.position.z,d=Math.hypot(dx,dz);
@@ -2878,21 +2888,48 @@ setTimeout(()=>{try{
   o.position.x+=dx/d*sp;o.position.z+=dz/d*sp;let df=Math.atan2(dx,dz)-o.rotation.y;df=Math.atan2(Math.sin(df),Math.cos(df));o.rotation.y+=df*Math.min(1,dt*6);return false}
  function step(a,dt){a.t+=dt;
   switch(a.st){
-   case 'idle':if(a.t>a.wait){a.t=0;if(plan(a)){a.path=a.carPath;a.pi=0;place(a,a.path[0],a.path[1]);a.g.setAttribute('visible',true);a.st='in'}else a.wait=8}break;
+   case 'idle':if(LOT&&!a.pk0){a.pk0=1;const q=slotOf(a);place(a,q,[q[0],q[1]-1]);a.g.setAttribute('visible',true)}if(a.t>a.wait){a.t=0;if(plan(a)){a.path=a.carPath;a.pi=0;place(a,a.path[0],a.path[1]);a.g.setAttribute('visible',true);a.st='in'}else a.wait=8}break;
    case 'in':if(drive(a,dt)){a.st='out_car';a.t=0}break;
    case 'out_car':if(a.t>.8){setWalk(a,a.walk);a.st='walk_in';a.t=0}break;
    case 'walk_in':if(walkDone(a)||a.t>40){if(a.h)a.h.setAttribute('visible',false);a.st='inside';a.t=0;a.stay=20+Math.random()*35}break;
    case 'inside':if(a.t>a.stay){setWalk(a,a.walk.slice().reverse());a.st='walk_out';a.t=0}break;
    case 'walk_out':if(walkDone(a)||a.t>40){if(a.h)a.h.setAttribute('visible',false);a.st='back';a.t=0;a.path=a.carPath.slice().reverse();a.pi=0}break;
-   case 'back':if(a.t>.8&&drive(a,dt)){a.g.setAttribute('visible',false);if(a.parkKey)delete busySlots[a.parkKey];a.st='idle';a.t=0;a.wait=4+Math.random()*10}break}}
+   case 'back':if(a.t>.8&&drive(a,dt)){if(!(a.k==='n'&&LOT)){a.g.setAttribute('visible',false);a.pk0=0}else{a.g.object3D.rotation.y=Math.PI}if(a.parkKey)delete busySlots[a.parkKey];a.st='idle';a.t=0;a.wait=4+Math.random()*10}break}}
  let last=performance.now(),tick=0;
  function loop(now){requestAnimationFrame(loop);const dt=Math.min(.1,(now-last)/1000);last=now;if(document.hidden)return;
   const n=Math.min(MAXA,['n','e'].reduce((s,k)=>s+(LAND[k].on&&LAND[k].road?dests(k).length:0),0)+(GOV.built.indexOf('park')>=0?1:0));
+  if(!LOT&&LAND.n.road)buildLot();
   while(A.length<n)A.push(mkAgent(A.length));
   for(const a of A)step(a,dt)}
  requestAnimationFrame(loop);
  window.__traffic={A,plan,busySlots:()=>busySlots};
 }catch(e){console.warn('traffic0',e)}},0);
+/* ===================== 🍽️🤒 שגרת תושבים: ארוחות וביקור במרפאה ===================== */
+setTimeout(()=>{try{
+ const JOBS=[],ST={ate:0,treated:0},STAFF=['maya','chef','cook','dani'];let tSpawn=0,lastWarn=-999;
+ const nowS2=()=>performance.now()/1000;
+ const free=v=>v&&v.h&&!v.__pin&&!v.sl&&!v.sit&&!v.hid&&!v.b21&&!v.__life&&!(v.fixed&&['nurse','cop','fire','teacher'].includes(v.k))&&STAFF.indexOf(v.k)<0&&v.h.getAttribute('visible')!==false;
+ const eatSpots=()=>{const L=[[14.9,10.9,'מטבח המחנה']];try{if(ECO.own.smoke)L.push([20.2,7.9,'מעשנת הדגים']);if(ECO.own.lemon)L.push([23.6,-3.9,'דוכן המשקאות'])}catch(e){}return L};
+ const clinics=()=>{const L=[];try{const h=SITES.find(s=>s.id==='hospital');if(h&&h.on)L.push([h.x,h.z+4.4,'בית החולים',1])}catch(e){}
+  try{ISL.blds.filter(b=>b.t==='clinic'&&b.conn).forEach(b=>L.push([b.x,b.z+2.4,'המרפאה',1]))}catch(e){}L.push([10.6,16.7,'ד״ר מאיה',0]);return L};
+ const near=(v,L)=>{const p=v.h.object3D.position;return L.slice().sort((a,b)=>Math.hypot(a[0]-p.x,a[1]-p.z)-Math.hypot(b[0]-p.x,b[1]-p.z))[0]};
+ function visit(v,d,stay,s1,s2,kind,sp){v.__life=kind;const back=v.last,jit=[d[0]+(Math.random()-.5)*1.6,d[1]+(Math.random()-.5)*.8];goto7(v,[jit],sp);const path=v.last;say7(v,s1,4);JOBS.push({v,d:jit,stay,s2,kind,back,path,t:0,ph:'go'})}
+ function end(j,i,ok){const v=j.v;v.__life=null;JOBS.splice(i,1);if(ok){try{say7(v,j.s2,3.6);talkAnim(v,2)}catch(e){}if(j.kind==='eat'){ST.ate++;v.ateT=nowS2()}else{ST.treated++;v.sickT=nowS2()}}if(j.back&&v.last===j.path)try{goto7(v,j.back[0],j.back[1])}catch(e){}}
+ function lifeTick(dt){
+  for(let i=JOBS.length-1;i>=0;i--){const j=JOBS[i],v=j.v;j.t+=dt;if(!v.h||v.sl||v.sit){v.__life=null;JOBS.splice(i,1);continue}const o=v.h.object3D.position;
+   if(j.ph==='go'){if(v.last!==j.path){v.__life=null;JOBS.splice(i,1);continue}if(Math.hypot(o.x-j.d[0],o.z-j.d[1])<.9||j.t>70){j.ph='stay';j.t=0;try{hold10(v);talkAnim(v,Math.min(6,j.stay))}catch(e){}}}
+   else if(j.t>j.stay)end(j,i,true)}
+  if((tSpawn+=dt)<6)return;tSpawn=0;let ph='work';try{ph=dayPhase()}catch(e){}if(ph==='night')return;
+  const pool=VIL.filter(free);if(!pool.length)return;const pick=f=>{const c=pool.filter(v=>!v.__life&&f(v));return c.length?c[(Math.random()*c.length)|0]:null};
+  const eating=JOBS.filter(j=>j.kind==='eat').length,sick=JOBS.filter(j=>j.kind==='sick').length;
+  if(eating<(LOW?2:3)&&Math.random()<(ph==='eve'?.7:.4)){const v=pick(v=>nowS2()-(v.ateT||-999)>150);if(v){const d=near(v,eatSpots());visit(v,d,10+Math.random()*5,'🍽️ הולך לאכול ב'+d[2],['😋 היה טעים!','🍲 תודה על הארוחה!','🥤 עכשיו יש כוח להמשיך'][(Math.random()*3)|0],'eat',.55)}}
+  let ph2=.05;try{ph2=Math.max(.015,.05-.008*((window.__GOV&&__GOV.w.h)||0))}catch(e){}
+  if(sick<(pool.length>14?2:1)&&Math.random()<ph2){const v=pick(v=>nowS2()-(v.sickT||-999)>300);if(v){const C=clinics(),d=near(v,C.filter(c=>c[3]).length?C.filter(c=>c[3]):C);
+    visit(v,d,12,'🤒 לא מרגיש טוב… הולך ל'+d[2],d[3]?'🩺 קיבלתי טיפול. אני מרגיש הרבה יותר טוב!':'🩺 ד״ר מאיה נתנה לי תרופה. תודה!','sick',.35);
+    if(!d[3]&&(ISL.fams||[]).length>=4&&nowS2()-lastWarn>240){lastWarn=nowS2();try{toast('🤒 '+v.name+' חולה והלך לד״ר מאיה.\nלאי גדל צריך מרפאה: בנה מרפאה בלוח היישוב או בית חולים במוסדות.','#e67e22',6500)}catch(e){}}}}}
+ const _stL=step;step=function(dt){_stL(dt);try{lifeTick(dt)}catch(e){if(!step.eL){step.eL=1;console.warn('life',e)}}};
+ window.__life={JOBS,ST,eatSpots,clinics,tick:lifeTick};
+}catch(e){console.warn('life0',e)}},0);
 /* ---- לוח ההדרכה הכתום: טקסט תואם למה שיש בעולם ---- */
 (function(){const w=' (הלוח הכתום הגדול על עמוד, מימין לשלט הראשי)';
 try{const i=TUT.findIndex(t=>t.id==='test');if(i>=0){const f=()=>{const t=TUT[i].t;if(t.indexOf('הלוח הכתום הגדול')<0)TUT[i].t=t.replace('לוח ההדרכה הכתום','לוח ההדרכה הכתום'+w)};f()}}catch(e){console.warn('mod14',e)}})();
