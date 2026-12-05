@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#06180F">
+<meta name="theme-color" content="#04110B">
 <meta name="robots" content="noindex,nofollow">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="ניהול חממ״ה">
@@ -12,159 +12,319 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="logo.png" as="image">
+<link rel="preload" href="fonts/heebo-heb-f1f7cfaef5.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-:root{--bg:#06180F;--card:#0C2A1C;--card2:#0F3626;--line:#1F5B41;--ink:#EAF4EC;--mute:#9DB9A8;--green:#2FBF71;--amber:#F2B233;--red:#F06E6E;--blue:#6FB7FF}
+@font-face{font-family:'Heebo';font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/heebo-heb-f1f7cfaef5.woff2) format('woff2');unicode-range:U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:'Heebo';font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/heebo-lat-50dae2e12d.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Rubik';font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/rubik-heb-197b6dbe5c.woff2) format('woff2');unicode-range:U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:'Rubik';font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/rubik-lat-691cd1d9b4.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+
+:root{
+  --bg:#04110B;--bg2:#071A11;--card:#0B2318;--card2:#0E2B1E;--raise:#12352500;
+  --line:#1B4A35;--line2:rgba(120,220,160,.10);
+  --ink:#ECF6EF;--mute:#93B3A0;--dim:#6E8F7C;
+  --green:#34D17F;--green2:#1FA862;--gdeep:#0F5C35;
+  --amber:#F5B83D;--red:#F47272;--blue:#73B9FF;--violet:#B79BFF;
+  --r:18px;--r2:14px;--sh:0 1px 0 rgba(255,255,255,.04) inset,0 10px 30px rgba(0,0,0,.28);
+  --side:248px;--nav:66px;
+  --ease:cubic-bezier(.2,.8,.2,1);
+}
 *{box-sizing:border-box}
-html,body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 'Heebo','Rubik',system-ui,-apple-system,'Segoe UI',Arial,sans-serif;-webkit-text-size-adjust:100%}
-button,input,select{font:inherit;color:inherit}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 'Heebo','Rubik',system-ui,-apple-system,'Segoe UI',Arial,sans-serif;-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
+body{background:radial-gradient(1200px 600px at 85% -10%,rgba(52,209,127,.10),transparent 60%),radial-gradient(900px 500px at -10% 110%,rgba(245,184,61,.05),transparent 60%),var(--bg);background-attachment:fixed;min-height:100vh}
+button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
+a{color:var(--green)}
 [hidden]{display:none!important}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .ltr{direction:ltr;unicode-bidi:plaintext}
+:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
+::selection{background:rgba(52,209,127,.35)}
 
-/* מסכי כניסה */
-.screen{min-height:100vh;min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:calc(env(safe-area-inset-top,0px) + 24px) 18px calc(env(safe-area-inset-bottom,0px) + 24px);background:radial-gradient(120% 80% at 50% 30%,#0E3524 0,#06180F 60%,#020A06 100%)}
-.box{width:100%;max-width:400px}
-.box .hd{text-align:center;margin-bottom:16px}
-.box .hd img{width:84px;height:84px;border-radius:20px;display:block;margin:0 auto 10px}
-.box h1{margin:0;font:800 23px/1.25 'Rubik','Heebo',sans-serif}
-.box .hd p{margin:4px 0 0;color:var(--mute)}
-.panel{background:var(--card2);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 18px 50px rgba(0,0,0,.45)}
-form{display:flex;flex-direction:column;gap:12px;margin:0}
-label{display:flex;flex-direction:column;gap:6px;font-weight:700;font-size:15px}
-input[type=email],input[type=password],input[type=text],input[type=search],select{height:46px;padding:0 12px;border-radius:12px;border:1px solid var(--line);background:#06180F;outline:none}
+/* ============ פתיח ============ */
+.splash{position:fixed;inset:0;z-index:200;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;overflow:hidden;cursor:pointer;
+  background:radial-gradient(70% 55% at 50% 42%,#0F3F27 0,#06190F 55%,#020805 100%);transition:opacity .55s var(--ease),transform .55s var(--ease)}
+.splash.out{opacity:0;transform:scale(1.04);pointer-events:none}
+.splash .grid{position:absolute;inset:-20%;background-image:linear-gradient(rgba(52,209,127,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(52,209,127,.07) 1px,transparent 1px);background-size:44px 44px;
+  -webkit-mask-image:radial-gradient(closest-side at 50% 45%,#000 0,transparent 75%);mask-image:radial-gradient(closest-side at 50% 45%,#000 0,transparent 75%);animation:gridIn 2.4s var(--ease) both}
+.splash .orb{position:relative;width:min(46vw,210px);aspect-ratio:1;display:grid;place-items:center}
+.splash .sring{position:absolute;inset:0;border-radius:50%;border:2px solid transparent;border-top-color:var(--green);border-left-color:rgba(52,209,127,.35);animation:spin 1.6s linear infinite}
+.splash .sring.r2{inset:-14px;border-width:1px;border-top-color:transparent;border-left-color:transparent;border-bottom-color:rgba(245,184,61,.75);border-right-color:rgba(245,184,61,.2);animation-duration:2.6s;animation-direction:reverse}
+.splash .glow{position:absolute;inset:8%;border-radius:50%;background:radial-gradient(circle,rgba(52,209,127,.45),transparent 65%);filter:blur(18px);animation:pulse 2s ease-in-out infinite}
+.splash .logo{position:relative;width:84%;height:84%;object-fit:contain;filter:drop-shadow(0 10px 30px rgba(0,0,0,.55));animation:logoIn 1s var(--ease) .1s both}
+.splash h1{margin:34px 0 0;font:800 clamp(28px,7vw,40px)/1.1 'Rubik','Heebo',sans-serif;letter-spacing:.2px;text-align:center;animation:up .8s var(--ease) .55s both}
+.splash h1 span{background:linear-gradient(90deg,#7CF0AE,#34D17F 45%,#F5B83D);-webkit-background-clip:text;background-clip:text;color:transparent}
+.splash p{margin:8px 18px 0;color:var(--mute);font-size:15px;text-align:center;animation:up .8s var(--ease) .75s both}
+.splash .load{width:min(56vw,220px);height:3px;border-radius:9px;background:rgba(255,255,255,.08);margin-top:26px;overflow:hidden;animation:up .6s var(--ease) .9s both}
+.splash .load i{display:block;height:100%;width:40%;border-radius:9px;background:linear-gradient(90deg,transparent,var(--green),transparent);animation:slide 1.1s ease-in-out infinite}
+.splash small{position:absolute;bottom:calc(env(safe-area-inset-bottom,0px) + 22px);color:var(--dim);font-size:12.5px;animation:up .6s var(--ease) 1.2s both}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes pulse{50%{opacity:.55;transform:scale(.92)}}
+@keyframes logoIn{from{opacity:0;transform:scale(.6) rotate(-12deg)}to{opacity:1;transform:none}}
+@keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes slide{from{transform:translateX(160%)}to{transform:translateX(-260%)}}
+@keyframes gridIn{from{opacity:0;transform:scale(1.15)}to{opacity:1;transform:none}}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* ============ כניסה ============ */
+.screen{min-height:100vh;min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:calc(env(safe-area-inset-top,0px) + 24px) 18px calc(env(safe-area-inset-bottom,0px) + 24px)}
+.box{width:100%;max-width:410px;animation:fadeIn .5s var(--ease) both}
+.box .hd{text-align:center;margin-bottom:20px}
+.box .hd img{width:104px;height:104px;object-fit:contain;display:block;margin:0 auto 12px;filter:drop-shadow(0 10px 24px rgba(0,0,0,.5))}
+.box h1{margin:0;font:800 26px/1.25 'Rubik','Heebo',sans-serif}
+.box .hd p{margin:6px 0 0;color:var(--mute)}
+.panel{background:linear-gradient(180deg,rgba(18,53,37,.85),rgba(11,35,24,.92));border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:0 24px 60px rgba(0,0,0,.5);backdrop-filter:blur(10px)}
+form{display:flex;flex-direction:column;gap:14px;margin:0}
+label{display:flex;flex-direction:column;gap:6px;font-weight:700;font-size:14.5px}
+input[type=email],input[type=password],input[type=text],input[type=search],input[type=date],input[type=number],select,textarea{min-height:48px;padding:0 14px;border-radius:13px;border:1px solid var(--line);background:rgba(2,10,6,.55);outline:none;transition:border-color .15s,box-shadow .15s}
+select{padding-inline-end:10px}
 input[type=email],input[type=password]{direction:ltr;text-align:right}
-input:focus,select:focus{border-color:var(--green);box-shadow:0 0 0 3px rgba(47,191,113,.25)}
-.btn{height:46px;padding:0 16px;border:0;border-radius:12px;background:var(--green);color:#04110B;font-weight:800;display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap}
-.btn:disabled{opacity:.55;cursor:default}
-.btn.sec{background:transparent;color:var(--ink);border:1px solid var(--line)}
-.btn.warn{background:var(--amber);color:#1c1300}
-.btn.danger{background:transparent;color:var(--red);border:1px solid rgba(240,110,110,.55)}
-.btn.sm{height:36px;padding:0 12px;font-size:14px;border-radius:10px}
-.msg{margin:0;font-size:15px;line-height:1.5;border-radius:10px}
-.msg:not(:empty){padding:10px 12px;background:rgba(220,60,60,.14);border:1px solid rgba(240,110,110,.45);color:#ffd6d6}
-.msg.ok:not(:empty){background:rgba(47,191,113,.14);border-color:rgba(47,191,113,.5);color:#d8ffe8}
-.center{text-align:center}
-.center p{color:var(--mute)}
+input:focus,select:focus,textarea:focus{border-color:var(--green);box-shadow:0 0 0 4px rgba(52,209,127,.18)}
+.btn{min-height:46px;padding:0 18px;border:0;border-radius:13px;background:linear-gradient(180deg,#41DD8A,#24B56A);color:#03140B;font-weight:800;display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap;text-decoration:none;box-shadow:0 6px 18px rgba(52,209,127,.22);transition:transform .12s,filter .15s,box-shadow .15s}
+.btn:hover{filter:brightness(1.06)}
+.btn:active{transform:scale(.97)}
+.btn:disabled{opacity:.5;cursor:default;transform:none}
+.btn.sec{background:rgba(255,255,255,.03);color:var(--ink);border:1px solid var(--line);box-shadow:none}
+.btn.sec:hover{background:rgba(52,209,127,.08);border-color:rgba(52,209,127,.45)}
+.btn.warn{background:linear-gradient(180deg,#FFC95A,#E9A520);color:#241700;box-shadow:0 6px 18px rgba(245,184,61,.2)}
+.btn.danger{background:rgba(244,114,114,.06);color:var(--red);border:1px solid rgba(244,114,114,.45);box-shadow:none}
+.btn.sm{min-height:38px;padding:0 13px;font-size:14px;border-radius:11px}
+.msg{margin:0;font-size:15px;line-height:1.5;border-radius:12px}
+.msg:not(:empty){padding:10px 12px;background:rgba(244,114,114,.12);border:1px solid rgba(244,114,114,.4);color:#ffd8d8}
+.msg.ok:not(:empty){background:rgba(52,209,127,.12);border-color:rgba(52,209,127,.45);color:#d8ffe8}
+.center{text-align:center}.center p{color:var(--mute)}
 
-/* אפליקציה */
-#app{max-width:1100px;margin:0 auto;padding:calc(env(safe-area-inset-top,0px) + 10px) 14px calc(env(safe-area-inset-bottom,0px) + 30px)}
-header{display:flex;align-items:center;gap:10px;padding:6px 0 12px;border-bottom:1px solid var(--line);margin-bottom:14px;flex-wrap:wrap}
-header img{width:44px;height:44px;border-radius:12px}
-header .t{flex:1;min-width:150px}
-header h1{margin:0;font:800 19px/1.2 'Rubik','Heebo',sans-serif}
-header .who{font-size:13px;color:var(--mute);display:flex;gap:6px;align-items:center;flex-wrap:wrap}
-.hbtns{display:flex;gap:8px;flex-wrap:wrap}
-.badge{display:inline-flex;align-items:center;height:24px;padding:0 9px;border-radius:999px;font-size:13px;font-weight:700;white-space:nowrap}
-.b-pend{background:rgba(242,178,51,.16);color:var(--amber);border:1px solid rgba(242,178,51,.45)}
-.b-ok{background:rgba(47,191,113,.15);color:#7fe6ad;border:1px solid rgba(47,191,113,.45)}
-.b-block{background:rgba(240,110,110,.14);color:#ffb3b3;border:1px solid rgba(240,110,110,.45)}
-.b-admin{background:rgba(111,183,255,.14);color:#b9dcff;border:1px solid rgba(111,183,255,.45)}
-.b-staff{background:rgba(190,150,255,.14);color:#ddc9ff;border:1px solid rgba(190,150,255,.45)}
-.b-view{background:#0A2217;color:var(--mute);border:1px solid var(--line)}
+/* ============ מעטפת ============ */
+#app{min-height:100vh;animation:fadeOnly .5s ease both}
+@keyframes fadeOnly{from{opacity:0}}
+.side{position:fixed;top:0;bottom:0;right:0;width:var(--side);display:flex;flex-direction:column;gap:14px;padding:calc(env(safe-area-inset-top,0px) + 18px) 14px 18px;background:linear-gradient(180deg,rgba(9,30,20,.96),rgba(5,20,13,.96));border-inline-start:1px solid var(--line2);z-index:30}
+.brand{display:flex;align-items:center;gap:10px;padding:2px 6px 14px;border-bottom:1px solid var(--line2)}
+.brand img{width:46px;height:46px;object-fit:contain}
+.brand b{display:block;font:800 17px/1.15 'Rubik','Heebo',sans-serif}
+.brand small{color:var(--mute);font-size:12.5px}
+.tabs{display:flex;flex-direction:column;gap:4px;margin:0;overflow-y:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{position:relative;display:flex;align-items:center;gap:12px;height:46px;padding:0 14px;border-radius:13px;border:0;background:transparent;color:var(--mute);font-weight:600;font-size:15px;text-align:right;transition:background .15s,color .15s}
+.tabs button:hover{background:rgba(52,209,127,.06);color:var(--ink)}
+.tabs button[aria-selected="true"]{background:linear-gradient(90deg,rgba(52,209,127,.04),rgba(52,209,127,.18));color:#fff}
+.tabs button[aria-selected="true"]::before{content:'';position:absolute;right:-14px;top:10px;bottom:10px;width:4px;border-radius:4px 0 0 4px;background:var(--green);box-shadow:0 0 14px var(--green)}
+.tabs button[aria-selected="true"] svg{color:var(--green)}
+.tabs .lb{flex:1}
+.tabs button i{font-style:normal;background:var(--amber);color:#241700;border-radius:99px;min-width:22px;height:22px;padding:0 6px;font-size:12px;font-weight:800;display:inline-flex;align-items:center;justify-content:center}
+.tabs button i:empty{display:none}
+.me{margin-top:auto;display:flex;align-items:center;gap:10px;padding:12px;border-radius:16px;background:rgba(255,255,255,.03);border:1px solid var(--line2)}
+.me .av{width:40px;height:40px;font-size:15px}
+.me .t{flex:1;min-width:0}
+.me .t b{display:block;font-size:14.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.me .t span{display:block;font-size:12px;color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ib{width:40px;height:40px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--ink);display:inline-flex;align-items:center;justify-content:center;padding:0;text-decoration:none;flex:none;transition:background .15s,border-color .15s}
+.ib:hover{background:rgba(52,209,127,.1);border-color:rgba(52,209,127,.45)}
+.ib.spin svg{animation:spin .8s linear infinite}
 
-.stats{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-bottom:14px}
-.stat{text-align:right;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
-button.stat:hover{border-color:var(--green)}
-.stat b{display:block;font:800 26px/1.1 'Rubik','Heebo',sans-serif}
-.stat span{color:var(--mute);font-size:14px}
-.stat.hot{border-color:rgba(242,178,51,.6);background:linear-gradient(160deg,#2a2208,#0C2A1C)}
+.main{margin-right:var(--side);padding:calc(env(safe-area-inset-top,0px) + 18px) 28px calc(env(safe-area-inset-bottom,0px) + 40px);max-width:calc(1240px + var(--side))}
+.top{display:flex;align-items:center;gap:12px;margin-bottom:20px}
+.top .mlogo{display:none;width:40px;height:40px;object-fit:contain}
+.top .t{flex:1;min-width:0}
+.top h1{margin:0;font:800 clamp(21px,3vw,28px)/1.2 'Rubik','Heebo',sans-serif}
+.top .sub{color:var(--mute);font-size:14px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:2px}
+.hbtns{display:flex;gap:8px;align-items:center}
+.hbtns .hn-bell{order:-1}
+.hbtns .hn-bell.inline{border:1px solid var(--line);background:rgba(255,255,255,.03)}
+.mout{display:none!important}
+
+/* ============ עליון: דורש טיפול ============ */
+.hello{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-bottom:18px}
+.todo{position:relative;display:flex;align-items:center;gap:14px;padding:16px;border-radius:var(--r);border:1px solid var(--line);background:linear-gradient(160deg,rgba(18,53,37,.7),rgba(11,35,24,.7));text-align:right;overflow:hidden;transition:transform .15s,border-color .15s}
+.todo:hover{transform:translateY(-2px);border-color:rgba(52,209,127,.45)}
+.todo .ic{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;flex:none;background:rgba(52,209,127,.12);color:var(--green)}
+.todo .ic svg{width:24px;height:24px}
+.todo b{display:block;font:800 24px/1.1 'Rubik','Heebo',sans-serif}
+.todo span{display:block;color:var(--mute);font-size:13.5px;line-height:1.35}
+.todo.hot{border-color:rgba(245,184,61,.55);background:linear-gradient(160deg,rgba(70,52,10,.55),rgba(11,35,24,.75))}
+.todo.hot .ic{background:rgba(245,184,61,.16);color:var(--amber)}
+.todo.hot b{color:var(--amber)}
+.todo.red .ic{background:rgba(244,114,114,.14);color:var(--red)}
+.todo.calm .ic{background:rgba(115,185,255,.12);color:var(--blue)}
+.todo .go{margin-inline-start:auto;color:var(--dim)}
+
+/* ============ כרטיסי סיכום ============ */
+.stats{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px;margin-bottom:18px}
+.stat{position:relative;text-align:right;background:var(--card);border:1px solid var(--line);border-radius:var(--r2);padding:14px 16px;display:flex;flex-direction:column;gap:2px;overflow:hidden;transition:border-color .15s,transform .15s}
+.stat::after{content:'';position:absolute;inset:auto -30% -60% auto;width:120px;height:120px;border-radius:50%;background:radial-gradient(circle,var(--ac,rgba(52,209,127,.14)),transparent 70%)}
+button.stat:hover{border-color:rgba(52,209,127,.5);transform:translateY(-1px)}
+.stat b{display:block;font:800 28px/1.1 'Rubik','Heebo',sans-serif}
+.stat span{color:var(--mute);font-size:13.5px}
+.stat.hot{border-color:rgba(245,184,61,.55);--ac:rgba(245,184,61,.22)}
 .stat.hot b{color:var(--amber)}
 
-.tools{display:flex;flex-direction:column;gap:10px;margin-bottom:12px}
-.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:2px;-webkit-overflow-scrolling:touch}
-.chip{height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:#0A2217;color:var(--mute);font-weight:700;font-size:14px;white-space:nowrap}
-.chip[aria-pressed="true"]{background:#145c33;color:#fff;border-color:#2a9a58}
-.chip i{font-style:normal;opacity:.8;margin-inline-start:4px}
+/* ============ כלים ============ */
+.tools{display:flex;flex-direction:column;gap:10px;margin-bottom:10px;position:sticky;top:0;z-index:5;padding:10px 0;background:linear-gradient(180deg,var(--bg) 70%,transparent)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:2px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{height:38px;padding:0 15px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.02);color:var(--mute);font-weight:700;font-size:14px;white-space:nowrap;transition:all .15s}
+.chip:hover{color:var(--ink);border-color:rgba(52,209,127,.45)}
+.chip[aria-pressed="true"]{background:linear-gradient(180deg,#1C7A47,#13603A);color:#fff;border-color:#2FAF66;box-shadow:0 4px 14px rgba(52,209,127,.2)}
+.chip i{font-style:normal;display:inline-block;min-width:22px;padding:0 6px;margin-inline-start:6px;border-radius:99px;background:rgba(255,255,255,.08);font-size:12.5px}
 .row2{display:flex;gap:8px;flex-wrap:wrap}
-.row2 input{flex:1 1 220px;min-width:0}
-.row2 select{flex:0 1 210px}
-.upd{font-size:13px;color:var(--mute);margin:-4px 0 10px}
+.row2 input{flex:1 1 240px;min-width:0;padding-inline-start:40px;background:rgba(2,10,6,.55) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2393B3A0' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E") no-repeat right 13px center/18px}
+.row2 select{flex:0 1 220px}
+.upd{font-size:13px;color:var(--dim);margin:0 0 10px}
 
-.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:10px}
-.u{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:8px;text-align:right;width:100%}
-.u:hover{border-color:#2a9a58}
-.u .top{display:flex;align-items:flex-start;gap:8px}
+/* ============ רשימת משתמשים ============ */
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:12px}
+.u{position:relative;background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;display:flex;flex-direction:column;gap:10px;text-align:right;width:100%;cursor:pointer;transition:border-color .15s,transform .15s,box-shadow .15s;animation:fadeIn .35s var(--ease) both}
+.u:hover{border-color:rgba(52,209,127,.5);transform:translateY(-2px);box-shadow:0 14px 30px rgba(0,0,0,.3)}
+.u.pend{border-color:rgba(245,184,61,.5)}
+.u .top2{display:flex;align-items:center;gap:12px}
+.av{width:46px;height:46px;border-radius:15px;flex:none;display:grid;place-items:center;font:800 17px/1 'Rubik','Heebo',sans-serif;color:#fff;background:linear-gradient(140deg,hsl(var(--h,150) 55% 40%),hsl(calc(var(--h,150) + 40) 60% 26%));box-shadow:inset 0 1px 0 rgba(255,255,255,.18)}
 .u .nm{flex:1;min-width:0}
-.u .nm b{display:block;font-size:17px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.u .nm b{display:block;font-size:16.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .u .nm small{display:block;color:var(--mute);font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.u .bd{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
-.u .meta{font-size:13px;color:var(--mute)}
+.ring{--p:0;width:48px;height:48px;border-radius:50%;flex:none;display:grid;place-items:center;background:conic-gradient(var(--green) calc(var(--p)*1%),rgba(255,255,255,.07) 0);position:relative}
+.ring::before{content:'';position:absolute;inset:4px;border-radius:50%;background:var(--card2)}
+.ring span{position:relative;font:800 12.5px/1 'Rubik','Heebo',sans-serif}
+.ring.none{background:rgba(255,255,255,.05)}.ring.none span{color:var(--dim);font-weight:600;font-size:11px}
+.u .bd{display:flex;gap:6px;flex-wrap:wrap}
+.u .meta{font-size:13px;color:var(--mute);display:flex;gap:6px 14px;flex-wrap:wrap}
+.u .meta span{display:inline-flex;align-items:center;gap:5px}
+.u .meta svg{width:15px;height:15px;opacity:.8}
 .pchips{display:flex;gap:6px;flex-wrap:wrap}
-.pc{font-size:12.5px;padding:3px 8px;border-radius:8px;background:#06180F;border:1px solid var(--line);color:var(--ink)}
-.pc em{font-style:normal;color:var(--green);font-weight:700}
+.pc{font-size:12.5px;padding:4px 9px;border-radius:9px;background:rgba(2,10,6,.5);border:1px solid var(--line2);color:var(--ink)}
+.pc em{font-style:normal;color:var(--green);font-weight:800}
 .u .acts{display:flex;gap:8px}
-.empty{grid-column:1/-1;text-align:center;color:var(--mute);padding:40px 10px}
+.u .acts .btn{flex:1}
+.empty{grid-column:1/-1;text-align:center;color:var(--mute);padding:56px 10px;border:1px dashed var(--line);border-radius:var(--r);background:rgba(255,255,255,.015)}
 
-/* כרטיס משתמש */
-#sheet{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.6);display:flex;justify-content:flex-start}
-#sheet .in{width:min(560px,100%);height:100%;overflow-y:auto;-webkit-overflow-scrolling:touch;background:var(--bg);border-inline-end:1px solid var(--line);padding:calc(env(safe-area-inset-top,0px) + 12px) 16px calc(env(safe-area-inset-bottom,0px) + 30px)}
-.sh{display:flex;align-items:flex-start;gap:10px;margin-bottom:12px}
+.badge{display:inline-flex;align-items:center;gap:5px;height:24px;padding:0 10px;border-radius:999px;font-size:12.5px;font-weight:700;white-space:nowrap}
+.badge::before{content:'';width:6px;height:6px;border-radius:50%;background:currentColor;opacity:.9}
+.b-pend{background:rgba(245,184,61,.14);color:var(--amber)}
+.b-ok{background:rgba(52,209,127,.13);color:#86EDB4}
+.b-block{background:rgba(244,114,114,.13);color:#FFB4B4}
+.b-admin{background:rgba(115,185,255,.13);color:#BCDDFF}
+.b-staff{background:rgba(183,155,255,.13);color:#DCCBFF}
+.b-view{background:rgba(255,255,255,.05);color:var(--mute)}
+
+/* ============ כרטיס משתמש (מגירה) ============ */
+#sheet{position:fixed;inset:0;z-index:50;background:rgba(1,6,3,.62);backdrop-filter:blur(3px);display:flex;justify-content:flex-start;animation:fadeBg .2s ease both}
+#sheet .in{width:min(600px,100%);height:100%;overflow-y:auto;-webkit-overflow-scrolling:touch;background:linear-gradient(180deg,#081C13,#04110B);border-inline-end:1px solid var(--line);padding:calc(env(safe-area-inset-top,0px) + 16px) 18px calc(env(safe-area-inset-bottom,0px) + 30px);box-shadow:30px 0 80px rgba(0,0,0,.5);animation:drawer .3s var(--ease) both}
+@keyframes drawer{from{transform:translateX(-40px);opacity:0}}
+@keyframes fadeBg{from{opacity:0}}
+.sh{display:flex;align-items:flex-start;gap:12px;margin-bottom:16px;padding-bottom:14px;border-bottom:1px solid var(--line2)}
 .sh .t{flex:1;min-width:0}
-.sh h2{margin:0;font:800 21px/1.3 'Rubik','Heebo',sans-serif;word-break:break-word}
+.sh h2{margin:0;font:800 23px/1.3 'Rubik','Heebo',sans-serif;word-break:break-word}
 .sh .em{color:var(--mute);font-size:14px;word-break:break-all}
-.x{width:40px;height:40px;border-radius:12px;border:1px solid var(--line);background:#0A2217;font-size:20px;line-height:1}
-.sec{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:10px}
-.sec h3{margin:0 0 8px;font:800 16px/1.3 'Rubik','Heebo',sans-serif;display:flex;justify-content:space-between;gap:8px;align-items:center}
-.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:14.5px}
+.x{width:42px;height:42px;border-radius:13px;border:1px solid var(--line);background:rgba(255,255,255,.03);font-size:18px;line-height:1;flex:none}
+.x:hover{border-color:rgba(52,209,127,.45)}
+.sec{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:var(--r);padding:16px;margin-bottom:12px}
+.sec h3{margin:0 0 12px;font:800 16.5px/1.3 'Rubik','Heebo',sans-serif;display:flex;justify-content:space-between;gap:8px;align-items:center}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:8px 14px;font-size:14.5px;margin:0}
 .kv dt{color:var(--mute)}
 .kv dd{margin:0;word-break:break-word}
 .acts2{display:flex;flex-wrap:wrap;gap:8px}
 .acts2 .btn{flex:1 1 160px}
-.rolebox{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px}
+.rolebox{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:12px}
 .rolebox select{flex:1 1 160px}
-.pwbox{margin-top:10px;padding:12px;border-radius:12px;background:#06180F;border:1px dashed var(--amber)}
-.pwbox code{display:block;font:800 22px/1.3 ui-monospace,Menlo,Consolas,monospace;direction:ltr;text-align:center;letter-spacing:1px;margin:6px 0;color:var(--amber)}
-.note{font-size:13px;color:var(--mute);margin:8px 0 0}
-.bar{height:8px;border-radius:99px;background:#06180F;border:1px solid var(--line);overflow:hidden;margin:4px 0 2px}
-.bar i{display:block;height:100%;background:var(--green);border-radius:99px}
-.prow{margin-bottom:10px}
-.prow:last-child{margin-bottom:0}
+.pwbox{margin-top:12px;padding:14px;border-radius:14px;background:rgba(245,184,61,.06);border:1px dashed var(--amber)}
+.pwbox code{display:block;font:800 24px/1.3 ui-monospace,Menlo,Consolas,monospace;direction:ltr;text-align:center;letter-spacing:2px;margin:8px 0;color:var(--amber)}
+.note{font-size:13.5px;color:var(--mute);margin:10px 0 0}
+.bar{height:8px;border-radius:99px;background:rgba(255,255,255,.06);overflow:hidden;margin:6px 0 4px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#1FA862,#5BE79C);border-radius:99px;box-shadow:0 0 10px rgba(52,209,127,.4)}
+.prow{margin-bottom:14px}.prow:last-child{margin-bottom:0}
 .prow .l{display:flex;justify-content:space-between;gap:8px;font-size:14.5px}
 .prow .l b{font-weight:700}
 .prow .s{font-size:13px;color:var(--mute)}
-.mods{display:grid;grid-template-columns:1fr auto;gap:2px 10px;font-size:13.5px;margin-top:6px}
-.mods .ok{color:#7fe6ad}.mods .no{color:var(--amber)}.mods .na{color:var(--mute)}
+.mods{display:grid;grid-template-columns:1fr auto;gap:4px 10px;font-size:13.5px;margin-top:8px}
+.mods .ok{color:#86EDB4}.mods .no{color:var(--amber)}.mods .na{color:var(--dim)}
 details{margin-top:6px}
 summary{cursor:pointer;color:var(--mute);font-size:14px}
-pre{white-space:pre-wrap;word-break:break-all;direction:ltr;text-align:left;font-size:12px;background:#06180F;border:1px solid var(--line);border-radius:10px;padding:10px;max-height:320px;overflow:auto}
+pre{white-space:pre-wrap;word-break:break-all;direction:ltr;text-align:left;font-size:12px;background:rgba(2,10,6,.6);border:1px solid var(--line);border-radius:12px;padding:12px;max-height:340px;overflow:auto}
 
-#toast{position:fixed;inset-inline:0;bottom:calc(env(safe-area-inset-bottom,0px) + 18px);margin:auto;width:max-content;max-width:calc(100% - 32px);background:#0F3626;border:1px solid var(--green);color:var(--ink);padding:10px 16px;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.4);z-index:80;opacity:0;transform:translateY(10px);transition:.2s;pointer-events:none;font-weight:600}
+#toast{position:fixed;inset-inline:0;bottom:calc(env(safe-area-inset-bottom,0px) + 24px);margin:auto;width:max-content;max-width:calc(100% - 32px);background:rgba(14,43,30,.96);border:1px solid var(--green);color:var(--ink);padding:12px 18px;border-radius:14px;box-shadow:0 14px 40px rgba(0,0,0,.45);z-index:80;opacity:0;transform:translateY(12px);transition:.25s var(--ease);pointer-events:none;font-weight:600;backdrop-filter:blur(8px)}
 #toast.on{opacity:1;transform:none}
 #toast.err{border-color:var(--red)}
 
-/* v3: לשוניות וכלים */
-.tabs{display:flex;gap:6px;overflow-x:auto;margin:0 0 14px;padding-bottom:2px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
-.tabs button{flex:none;height:40px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:#0A2217;color:var(--mute);font-weight:700;font-size:14.5px;white-space:nowrap}
-.tabs button[aria-selected="true"]{background:#145c33;color:#fff;border-color:#2a9a58}
-.tabs button i{font-style:normal;background:var(--amber);color:#1c1300;border-radius:99px;padding:0 6px;margin-inline-start:4px;font-size:12px}.tabs button i:empty{display:none}
-.tw{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--card)}
-.tb{width:100%;border-collapse:collapse;font-size:14px;min-width:720px}.tb th,.tb td{padding:8px 10px;text-align:right;border-bottom:1px solid rgba(31,91,65,.6);vertical-align:top}
-.tb th button{background:none;border:0;color:var(--mute);font-weight:700;padding:0}.tb th button.on{color:var(--ink)}
-.tb td small{display:block;color:var(--mute);font-size:12px}.tb tr[data-uid]{cursor:pointer}.tb tr[data-uid]:hover{background:#0F3626}.tb tr.warn td:first-child{box-shadow:inset -4px 0 0 var(--red)}
-.tb .bar{width:90px}.mute{color:var(--mute)}.no{color:var(--red)}.ok{color:#7fe6ad}.hot{color:var(--amber);font-weight:700;font-size:13px;white-space:nowrap}
-.qrow{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-top:1px solid rgba(31,91,65,.6)}.qrow:first-of-type{border-top:0}
+/* ============ מסכים נוספים (נבנים בקוד) ============ */
+.tpane{animation:fadeOnly .3s ease both}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r);background:var(--card)}
+.tb{width:100%;border-collapse:collapse;font-size:14px;min-width:720px}
+.tb th,.tb td{padding:11px 12px;text-align:right;border-bottom:1px solid var(--line2);vertical-align:top}
+.tb thead th{position:sticky;top:0;background:#0D2A1D;z-index:1}
+.tb th button{background:none;border:0;color:var(--mute);font-weight:700;padding:0}.tb th button.on{color:var(--green)}
+.tb td small{display:block;color:var(--mute);font-size:12px}
+.tb tr[data-uid]{cursor:pointer}.tb tr[data-uid]:hover{background:rgba(52,209,127,.06)}
+.tb tr.warn td:first-child{box-shadow:inset -4px 0 0 var(--red)}
+.tb .bar{width:90px}
+.mute{color:var(--mute)}.no{color:var(--red)}.ok{color:#86EDB4}
+.hot{color:var(--amber);font-weight:700;font-size:13px;white-space:nowrap}
+.qrow{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line2)}.qrow:first-of-type{border-top:0}
 .qrow .qt{flex:1;min-width:0}.qrow .qt small{display:block;color:var(--mute);font-size:12.5px}.qrow .qt b{display:block;font-weight:600;line-height:1.5}.qrow .qt p{margin:4px 0 0;font-size:14px}
 .qrow .qa{display:flex;flex-direction:column;gap:6px;align-items:flex-end;flex:none}
-.frm{display:flex;flex-direction:column;gap:10px}.frm textarea,.sec textarea{min-height:70px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:#06180F;color:var(--ink);font:inherit;resize:vertical}
-.frm input[type=date],.frm input[type=number],.sec input[type=text],.sec input[type=search]{height:44px;padding:0 12px;border-radius:12px;border:1px solid var(--line);background:#06180F;color:var(--ink)}
-.lbl{font-weight:700;font-size:15px}.pick{display:flex;flex-wrap:wrap;gap:6px 14px;margin:4px 0}.ck2{flex-direction:row!important;align-items:center;gap:6px!important;font-weight:400!important;font-size:14.5px!important}
-.logl{display:flex;flex-direction:column;font-size:14px}.logl div{display:grid;grid-template-columns:130px 140px 120px 1fr;gap:8px;padding:6px 0;border-top:1px solid rgba(31,91,65,.6)}
-@media (max-width:640px){.logl div{grid-template-columns:1fr;gap:0}}
-@media (max-width:560px){.list{grid-template-columns:1fr}.stats{grid-template-columns:repeat(3,1fr);gap:8px}.stat{padding:10px}.stat b{font-size:22px}.stat span{font-size:12.5px;line-height:1.3;display:block}header .hbtns{width:100%;display:grid;grid-template-columns:1fr 1fr}}
+.frm{display:flex;flex-direction:column;gap:12px}
+.frm textarea,.sec textarea{min-height:84px;padding:12px 14px;resize:vertical;line-height:1.5}
+.lbl{font-weight:700;font-size:14.5px}
+.pick{display:flex;flex-wrap:wrap;gap:8px 16px;margin:4px 0}
+.ck2{flex-direction:row!important;align-items:center;gap:8px!important;font-weight:400!important;font-size:14.5px!important}
+input[type=checkbox]{width:18px;height:18px;accent-color:var(--green)}
+.logl{display:flex;flex-direction:column;font-size:14px}
+.logl div{display:grid;grid-template-columns:130px 140px 120px 1fr;gap:8px;padding:8px 0;border-top:1px solid var(--line2)}
+
+/* ============ טלפון וטאבלט ============ */
+@media (max-width:900px){
+  :root{--side:0px}
+  .side{top:auto;left:0;width:auto;height:calc(var(--nav) + env(safe-area-inset-bottom,0px));padding:0 6px env(safe-area-inset-bottom,0px);flex-direction:row;gap:0;border-inline-start:0;border-top:1px solid var(--line);background:rgba(5,18,12,.94);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+  .brand,.me{display:none}
+  .tabs{flex-direction:row;overflow-x:auto;overflow-y:hidden;width:100%;gap:2px;scroll-snap-type:x proximity}
+  .tabs button{flex:1 0 68px;flex-direction:column;justify-content:center;gap:3px;height:var(--nav);padding:0 4px;border-radius:14px;font-size:11.5px;font-weight:600;scroll-snap-align:center}
+  .tabs button[aria-selected="true"]{background:transparent}
+  .tabs button[aria-selected="true"]::before{right:22%;left:22%;top:0;bottom:auto;width:auto;height:3px;border-radius:0 0 4px 4px}
+  .tabs .lb{flex:none;white-space:nowrap}
+  .tabs button svg{width:22px;height:22px}
+  .tabs button i{position:absolute;top:6px;left:calc(50% - 24px);min-width:18px;height:18px;font-size:11px;padding:0 5px}
+  .main{margin:0;padding:calc(env(safe-area-inset-top,0px) + 12px) 14px calc(var(--nav) + env(safe-area-inset-bottom,0px) + 24px)}
+  .top{margin-bottom:14px}
+  .top .mlogo{display:block}
+  .mout{display:inline-flex!important}
+  #toast{bottom:calc(var(--nav) + env(safe-area-inset-bottom,0px) + 14px)}
+}
+@media (max-width:600px){
+  .top h1{font-size:20px}
+  .top .sub{font-size:12.5px}
+  .hbtns{gap:6px}
+  .hbtns .opt{display:none}
+  .hello{grid-template-columns:1fr 1fr;gap:8px}
+  .todo{padding:12px;gap:8px;flex-direction:column;align-items:flex-start}
+  .todo .ic{width:34px;height:34px;border-radius:11px}.todo .ic svg{width:19px;height:19px}
+  .todo .go{display:none}
+  .todo b{font-size:22px}
+  .todo span{font-size:12.5px}
+  .stats{grid-template-columns:repeat(3,1fr);gap:8px}
+  .stat{padding:11px 10px}.stat b{font-size:22px}.stat span{font-size:12px;line-height:1.3}
+  .list{grid-template-columns:1fr}
+  .logl div{grid-template-columns:1fr;gap:0}
+  .row2 select{flex:1 1 100%}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 </style>
 <link rel="stylesheet" href="notif.css">
 <script src="notif.js"></script>
-<style>.hbtns .hn-bell{order:-1}</style>
 </head>
 <body>
 
-<!-- כניסה -->
-<div id="vLoading" class="screen"><p style="color:var(--mute)">טוען…</p></div>
+<!-- פתיח -->
+<div id="vLoading" class="splash" role="status" aria-label="טוען את ממשק הניהול">
+  <div class="grid"></div>
+  <div class="orb"><div class="glow"></div><div class="sring"></div><div class="sring r2"></div><img class="logo" src="logo.png" alt=""></div>
+  <h1>ניהול <span>חממ״ה</span></h1>
+  <p>קמפוס חממ״ה · בית הספר להכשרות טכנולוגיות</p>
+  <div class="load"><i></i></div>
+  <small>הקישו כדי לדלג</small>
+</div>
 
 <div id="vLogin" class="screen" hidden>
 <div class="box">
-<div class="hd"><img src="icon-192.png" alt="" width="84" height="84"><h1>ממשק ניהול</h1><p>קמפוס חממ״ה · מנהלים וסגל</p></div>
+<div class="hd"><img src="logo.png" alt="" width="104" height="104"><h1>ממשק ניהול</h1><p>קמפוס חממ״ה · מנהלים וסגל</p></div>
 <div class="panel">
 <form id="fLogin" novalidate>
 <label>אימייל<input type="email" name="email" autocomplete="username" inputmode="email" required></label>
@@ -179,30 +339,64 @@ pre{white-space:pre-wrap;word-break:break-all;direction:ltr;text-align:left;font
 
 <div id="vDenied" class="screen" hidden>
 <div class="box"><div class="panel center">
-<div style="font-size:44px">🚫</div>
-<h1 style="font-size:20px;margin:6px 0">אין לך הרשאה לממשק הניהול</h1>
+<div style="font-size:48px">🚫</div>
+<h1 style="font-size:21px;margin:6px 0">אין לך הרשאה לממשק הניהול</h1>
 <p>מחובר/ת כ-<b class="ltr" id="deniedEm"></b><br>הממשק פתוח רק למנהלים ולסגל מאושרים. מנהל יכול להוסיף אותך לסגל.</p>
-<div class="acts2"><a class="btn sec" href="../" data-app style="text-decoration:none">לאפליקציה</a><button class="btn" type="button" id="deniedOut">התנתקות</button></div>
+<div class="acts2"><a class="btn sec" href="../" data-app>לאפליקציה</a><button class="btn" type="button" id="deniedOut">התנתקות</button></div>
 </div></div>
 </div>
 
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+<symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 6-7"/></symbol>
+<symbol id="i-q" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></symbol>
+<symbol id="i-cap" viewBox="0 0 24 24"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2.5 9 2.5 12 0v-5"/></symbol>
+<symbol id="i-mega" viewBox="0 0 24 24"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+<symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></symbol>
+<symbol id="i-refresh" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-2.6-6.4L21 8"/><path d="M21 3v5h-5"/></symbol>
+<symbol id="i-down" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></symbol>
+<symbol id="i-ext" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14 21 3"/></symbol>
+<symbol id="i-out" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></symbol>
+<symbol id="i-hour" viewBox="0 0 24 24"><path d="M5 22h14M5 2h14"/><path d="M17 22v-4.2a2 2 0 0 0-.6-1.4L12 12l-4.4 4.4a2 2 0 0 0-.6 1.4V22M7 2v4.2a2 2 0 0 0 .6 1.4L12 12l4.4-4.4a2 2 0 0 0 .6-1.4V2"/></symbol>
+<symbol id="i-flag" viewBox="0 0 24 24"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><path d="M4 22v-7"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></symbol>
+<symbol id="i-spark" viewBox="0 0 24 24"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></symbol>
+<symbol id="i-chev" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+</svg>
+
 <!-- האפליקציה -->
 <div id="app" hidden>
-<header>
-<img src="icon-192.png" alt="" width="44" height="44">
-<div class="t"><h1>ניהול קמפוס חממ״ה</h1><div class="who"><span class="ltr" id="meEm"></span><span class="badge" id="meRole"></span></div></div>
-<div class="hbtns">
-<button class="btn sec sm" type="button" id="bRefresh">↻ רענון</button>
-<button class="btn sec sm" type="button" id="bCsv">⬇︎ ייצוא לאקסל</button>
-<a class="btn sec sm" href="../" data-app style="text-decoration:none">לאפליקציה</a>
-<button class="btn sec sm" type="button" id="bOut">התנתקות</button>
-</div>
+<aside class="side">
+  <div class="brand"><img src="logo.png" alt="" width="46" height="46"><div><b>ניהול חממ״ה</b><small>קמפוס חממ״ה</small></div></div>
+  <nav class="tabs" role="tablist" aria-label="מסכים">
+    <button type="button" data-tab="users" aria-selected="true"><svg class="i"><use href="#i-users"/></svg><span class="lb">משתמשים</span><i></i></button>
+    <button type="button" data-tab="class" aria-selected="false"><svg class="i"><use href="#i-chart"/></svg><span class="lb">כיתה ומוכנות</span><i></i></button>
+    <button type="button" data-tab="qs" aria-selected="false"><svg class="i"><use href="#i-q"/></svg><span class="lb">שאלות</span><i></i></button>
+    <button type="button" data-tab="coh" aria-selected="false"><svg class="i"><use href="#i-cap"/></svg><span class="lb">מחזורים</span><i></i></button>
+    <button type="button" data-tab="ann" aria-selected="false"><svg class="i"><use href="#i-mega"/></svg><span class="lb">הודעות</span><i></i></button>
+    <button type="button" data-tab="asg" aria-selected="false"><svg class="i"><use href="#i-pin"/></svg><span class="lb">משימות</span><i></i></button>
+    <button type="button" data-tab="log" aria-selected="false"><svg class="i"><use href="#i-clock"/></svg><span class="lb">יומן</span><i></i></button>
+    <button type="button" data-tab="set" aria-selected="false"><svg class="i"><use href="#i-gear"/></svg><span class="lb">הגדרות</span><i></i></button>
+  </nav>
+  <div class="me"><span class="av" id="meAv">?</span><div class="t"><b id="meName"></b><span class="ltr" id="meEm"></span></div><button class="ib" type="button" id="bOut" title="התנתקות" aria-label="התנתקות"><svg class="i"><use href="#i-out"/></svg></button></div>
+</aside>
+
+<main class="main">
+<header class="top">
+  <img class="mlogo" src="logo.png" alt="" width="40" height="40">
+  <div class="t"><h1 id="hi">שלום</h1><div class="sub"><span id="today"></span><span class="badge" id="meRole"></span></div></div>
+  <div class="hbtns">
+    <button class="ib" type="button" id="bRefresh" title="רענון" aria-label="רענון"><svg class="i"><use href="#i-refresh"/></svg></button>
+    <button class="ib opt" type="button" id="bCsv" title="ייצוא לאקסל" aria-label="ייצוא לאקסל"><svg class="i"><use href="#i-down"/></svg></button>
+    <a class="ib opt" href="../" data-app title="לאפליקציית התלמידים" aria-label="לאפליקציית התלמידים" target="_blank" rel="noopener"><svg class="i"><use href="#i-ext"/></svg></a>
+    <button class="ib mout" type="button" id="bOut2" title="התנתקות" aria-label="התנתקות"><svg class="i"><use href="#i-out"/></svg></button>
+  </div>
 </header>
 
-<nav class="tabs" role="tablist" aria-label="מסכים">
-<button type="button" data-tab="users" aria-selected="true">👥 משתמשים</button><button type="button" data-tab="class" aria-selected="false">📊 כיתה ומוכנות</button><button type="button" data-tab="qs" aria-selected="false">❓ שאלות<i></i></button><button type="button" data-tab="coh" aria-selected="false">🧑‍🎓 מחזורים</button><button type="button" data-tab="ann" aria-selected="false">📢 הודעות</button><button type="button" data-tab="asg" aria-selected="false">📌 משימות</button><button type="button" data-tab="log" aria-selected="false">🕘 יומן</button><button type="button" data-tab="set" aria-selected="false">⚙️ הגדרות</button>
-</nav>
 <div class="tpane" id="t-users">
+<section class="hello" id="hello" aria-label="דורש טיפול"></section>
 <section class="stats" id="stats" aria-label="סיכום"></section>
 
 <div class="tools">
@@ -222,6 +416,7 @@ pre{white-space:pre-wrap;word-break:break-all;direction:ltr;text-align:left;font
 <div class="list" id="list" aria-live="polite"></div>
 </div>
 <div class="tpane" id="t-class" hidden></div><div class="tpane" id="t-qs" hidden></div><div class="tpane" id="t-coh" hidden></div><div class="tpane" id="t-ann" hidden></div><div class="tpane" id="t-asg" hidden></div><div class="tpane" id="t-log" hidden></div><div class="tpane" id="t-set" hidden></div>
+</main>
 </div>
 
 <!-- כרטיס משתמש -->
@@ -243,7 +438,21 @@ var EMRX=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 /* ---------- עזרים ---------- */
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function toast(t,err){var e=$('toast');e.textContent=t;e.classList.toggle('err',!!err);e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(function(){e.classList.remove('on')},3200)}
-function show(v){['vLoading','vLogin','vDenied','app'].forEach(function(id){$(id).hidden=(id!==v)})}
+/* פתיח: מוצג לפחות SPLASH_MS (אפשר לדלג בהקשה), ואז נעלם בהדרגה אל המסך שנבחר */
+var SPLASH_T0=Date.now(),SPLASH_MS=matchMedia('(prefers-reduced-motion: reduce)').matches?500:2300,splashOn=true,splashNext=null,splashTm=null;
+function apply(v){['vLogin','vDenied','app'].forEach(function(id){$(id).hidden=(id!==v)})}
+function endSplash(){if(!splashOn)return;splashOn=false;clearTimeout(splashTm);var s=$('vLoading');s.classList.add('out');
+  apply(splashNext||'vLoading');setTimeout(function(){s.hidden=true},560)}
+function show(v){
+  if(v==='vLoading')return;
+  if(!splashOn){apply(v);return}
+  splashNext=v;var left=SPLASH_MS-(Date.now()-SPLASH_T0);
+  clearTimeout(splashTm);if(left<=0)endSplash();else splashTm=setTimeout(endSplash,left)}
+$('vLoading').addEventListener('click',function(){if(splashNext)endSplash()});
+function greet(){var h=new Date().getHours();return h<5?'לילה טוב':h<12?'בוקר טוב':h<17?'צהריים טובים':h<21?'ערב טוב':'לילה טוב'}
+function initials(s){s=String(s||'').trim();if(!s)return '?';var p=s.split(/[\s@._-]+/).filter(Boolean);return (p[0][0]+(p[1]?p[1][0]:'')).toUpperCase()}
+function hue(s){var h=0;s=String(s||'');for(var i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))%360;return h}
+function ic(n){return '<svg class="i"><use href="#i-'+n+'"/></svg>'}
 function ts(x){if(!x)return 0;var t=typeof x==='number'?x:Date.parse(x);return isNaN(t)?0:t}
 function ago(x){var t=ts(x);if(!t)return '—';var s=(Date.now()-t)/1000;
   if(s<60)return 'עכשיו';if(s<3600){var m=Math.round(s/60);return m===1?'לפני דקה':'לפני '+m+' דקות'}
@@ -316,9 +525,10 @@ function counts(){var c={all:ROWS.length,pend:0,ok:0,block:0,staff:0,act7:0,new7
 
 function render(){
   var c=counts();
+  renderHello();
   $('stats').innerHTML=[
-    ['pend',c.pend,'ממתינים לאישור',c.pend>0],['ok',c.ok,'משתמשים מאושרים'],['all',c.all,'סה״כ רשומים'],
-    ['act7',c.act7,'פעילים ב-7 הימים האחרונים'],['new7',c.new7,'נרשמו ב-7 הימים האחרונים'],['staff',c.staff,'סגל ומנהלים']
+    ['ok',c.ok,'משתמשים מאושרים'],['all',c.all,'סה״כ רשומים'],
+    ['act7',c.act7,'פעילים ב-7 הימים האחרונים'],['avg',avgScore(),'ממוצע התקדמות תלמידים'],['new7',c.new7,'נרשמו ב-7 הימים האחרונים'],['staff',c.staff,'סגל ומנהלים']
   ].map(function(s){var f=['pend','ok','all','staff'].indexOf(s[0])>=0;
     return (f?'<button type="button" class="stat'+(s[3]?' hot':'')+'" data-f="'+s[0]+'">':'<div class="stat">')+'<b>'+s[1]+'</b><span>'+s[2]+'</span>'+(f?'</button>':'</div>')}).join('');
   $('chips').innerHTML=[['pend','ממתינים',c.pend],['ok','מאושרים',c.ok],['block','חסומים',c.block],['staff','סגל ומנהלים',c.staff],['all','הכול',c.all]].map(function(x){
@@ -336,6 +546,20 @@ function render(){
   $('upd').textContent='עודכן '+ago(loadedAt)+' · '+L.length+' מוצגים';
 }
 
+/* "דורש טיפול": ארבעה כרטיסים בראש המסך, כל אחד מוביל לפעולה */
+function avgScore(){var L=ROWS.filter(function(r){return r.role==='student'&&r.S.score>=0});return L.length?Math.round(L.reduce(function(a,r){return a+r.S.score},0)/L.length)+'%':'—'}
+function renderHello(){var el=$('hello');if(!el)return;
+  var c=counts(),w7=Date.now()-7*864e5,d1=Date.now()-864e5;
+  var st=ROWS.filter(function(r){return r.role==='student'&&r.approved});
+  var idle=st.filter(function(r){return r.act<w7}).length,today=ROWS.filter(function(r){return r.act>d1}).length;
+  var rep=(typeof REP!=='undefined'?REP:[]).filter(function(x){return x.status==='open'}).length;
+  var T=[
+    ['hour',c.pend,c.pend?'ממתינים לאישור שלך':'אין ממתינים לאישור',c.pend?'hot':'','data-f="pend"'],
+    ['flag',rep,rep?'דיווחים פתוחים על שאלות':'אין דיווחים פתוחים',rep?'red':'','data-gotab="qs"'],
+    ['moon',idle,'תלמידים שלא נכנסו 7+ ימים',idle?'hot':'calm','data-gotab="class"'],
+    ['spark',today,'פעילים ב-24 השעות האחרונות','','data-f="all" data-sort="act"']];
+  el.innerHTML=T.map(function(x){return '<button type="button" class="todo '+x[3]+'" '+x[4]+'><span class="ic">'+ic(x[0])+'</span><span><b>'+x[1]+'</b><span>'+x[2]+'</span></span><svg class="i go"><use href="#i-chev"/></svg></button>'}).join('')}
+
 function chipsFor(S){var o=[];
   if(S.study)o.push('לימוד חשמלאי <em>'+S.study.p+'%</em>');
   if(S.hamam)o.push('חמ״מ <em>'+S.hamam.p+'%</em>');
@@ -349,10 +573,11 @@ function chipsFor(S){var o=[];
 
 function card(r){
   var st=ST_LBL[r.st],ro=ROLE_LBL[r.role]||ROLE_LBL.student;
-  return '<div class="u" role="button" tabindex="0" data-id="'+r.id+'">'+
-    '<div class="top"><div class="nm"><b>'+esc(r.full_name||'(ללא שם)')+'</b><small class="ltr">'+esc(r.email)+'</small></div>'+
-    '<div class="bd"><span class="badge '+st[1]+'">'+st[0]+'</span>'+(r.role!=='student'?'<span class="badge '+ro[1]+'">'+ro[0]+'</span>':'')+'</div></div>'+
-    '<div class="meta">נרשם '+ago(r.created_at)+' · פעילות אחרונה: '+ago(r.act)+'</div>'+chipsFor(r.S)+
+  var sc=r.S.score,ring=sc>=0?'<div class="ring" style="--p:'+sc+'" title="התקדמות ממוצעת"><span>'+sc+'%</span></div>':'<div class="ring none" title="אין עדיין נתוני תרגול"><span>—</span></div>';
+  return '<div class="u'+(r.st==='pend'?' pend':'')+'" role="button" tabindex="0" data-id="'+r.id+'">'+
+    '<div class="top2"><span class="av" style="--h:'+hue(r.email)+'">'+esc(initials(r.full_name||r.email))+'</span><div class="nm"><b>'+esc(r.full_name||'(ללא שם)')+'</b><small class="ltr">'+esc(r.email)+'</small></div>'+ring+'</div>'+
+    '<div class="bd"><span class="badge '+st[1]+'">'+st[0]+'</span>'+(r.role!=='student'?'<span class="badge '+ro[1]+'">'+ro[0]+'</span>':'')+'</div>'+
+    '<div class="meta"><span>'+ic('clock')+'פעילות: '+ago(r.act)+'</span><span>'+ic('users')+'נרשם '+ago(r.created_at)+'</span></div>'+chipsFor(r.S)+
     (r.st==='pend'&&isAdmin()?'<div class="acts"><button type="button" class="btn sm" data-approve="'+r.id+'">✓ אישור</button></div>':'')+
   '</div>'}
 
@@ -486,6 +711,10 @@ async function boot(){
   var d=p.data;
   if(!d||!d.approved||(d.role!=='admin'&&d.role!=='staff')){$('deniedEm').textContent=s.user.email||'';show('vDenied');return}
   ME=d;$('meEm').textContent=d.email||s.user.email;
+  var nm=(d.full_name||'').trim(),first=nm.split(/\s+/)[0]||'';
+  $('meName').textContent=nm||'מנהל';var av=$('meAv');av.textContent=initials(nm||d.email);av.style.setProperty('--h',hue(d.email));
+  $('hi').textContent=greet()+(first&&first!=='מנהל'?', '+first:'')+' 👋';
+  $('today').textContent=new Date().toLocaleDateString('he-IL',{weekday:'long',day:'numeric',month:'long'});
   var rb=$('meRole');rb.textContent=d.role==='admin'?'מנהל':'סגל · צפייה בלבד';rb.className='badge '+(d.role==='admin'?'b-admin':'b-staff');
   show('app');var t0='users';try{t0=localStorage.getItem('hmadm-tab')||'users'}catch(e){}
   var h0=location.hash.slice(1);if(h0&&document.querySelector('.tabs [data-tab="'+h0+'"]'))t0=h0;
@@ -506,15 +735,16 @@ function wire(){
     sb.auth.signInWithPassword({email:em,password:pw}).then(function(r){
       if(r.error){m.textContent=he(r.error);return}f.password.value='';return boot()
     },function(e){m.textContent=he(e)}).finally(function(){setBusy(b,false)})});
-  $('deniedOut').onclick=logout;$('bOut').onclick=logout;
-  $('bRefresh').onclick=function(){load()};
+  $('deniedOut').onclick=logout;$('bOut').onclick=logout;$('bOut2').onclick=logout;
+  $('bRefresh').onclick=function(){var b=this;b.classList.add('spin');Promise.all([load(),loadExtra(true)]).finally(function(){setTimeout(function(){b.classList.remove('spin')},300)})};
   $('bCsv').onclick=function(){if(!ROWS.length){toast('אין נתונים לייצוא',true);return}csv()};
   $('q').addEventListener('input',render);$('sort').addEventListener('change',render);
   document.addEventListener('click',function(e){
     var t=e.target;
-    var f=t.closest('[data-f]');if(f&&!t.closest('#sheet')){F=f.dataset.f;render();if(f.classList.contains('stat'))$('list').scrollIntoView({behavior:'smooth',block:'start'});return}
+    var f=t.closest('[data-f]');if(f&&!t.closest('#sheet')){F=f.dataset.f;if(f.dataset.sort)$('sort').value=f.dataset.sort;if(TAB!=='users')setTab('users');render();if(f.classList.contains('stat')||f.classList.contains('todo'))$('chips').scrollIntoView({behavior:'smooth',block:'start'});return}
     var ap=t.closest('[data-approve]');if(ap){e.stopPropagation();openId=ap.dataset.approve;var r=rowById(openId);openId=null;
       if(r)updProfile(r.id,{approved:true},'הגישה של '+(r.full_name||r.email)+' אושרה',ap);return}
+    var gt=t.closest('[data-gotab]');if(gt){setTab(gt.dataset.gotab);window.scrollTo({top:0,behavior:'smooth'});return}
     var u=t.closest('.u[data-id]');if(u){openUser(u.dataset.id);return}
     if(t.id==='sClose'||t.id==='sheet'){closeSheet();return}
     var a=t.closest('[data-act]');if(a&&!a.disabled){act(a.dataset.act,a);return}
@@ -577,10 +807,13 @@ function loadExtra(force){
   return extraBusy}
 function setTab(t){TAB=t;document.querySelectorAll('.tabs [data-tab]').forEach(function(b){b.setAttribute('aria-selected',b.dataset.tab===t)});
   document.querySelectorAll('.tpane').forEach(function(p){p.hidden=p.id!=='t-'+t});
-  try{localStorage.setItem('hmadm-tab',t)}catch(e){}renderTab();loadExtra()}
+  try{localStorage.setItem('hmadm-tab',t)}catch(e){}renderTab();loadExtra();
+  var ab=document.querySelector('.tabs [aria-selected="true"]');if(ab&&ab.scrollIntoView&&innerWidth<=900)try{ab.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'})}catch(e){}}
 function renderTab(){try{
   if(TAB==='class')renderClass();else if(TAB==='qs')renderQs();else if(TAB==='coh')renderCoh();else if(TAB==='ann')renderAnn();else if(TAB==='asg')renderAsg();else if(TAB==='log')renderLog();else if(TAB==='set')renderSet();
   var nr=REP.filter(function(x){return x.status==='open'}).length,b=document.querySelector('[data-tab="qs"] i');if(b)b.textContent=nr?nr:'';
+  var np=ROWS.filter(function(x){return x.st==='pend'}).length,bu=document.querySelector('[data-tab="users"] i');if(bu)bu.textContent=np?np:'';
+  renderHello();
   }catch(e){console.error(e)}}
 function opts(list,sel){return list.map(function(o){return '<option value="'+esc(o[0])+'"'+(o[0]===sel?' selected':'')+'>'+esc(o[1])+'</option>'}).join('')}
 function cohOpts(sel,extra){return opts([['all','כל התלמידים'],['none','ללא מחזור']].concat(COH.map(function(c){return [c.id,c.name]})),sel)}
