@@ -906,7 +906,7 @@ const road2=E('a-plane',{rotation:'-90 0 0',position:'0 .04 4.8',width:40,height
 bx(null,[3,.03,19.5],[2.2,.08,12],MT('wood','1 5',.6,.05),0,0,null,null,1);
 [[-1,15],[1,15],[-1,19],[1,19],[-1,23],[1,23]].forEach(([dx,z])=>bx(null,[3+dx,-.3,z+1],[.08,.9,.08],'#5a4630',0,.8));
 const palm=(x,z,s)=>palm18(x,z,s);
-[[-18,16],[-12,19],[-6,20],[10,20],[16,18],[22,15],[27,8],[-36,6],[-30,-2],[26.5,6.5],[3.5,-18],[-29,-24],[-38,-33],[-3.5,-42.5],[4.5,-44.5],[-8,12],[14,12],[47,-4],[38,-40],[-50,-9],[48,6]].forEach((p,i)=>palm(p[0],p[1],.9+(i%3)*.15));
+[[-18,16],[-12,19],[-6,20],[10,20],[16,18],[22,15],[27,8],[-36,6],[-30,-2],[26.5,6.5],[-1,-17.3],[-29,-24],[-38,-33],[-3.5,-42.5],[4.5,-44.5],[-8,12],[14,12],[47,-4],[38,-40],[-50,-9],[48,6]].forEach((p,i)=>palm(p[0],p[1],.9+(i%3)*.15));
 [[-14,22,1.2],[13,23,1],[-26,16,1.6],[26,14,1.3],[49,-17,1.6]].forEach(([x,z,s])=>bx(null,[x,.3*s,z],[s*.9],'#7d8085',0,.95,null,'a-sphere').setAttribute('scale','1 .6 .9'));
 const LHS=E('a-entity',{position:'-22 0 18'});bx(LHS,[0,3,0],[.9,6],'#f1f1ee',0,.7,null,'a-cylinder');bx(LHS,[0,2,0],[.92,.9],'#d33',0,.7,null,'a-cylinder');bx(LHS,[0,6.3,0],[.7,.6],'#ffe9a0',0,.4,null,'a-cylinder');bx(LHS,[0,6.9,0],[.75,.5],'#555',0,.6,null,'a-cone');
 E('a-entity',{position:'0 6.3 0',animation:'property:rotation;to:0 360 0;dur:7000;loop:true;easing:linear'},LHS).appendChild(E('a-cone',{position:'3 0 0',rotation:'0 0 -90','radius-bottom':1,'radius-top':.05,height:6,material:{shader:'flat',color:'#fff4b0',opacity:.18,transparent:true,fog:false}}));
@@ -2655,7 +2655,7 @@ setTimeout(()=>{try{
   snd('fanfare');toast('נוספה יבשה חדשה: '+l.n+'!\nאפשר ללכת אליה בשביל, ולבנות בה כבישים ומקומות עבודה.','#2ecc71',8000)}
  function buildRoad(k){const l=LAND[k];if(!l.on||l.road)return;l.road=1;const g=l.g,asp={shader:'standard',color:'#34383d',roughness:.95},ln={shader:'flat',color:'#f4f4f4'};
   const seg=(x,z,w,d)=>{rawBox(l,x,.08,z,w,.04,d,'#34383d');const L=Math.max(w,d),n=Math.floor(L/3);for(let i=0;i<n;i++){const t=-L/2+1.5+i*3;const q=w>d?[x+t,z,1.4,.12]:[x,z+t,.12,1.4];rawBox(l,q[0],.105,q[1],q[2],.01,q[3],'#f4f4f4')}};
-  if(k==='n'){seg(0,-44,4,16);seg(0,-63,52,4.4);seg(0,-57,4,8)}else{seg(51,-10,10,4.4);seg(70,-10,4,36);seg(62,-10,12,4.4)}
+  if(k==='n'){seg(0,-42.55,4,18.9);seg(0,-63,52,4.4);seg(0,-57,4,8)}else{seg(51,-10,10,4.4);seg(70,-10,4,36);seg(62,-10,12,4.4)}
   const lamp=(x,z)=>{const sc0=document.querySelector('a-scene').object3D;const p=new THREE.Mesh(new THREE.CylinderGeometry(.06,.06,3.2,8),new THREE.MeshStandardMaterial({color:'#555',metalness:.6,roughness:.4}));p.position.set(x,1.6,z);const b2=new THREE.Mesh(new THREE.SphereGeometry(.18,12,8),new THREE.MeshBasicMaterial({color:'#fff6c8'}));b2.position.set(x,3.25,z);[p,b2].forEach(m=>{m.frustumCulled=false;sc0.add(m);(l.raw=l.raw||[]).push(m)})};
   if(k==='n')[-20,-10,10,20].forEach(x=>lamp(x,-60.4));else[-24,-16,0,8].forEach(z=>lamp(67.6,z));
   snd('fanfare');toast('נסלל כביש ב'+l.n+'. עכשיו אפשר לבנות שם חניונים ומקומות עבודה.','#2ecc71',7000)}
@@ -2794,7 +2794,7 @@ setTimeout(()=>{try{
  const J=o=>JSON.parse(JSON.stringify(o));
  function snap(){const S={v:1,t:Date.now(),stage,house,money:Math.round(money),tutDone:tut>=TUT.length,lawOK:!!lawOK,owned:J(owned),tool,inv:J(inv),invN:invN.slice(),
    N7:{en:N7.en,food:N7.food,mood:N7.mood},KN:J(KN),OUT7:J(OUT7),eco:{own:J(ECO.own),tot:ECO.tot||0},
-   sites:SITES.filter(s=>s.on).map(s=>s.id),blds:ISL.blds.map(b=>[b.t,b.conn?1:0])};
+   sites:SITES.filter(s=>s.on).map(s=>s.id),blds:ISL.blds.map(b=>[b.t,b.conn?1:0]),car:window.__CAR&&window.__CAR.snap?window.__CAR.snap():null};
   try{if(window.__govSave)S.gov=window.__govSave.get()}catch(e){}
   return S}
  function read(){try{const s=JSON.parse(localStorage.getItem(KEY)||'null');return s&&s.v===1?s:null}catch(e){return null}}
@@ -2810,6 +2810,7 @@ setTimeout(()=>{try{
    Object.keys((S.eco&&S.eco.own)||{}).forEach(k=>{try{if(BIZ[k]&&!ECO.own[k])buyBiz(k)}catch(e){console.warn('rs biz',k,e)}});
    if(tut>=TUT.length)(S.blds||[]).forEach(([t,c])=>{try{const b=placeB(t);if(b&&c)connVis(b)}catch(e){console.warn('rs b',t,e)}});
    try{if(S.gov&&window.__govSave)window.__govSave.set(S.gov)}catch(e){console.warn('rs gov',e)}
+   try{if(S.car&&window.__CAR)window.__CAR.load(S.car)}catch(e){console.warn('rs car',e)}
    Object.keys(owned).forEach(k=>delete owned[k]);Object.assign(owned,S.owned||{});
    Object.keys(inv).forEach(k=>delete inv[k]);Object.assign(inv,S.inv||{});invN.length=0;(S.invN||[]).forEach(x=>invN.push(x));
    if(S.tool&&owned[S.tool]){tool=S.tool;try{equip(S.tool)}catch(e){}}
@@ -2859,14 +2860,9 @@ setTimeout(()=>{try{
  const parks=k=>cellsOf(k).filter(c=>c.used==='park');
  const A=[];let busySlots={};
  /* חניון האי הראשי ליד היציאה לגשר הצפוני: הרכבים חונים בו כשהתושבים בבית */
- let LOT=null;const LSL=[-2.1,-.4,1.3,3];
- function buildLot(){if(LOT)return;LOT=1;const sc0=document.querySelector('a-scene').object3D,rb=(x,y,z,w,h,d,c)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),new THREE.MeshStandardMaterial({color:c,roughness:.95}));m.position.set(x,y,z);m.receiveShadow=true;m.frustumCulled=false;m.renderOrder=2;sc0.add(m)};
-  rb(.45,.03,-36.2,7.6,.04,4.6,'#3d4247');[-2.95,-1.25,.45,2.15,3.85].forEach(x=>rb(x,.055,-35.6,.08,.01,2.6,'#f4f4f4'));
-  try{const T3=THREE;sc0.children.forEach(o=>{if(!o.visible||!o.el||o.el.id==='rig')return;const b=new T3.Box3().setFromObject(o);if(b.isEmpty())return;const z=b.getSize(new T3.Vector3()),c=b.getCenter(new T3.Vector3());if(z.y>2.5&&z.x<6&&z.z<6&&c.x>-3.5&&c.x<4.5&&c.z>-42&&c.z<-32.5)o.visible=false})}catch(e){}
-  try{const M=new THREE.Matrix4(),P=new THREE.Vector3(),Q=new THREE.Quaternion(),S=new THREE.Vector3(),Z=new THREE.Matrix4().makeScale(0,0,0);sc0.traverse(o=>{if(!o.isInstancedMesh)return;let ch=0;for(let i=0;i<o.count;i++){o.getMatrixAt(i,M);M.premultiply(o.matrixWorld);M.decompose(P,Q,S);if(P.x>-3.5&&P.x<4.5&&P.z>-44&&P.z<-32.5){o.setMatrixAt(i,Z);ch=1}}if(ch){o.instanceMatrix.needsUpdate=true;try{o.computeBoundingSphere()}catch(e){}}})}catch(e){}
-  try{for(let i=COL.length-1;i>=0;i--){const c=COL[i];if(c.w<1.6&&c.d<1.6&&c.x>-3.5&&c.x<4.5&&c.z>-44&&c.z<-32.5)COL.splice(i,1)}}catch(e){}
-  try{E('a-entity',{heb:{t:'🅿️ חניון התושבים',w:1.6,h:.26,bg:'rgba(20,60,110,.92)',c:'#fff',s:40},position:'.45 2.2 -33.9','look-at':'#cam'})}catch(e){}}
- const slotOf=a=>[LSL[a.i%LSL.length],-35.6];
+ let LOT=null;const LSL=[6,7.9,9.8,11.7];
+ function buildLot(){if(LOT)return;LOT=1}
+ const slotOf=a=>[LSL[a.i%LSL.length],-17.7];
  function mkAgent(i){const g=document.createElement('a-entity');document.querySelector('a-scene').appendChild(g);g.setAttribute('visible',false);
   let car;try{car=carSmooth18(g,0,0,0,0,KINDS[i%KINDS.length],COLS[(i*3)%COLS.length])}catch(e){car=E('a-entity',{},g);bx(car,[0,.65,0],[1.8,1.1,4.2],COLS[i%COLS.length],.2,.4)}
   let h=null;try{h=human({pts:'0,0,0',mode:'walk',skin:SK2[i%SK2.length],shirt:SH2[i%SH2.length],pants:'#2b3340',hair:i%2?'#222':'#5a3a22',fem:i%2?0:1,sleeve:1});h.setAttribute('walker',{pts:'0,0,0|0,0,0',mode:'walk',sp:1.25});h.setAttribute('visible',false)}catch(e){console.warn('tr human',e)}
@@ -2882,7 +2878,7 @@ setTimeout(()=>{try{
    const sx=p.x+(s?1.4:0),pz=p.z-.2,side=P.carSide(p);end=[sx,pz];a.carPath=P.carPath(p,side).concat([[sx,side[1]],[sx,pz]]);
    walk=[[sx+.9,pz],P.walkSide(p),P.walkSide(c)].concat(P.door(c))}
   else a.carPath=P.carPath(c,end);
-  if(k==='n'&&LOT){const q=slotOf(a);a.carPath=[q,[q[0],-38.6],[1,-38.6]].concat(a.carPath.slice(1))}
+  if(LOT){const q=slotOf(a),out=[q,[q[0],-20.6],[4.3,-20.6],[4.3,-29.9]];a.carPath=(k==='n'?out.concat([[4.3,-32.1],[1,-32.1]]):out.concat([[43,-29.9],[43,-9.1]])).concat(a.carPath.slice(1))}
   a.walk=walk;a.parkKey=parkKey;a.k=k;a.c=c;return true}
  function place(a,p,q){const o=a.g.object3D;o.position.set(p[0],0,p[1]);if(q){o.rotation.y=Math.atan2(q[0]-p[0],q[1]-p[1])}}
  function drive(a,dt){const P=a.path;if(!P||a.pi>=P.length-1)return true;const o=a.g.object3D,q=P[a.pi+1],dx=q[0]-o.position.x,dz=q[1]-o.position.z,d=Math.hypot(dx,dz);
@@ -2897,11 +2893,11 @@ setTimeout(()=>{try{
    case 'walk_in':if(walkDone(a)||a.t>40){if(a.h)a.h.setAttribute('visible',false);a.st='inside';a.t=0;a.stay=20+Math.random()*35}break;
    case 'inside':if(a.t>a.stay){setWalk(a,a.walk.slice().reverse());a.st='walk_out';a.t=0}break;
    case 'walk_out':if(walkDone(a)||a.t>40){if(a.h)a.h.setAttribute('visible',false);a.st='back';a.t=0;a.path=a.carPath.slice().reverse();a.pi=0}break;
-   case 'back':if(a.t>.8&&drive(a,dt)){if(!(a.k==='n'&&LOT)){a.g.setAttribute('visible',false);a.pk0=0}else{a.g.object3D.rotation.y=Math.PI}if(a.parkKey)delete busySlots[a.parkKey];a.st='idle';a.t=0;a.wait=4+Math.random()*10}break}}
+   case 'back':if(a.t>.8&&drive(a,dt)){if(!LOT){a.g.setAttribute('visible',false);a.pk0=0}else{a.g.object3D.rotation.y=Math.PI}if(a.parkKey)delete busySlots[a.parkKey];a.st='idle';a.t=0;a.wait=4+Math.random()*10}break}}
  let last=performance.now(),tick=0;
  function loop(now){requestAnimationFrame(loop);const dt=Math.min(.1,(now-last)/1000);last=now;if(document.hidden)return;
   const n=Math.min(MAXA,['n','e'].reduce((s,k)=>s+(LAND[k].on&&LAND[k].road?dests(k).length:0),0)+(GOV.built.indexOf('park')>=0?1:0));
-  if(!LOT&&LAND.n.road)buildLot();
+  if(!LOT)buildLot();
   while(A.length<n)A.push(mkAgent(A.length));
   for(const a of A)step(a,dt)}
  requestAnimationFrame(loop);
@@ -4701,7 +4697,7 @@ const T3=THREE,SC=sc.object3D,FH=2.92,QA=/[?&]qa=1/.test(location.search);
 /* ---------- א. פריסה חדשה: שדרת מבני ציבור בצפון, פנאי ומגורים במרכז, חקלאות במזרח ---------- */
 const LAY={police:[-26.6,-37.2],hospital:[-10.4,-37.3],fire:[11.6,-37.8],school:[21.6,-37.6],
  sport:[-6,-24.5],spa:[18.7,-25],animals:[21,-16.6],greenhouse:[32.6,-15.8],clothes:[-28,8.2]};
-const HOMEP=[9.4,-25.2],OLD={};
+const HOMEP=[10.4,-25.2],OLD={};
 SITES.forEach(s=>{const p=LAY[s.id];if(!p)return;OLD[s.id]=[s.x,s.z];s.x=p[0];s.z=p[1];if(s.g)s.g.setAttribute('position',p[0]+' 0 '+p[1])});
 /* הבית של השחקן: מגרש משלו, רחוק מבית החולים (בעבר האמבולנס חנה בתוך הבית) */
 OLD.home=[HOME.x,HOME.z];HOME.x=HOMEP[0];HOME.z=HOMEP[1];try{HM.setAttribute('position',HOME.x+' 0 '+HOME.z)}catch(e){}
@@ -4731,12 +4727,18 @@ road(-31,AVZ,46.1,AVZ,4.2);   /* שדרת מבני הציבור */
 road(44,AVZ,44,-10,4.2);      /* חיבור מזרחי אל הגשר לאי המזרחי */
 road(12,-10,46.1,-10,4.2);    /* רחוב המשק: מהבית הראשי מזרחה */
 slab(-26,.04,4.8,12,.02,4.2,M3('#c9ad78',1)); /* הטיילת לחוף מתארכת עד חנות הבגדים */
+/* חניון התושבים: מאחורי הבית הראשי ומול הבית שלך, עם דרך גישה צרה מהשדרה. הכביש לצפון נשאר פנוי */
+slab(4.3,.075,-25.15,2.4,.04,7.5,MA);slab(3.04,.09,-25.15,.12,.06,7.5,MC);slab(5.56,.09,-25.15,.12,.06,7.5,MC);
+slab(8.95,.074,-18.5,11.7,.04,5.9,MA);[5.05,6.95,8.85,10.75,12.65,14.55].forEach(x=>slab(x,.098,-17.7,.08,.01,4,ML));
+slab(13.6,.099,-15.85,1.7,.01,.08,ML);
+for(let i=0;i<4;i++)slab(4.3,.099,-27.8+i*.75,2,.01,.4,ML);
+try{E('a-entity',{heb:{t:'🅿️ חניון התושבים',w:1.6,h:.26,bg:'rgba(20,60,110,.92)',c:'#fff',s:40},position:'3.2 2.4 -21.8','look-at':'#cam'})}catch(e){}
 /* מעבר חצייה ליד החניון ושלטי רחוב */
 for(let i=0;i<6;i++)slab(-10.4+(i-2.5)*.75,.099,AVZ,.42,.01,3.4,ML);
 const sign=(x,z,t,ry)=>{const g=gp6(x,0,z,ry||0);bx(g,[0,1.2,0],[.05,2.4],'#59606a',.6,.4,null,'a-cylinder');E('a-entity',{heb:{t:t,w:1.9,h:.36,bg:'rgba(28,92,52,.96)',c:'#fff',s:40},position:'0 2.35 0','look-at':'#cam'},g);return g};
-sign(-31.6,-28.4,'שדרת הקהילה\nמשטרה · בית חולים · כיבוי · בית ספר');sign(41.4,-12.6,'רחוב המשק ← האי המזרחי');sign(3.7,-28.7,'↑ מבני הציבור · ↓ הבית הראשי');
+sign(-31.6,-28.4,'שדרת הקהילה\nמשטרה · בית חולים · כיבוי · בית ספר');sign(41.4,-12.6,'רחוב המשק ← האי המזרחי');sign(2.3,-28.6,'↑ מבני הציבור · ↓ החניון והבית הראשי');
 /* פנסי רחוב במרווחים בין המבנים (נדלקים בלילה, רק כשיש חשמל באי) */
-[[-20,-33.6],[-4.4,-33.6],[5.3,-33.6],[16.6,-33.6],[29,-33.6],[36.5,-33.6],[-17,-28.6],[14,-28.4],[25,-28.4],[33,-28.4],
+[[-20,-33.6],[-4.4,-33.6],[5.3,-33.6],[16.6,-33.6],[29,-33.6],[36.5,-33.6],[-17,-28.6],[14.5,-28.6],[14.9,-21.6],[25,-28.4],[33,-28.4],
  [46.6,-16],[46.6,-24],[14,-7.4],[17,-7.4],[29.5,-7.4],[38,-7.4]].forEach(p=>{try{lamp7(p[0],p[1],null)}catch(e){}});
 /* העברת השלט "עיר האי" אל צומת השדרה וכיוון החץ */
 try{sc.querySelectorAll('[heb]').forEach(e=>{const h=e.getAttribute('heb');if(h&&typeof h.t==='string'&&h.t.indexOf('עיר האי ↓')===0){const g=e.parentNode;g.setAttribute('position','1.2 0 -16');e.setAttribute('heb','t','עיר האי ↑ שדרת הקהילה\nמשטרה · בית חולים · כיבוי · בית ספר\nספורט · ספא · הבית שלך · חממה · חיות')}})}catch(e){}
@@ -4903,8 +4905,127 @@ setTimeout(()=>{try{POW.scan(true);lampsGate();updModels()}catch(e){}},1500);
 setTimeout(()=>{try{const _pf=planFor;planFor=function(){const st=_pf();try{if(st&&st.length&&!elevPow()&&STB)st.forEach((x,i)=>{if(x&&x.k==='lift'){const up=(window.__FY||0)>0;st[i]={k:'stairs',name:up?'המדרגות – ירידה':'המדרגות – עלייה',tgt:objT(up?'ירידה במדרגות':'המדרגות לקומה 2',up?STT:STB),msg:'המעלית לא פועלת ('+why()+'). '+(up?'רד במדרגות: הפתח בקיר הצפוני, ליד המחיצה.':'עלה במדרגות החיצוניות שמצפון לבית.')}}})}catch(e){}return st};
  const _h=hint;hint=function(){const s=_h();try{if(typeof s==='string'&&/מעלית/.test(s)&&!elevPow()&&STB)return s.replace(/לך לכפתור המעלית הירוק[^.]*|לחץ על כפתור המעלית הירוק[^.]*/,'המעלית לא פועלת – השתמש במדרגות שמצפון לבית')}catch(e){}return s}}catch(e){console.warn('m24 plan',e)}},50);
 if(QA)window.__m24={LAY,OLD,inst,housePow,elevPow,f2Pow,gridOK,why,zonePow,ROOMS2,POW,climb,sprinklers,lampOn,HL};
-Object.assign(window.__mod,{M24:{LAY:LAY,housePow:housePow,elevPow:elevPow,POW:POW}});
+Object.assign(window.__mod,{M24:{LAY:LAY,housePow:housePow,elevPow:elevPow,gridOK:gridOK,why:why,POW:POW}});
 }catch(e){console.warn('mod24',e)}})();
+
+/* =====================================================================
+   mod25: רכב חשמלי פרטי לשחקן – קנייה בחניון, נהיגה בכבישים, חניה, סוללה וטעינה מחשמל אמיתי
+   ===================================================================== */
+(function(){try{
+const T3=THREE,SC=sc.object3D,PRICE=900,SPOT=[13.6,-17.7],QA=/[?&]qa=1/.test(location.search);
+const M=()=>window.__mod&&window.__mod.M24||{};
+const gridOK=()=>{try{return M().gridOK()}catch(e){return true}},housePow=()=>{try{return M().housePow()}catch(e){return false}};
+const CAR={own:false,drv:false,bat:100,v:0,r:Math.PI,x:SPOT[0],z:SPOT[1],chg:null,km:0};window.__CAR=CAR;
+/* ---------- דגם, שלט, נקודת שימוש, פנסים ---------- */
+let ent=null;try{ent=carSmooth18(null,CAR.x,0,CAR.z,0,'sedan','#1f7a8c');MM18_vehicle('car',ent,4.2)}catch(e){ent=E('a-entity',{position:CAR.x+' 0 '+CAR.z});bx(ent,[0,.65,0],[1.8,1.1,4.2],'#1f7a8c',.3,.4)}
+ent.object3D.rotation.y=CAR.r;
+const tag=E('a-entity',{heb:{t:'🚗 רכב חשמלי למכירה\n'+PRICE+' ₪ · טווח כ־400 מ׳',w:2,h:.5,bg:'rgba(20,60,110,.94)',c:'#fff',s:40},position:'0 2.35 0','look-at':'#cam'},ent);
+const hit=hit6(ent,[0,.8,0],[2.1,1.7,4.5],'car:use','רכב חשמלי: קנייה / כניסה');
+const LT=[];[[.62,'#fff7d0'],[-.62,'#fff7d0']].forEach(([x,c])=>{const m=new T3.Mesh(new T3.SphereGeometry(.08,10,8),new T3.MeshStandardMaterial({color:'#bbb'}));m.position.set(x,.68,2.08);m.userData.hmB=1;ent.object3D.add(m);LT.push(m)});
+const TL=[];[.6,-.6].forEach(x=>{const m=new T3.Mesh(new T3.BoxGeometry(.24,.08,.04),new T3.MeshStandardMaterial({color:'#5a1010'}));m.position.set(x,.72,-2.1);m.userData.hmB=1;ent.object3D.add(m);TL.push(m)});
+const GLW=new T3.MeshStandardMaterial({color:'#fff7d0',emissive:'#fff1b0',emissiveIntensity:2}),OFF=new T3.MeshStandardMaterial({color:'#bbb'}),BRK=new T3.MeshStandardMaterial({color:'#ff3b3b',emissive:'#ff2020',emissiveIntensity:1.6}),TOFF=new T3.MeshStandardMaterial({color:'#5a1010'});
+/* לוח מחוונים בתוך הרכב (עובד גם במשקפי VR): טקסט ולחצן יציאה */
+const dash=E('a-entity',{position:'0 .9 .66',rotation:'-28 180 0',visible:false},ent);
+const dashT=E('a-entity',{heb:{t:'',w:.36,h:.075,bg:'rgba(10,20,30,.92)',c:'#7CFC9A',s:30},position:'0 .02 0'},dash);
+const exitB=bx(dash,[.3,.02,0],[.2,.07,.02],'#c0392b',0,.5);I(exitB,'car:out','יציאה מהרכב');E('a-entity',{heb:{t:'🅿️ יציאה',w:.19,h:.06,bg:'#c0392b',c:'#fff',s:28},position:'.3 .02 .012'},dash);
+/* תא נהג: כשנוהגים מסתירים את המרכב (החלונות הכהים צובעים את כל התמונה) ומראים לוח מחוונים, הגה, מכסה מנוע ועמודים */
+const CK=new T3.Group();CK.visible=false;ent.object3D.add(CK);
+(function(){const m=(c,r,mt)=>new T3.MeshStandardMaterial({color:c,roughness:r==null?.6:r,metalness:mt||0}),bxm=(w,h,d,x,y,z,mat,rx)=>{const o=new T3.Mesh(new T3.BoxGeometry(w,h,d),mat);o.position.set(x,y,z);if(rx)o.rotation.x=rx;o.userData.hmB=1;CK.add(o);return o};
+ const body=m('#1f7a8c',.35,.3),dk=m('#23272b',.8),trim=m('#3a3f44',.5,.2);
+ bxm(1.62,.2,.42,0,.78,.62,dk);bxm(1.5,.06,.3,0,.9,.6,trim,-.25);
+ bxm(1.7,.08,1.25,0,.74,1.4,body,.06);bxm(1.72,.1,.08,0,.7,2.05,m('#c9ced3',.3,.6));
+ [-.78,.78].forEach(x=>{const p=bxm(.07,.62,.07,x,1.12,.72,dk);p.rotation.x=-.5});bxm(1.6,.07,.08,0,1.42,.5,dk);
+ const w=new T3.Mesh(new T3.TorusGeometry(.17,.022,8,24),m('#111',.7));w.position.set(.38,.95,.42);w.rotation.x=-1.0;w.userData.hmB=1;CK.add(w);bxm(.05,.05,.25,.38,.88,.5,dk,-1.0);
+ const mr=bxm(.18,.07,.02,0,1.34,.62,m('#9fb4c4',.1,.8));mr.rotation.y=Math.PI})();
+/* מתנגש כשהרכב חונה (אי אפשר לעבור דרכו) */
+const CC={x:CAR.x,z:CAR.z,w:1.9,d:4.3};COL.push(CC);
+function place(){const o=ent.object3D;o.position.set(CAR.x,0,CAR.z);o.rotation.y=CAR.r;const s=Math.abs(Math.sin(CAR.r)),c=Math.abs(Math.cos(CAR.r));
+ CC.x=CAR.x;CC.z=CAR.z;CC.w=CAR.drv?0:s*4.2+c*1.8;CC.d=CAR.drv?0:c*4.2+s*1.8}
+let lastLab='';function label(){try{const t=CAR.own?'🚗 הרכב שלך · '+Math.round(CAR.bat)+'%'+(CAR.chg?' ⚡ בטעינה':''):'🚗 רכב חשמלי למכירה\n'+PRICE+' ₪ · טווח כ־400 מ׳';if(t!==lastLab){lastLab=t;tag.setAttribute('heb','t',t)}}catch(e){}}
+/* ---------- עמדות טעינה: עובדות רק כשיש חשמל ---------- */
+const CH=[];
+function pedestal(x,z,n){const g=gp6(x,0,z,-90);bx(g,[0,.7,0],[.32,1.4,.26],'#e9ecef',.2,.4,null,null,1);bx(g,[0,1.15,.135],[.2,.14,.01],'#1d2228');const led=bx(g,[0,.95,.14],[.025],'#555',0,.4,null,'a-sphere');bx(g,[.12,.75,.1],[.05,.25,.08],'#2d3436');
+ E('a-entity',{heb:{t:'⚡ '+n,w:1.3,h:.22,bg:'rgba(20,90,50,.92)',c:'#fff',s:32},position:'0 1.75 0','look-at':'#cam'},g);col(x,z,.4,.4);return led}
+CH.push({x:15.1,z:-17.7,n:'עמדת טעינה ציבורית',ok:gridOK,why:()=>'יש הפסקת חשמל באי',led:pedestal(15.15,-16.6,'עמדת טעינה ציבורית')});
+CH.push({x:9.7,z:-6.2,n:'עמדת הטעינה בבית הראשי',ok:()=>{try{return FINN15()>=2&&housePow()}catch(e){return false}},why:()=>{try{if(FINN15()<2)return 'העמדה תותקן בשלב 2 (עמדת טעינה לרכב חשמלי)'}catch(e){}return 'אין מתח בבית: '+(M().why?M().why():'')}});
+let cable=null;function cableTo(c){if(!c){if(cable)cable.visible=false;return}const a=new T3.Vector3(c.lx!=null?c.lx:c.x,.9,c.lz!=null?c.lz:c.z),fx=Math.sin(CAR.r),fz=Math.cos(CAR.r),b=new T3.Vector3(CAR.x-fx*1.4+Math.cos(CAR.r)*.85,.7,CAR.z-fz*1.4-Math.sin(CAR.r)*.85);
+ if(!cable){cable=new T3.Line(new T3.BufferGeometry(),new T3.LineBasicMaterial({color:0x111111}));cable.frustumCulled=false;SC.add(cable)}const P=[];for(let i=0;i<=12;i++){const t=i/12;P.push(new T3.Vector3(a.x+(b.x-a.x)*t,a.y+(b.y-a.y)*t-Math.sin(t*Math.PI)*.35,a.z+(b.z-a.z)*t))}cable.geometry.setFromPoints(P);cable.visible=true}
+CH[0].lx=15.15;CH[0].lz=-16.6;CH[1].lx=8.4;CH[1].lz=-6;
+/* ---------- תצוגה למסך (טלפון ומחשב) ---------- */
+const hud=document.createElement('div');hud.id='car-hud';hud.setAttribute('dir','rtl');
+hud.innerHTML='<style>#car-hud{position:fixed;left:50%;transform:translateX(-50%);bottom:max(46px,calc(env(safe-area-inset-bottom) + 40px));z-index:2147481500;display:none;gap:10px;align-items:center;padding:8px 12px;border-radius:16px;background:rgba(10,24,18,.86);color:#fff;font:700 15px/1.2 Heebo,Rubik,system-ui,sans-serif;border:1px solid rgba(255,255,255,.25)}#car-hud.on{display:flex}#car-hud b{font-size:20px}#car-hud button{font:800 15px Heebo,Rubik,sans-serif;border:0;border-radius:12px;padding:10px 14px;background:#c0392b;color:#fff;min-height:44px}#car-hud .bt{width:70px;height:10px;border-radius:6px;background:#333;overflow:hidden}#car-hud .bt i{display:block;height:100%;background:#2ecc71}#car-hud small{opacity:.8;font-weight:500}</style>'+
+ '<button type="button" id="car-out">🅿️ יציאה מהרכב</button><span>🚗 <b id="car-sp">0</b> קמ״ש</span><span>🔋 <span class="bt"><i id="car-bt"></i></span> <span id="car-pc">100%</span></span><small id="car-msg"></small>';
+document.body.appendChild(hud);
+hud.querySelector('#car-out').addEventListener('click',e=>{e.preventDefault();e.stopPropagation();exit()});
+addEventListener('keydown',e=>{if(CAR.drv&&(e.code==='KeyE'||e.code==='Escape')){e.preventDefault();exit()}});
+/* ---------- קנייה, כניסה ויציאה ---------- */
+const P0=()=>rig.object3D.position;let bodyVis=null;
+function body(show){try{const L=[];if(AV19&&AV19.PL&&AV19.PL.a)L.push(AV19.PL.a.root);if(typeof bp!=='undefined')Object.values(bp).forEach(e=>{if(e&&e.object3D)L.push(e.object3D)});
+ if(!show){bodyVis=L.map(o=>o.visible);L.forEach(o=>o.visible=false)}else if(bodyVis){L.forEach((o,i)=>o.visible=bodyVis[i]!==false);bodyVis=null}}catch(e){}}
+function buy(){if(CAR.own)return;if(money<PRICE){snd('deny');return toast('הרכב עולה '+PRICE+' ₪ וחסרים לך '+(PRICE-money)+' ₪. אפשר להרוויח בעבודות חשמל, בעסקים ובאי.','#e67e22',5500)}
+ money-=PRICE;CAR.own=true;snd('cash');snd('fanfare');label();try{lg('income','-'+PRICE+' ₪ רכב חשמלי')}catch(e){}
+ toast('🚗 קנית רכב חשמלי!\nגע ברכב כדי להיכנס. נהיגה: ג׳ויסטיק למעלה/למטה – גז ובלם, ימינה/שמאלה – היגוי. במחשב: W/S ו־A/D, ו־E ליציאה.\nהסוללה נטענת בעמדה שליד החניה – רק כשיש חשמל באי.','#2ecc71',11000);
+ speak('קנית רכב חשמלי. גע ברכב כדי להיכנס.');try{window.__save&&window.__save.save(false)}catch(e){}}
+function enter(){if(CAR.drv)return;if(Math.hypot(P0().x-CAR.x,P0().z-CAR.z)>5.5)return toast('התקרב לרכב כדי להיכנס','#3498db',2500);
+ if((window.__FY||0)>0)return toast('קודם רד לקומה 1','#e67e22');
+ CAR.drv=true;CAR.v=0;CAR.chg=null;cableTo(null);place();hit.object3D.position.y=-50;dash.setAttribute('visible',true);body(false);hud.classList.add('on');window.__FY=-.45;shell(false);uiHide(true);
+ snd('door');toast(CAR.bat<15?'🔋 הסוללה כמעט ריקה ('+Math.round(CAR.bat)+'%). סע לעמדת טעינה.':'סע בזהירות: ג׳ויסטיק למעלה – נסיעה, למטה – בלם ורוורס, ימינה/שמאלה – היגוי.','#3498db',4500);seat()}
+function exit(){if(!CAR.drv)return;if(Math.abs(CAR.v)>1.2){CAR.v*=.3;return toast('עוצרים קודם ואז יוצאים 🛑','#e67e22',1800)}
+ CAR.drv=false;CAR.v=0;window.__FY=0;dash.setAttribute('visible',false);hud.classList.remove('on');hit.object3D.position.y=.8;place();body(true);shell(true);uiHide(false);
+ const lx=Math.cos(CAR.r),lz=-Math.sin(CAR.r);let ok=null;for(const d of [1.7,-1.7,2.6,-2.6]){const x=CAR.x+lx*d,z=CAR.z+lz*d;if(window.__walk){const q=window.__walk(x,z,CAR.x,CAR.z);if(q[0]===x&&q[1]===z&&!hitCol(x,z,.35)){ok=[x,z];break}}else{ok=[x,z];break}}
+ ok=ok||[CAR.x+lx*1.7,CAR.z+lz*1.7];const o=rig.object3D;o.position.set(ok[0],heightOff,ok[1]);o.rotation.y=CAR.r+Math.PI;snd('door');label();
+ const near=CH.find(c=>Math.hypot(c.x-CAR.x,c.z-CAR.z)<3.4);if(near&&CAR.bat<99)toast(near.ok()?'🔌 הרכב חובר ל'+near.n+' ונטען.':'העמדה לא טוענת: '+near.why()+'.','#3498db',4000);
+ try{window.__save&&window.__save.save(false)}catch(e){}}
+let shV=null;function shell(show){try{const ch=ent.object3D.children,skip=new Set([CK,dash.object3D,...LT,...TL]);if(!show){shV=[];ch.forEach(o=>{if(skip.has(o))return;shV.push([o,o.visible]);o.visible=false});CK.visible=true}else{(shV||[]).forEach(([o,v])=>o.visible=v);shV=null;CK.visible=false}}catch(e){}}
+let uiH=[];function uiHide(h){try{if(h){uiH=[];['ph13-act','ph13-grip','ph13-put','ph13-tool','ph13-talk','ph13-crh'].forEach(id=>{const b=document.getElementById(id);if(b){uiH.push([b,b.style.visibility]);b.style.visibility='hidden'}})}else{uiH.forEach(([b,v])=>b.style.visibility=v||'');uiH=[]}}catch(e){}}
+function seat(){const o=rig.object3D,lx=.38,lz=.05,c=Math.cos(CAR.r),s=Math.sin(CAR.r);o.position.set(CAR.x+lx*c+lz*s,heightOff+(window.__FY||0),CAR.z-lx*s+lz*c);o.rotation.y=CAR.r+Math.PI}
+/* ---------- פיזיקת נסיעה פשוטה + התנגשויות ---------- */
+function hitCol(x,z,r){for(let i=0;i<COL.length;i++){const c=COL[i];if(c===CC||!c.w||!c.d)continue;if(c.s&&c.s.indexOf(stage)<0)continue;if(Math.abs(x-c.x)<c.w/2+r&&Math.abs(z-c.z)<c.d/2+r)return true}return false}
+function blocked(nx,nz,r){const fx=Math.sin(r),fz=Math.cos(r);const pts=[[nx,nz],[nx+fx*1.35,nz+fz*1.35],[nx-fx*1.35,nz-fz*1.35]];
+ for(const p of pts){if(window.__walk){const q=window.__walk(p[0],p[1],CAR.x,CAR.z);if(Math.abs(q[0]-p[0])>1e-6||Math.abs(q[1]-p[1])>1e-6)return 'edge'}if(hitCol(p[0],p[1],.82))return 'wall'}return null}
+function people(nx,nz,r){const fx=Math.sin(r),fz=Math.cos(r),dir=CAR.v>=0?1:-1,px=nx+fx*2.1*dir,pz=nz+fz*2.1*dir;
+ try{for(const g of (window.HUM19||[])){const o=g&&g.object3D;if(!o||!o.visible)continue;if(Math.hypot(o.position.x-px,o.position.z-pz)<1.3)return true}}catch(e){}
+ try{for(const a of ((window.__traffic&&window.__traffic.A)||[])){const o=a.g.object3D;if(!o.visible)continue;if(Math.hypot(o.position.x-px,o.position.z-pz)<2.2)return true}}catch(e){}return false}
+let tBump=0,tWarn=0,lowWarn=false;
+function drive(dt,steer,thr){const fwd=-thr,maxV=CAR.bat>0?(CAR.bat<8?3:7.5):1;
+ if(fwd>0)CAR.v+=(CAR.v<-.1?9:4.2)*fwd*dt;else if(fwd<0)CAR.v+=(CAR.v>.1?-9:-2.6)*(-fwd)*dt;else{CAR.v*=Math.pow(.42,dt);if(Math.abs(CAR.v)<.06)CAR.v=0}
+ CAR.v=Math.max(-3,Math.min(maxV,CAR.v));if(!CAR.v)return;
+ const nr=CAR.r-steer*Math.min(1,Math.abs(CAR.v)/2.2)*Math.sign(CAR.v)*1.7*dt,nx=CAR.x+Math.sin(nr)*CAR.v*dt,nz=CAR.z+Math.cos(nr)*CAR.v*dt;
+ if(people(nx,nz,nr)){CAR.v=0;const t=performance.now();if(t-tWarn>2500){tWarn=t;snd('beep');toast('🛑 עצרת – יש מישהו לפני הרכב','#e67e22',1800)}return}
+ const b=blocked(nx,nz,nr);if(b){const t=performance.now();if(t-tBump>700){tBump=t;snd('bump');if(b==='edge')toast('כאן נגמרת היבשה','#e67e22',1500)}CAR.v=-CAR.v*.15;return}
+ const d=Math.hypot(nx-CAR.x,nz-CAR.z);CAR.x=nx;CAR.z=nz;CAR.r=nr;CAR.km+=d/1000;CAR.bat=Math.max(0,CAR.bat-d*.25);
+ if(CAR.bat<15&&!lowWarn){lowWarn=true;toast('🔋 נשארו '+Math.round(CAR.bat)+'% בסוללה. סע לעמדת טעינה (בחניון ליד הבית הראשי).','#e67e22',5000)}if(CAR.bat>30)lowWarn=false;place()}
+try{const _st=step;step=function(dt){if(!CAR.drv)return _st(dt);
+ let mx=st.lx,mz=st.ly;if(Math.abs(mx)<.12)mx=0;if(Math.abs(mz)<.12)mz=0;if(K.w||K.arrowup)mz=-1;if(K.s||K.arrowdown)mz=1;if(K.a||K.arrowleft)mx=-1;if(K.d||K.arrowright)mx=1;
+ const sv=[st.lx,st.ly,st.ry],kv={w:K.w,a:K.a,s:K.s,d:K.d,arrowup:K.arrowup,arrowdown:K.arrowdown};st.lx=st.ly=st.ry=0;K.w=K.a=K.s=K.d=K.arrowup=K.arrowdown=false;
+ try{_st(dt)}finally{st.lx=sv[0];st.ly=sv[1];st.ry=sv[2];Object.assign(K,kv)}
+ try{drive(Math.min(.05,dt),mx,mz)}catch(e){}seat();
+ const br=mz>0&&CAR.v>.2;TL.forEach(m=>m.material=br?BRK:TOFF)}}catch(e){console.warn('m25 step',e)}
+/* ---------- טעינה, פנסים ותצוגה: פעמיים בשנייה ---------- */
+let lastNear=null;
+setInterval(()=>{try{
+ const night=Math.sin(dayT7()*2*Math.PI)<-.05;LT.forEach(m=>m.material=night&&CAR.drv&&CAR.bat>0?GLW:OFF);
+ CH.forEach(c=>{const on=c.ok();if(c.__on!==on){c.__on=on;try{c.led.setAttribute('material',{color:on?'#2ecc71':'#555',emissive:on?'#2ecc71':'#000',emissiveIntensity:on?1:0})}catch(e){}}});
+ if(CAR.own&&Math.abs(CAR.v)<.2){const near=CH.find(c=>Math.hypot(c.x-CAR.x,c.z-CAR.z)<3.4);
+  if(near&&near.ok()&&CAR.bat<100){if(CAR.chg!==near){CAR.chg=near;if(CAR.drv)toast('🔌 מחובר ל'+near.n+' – הסוללה נטענת','#2ecc71',3000)}CAR.bat=Math.min(100,CAR.bat+2.6);if(CAR.bat>=100)toast('🔋 הסוללה מלאה','#2ecc71',2500)}
+  else{if(near&&!near.ok()&&lastNear!==near&&CAR.bat<100&&CAR.drv)toast('העמדה לא טוענת: '+near.why()+'.','#e67e22',4000);CAR.chg=null}lastNear=near||null}else CAR.chg=null;
+ cableTo(CAR.chg&&!CAR.drv?CAR.chg:null);label();
+ if(CAR.drv){const sp=Math.round(Math.abs(CAR.v)*3.6),pc=Math.round(CAR.bat);const q=id=>hud.querySelector(id);q('#car-sp').textContent=sp;q('#car-pc').textContent=pc+'%';const b=q('#car-bt');b.style.width=pc+'%';b.style.background=pc<15?'#e74c3c':pc<35?'#f1c40f':'#2ecc71';
+  q('#car-msg').textContent=CAR.chg?'⚡ בטעינה':(window.__MODE==='pc'?'W/S נסיעה · A/D היגוי · E יציאה':'');
+  try{const dt2=sp+' קמ״ש · 🔋 '+pc+'%'+(CAR.chg?' ⚡':'');if(dashT.__t!==dt2){dashT.__t=dt2;dashT.setAttribute('heb','t',dt2)}}catch(e){}}
+ if(!CAR.own&&!CAR.tip&&money>=PRICE&&typeof tut!=='undefined'&&tut>=TUT.length){try{if(FINN15()>=1){CAR.tip=1;toast('💡 יש לך מספיק כסף לרכב חשמלי. הוא מחכה בחניון שמאחורי הבית הראשי.','#3498db',7000)}}catch(e){}}
+}catch(e){if(!CAR.e){CAR.e=1;console.warn('m25 tick',e)}}},500);
+/* ---------- פעולות ---------- */
+try{const _act=act;act=function(k){const p=String(k).split(':');
+ if(p[0]==='car'){if(p[1]==='use')return CAR.own?enter():buy();if(p[1]==='out')return exit();return}
+ if(CAR.drv&&/^(stairs|lift|sit|sleep|mount|ride|bike)/.test(p[0]))return toast('קודם צא מהרכב 🅿️','#e67e22',2200);
+ return _act(k)}}catch(e){console.warn('m25 act',e)}
+/* ---------- שמירה ---------- */
+CAR.snap=()=>({own:CAR.own,bat:+CAR.bat.toFixed(1),x:+CAR.x.toFixed(2),z:+CAR.z.toFixed(2),r:+CAR.r.toFixed(3),km:+CAR.km.toFixed(3),tip:CAR.tip?1:0});
+CAR.load=o=>{if(!o)return;CAR.own=!!o.own;CAR.bat=o.bat!=null?o.bat:100;if(o.x!=null&&isFinite(o.x)){CAR.x=o.x;CAR.z=o.z;CAR.r=o.r||Math.PI}CAR.km=o.km||0;CAR.tip=o.tip||0;place();label()};
+place();label();
+if(QA)window.__m25={CAR,buy,enter,exit,drive,blocked,CH,seat};
+}catch(e){console.warn('mod25',e)}})();
 
 /* ===== שכבת תיקוני הקמפוס (מוזרקת בבנייה, בתוך סגירת המשחק). לא משנה את הלוגיקה המקורית ===== */
 try{(function(){
