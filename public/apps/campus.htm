@@ -109,6 +109,14 @@ td.s{font-size:20px;color:var(--acc)}
 .call{display:flex;flex-direction:column;align-items:center;gap:2px;text-decoration:none;background:linear-gradient(160deg,#5a0f18,#3a0910);border:1px solid var(--r);border-radius:18px;padding:16px}
 .call b{font-size:34px;font-weight:900}
 .call small{color:#ffd0d5}
+.call.cp{gap:4px;padding:14px 10px;text-align:center}
+.call.cp .ci{font-size:24px;line-height:1}
+.call.cp strong{font-size:17px;font-weight:800;color:#fff}
+.call.cp small{font-size:13.5px}
+.call.cp b.num{font-size:18px;white-space:nowrap;font-weight:900;letter-spacing:.5px;unicode-bidi:isolate;color:#fff;margin-top:2px}
+.call.cp .cact{display:flex;gap:6px;margin-top:6px;width:100%}
+.call.cp .cact a{flex:1;padding:8px 4px;border-radius:12px;background:rgba(255,255,255,.12);color:#fff;text-decoration:none;font-weight:800;font-size:14px}
+.call.cp .cact a[href^="https"]{background:#1f9d55}
 .aidg{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px;margin-top:12px}
 .aidg>div{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px}
 .aidg h4{margin:0 0 6px}
@@ -319,7 +327,7 @@ footer a{display:inline-block;padding:10px 4px;min-height:40px;line-height:20px}
 
 <section class="sec" id="s-emerg">
  <div class="sh"><div><div class="kicker">שומרים בטלפון</div><h2>כרטיס חירום</h2><p>הקישו על מספר כדי לחייג.</p></div></div>
- <div class="emerg"><a class="call" href="tel:101"><b>101</b><small>מד״א</small></a><a class="call" href="tel:102"><b>102</b><small>כבאות והצלה</small></a><a class="call" href="tel:100"><b>100</b><small>משטרה</small></a><a class="call" href="tel:103"><b>103</b><small>חברת החשמל</small></a></div>
+ <div class="emerg"><a class="call cp" href="tel:035487211"><span class="ci">🚨</span><strong>חמ״ל אחוד</strong><b class="num" dir="ltr">03-5487211</b></a><a class="call cp" href="tel:0526028547"><span class="ci">🩺</span><strong>חובש תורן</strong><b class="num" dir="ltr">052-6028547</b></a><a class="call cp" href="tel:0526949004"><span class="ci">🦺</span><strong>ממונה בטיחות</strong><small>בר פ.</small><b class="num" dir="ltr">052-6949004</b></a><a class="call cp" href="tel:0549703980"><span class="ci">🎖️</span><strong>מפקד ביה״ס</strong><small>רון ב.</small><b class="num" dir="ltr">054-9703980</b></a><a class="call cp" href="tel:035482639"><span class="ci">🏥</span><strong>מרפאה</strong><small>טלפון נייח</small><b class="num" dir="ltr">03-5482639</b></a><div class="call cp"><span class="ci">🏥</span><strong>מרפאה</strong><small>נייד, זמין גם בוואטסאפ</small><b class="num" dir="ltr">052-9416141</b><span class="cact"><a href="tel:0529416141">📞 חיוג</a><a href="https://wa.me/972529416141" target="_blank" rel="noopener">💬 וואטסאפ</a></span></div></div>
  <div class="aidg">
   <div><h4>⚡ התחשמלות</h4><ol><li>לא נוגעים לפני ניתוק הזרם</li><li>מנתקים במפסק, או מרחיקים בחפץ יבש ומבודד (מתח נמוך)</li><li>101</li><li>אין נשימה: החייאה ודפיברילטור</li><li>כל מי שהתחשמל נבדק רפואית</li></ol></div>
   <div><h4>🪜 נפילה מגובה</h4><ol><li>לא מזיזים, אלא אם יש סכנה מיידית</li><li>101</li><li>שומרים על הנפגע חם ורגוע</li><li>מאבטחים את המקום</li></ol></div>
