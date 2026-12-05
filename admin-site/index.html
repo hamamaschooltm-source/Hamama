@@ -516,7 +516,7 @@ function he(e){var m=(e&&e.message)||'',c=(e&&e.code)||'';
 var isAdmin=function(){return ME&&ME.role==='admin'};
 
 /* ---------- פענוח ההתקדמות ---------- */
-var TITLES={hvac:'קירור ומיזוג אוויר',svc:'חשמלאי שירות מכשור אלקטרוני',campus:'בטיחות בעבודה',practice:'תרגול ולימוד',lab:'המעבדה הדיגיטלית',vr:'סימולטור VR',course:'קורס חשמלאי מוסמך',machines:'מכונות חשמל',installations:'מתקני חשמל',vaada:'הכנה לוועדה',hamam:'קורס חמ״מ',study:'חומרי לימוד · חשמלאי מוסמך'};
+var TITLES={games:'ארקייד המשחקים',hvac:'קירור ומיזוג אוויר',svc:'חשמלאי שירות מכשור אלקטרוני',campus:'בטיחות בעבודה',practice:'תרגול ולימוד',lab:'המעבדה הדיגיטלית',vr:'סימולטור VR',course:'קורס חשמלאי מוסמך',machines:'מכונות חשמל',installations:'מתקני חשמל',vaada:'הכנה לוועדה',hamam:'קורס חמ״מ',study:'חומרי לימוד · חשמלאי מוסמך'};
 var SMODS=[['culture','תרבות בטיחות ואחריות'],['risk','זיהוי מפגעים והערכת סיכונים'],['elec','בטיחות בחשמל'],['loto','נעילה ותיוג (LOTO)'],['height','עבודה בגובה'],['confined','מקום מוקף'],['hazmat','חומרים מסוכנים'],['fire','אש, עבודות חמות וחירום'],['ppe','ציוד מגן אישי'],['tools','כלים, מכונות והרמה'],['near','עבודה בסמוך לתשתיות פעילות'],['permit','היתרי עבודה ותדריך'],['aid','עזרה ראשונה ותגובה לאירוע']];
 var VRLV=[[0,'חשמלאי־עוזר'],[40,'חשמלאי מעשי'],[110,'חשמלאי מוסמך'],[220,'חשמלאי בודק'],[380,'חשמלאי ראשי']];
 function J(ls,k){var v=ls[k];if(v==null)return null;try{return JSON.parse(v)}catch(e){return v}}
@@ -542,6 +542,8 @@ function summarize(r){
   if(lab&&typeof lab==='object'){S.lab={score:lab.score,lv:lab.lv,cert:lab.cert||null}}
   var vr=J(ls,'hm_calls');
   if(vr&&typeof vr==='object'&&(vr.xp||vr.done)){var lv=0;VRLV.forEach(function(x,i){if((vr.xp||0)>=x[0])lv=i});S.vr={xp:vr.xp||0,done:vr.done||0,perfect:vr.perfect||0,shocks:vr.shocks||0,lvl:VRLV[lv][1]}}
+  var gm=J(ls,'hamama-games-1');if(gm&&typeof gm==='object'&&gm.plays){var GR=[[0,'חניך מתחיל'],[150,'עוזר חשמלאי'],[400,'חשמלאי מעשי'],[900,'חשמלאי מוסמך'],[1800,'חשמלאי בודק'],[3200,'מאסטר הקמפוס']],rk=GR[0][1];GR.forEach(function(x){if((gm.xp||0)>=x[0])rk=x[1]});
+    S.games={xp:gm.xp||0,plays:gm.plays,rank:rk,streak:gm.st&&gm.st.n||0,badges:(gm.bd||[]).length,g:gm.g||{}}}
   var last=J(ls,'hamama-last');if(last&&last.f)S.last={t:TITLES[last.f]||last.f,at:last.t};
   var me=J(ls,'hamama-safety-me');if(me&&typeof me==='object'&&(me.phone||me.shoe||me.cloth))S.me=me;
   var parts=[];if(S.study)parts.push(S.study.p);if(S.hamam)parts.push(S.hamam.p);if(S.hvac)parts.push(S.hvac.p);if(S.svc)parts.push(S.svc.p);if(S.safety)parts.push(Math.round(100*S.safety.pass/S.safety.n));if(S.vaada&&S.vaada.best!=null)parts.push(S.vaada.best);
@@ -615,6 +617,7 @@ function chipsFor(S){var o=[];
   if(S.vaada)o.push('ועדה '+(S.vaada.best!=null?'<em>'+S.vaada.best+'%</em>':'<em>'+S.vaada.answered+' שאלות</em>'));
   if(S.lab&&S.lab.cert)o.push('מעבדה <em>🎓</em>');
   if(S.vr)o.push('VR <em>'+S.vr.xp+' XP</em>');
+  if(S.games)o.push('🕹️ משחקים <em>'+S.games.xp+' XP</em>');
   return o.length?'<div class="pchips">'+o.map(function(x){return '<span class="pc">'+x+'</span>'}).join('')+'</div>':''}
 
 function card(r){
@@ -647,6 +650,9 @@ function progHtml(S){
     '<div class="s">'+v.answered+' שאלות נענו · '+v.sims.length+' מבחני דמה'+(v.last?' · אחרון: '+(+v.last.p||0)+'% ('+(v.last.n||'?')+' שאלות, '+(v.last.d?new Date(v.last.d).toLocaleDateString('he-IL'):'')+')':'')+'</div></div>'}
   if(S.lab){var l=S.lab;h+='<div class="prow"><div class="l"><b>המעבדה הדיגיטלית</b><span>'+(l.cert?'🎓 עבר מבחן ('+l.cert.pct+'%)':'')+'</span></div><div class="s">ניקוד '+(l.score!=null?l.score:'—')+' · שלב '+((+l.lv||0)+1)+(l.cert&&l.cert.date?' · תעודה מ-'+esc(l.cert.date):'')+'</div></div>'}
   if(S.vr){var r=S.vr;h+='<div class="prow"><div class="l"><b>סימולטור VR</b><span>'+r.lvl+'</span></div><div class="s">'+r.xp+' XP · '+r.done+' קריאות הושלמו · '+r.perfect+' מושלמות · '+r.shocks+' התחשמלויות</div></div>'}
+  if(S.games){var gg=S.games,GN={ohm:'אוהם ראש',circuit:'מעגל סגור',color:'קוד צבעים',hazard:'צייד המפגעים',seq:'סדר נכון'};
+    h+='<div class="prow"><div class="l"><b>🕹️ ארקייד המשחקים</b><span>'+esc(gg.rank)+' · '+gg.xp+' XP</span></div><div class="s">'+gg.plays+' משחקים · 🔥 רצף '+gg.streak+' ימים · '+gg.badges+' הישגים'+
+      (Object.keys(GN).filter(function(k){return gg.g[k]&&gg.g[k].plays}).length?' · '+Object.keys(GN).filter(function(k){return gg.g[k]&&gg.g[k].plays}).map(function(k){var x=gg.g[k],st=Object.keys(x.stars||{}).reduce(function(a,q){return a+x.stars[q]},0);return GN[k]+' ('+(k==='circuit'||k==='seq'?st+'⭐':'שיא '+x.best)+')'}).join(', '):'')+'</div></div>'}
   if(S.last)h+='<p class="note">הכלי האחרון שנפתח: <b>'+esc(S.last.t)+'</b> '+ago(S.last.at)+'</p>';
   return h}
 
