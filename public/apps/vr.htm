@@ -2907,7 +2907,7 @@ setTimeout(()=>{try{
  function drive(a,dt){const P=a.path;if(!P||a.pi>=P.length-1)return true;const o=a.g.object3D,q=P[a.pi+1],dx=q[0]-o.position.x,dz=q[1]-o.position.z,d=Math.hypot(dx,dz);
   try{if(window.__sig&&window.__sig.stop(o.position.x,o.position.z,dx,dz))return false}catch(e){}
   /* שמירת מרחק: לא נצמדים לרכב שלפנים (עוצרים בתור ברמזור, כמו בכביש אמיתי) */
-  {const ux=dx/(d||1),uz=dz/(d||1);for(const b of A){if(b===a||!(b.st==='in'||b.st==='back'))continue;const p=b.g.object3D.position,rx=p.x-o.position.x,rz=p.z-o.position.z,ah=rx*ux+rz*uz,lat=Math.abs(rx*uz-rz*ux);if(ah>.1&&ah<6&&lat<1.2&&(b.qd!==a))
+  {const ux=dx/(d||1),uz=dz/(d||1);for(const b of A.concat(window.__fleetA||[])){if(b===a||!(b.st==='in'||b.st==='back')||b.on===false)continue;const p=b.g.object3D.position,rx=p.x-o.position.x,rz=p.z-o.position.z,ah=rx*ux+rz*uz,lat=Math.abs(rx*uz-rz*ux);if(ah>.1&&ah<6&&lat<1.2&&(b.qd!==a))
    {a.qd=b;return false}}a.qd=null}
   const near=a.pi>=P.length-2&&d<4,sp=(near?2.2:6.5)*dt;
   if(d<=sp){o.position.x=q[0];o.position.z=q[1];a.pi++;return a.pi>=P.length-1}
@@ -3814,6 +3814,9 @@ function rot(a,name,q){const b=a.bones[name];if(!b)return;tq2.copy(q).multiply(a
 const QX=new T.Quaternion(),QE=new T.Quaternion();
 function rotX(a,name,ang){QX.setFromAxisAngle(AX,ang);rot(a,name,QX)}
 function rotE(a,name,x,y,z){te.set(x,y,z,'XYZ');QE.setFromEuler(te);rot(a,name,QE)}
+/* רוכב אופנוע: ירכיים קדימה, ברכיים כפופות, ידיים על הכידון */
+function ridePose(a){rotX(a,'RightUpLeg',-1.3);rotX(a,'LeftUpLeg',-1.3);rotX(a,'RightLeg',1.35);rotX(a,'LeftLeg',1.35);rotX(a,'RightFoot',-.2);rotX(a,'LeftFoot',-.2);
+ rotE(a,'RightArm',-1.0,0,.12);rotE(a,'LeftArm',-1.0,0,-.12);rotX(a,'RightForeArm',-.5);rotX(a,'LeftForeArm',-.5);rotX(a,'Spine1',.18)}
 function pose(a,t){const P=a.g.parts;if(!P)return;
  const lL=P.lL.object3D.rotation.x,lR=P.lR.object3D.rotation.x,aLr=P.aL.object3D.rotation,aRr=P.aR.object3D.rotation,hd=P.head.object3D.rotation,to=P.torso.object3D.rotation.x;
  /* צד שמאל בקוד = x שלילי = "Right" בשלד */
@@ -3847,7 +3850,7 @@ AV19.tick=function(dt){try{ANI20.tick(performance.now()/1000)}catch(e){}
  try{cam.object3D.getWorldPosition(CPF)}catch(e){}
  {const nw=performance.now();fpsN++;if(!fpsT)fpsT=nw;if(nw-fpsT>2500){const f=fpsN*1000/(nw-fpsT);fpsT=nw;fpsN=0;if(f<38&&CFG.max>CFG.min)CFG.max--;else if(f>54&&CFG.max<CFG.cap)CFG.max++}}if(!AV19.fail)preHideAll(dt);if(!K)return;const t=performance.now()/1000;acc+=dt;
  if(acc>.35||AV19.pend){acc=0;try{mgr()}catch(e){if(!AV19.e1){AV19.e1=1;console.warn('av19 mgr',e)}}}
- for(let i=0;i<AV19.act.length;i++){const a=AV19.act[i];try{if(!a.root.visible)continue;if(a.lod&&((rr+i)&1))continue;pose(a,t);if(((rr+i)&3)===0){grabProps(a)}if(((rr+i)&31)===5){rehide(a);pruneProps(a)}}catch(e){if(!AV19.e2){AV19.e2=1;console.warn('av19 pose',e)}}}rr++;
+ for(let i=0;i<AV19.act.length;i++){const a=AV19.act[i];try{if(!a.root.visible)continue;if(a.lod&&((rr+i)&1))continue;pose(a,t);if(a.g.__ride)ridePose(a);if(((rr+i)&3)===0){grabProps(a)}if(((rr+i)&31)===5){rehide(a);pruneProps(a)}}catch(e){if(!AV19.e2){AV19.e2=1;console.warn('av19 pose',e)}}}rr++;
  if(AV19.player&&AV19.player.tick)try{AV19.player.tick(dt,t)}catch(e){if(!AV19.e3){AV19.e3=1;console.warn('av19 player',e)}}}
 AV19.build=build;AV19.spec=spec19;AV19.K=()=>K;
 /* ---------- גוף השחקן: אווטאר בגוף ראשון (רגליים והליכה, זרועות עם IK אל השלטים/ידיים) ---------- */
@@ -5154,6 +5157,19 @@ function enter(){if(CAR.drv)return;if(Math.hypot(P0().x-CAR.x,P0().z-CAR.z)>5.5)
  if((window.__FY||0)>0)return toast('קודם רד לקומה 1','#e67e22');
  CAR.drv=true;CAR.v=0;CAR.chg=null;cableTo(null);place();hit.object3D.position.y=-50;dash.setAttribute('visible',true);body(false);hud.classList.add('on');window.__FY=-.45;shell(false);uiHide(true);
  snd('door');toast(CAR.bat<15?'🔋 הסוללה כמעט ריקה ('+Math.round(CAR.bat)+'%). סע לעמדת טעינה.':'🔒 חגורת בטיחות נחגרה. מהירות מרבית באי: 30 קמ"ש, נוסעים בצד ימין.\nג׳ויסטיק למעלה – נסיעה, למטה – בלם ורוורס, ימינה/שמאלה – היגוי.','#3498db',5500);seat()}
+/* 🛟 חילוץ: כמו שירות דרך אמיתי – הגרר מוריד את הרכב בנתיב הימני הקרוב, עם הפנים לכיוון הנסיעה */
+function tow(){const RNw=window.__RN;if(!RNw||!RNw.E)return;let best=null,bd=1e9;
+ RNw.E.forEach(e=>{const lo=Math.min(e.a0,e.a1)+3,hi=Math.max(e.a0,e.a1)-3,lanes=e.w>=3.6?[[1,e.hw/2],[-1,-e.hw/2]]:[[1,0]];
+  for(let t=lo;t<=hi;t+=2)lanes.forEach(([dir,off])=>{/* נתיב ימני: נוסע אל +x ⇐ z גדול; נוסע אל +z ⇐ x קטן */
+   const x=e.h?t:e.p-off,z=e.h?e.p+off:t,r=e.h?(dir>0?Math.PI/2:-Math.PI/2):(dir>0?0:Math.PI);
+   if((RNw.J||[]).some(j=>x>j.x0-3&&x<j.x1+3&&z>j.z0-3&&z<j.z1+3))return;if(hitCol(x,z,1.0))return;
+   if(window.__walk){const q=window.__walk(x,z,x,z);if(q[0]!==x||q[1]!==z)return}const d=Math.hypot(x-CAR.x,z-CAR.z);if(d<bd){bd=d;best=[x,z,r]}})});
+ if(!best)return toast('לא נמצא מקום פנוי בכביש. נסה שוב בעוד רגע.','#e67e22',3000);
+ const fee=120;if(money>=fee){money-=fee;try{lg('income','-'+fee+' ₪ גרירה')}catch(e){}}
+ CAR.x=best[0];CAR.z=best[1];CAR.r=best[2];CAR.v=0;stuckT=0;place();if(CAR.drv)seat();snd('door');
+ toast('🛟 הגרר העביר את הרכב לנתיב הימני'+(money>=0?' (120 ₪)':'')+'. סע בזהירות!','#2ecc71',4000)}
+try{const tb=document.createElement('button');tb.textContent='🛟 חילוץ';tb.style.background='#2d6fd6';tb.onclick=e=>{e.stopPropagation();tow()};hud.appendChild(tb)}catch(e){}
+try{window.__CAR.tow=tow}catch(e){}
 function exit(){if(!CAR.drv)return;if(Math.abs(CAR.v)>1.2){CAR.v*=.3;return toast('עוצרים קודם ואז יוצאים 🛑','#e67e22',1800)}
  CAR.drv=false;CAR.v=0;window.__FY=0;dash.setAttribute('visible',false);hud.classList.remove('on');hit.object3D.position.y=.8;place();body(true);shell(true);uiHide(false);
  const lx=Math.cos(CAR.r),lz=-Math.sin(CAR.r);let ok=null;for(const d of [1.7,-1.7,2.6,-2.6]){const x=CAR.x+lx*d,z=CAR.z+lz*d;if(window.__walk){const q=window.__walk(x,z,CAR.x,CAR.z);if(q[0]===x&&q[1]===z&&!hitCol(x,z,.35)){ok=[x,z];break}}else{ok=[x,z];break}}
@@ -5170,7 +5186,7 @@ function blocked(nx,nz,r){const fx=Math.sin(r),fz=Math.cos(r);const pts=[[nx,nz]
 function people(nx,nz,r){const fx=Math.sin(r),fz=Math.cos(r),dir=CAR.v>=0?1:-1,px=nx+fx*2.1*dir,pz=nz+fz*2.1*dir;
  try{for(const g of (window.HUM19||[])){const o=g&&g.object3D;if(!o||!o.visible)continue;if(Math.hypot(o.position.x-px,o.position.z-pz)<1.3)return true}}catch(e){}
  try{for(const a of ((window.__traffic&&window.__traffic.A)||[])){const o=a.g.object3D;if(!o.visible)continue;if(Math.hypot(o.position.x-px,o.position.z-pz)<2.2)return true}}catch(e){}return false}
-let tBump=0,tWarn=0,lowWarn=false;
+let tBump=0,tWarn=0,lowWarn=false,stuckT=0,tStuck=0;
 /* חוקי התנועה בישראל: נסיעה בצד ימין, לא על המדרכה, עצירה מלאה בתמרור עצור */
 let tRule=0,offT=0;
 function rules(x0,z0,x,z,r){const RNw=window.__RN;if(!RNw||!RNw.rects||Math.abs(CAR.v)<1)return;const t=performance.now();
@@ -5185,7 +5201,9 @@ function drive(dt,steer,thr){const fwd=-thr,maxV=CAR.bat>0?(CAR.bat<8?3:7.5):1;
  CAR.v=Math.max(-3,Math.min(maxV,CAR.v));if(!CAR.v)return;
  const nr=CAR.r-steer*Math.min(1,Math.abs(CAR.v)/2.2)*Math.sign(CAR.v)*1.7*dt,nx=CAR.x+Math.sin(nr)*CAR.v*dt,nz=CAR.z+Math.cos(nr)*CAR.v*dt;
  if(people(nx,nz,nr)){CAR.v=0;const t=performance.now();if(t-tWarn>2500){tWarn=t;snd('beep');toast('🛑 עצרת – יש מישהו לפני הרכב','#e67e22',1800)}return}
- const b=blocked(nx,nz,nr);if(b){const t=performance.now();if(t-tBump>700){tBump=t;snd('bump');if(b==='edge')toast('כאן נגמרת היבשה','#e67e22',1500)}CAR.v=-CAR.v*.15;return}
+ let b=blocked(nx,nz,nr);if(b){const cur=blocked(CAR.x,CAR.z,CAR.r);if(cur&&!(b==='edge'&&cur!=='edge'))b=null;else stuckT+=dt}else stuckT=0;
+ if(stuckT>2.2&&performance.now()-tStuck>9000){tStuck=performance.now();toast('הרכב תקוע? לחץ על 🛟 חילוץ ונחזיר אותך לכביש (גרר: 120 ₪).','#3498db',5000)}
+ if(b){const t=performance.now();if(t-tBump>700){tBump=t;snd('bump');if(b==='edge')toast('כאן נגמרת היבשה','#e67e22',1500)}CAR.v=-CAR.v*.15;return}
  try{window.__sig&&window.__sig.check(CAR.x,CAR.z,nx,nz)}catch(e){}try{rules(CAR.x,CAR.z,nx,nz,nr)}catch(e){}const d=Math.hypot(nx-CAR.x,nz-CAR.z);CAR.x=nx;CAR.z=nz;CAR.r=nr;CAR.km+=d/1000;CAR.bat=Math.max(0,CAR.bat-d*.25);
  if(CAR.bat<15&&!lowWarn){lowWarn=true;toast('🔋 נשארו '+Math.round(CAR.bat)+'% בסוללה. סע לעמדת טעינה (בחניון ליד הבית הראשי).','#e67e22',5000)}if(CAR.bat>30)lowWarn=false;place()}
 try{const _st=step;step=function(dt){if(!CAR.drv)return _st(dt);
@@ -5377,6 +5395,98 @@ function watch(){const t=performance.now();if(t-tScan>6000){tScan=t;scanW()}
 setInterval(()=>{try{f2Vis();watch()}catch(e){if(!watch.e){watch.e=1;console.warn('m27',e)}}},700);
 if(/[?&]qa=1/.test(location.search))window.__m27={watch,f2Vis,scanW};
 }catch(e){console.warn('mod27',e)}})();
+
+/* =====================================================================
+   mod29: כלי רכב בעיר – ניידת משטרה בסיור, משאית אשפה של העירייה, שליח על אופנוע, רכב של תושבים,
+   ואמבולנס שיוצא לקריאות חירום. כולם נוסעים בנתיב הימני, עוצרים ברמזור ובמעבר חצייה ושומרים מרחק.
+   ===================================================================== */
+(function(){try{
+const T3=THREE,SC3=document.querySelector('a-scene').object3D;
+const QA=/[?&]qa=1/.test(location.search);
+/* ---------- מסלול הסיור: נתיב ימני בכל כביש (בישראל נוסעים מימין) ---------- */
+const LANE=1.05;
+const RAW=[[-28,-31+LANE],[44-LANE,-31+LANE],[44-LANE,-10-LANE],[14,-10-LANE],[14,-10+LANE],[44+LANE,-10+LANE],[44+LANE,-31-LANE],[-28,-31-LANE]];
+/* פינות מעוגלות (עקומת בזייה) כדי שהסיבובים ייראו כמו נהיגה אמיתית */
+function rounded(P){const out=[],n=P.length;for(let i=0;i<n;i++){const a=P[(i-1+n)%n],b=P[i],c=P[(i+1)%n];
+ const l1=Math.hypot(b[0]-a[0],b[1]-a[1]),l2=Math.hypot(c[0]-b[0],c[1]-b[1]),d=Math.min(4,l1/2,l2/2);
+ const p0=[b[0]+(a[0]-b[0])/l1*d,b[1]+(a[1]-b[1])/l1*d],p2=[b[0]+(c[0]-b[0])/l2*d,b[1]+(c[1]-b[1])/l2*d];
+ for(let k=0;k<=8;k++){const t=k/8,u=1-t;out.push([u*u*p0[0]+2*u*t*b[0]+t*t*p2[0],u*u*p0[1]+2*u*t*b[1]+t*t*p2[1]])}}return out}
+const PTS=rounded(RAW),CUM=[0];for(let i=1;i<=PTS.length;i++){const a=PTS[i-1],b=PTS[i%PTS.length];CUM.push(CUM[i-1]+Math.hypot(b[0]-a[0],b[1]-a[1]))}
+const LEN=CUM[CUM.length-1];
+function at(s){s=((s%LEN)+LEN)%LEN;let lo=0,hi=CUM.length-1;while(hi-lo>1){const m=(lo+hi)>>1;if(CUM[m]<=s)lo=m;else hi=m}
+ const a=PTS[lo],b=PTS[(lo+1)%PTS.length],f=(s-CUM[lo])/Math.max(1e-6,CUM[lo+1]-CUM[lo]);return [a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f]}
+/* ---------- דגמים ---------- */
+const MB=(g,w,h,d,x,y,z,c,o)=>{const m=new T3.Mesh(new T3.BoxGeometry(w,h,d),new T3.MeshStandardMaterial(Object.assign({color:c,roughness:.6,metalness:.1},o||{})));m.position.set(x,y,z);m.castShadow=true;g.add(m);return m};
+const MCy=(g,r,l,x,y,z,c,rz)=>{const m=new T3.Mesh(new T3.CylinderGeometry(r,r,l,14),new T3.MeshStandardMaterial({color:c,roughness:.8}));m.position.set(x,y,z);m.rotation.z=rz==null?Math.PI/2:rz;g.add(m);return m};
+const LBL=(par,t,bg,pos,ry,w)=>{try{E('a-entity',{heb:{t:t,w:w||1.3,h:.24,bg:bg,c:'#fff',s:40},position:pos,rotation:'0 '+(ry||0)+' 0'},par)}catch(e){}};
+function policeCar(){const g=carSmooth18(null,0,0,0,0,'police','#f4f4f4');[[-1,90],[1,-90]].forEach(([s,r])=>LBL(g,'משטרה','#1d4fa0',(s*.93)+' .7 0',r));
+ const lb={r:null,b:null};g.addEventListener('loaded',()=>{});return {g,len:4.3,w:1.8,flash(on,t){try{const ms=g.getObject3D('body');if(!ms)return}catch(e){}}}}
+function garbageTruck(){const g=gp6(0,0,0,0);const o=g.object3D;
+ MB(o,2.1,1.6,1.7,0,1.2,2.2,'#2e8b57');MB(o,1.9,.6,.05,0,1.65,3.06,'#1d2b38',{metalness:.6,roughness:.15});                 /* תא נהג ירוק + שמשה */
+ MB(o,2.2,2.2,4.2,0,1.5,-.9,'#f2f4f5');MB(o,2.22,.3,4.22,0,.95,-.9,'#2e8b57');MB(o,2.0,1.9,.3,0,1.45,-3.1,'#c9ced3');      /* ארגז דחיסה לבן עם פס ירוק */
+ [[-1,-2.2],[1,-2.2],[-1,.2],[1,.2],[-1,2.3],[1,2.3]].forEach(([s,z])=>MCy(o,.48,.36,s*1.02,.48,z,'#1c1c1c'));
+ const bc=MB(o,.35,.18,.35,0,2.72,1.7,'#ff8c00',{emissive:'#000'});                                                          /* פנס מהבהב כתום */
+ [[-1,90],[1,-90]].forEach(([s,r])=>LBL(g,'♻️ עיריית האי · פינוי אשפה','#2e8b57',(s*1.12)+' 1.6 -.9',r,2.4));
+ [[-.75,3.07],[.75,3.07]].forEach(([x,z])=>MB(o,.3,.18,.05,x,.95,z,'#fff3c4',{emissive:'#fff3c4',emissiveIntensity:.3}));
+ return {g,len:6.4,w:2.3,beacon:bc}}
+function motoBike(col){const g=gp6(0,0,0,0),o=g.object3D;
+ MCy(o,.31,.12,0,.31,.72,'#151515');MCy(o,.31,.12,0,.31,-.66,'#151515');                                                  /* גלגלים */
+ MB(o,.24,.28,1.0,0,.62,.02,col);MB(o,.3,.12,.62,0,.82,-.25,'#1b1b1b');MB(o,.06,.6,.06,0,.86,.62,'#777',{metalness:.7});   /* שלדה, מושב, מזלג */
+ MB(o,.66,.04,.04,0,1.13,.55,'#222');MB(o,.16,.14,.08,0,1.0,.74,'#fff3c4',{emissive:'#fff3c4',emissiveIntensity:.4});       /* כידון ופנס */
+ const box=MB(o,.48,.42,.46,0,1.1,-.72,'#e67e22');LBL(g,'משלוחים','#c0392b','0 1.42 -.72',0,.7);
+ /* הרוכב: דמות אמיתית שיושבת על האופנוע עם קסדה */
+ let rider=null;try{rider=human({pts:'0,0,0',mode:'ride',skin:'#c88f65',shirt:'#e67e22',pants:'#1d2a44',hair:'#222',fem:0,sleeve:1});rider.__spec=Object.assign(rider.__spec||{},{helmet:'#1b1b1b'});rider.__ride=1}catch(e){}
+ return {g,len:1.9,w:.8,rider,seat:[0,-.16,-.2]}}
+/* ---------- צי הרכבים ---------- */
+const F=window.__fleetA=[];
+function add(kind,s0,vmax,extra){let m;try{m=kind==='police'?policeCar():kind==='truck'?garbageTruck():kind==='moto'?motoBike('#2c3e50'):kind==='amb'?{g:carSmooth18(null,0,0,0,0,'van','#f7f7f7'),len:4.0,w:1.9}:{g:carSmooth18(null,0,0,0,0,'sedan',extra||'#8e44ad'),len:4.3,w:1.8}}catch(e){console.warn('fleet',kind,e);return}
+ const v={kind,s:s0,v:0,vmax,g:m.g,len:m.len,w:m.w,m,st:'in',col:{x:0,z:0,w:0,d:0},stopT:0,next:30+Math.random()*30,on:kind!=='amb'};
+ try{COL.push(v.col)}catch(e){}if(kind==='amb'){v.g.setAttribute('visible',false)}F.push(v);return v}
+add('police',10,6.5);add('truck',70,3.6);add('moto',130,8.5);add('car',190,6.2,'#16a085');const AMB=add('amb',0,9.5);
+/* ---------- כללי הנסיעה ---------- */
+const people=()=>{const L=[];try{(window.HUM19||[]).forEach(g=>{if(!g||g.__ride||!g.object3D||!g.object3D.visible)return;let p=g.object3D.parent,ok=true;while(p){if(p.visible===false){ok=false;break}p=p.parent}if(ok)L.push(g.object3D.position)})}catch(e){}
+ try{const r=document.getElementById('rig');if(r&&!(window.__CAR&&window.__CAR.drv))L.push(r.object3D.position)}catch(e){}return L};
+function ahead(v,x,z,hx,hz,dist,lat,list){for(const p of list){const rx=p.x-x,rz=p.z-z,a=rx*hx+rz*hz;if(a>0&&a<dist&&Math.abs(rx*hz-rz*hx)<lat)return true}return false}
+function others(v){const L=[];F.forEach(o=>{if(o!==v&&o.on)L.push(o.g.object3D.position)});try{(window.__traffic&&window.__traffic.A||[]).forEach(a=>{if(a.g.object3D.visible)L.push(a.g.object3D.position)})}catch(e){}
+ try{const C=window.__CAR;if(C)L.push({x:C.x,z:C.z})}catch(e){}return L}
+function onZebra(x,z){const RN=window.__RN;if(!RN||!RN.zeb)return false;return RN.zeb.some(q=>{const e=q.e;return e.h?(x>q.a-.3&&x<q.b+.3&&Math.abs(z-e.p)<e.hw+.6):(z>q.a-.3&&z<q.b+.3&&Math.abs(x-e.p)<e.hw+.6)})}
+let last=performance.now(),tAmb=150+Math.random()*90,ambWarn=0;
+function frame(){const now=performance.now(),dt=Math.min(.06,(now-last)/1000);last=now;
+ const night=(()=>{try{return Math.sin(dayT7()*2*Math.PI)<-.05}catch(e){return false}})(),P=people();
+ /* קריאת חירום לאמבולנס */
+ tAmb-=dt;if(AMB&&!AMB.on&&tAmb<=0){AMB.on=true;AMB.s=LEN-40;AMB.v=4;AMB.trip=0;AMB.g.setAttribute('visible',true);
+  try{const r=document.getElementById('rig').object3D.position,p=at(AMB.s);if(Math.hypot(r.x-p[0],r.z-p[1])<40)toast('🚑 אמבולנס של מד״א בנסיעת חירום. פנה את הדרך ואל תחצה מולו.','#e74c3c',4500)}catch(e){}}
+ F.forEach(v=>{if(!v.on){v.col.w=v.col.d=0;return}
+  const p=at(v.s),q=at(v.s+2.5),hx0=q[0]-p[0],hz0=q[1]-p[1],hl=Math.hypot(hx0,hz0)||1,hx=hx0/hl,hz=hz0/hl;
+  let want=v.vmax,why='';
+  /* אמבולנס עם אורות: עובר בזהירות גם באדום. כל השאר עוצרים ברמזור */
+  const emer=v.kind==='amb';
+  try{if(!emer&&window.__sig&&window.__sig.stop(p[0],p[1],hx,hz))want=0}catch(e){}
+  if(emer&&window.__sig){try{if(window.__sig.stop(p[0],p[1],hx,hz))want=Math.min(want,3)}catch(e){}}
+  /* הולכי רגל: לפני הרכב, וכל מי שעל מעבר חצייה קדימה */
+  const nose=v.len/2;if(ahead(v,p[0],p[1],hx,hz,nose+3.2,v.w/2+.7,P))want=0;
+  for(const pp of P){const rx=pp.x-p[0],rz=pp.z-p[1],a=rx*hx+rz*hz;if(a>0&&a<nose+8&&onZebra(pp.x,pp.z)&&Math.abs(rx*hz-rz*hx)<5){want=0;break}}
+  /* שמירת מרחק מהרכב שלפנים */
+  if(ahead(v,p[0],p[1],hx,hz,nose+4.5,1.5,others(v)))want=0;
+  /* משאית האשפה עוצרת לאסוף פחים; האופנוע מאט בסיבובים */
+  if(v.kind==='truck'){v.next-=dt*(v.v>.5?1:0);if(v.next<=0){v.stopT=7;v.next=35+Math.random()*25}if(v.stopT>0){v.stopT-=dt;want=0}}
+  const turn=(()=>{const r=at(v.s+6),dx=r[0]-q[0],dz=r[1]-q[1],l=Math.hypot(dx,dz)||1;return 1-Math.abs(dx/l*hx+dz/l*hz)})();if(turn>.15)want=Math.min(want,v.kind==='moto'?4:3);
+  const acc=want>v.v?2.4:6.5;v.v+=Math.sign(want-v.v)*Math.min(Math.abs(want-v.v),acc*dt);v.s+=v.v*dt;
+  const o=v.g.object3D,np=at(v.s),nq=at(v.s+2.2);o.position.set(np[0],0,np[1]);const yaw=Math.atan2(nq[0]-np[0],nq[1]-np[1]);let df=yaw-o.rotation.y;df=Math.atan2(Math.sin(df),Math.cos(df));o.rotation.y+=df*Math.min(1,dt*8);
+  if(v.kind==='moto'){o.rotation.z=-df*1.4;}                                                                               /* הטיה בסיבוב */
+  /* מתנגש לשחקן ההולך: הרכב תופס מקום */
+  const s=Math.abs(Math.sin(o.rotation.y)),c=Math.abs(Math.cos(o.rotation.y));v.col.x=np[0];v.col.z=np[1];v.col.w=s*v.len+c*v.w;v.col.d=c*v.len+s*v.w;
+  /* הרוכב יושב על המושב */
+  if(v.m.rider){const r=v.m.rider.object3D,cs=Math.cos(o.rotation.y),sn=Math.sin(o.rotation.y),sx=v.m.seat[2];r.position.set(np[0]+sn*sx,v.m.seat[1],np[1]+cs*sx);r.rotation.set(0,o.rotation.y,o.rotation.z)}
+  /* אורות: הבהוב פנס כתום כשמשאית האשפה עומדת, הבהוב כחול־אדום באמבולנס */
+  if(v.m.beacon){const on=v.stopT>0&&(Math.floor(now/350)&1);v.m.beacon.material.emissive.set(on?'#ff8c00':'#000');v.m.beacon.material.emissiveIntensity=on?1.4:0}
+  if(emer){v.trip+=v.v*dt;if(v.trip>LEN-20){v.on=false;v.g.setAttribute('visible',false);v.col.w=v.col.d=0;tAmb=150+Math.random()*120}}
+ });
+ requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+window.__fleet={F,at,LEN,PTS};
+if(QA)window.__m29={F,at,LEN,callAmb:()=>{tAmb=0}};
+}catch(e){console.warn('mod29',e)}})();
 
 /* ===== שכבת תיקוני הקמפוס (מוזרקת בבנייה, בתוך סגירת המשחק). לא משנה את הלוגיקה המקורית ===== */
 try{(function(){
