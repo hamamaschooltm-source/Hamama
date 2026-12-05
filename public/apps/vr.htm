@@ -120,7 +120,7 @@ const S1=[
 {id:'el',z:4,p:[9.5,1.3,-7.8],n:'מעלית',tool:'DRILL',pay:200,need:['pn','shaft'],w:'אני רוצה מעלית בבית! תתקין מנוע ולוח חשמל למעלית.'},
 {id:'y1',z:5,p:[0,.6,-1],n:'תאורת גינה',tool:'STRIPPER',pay:40,need:['pn','land'],w:'בחצר אני רוצה תאורת גינה בכניסה.'},
 {id:'y2',z:5,p:[6.5,.6,-1],n:'תאורה בדשא',tool:'STRIPPER',pay:40,need:['pn','land'],w:'עוד תאורה בצד השני של הדשא.'},
-{id:'pp',z:5,p:[9.5,.5,-2],n:'משאבת בריכה',tool:'PLIERS',pay:90,need:['pn','land'],w:'ובסוף משאבה לבריכה, עם חיבור אטום למים.'},
+{id:'pp',z:5,p:[5.95,.45,-2.4],n:'משאבת בריכה',tool:'PLIERS',pay:90,need:['pn','land'],w:'ובסוף משאבה לבריכה, עם חיבור אטום למים.'},
 {id:'rc',z:2,p:[-1.8,1.05,-9.6],n:'פחת 30mA',tool:'SCREWDRIVER',pay:70,need:['pn'],w:'חשוב לי שיהיה פחת בלוח, בשביל הבטיחות של הילדים.'},{id:'gr',z:5,p:[-3,.25,-2.4],n:'הארקת יסוד',tool:'PLIERS',pay:70,need:['pn'],w:'ותבדוק שיש הארקה תקינה לבית, עם מוט הארקה בחצר.'},
 {id:'f2c',z:2,p:[-1.8,2.1,-9.2],n:'כבל הזנה לקומה 2',tool:'STRIPPER',pay:90,need:['el','fl2'],w:'בנינו קומה שנייה! קודם תמשוך כבל הזנה מהלוח הראשי למעלה, ללוח המשנה החדש.'},
 {id:'f2p',z:12,f2:1,p:[7.8,4.32,-11.6],n:'לוח משנה בקומה 2',tool:'SCREWDRIVER',pay:120,need:['f2c'],w:'בקומה השנייה צריך לוח משנה משלה, עם מפסקים ופחת. תתקין אותו על הקיר בחדר העבודה.'},
@@ -900,14 +900,14 @@ PLOTS.clinic=[[20,-30]];PLOTS.school=[[23,-30]];PLOTS.well=PLOTS.well.slice(0,4)
 const ell=(cx,cz,rx,rz,y,mat)=>{const e=E('a-circle',{rotation:'-90 0 0',position:cx+' '+y+' '+cz,radius:1,segments:36,material:mat,shadow:'receive:true'});e.setAttribute('scale',rx+' '+rz+' 1');return e};
 const SEA=E('a-plane',{rotation:'-90 0 0',position:'0 -.5 -10',width:700,height:700,material:{shader:'standard',color:'#1d7fc4',roughness:.1,metalness:.35}});
 E('a-plane',{rotation:'-90 0 0',position:'0 -.46 -10',width:700,height:700,material:{shader:'standard',color:'#4fc3f0',roughness:.15,opacity:.35,transparent:true},animation:'property:position;to:0 -.38 -10;dir:alternate;loop:true;dur:2600;easing:easeInOutSine'});
-ell(0,-12,56,38,-.03,{shader:'standard',color:'#e8d6a2',roughness:1});ell(0,-12,46,28,-.01,MT('grass','40 24',.97,0));
+ell(0,-12,56,38,-.03,{shader:'standard',color:'#e8d6a2',roughness:1});ell(0,-15,52,32,-.01,MT('grass','46 28',.97,0));
 bx(null,[3,.9,-9],[0,0,0],'#000',0,0);
 const road2=E('a-plane',{rotation:'-90 0 0',position:'0 .04 4.8',width:40,height:4.2,material:{shader:'standard',color:'#c9ad78',roughness:1}});
 bx(null,[3,.03,19.5],[2.2,.08,12],MT('wood','1 5',.6,.05),0,0,null,null,1);
 [[-1,15],[1,15],[-1,19],[1,19],[-1,23],[1,23]].forEach(([dx,z])=>bx(null,[3+dx,-.3,z+1],[.08,.9,.08],'#5a4630',0,.8));
 const palm=(x,z,s)=>palm18(x,z,s);
-[[-18,16],[-12,19],[-6,20],[10,20],[16,18],[22,15],[27,8],[-27,10],[-30,-2],[30,-2],[29,-22],[-29,-24],[-20,-36],[0,-40],[20,-38],[-8,12],[14,12],[24,-8]].forEach((p,i)=>palm(p[0],p[1],.9+(i%3)*.15));
-[[-14,22,1.2],[13,23,1],[-26,16,1.6],[26,14,1.3],[33,-10,1.8]].forEach(([x,z,s])=>bx(null,[x,.3*s,z],[s*.9],'#7d8085',0,.95,null,'a-sphere').setAttribute('scale','1 .6 .9'));
+[[-18,16],[-12,19],[-6,20],[10,20],[16,18],[22,15],[27,8],[-36,6],[-30,-2],[26.5,6.5],[3.5,-18],[-29,-24],[-38,-33],[-3.5,-42.5],[4.5,-44.5],[-8,12],[14,12],[47,-4],[38,-40],[-50,-9],[48,6]].forEach((p,i)=>palm(p[0],p[1],.9+(i%3)*.15));
+[[-14,22,1.2],[13,23,1],[-26,16,1.6],[26,14,1.3],[49,-17,1.6]].forEach(([x,z,s])=>bx(null,[x,.3*s,z],[s*.9],'#7d8085',0,.95,null,'a-sphere').setAttribute('scale','1 .6 .9'));
 const LHS=E('a-entity',{position:'-22 0 18'});bx(LHS,[0,3,0],[.9,6],'#f1f1ee',0,.7,null,'a-cylinder');bx(LHS,[0,2,0],[.92,.9],'#d33',0,.7,null,'a-cylinder');bx(LHS,[0,6.3,0],[.7,.6],'#ffe9a0',0,.4,null,'a-cylinder');bx(LHS,[0,6.9,0],[.75,.5],'#555',0,.6,null,'a-cone');
 E('a-entity',{position:'0 6.3 0',animation:'property:rotation;to:0 360 0;dur:7000;loop:true;easing:linear'},LHS).appendChild(E('a-cone',{position:'3 0 0',rotation:'0 0 -90','radius-bottom':1,'radius-top':.05,height:6,material:{shader:'flat',color:'#fff4b0',opacity:.18,transparent:true,fog:false}}));
 /* מרכז אנרגיה ירוקה: סולארי, טורבינות, מצברים (מחליף את השנאי) */
@@ -2060,7 +2060,7 @@ function pos7(v){const p=v.h.object3D.position;return[p.x,p.z]}
 function dist7(a,b){const A=pos7(a),B=pos7(b);return Math.hypot(A[0]-B[0],A[1]-B[1])}
 function plrNear(v,r){const p=plr(),q=pos7(v);return Math.hypot(p.x-q[0],p.z-q[1])<r}
 /* ---------- שגרת יום: עבודה, פנאי, מדורה, ושינה ---------- */
-const LEIS=()=>{const L=[[13,13],[-8,14.6],[-4.5,14.6],[2,19],[14,20]];if(SITES.find(s=>s.id==='spa').on)L.push([1,-23.8]);if(SITES.find(s=>s.id==='sport').on)L.push([-8,-27.5]);if(SITES.find(s=>s.id==='school').on)L.push([10.5,-31.7]);return L};
+const LEIS=()=>{const L=[[13,13],[-8,14.6],[-4.5,14.6],[2,19],[14,20]];const S=id=>SITES.find(s=>s.id===id);if(S('spa').on)L.push([S('spa').x,S('spa').z+3.7]);if(S('sport').on)L.push([S('sport').x,S('sport').z]);if(S('school').on)L.push([S('school').x,S('school').z+2.8]);return L};
 let ph7='';function dayPhase(){const s=Math.sin(dayT7()*2*Math.PI);return(s>.35||(s>-.1&&dayT7()<.25))?'work':s>-.1?'eve':'night'}
 function routine7(force){const ph=dayPhase();if(ph===ph7&&!force)return;ph7=ph;
  VIL.forEach((v,i)=>{if(!v.h||v.hid||v.__pin||v.sl||v.sit||v.b21||v.fixed&&['nurse','cop','fire','teacher'].includes(v.k))return;
@@ -2374,7 +2374,7 @@ if(h!==last){last=h;c.innerHTML=h;c.style.display=h?'block':'none'}}catch(e){}},
 
 /* ===================== הבית גדל: קומה שנייה אחרי התקנת המעלית ===================== */
 (function(){try{
- const FH=2.92,F2={built:false,T0:null};window.__FY=0;
+ const FH=2.92,F2={built:false,T0:null};window.__FY=0;window.__F2=F2;
  const wood=MT('wood','5 4.5',.5,.05),pl=(a,b)=>MT('plaster',a+' '+b,.92,0);
  function raiseRoof(){const L=[];sc.querySelectorAll('a-box,a-triangle').forEach(e=>{const o=e.object3D;if(!o)return;const y=o.position.y;
    if(e.tagName==='A-TRIANGLE'){const va=e.getAttribute('vertex-c');const vy=va&&typeof va==='object'?va.y:parseFloat(String(va||'').split(' ')[1]);if(Math.abs(vy-5.02)<.01)L.push(e)}
@@ -2388,16 +2388,17 @@ if(h!==last){last=h;c.innerHTML=h;c.style.display=h?'block':'none'}}catch(e){}},
   F2.roof=raiseRoof();
   bx(null,[3,FH+.015,-9],[9.8,.03,8.8],wood,0,0,null,null,1);
   bx(null,[3,FH+2.87,-9],[10.2,.1,9.2],MT('plaster','5 4.5',.9,0,'#f7f4ee'),0,0,null,null,1);
-  W('x',-2,-13.5,-4.5,[],[[-7,1.2],[-11.5,1.2]]);W('x',8,-13.5,-4.5,[],[[-6.5,1]]);W('z',-13.5,-2,8,[],[[.5,1.4],[5.5,1.4]]);W('z',-4.5,-2,8,[],[[.5,1.6],[5.5,1.6]]);
+  W('x',-2,-13.5,-4.5,[],[[-7,1.2],[-11.5,1.2]]);W('x',8,-13.5,-4.5,[],[[-6.5,1]]);W('z',-13.5,-2,8,[[3.6,.9]],[[.5,1.4],[5.5,1.4]]);W('z',-4.5,-2,8,[],[[.5,1.6],[5.5,1.6]]);
   W('x',3,-13.5,-4.5,[[-9.1,1.2]],[]);
   bx(null,[.2,FH+.25,-12.4],[1.4,.5,2],'#5b7db1',0,.8,null,null,1);bx(null,[.2,FH+.55,-13.3],[1.4,.5,.12],'#3e5a85',0,.7);COL2.push({x:.2,z:-12.4,w:1.4,d:2});
   bx(null,[5.5,FH+.75,-12.9],[1.6,.05,.7],MT('wood','1 1',.4,.05),0,0,null,null,1);[[-.7,-.3],[.7,-.3],[-.7,.3],[.7,.3]].forEach(([a,b])=>bx(null,[5.5+a,FH+.37,-12.9+b],[.05,.74,.05],'#444',.6,.4));COL2.push({x:5.5,z:-12.9,w:1.6,d:.7});
   bx(null,[-1.6,FH+1,-5.5],[.6,2,1.2],'#a07850',0,.8,null,null,1);COL2.push({x:-1.6,z:-5.5,w:.6,d:1.2});
-  E('a-entity',{light:'type:point;color:#fff2d8;intensity:.6;distance:9;decay:1.3',position:'3 '+(FH+2.4)+' -9'});
-  const btn=(pos,k,lab,txt)=>{const g=E('a-entity',{position:pos.join(' ')});const b=E('a-box',{width:.32,height:.42,depth:.08,color:'#16a085'},g);I(b,k,lab);E('a-entity',{heb:{t:txt,w:1.2,h:.22,bg:'rgba(0,0,0,.75)',s:36},position:'0 .42 0','look-at':'#cam'},g);return b};
-  F2.up=btn([10.4,1.25,-7.85],'lift:up','מעלית – עלייה לקומה 2','🛗 עלייה לקומה 2');
-  btn([7.75,FH+1.25,-8.1],'lift:dn','מעלית – ירידה לקומה 1','🛗 ירידה לקומה 1');
+  E('a-entity',{id:'f2light',light:'type:point;color:#fff2d8;intensity:0;distance:9;decay:1.3',position:'3 '+(FH+2.4)+' -9'});
+  const btn=(pos,k,lab,txt,ry)=>{const g=E('a-entity',{position:pos.join(' '),rotation:'0 '+(ry||0)+' 0'});const dn=k==='lift:dn';E('a-box',{width:.22,height:.4,depth:.03,material:{shader:'standard',color:'#c9ced3',metalness:.75,roughness:.3}},g);E('a-box',{width:.13,height:.08,depth:.012,position:'0 .12 .02',material:{shader:'flat',color:'#111'}},g);E('a-entity',{heb:{t:dn?'2':'1',w:.12,h:.075,bg:'#111',c:'#ff5a3a',s:40},position:'0 .12 .027'},g);const ring=E('a-cylinder',{radius:.052,height:.012,rotation:'90 0 0',position:'0 -.04 .02',material:{shader:'standard',color:'#3a3f44'}},g);E('a-cylinder',{radius:.035,height:.022,rotation:'90 0 0',position:'0 -.04 .027',material:{shader:'standard',color:'#e6e9ec',metalness:.6,roughness:.3}},g);E('a-cone',{'radius-bottom':.014,'radius-top':0,height:.022,rotation:dn?'180 0 0':'0 0 0',position:'0 -.04 .04',material:{shader:'flat',color:'#555'}},g);(window.__liftRings=window.__liftRings||[]).push(ring);const b=hit6(g,[0,0,.04],[.42,.62,.12],k,lab);E('a-entity',{heb:{t:txt,w:1.2,h:.22,bg:'rgba(0,0,0,.75)',s:36},position:'0 .42 0','look-at':'#cam'},g);return b};
+  F2.up=btn([10.4,1.25,-7.85],'lift:up','מעלית – עלייה לקומה 2','🛗 עלייה לקומה 2',90);
+  btn([7.75,FH+1.25,-8.1],'lift:dn','מעלית – ירידה לקומה 1','🛗 ירידה לקומה 1',-90);
   done.fl2=1;snd('fanfare');toast('הקבלן סיים לבנות קומה שנייה מעל הבית!\nעלה במעלית: כפתור ירוק ליד הפיר, מימין לבית.','#2ecc71',8000);speak('הקומה השנייה מוכנה. יש עבודה חדשה למעלה.');radio('קבלן: הקומה השנייה גמורה. אפשר לחווט!');try{ref()}catch(e){}}
+ window.__F2build=build;
  window.__lift=function(d){const o=rig.object3D;if(window.__lk)return;
   if(d==='up'){if(!F2.built)return toast('אין עדיין קומה שנייה','#e67e22');window.__FY=FH;o.position.set(7,FH+heightOff,-9);toast('קומה 2 · כדי לרדת: הכפתור הירוק ליד הקיר','#3498db',4000)}
   else{window.__FY=0;o.position.set(10.4,heightOff,-6.9);toast('קומה 1','#3498db',2500)}
@@ -2650,10 +2651,11 @@ setTimeout(()=>{try{
   el(l.cx,l.cz,l.rx+4,l.rz+4,.02,'#e8d6a2');el(l.cx,l.cz,l.rx,l.rz,.04,'#5f8f3e');
   const b=l.br;rawBox(l,(b.x0+b.x1)/2,.05,(b.z0+b.z1)/2,b.x1-b.x0,.06,b.z1-b.z0,'#b9a27a');
   E('a-entity',{heb:{t:'🏝️ '+l.n,w:3,h:.4,bg:'rgba(20,70,110,.92)',c:'#fff',s:44},position:(k==='n'?'0 3 -50':'56 3 -10'),'look-at':'#cam'});
+  try{window.__landLook&&window.__landLook(k,l)}catch(e){}
   snd('fanfare');toast('נוספה יבשה חדשה: '+l.n+'!\nאפשר ללכת אליה בשביל, ולבנות בה כבישים ומקומות עבודה.','#2ecc71',8000)}
  function buildRoad(k){const l=LAND[k];if(!l.on||l.road)return;l.road=1;const g=l.g,asp={shader:'standard',color:'#34383d',roughness:.95},ln={shader:'flat',color:'#f4f4f4'};
   const seg=(x,z,w,d)=>{rawBox(l,x,.08,z,w,.04,d,'#34383d');const L=Math.max(w,d),n=Math.floor(L/3);for(let i=0;i<n;i++){const t=-L/2+1.5+i*3;const q=w>d?[x+t,z,1.4,.12]:[x,z+t,.12,1.4];rawBox(l,q[0],.105,q[1],q[2],.01,q[3],'#f4f4f4')}};
-  if(k==='n'){seg(0,-44,4,16);seg(0,-63,52,4.4);seg(0,-57,4,8)}else{seg(42,-10,28,4.4);seg(70,-10,4,36);seg(63,-10,10,4.4)}
+  if(k==='n'){seg(0,-44,4,16);seg(0,-63,52,4.4);seg(0,-57,4,8)}else{seg(51,-10,10,4.4);seg(70,-10,4,36);seg(62,-10,12,4.4)}
   const lamp=(x,z)=>{const sc0=document.querySelector('a-scene').object3D;const p=new THREE.Mesh(new THREE.CylinderGeometry(.06,.06,3.2,8),new THREE.MeshStandardMaterial({color:'#555',metalness:.6,roughness:.4}));p.position.set(x,1.6,z);const b2=new THREE.Mesh(new THREE.SphereGeometry(.18,12,8),new THREE.MeshBasicMaterial({color:'#fff6c8'}));b2.position.set(x,3.25,z);[p,b2].forEach(m=>{m.frustumCulled=false;sc0.add(m);(l.raw=l.raw||[]).push(m)})};
   if(k==='n')[-20,-10,10,20].forEach(x=>lamp(x,-60.4));else[-24,-16,0,8].forEach(z=>lamp(67.6,z));
   snd('fanfare');toast('נסלל כביש ב'+l.n+'. עכשיו אפשר לבנות שם חניונים ומקומות עבודה.','#2ecc71',7000)}
@@ -2859,12 +2861,12 @@ setTimeout(()=>{try{
  /* חניון האי הראשי ליד היציאה לגשר הצפוני: הרכבים חונים בו כשהתושבים בבית */
  let LOT=null;const LSL=[-2.1,-.4,1.3,3];
  function buildLot(){if(LOT)return;LOT=1;const sc0=document.querySelector('a-scene').object3D,rb=(x,y,z,w,h,d,c)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),new THREE.MeshStandardMaterial({color:c,roughness:.95}));m.position.set(x,y,z);m.receiveShadow=true;m.frustumCulled=false;m.renderOrder=2;sc0.add(m)};
-  rb(.45,.03,-35.2,7.6,.04,4.6,'#3d4247');[-2.95,-1.25,.45,2.15,3.85].forEach(x=>rb(x,.055,-34.6,.08,.01,2.6,'#f4f4f4'));
+  rb(.45,.03,-36.2,7.6,.04,4.6,'#3d4247');[-2.95,-1.25,.45,2.15,3.85].forEach(x=>rb(x,.055,-35.6,.08,.01,2.6,'#f4f4f4'));
   try{const T3=THREE;sc0.children.forEach(o=>{if(!o.visible||!o.el||o.el.id==='rig')return;const b=new T3.Box3().setFromObject(o);if(b.isEmpty())return;const z=b.getSize(new T3.Vector3()),c=b.getCenter(new T3.Vector3());if(z.y>2.5&&z.x<6&&z.z<6&&c.x>-3.5&&c.x<4.5&&c.z>-42&&c.z<-32.5)o.visible=false})}catch(e){}
   try{const M=new THREE.Matrix4(),P=new THREE.Vector3(),Q=new THREE.Quaternion(),S=new THREE.Vector3(),Z=new THREE.Matrix4().makeScale(0,0,0);sc0.traverse(o=>{if(!o.isInstancedMesh)return;let ch=0;for(let i=0;i<o.count;i++){o.getMatrixAt(i,M);M.premultiply(o.matrixWorld);M.decompose(P,Q,S);if(P.x>-3.5&&P.x<4.5&&P.z>-44&&P.z<-32.5){o.setMatrixAt(i,Z);ch=1}}if(ch){o.instanceMatrix.needsUpdate=true;try{o.computeBoundingSphere()}catch(e){}}})}catch(e){}
   try{for(let i=COL.length-1;i>=0;i--){const c=COL[i];if(c.w<1.6&&c.d<1.6&&c.x>-3.5&&c.x<4.5&&c.z>-44&&c.z<-32.5)COL.splice(i,1)}}catch(e){}
-  try{E('a-entity',{heb:{t:'🅿️ חניון התושבים',w:1.6,h:.26,bg:'rgba(20,60,110,.92)',c:'#fff',s:40},position:'.45 2.2 -32.6','look-at':'#cam'})}catch(e){}}
- const slotOf=a=>[LSL[a.i%LSL.length],-34.6];
+  try{E('a-entity',{heb:{t:'🅿️ חניון התושבים',w:1.6,h:.26,bg:'rgba(20,60,110,.92)',c:'#fff',s:40},position:'.45 2.2 -33.9','look-at':'#cam'})}catch(e){}}
+ const slotOf=a=>[LSL[a.i%LSL.length],-35.6];
  function mkAgent(i){const g=document.createElement('a-entity');document.querySelector('a-scene').appendChild(g);g.setAttribute('visible',false);
   let car;try{car=carSmooth18(g,0,0,0,0,KINDS[i%KINDS.length],COLS[(i*3)%COLS.length])}catch(e){car=E('a-entity',{},g);bx(car,[0,.65,0],[1.8,1.1,4.2],COLS[i%COLS.length],.2,.4)}
   let h=null;try{h=human({pts:'0,0,0',mode:'walk',skin:SK2[i%SK2.length],shirt:SH2[i%SH2.length],pants:'#2b3340',hair:i%2?'#222':'#5a3a22',fem:i%2?0:1,sleeve:1});h.setAttribute('walker',{pts:'0,0,0|0,0,0',mode:'walk',sp:1.25});h.setAttribute('visible',false)}catch(e){console.warn('tr human',e)}
@@ -2880,7 +2882,7 @@ setTimeout(()=>{try{
    const sx=p.x+(s?1.4:0),pz=p.z-.2,side=P.carSide(p);end=[sx,pz];a.carPath=P.carPath(p,side).concat([[sx,side[1]],[sx,pz]]);
    walk=[[sx+.9,pz],P.walkSide(p),P.walkSide(c)].concat(P.door(c))}
   else a.carPath=P.carPath(c,end);
-  if(k==='n'&&LOT){const q=slotOf(a);a.carPath=[q,[q[0],-37.6],[1,-37.6]].concat(a.carPath.slice(1))}
+  if(k==='n'&&LOT){const q=slotOf(a);a.carPath=[q,[q[0],-38.6],[1,-38.6]].concat(a.carPath.slice(1))}
   a.walk=walk;a.parkKey=parkKey;a.k=k;a.c=c;return true}
  function place(a,p,q){const o=a.g.object3D;o.position.set(p[0],0,p[1]);if(q){o.rotation.y=Math.atan2(q[0]-p[0],q[1]-p[1])}}
  function drive(a,dt){const P=a.path;if(!P||a.pi>=P.length-1)return true;const o=a.g.object3D,q=P[a.pi+1],dx=q[0]-o.position.x,dz=q[1]-o.position.z,d=Math.hypot(dx,dz);
@@ -3234,7 +3236,7 @@ function cutHole16(el,kind){const m=el&&el.getObject3D&&el.getObject3D('mesh');i
  if(kind==='circle'){for(let i=0;i<pos.count;i++)uv.setXY(i,(pos.getX(i)+1)/2,(pos.getY(i)+1)/2)}
  m.geometry.dispose();m.geometry=g;return true}
 (function(){let n=0;const run=()=>{try{const sc2=document.querySelector('a-scene');let done=0,all=0;
-  const cir=[...sc2.querySelectorAll('a-circle')].filter(e=>{const k=e.getAttribute('scale');return k&&(Math.abs(k.x-56)<.1||Math.abs(k.x-46)<.1)});
+  const cir=[...sc2.querySelectorAll('a-circle')].filter(e=>{const k=e.getAttribute('scale');return k&&(Math.abs(k.x-56)<.1||Math.abs(k.x-52)<.1)});
   cir.forEach(e=>{all++;if(!e.__h16&&cutHole16(e,'circle')){e.__h16=1}if(e.__h16)done++});
   const seas=[SEA,...[...sc2.querySelectorAll('a-plane')].filter(e=>{const w=e.getAttribute('width');return w===700&&e!==SEA})];
   seas.forEach(e=>{all++;if(!e.__h16&&cutHole16(e,'plane')){e.__h16=1}if(e.__h16)done++});
@@ -4689,6 +4691,220 @@ window.__calls={ST,SC,JOBS:()=>JOBS,J:()=>J,view:()=>view,open:jb=>open23(jb),do
 }
 
 window.__sim={act,startStage,step,ref,snd,amb,SND,resolve,COL,rig,cycRes,doors,state:()=>({stage,tut,money,done,tool,T})};setTimeout(()=>toast('ברוך הבא, חשמלאי! הבית ריק. לחץ Y כדי לשמוע את הלקוח.','#00d2d3',5000),800);
+
+/* =====================================================================
+   mod24: תכנון מחדש של האי (שכונות, כבישים, מרווחים) + חוקי חשמל אמיתיים
+   מה שמחובר לחשמל – עובד; מה שלא – לא. תאורה, מעלית, משאבה, תאורת רחוב ובתים.
+   ===================================================================== */
+(function(){try{
+const T3=THREE,SC=sc.object3D,FH=2.92,QA=/[?&]qa=1/.test(location.search);
+/* ---------- א. פריסה חדשה: שדרת מבני ציבור בצפון, פנאי ומגורים במרכז, חקלאות במזרח ---------- */
+const LAY={police:[-26.6,-37.2],hospital:[-10.4,-37.3],fire:[11.6,-37.8],school:[21.6,-37.6],
+ sport:[-6,-24.5],spa:[18.7,-25],animals:[21,-16.6],greenhouse:[32.6,-15.8],clothes:[-28,8.2]};
+const HOMEP=[9.4,-25.2],OLD={};
+SITES.forEach(s=>{const p=LAY[s.id];if(!p)return;OLD[s.id]=[s.x,s.z];s.x=p[0];s.z=p[1];if(s.g)s.g.setAttribute('position',p[0]+' 0 '+p[1])});
+/* הבית של השחקן: מגרש משלו, רחוק מבית החולים (בעבר האמבולנס חנה בתוך הבית) */
+OLD.home=[HOME.x,HOME.z];HOME.x=HOMEP[0];HOME.z=HOMEP[1];try{HM.setAttribute('position',HOME.x+' 0 '+HOME.z)}catch(e){}
+[typeof HS!=='undefined'?HS:null,typeof FM!=='undefined'?FM:null].forEach(o=>{if(o){o.x=HOME.x;o.z=HOME.z}});
+/* תחנות עבודה של התושבים זזות יחד עם המבנה */
+const tr=(p,dx,dz)=>{if(!p)return p;const a=[p[0]+dx,p[1]+dz];if(p.pts)a.pts=p.pts.map(q=>[q[0]+dx,q[1]+dz]);return a};
+try{WP.forEach(w=>{const o=OLD[w.id],s=SITES.find(x=>x.id===w.id);if(!o||!s)return;const dx=s.x-o[0],dz=s.z-o[1],f=w.p;w.p=()=>tr(f(),dx,dz)})}catch(e){console.warn('m24 wp',e)}
+/* מגרשי בנייה של השחקן: אנרגיה בחוף המערבי, משק מים ושדות במזרח, מרפאה ובית ספר ליד השדרה */
+try{
+ PLOTS.solar=[-1,-6.2,-9.4,-14.6,-17.8,-23,-26.2,2.2].map(z=>[-47.5,z]);
+ PLOTS.wind=[-1,-5.5,-10,-14.5,-19,-23.5].map(z=>[-53,z]).concat([[-49.5,-28.5],[-45.5,-29.5]]);
+ PLOTS.battery=[[-34.5,-31.2],[-38.5,-31.2],[-34.5,-34.6],[-38.5,-34.6]];
+ PLOTS.well=[-5,-2.5,0,2.5].map(z=>[41,z]);
+ PLOTS.green=[[30,-4],[35.5,-4],[30,1],[35.5,1]];
+ PLOTS.clinic=[[29,-25.5]];PLOTS.school=[[37.2,-25.5]];
+}catch(e){console.warn('m24 plots',e)}
+/* ---------- ב. כבישים, מדרכות ותאורת רחוב ---------- */
+const M3=(c,r)=>new T3.MeshStandardMaterial({color:c,roughness:r==null?.95:r,metalness:0});
+const MA=M3('#34383d'),ML=new T3.MeshBasicMaterial({color:'#f4f4f4'}),MS=M3('#bdb8ad'),MC=M3('#8f8a80');
+function slab(x,y,z,w,h,d,m){const o=new T3.Mesh(new T3.BoxGeometry(w,h,d),m);o.position.set(x,y,z);o.receiveShadow=true;o.userData.hmB=1;SC.add(o);return o}
+function road(x0,z0,x1,z1,W){const hz=Math.abs(x1-x0)>=Math.abs(z1-z0),L=hz?Math.abs(x1-x0):Math.abs(z1-z0),cx=(x0+x1)/2,cz=(z0+z1)/2;
+ slab(cx,.075,cz,hz?L:W,.04,hz?W:L,MA);
+ slab(hz?cx:cx-W/2-.12,.09,hz?cz-W/2-.12:cz,hz?L:.24,.06,hz?.24:L,MC);slab(hz?cx:cx+W/2+.12,.09,hz?cz+W/2+.12:cz,hz?L:.24,.06,hz?.24:L,MC);
+ const n=Math.floor(L/3);for(let i=0;i<n;i++){const t=-L/2+1.5+i*3;slab(hz?cx+t:cx,.098,hz?cz:cz+t,hz?1.4:.12,.01,hz?.12:1.4,ML)}}
+const AVZ=-31;
+road(-31,AVZ,46.1,AVZ,4.2);   /* שדרת מבני הציבור */
+road(44,AVZ,44,-10,4.2);      /* חיבור מזרחי אל הגשר לאי המזרחי */
+road(12,-10,46.1,-10,4.2);    /* רחוב המשק: מהבית הראשי מזרחה */
+slab(-26,.04,4.8,12,.02,4.2,M3('#c9ad78',1)); /* הטיילת לחוף מתארכת עד חנות הבגדים */
+/* מעבר חצייה ליד החניון ושלטי רחוב */
+for(let i=0;i<6;i++)slab(-10.4+(i-2.5)*.75,.099,AVZ,.42,.01,3.4,ML);
+const sign=(x,z,t,ry)=>{const g=gp6(x,0,z,ry||0);bx(g,[0,1.2,0],[.05,2.4],'#59606a',.6,.4,null,'a-cylinder');E('a-entity',{heb:{t:t,w:1.9,h:.36,bg:'rgba(28,92,52,.96)',c:'#fff',s:40},position:'0 2.35 0','look-at':'#cam'},g);return g};
+sign(-31.6,-28.4,'שדרת הקהילה\nמשטרה · בית חולים · כיבוי · בית ספר');sign(41.4,-12.6,'רחוב המשק ← האי המזרחי');sign(3.7,-28.7,'↑ מבני הציבור · ↓ הבית הראשי');
+/* פנסי רחוב במרווחים בין המבנים (נדלקים בלילה, רק כשיש חשמל באי) */
+[[-20,-33.6],[-4.4,-33.6],[5.3,-33.6],[16.6,-33.6],[29,-33.6],[36.5,-33.6],[-17,-28.6],[14,-28.4],[25,-28.4],[33,-28.4],
+ [46.6,-16],[46.6,-24],[14,-7.4],[17,-7.4],[29.5,-7.4],[38,-7.4]].forEach(p=>{try{lamp7(p[0],p[1],null)}catch(e){}});
+/* העברת השלט "עיר האי" אל צומת השדרה וכיוון החץ */
+try{sc.querySelectorAll('[heb]').forEach(e=>{const h=e.getAttribute('heb');if(h&&typeof h.t==='string'&&h.t.indexOf('עיר האי ↓')===0){const g=e.parentNode;g.setAttribute('position','1.2 0 -16');e.setAttribute('heb','t','עיר האי ↑ שדרת הקהילה\nמשטרה · בית חולים · כיבוי · בית ספר\nספורט · ספא · הבית שלך · חממה · חיות')}})}catch(e){}
+/* שטח הליכה: כל האי (אליפסת החול) ולא רק מלבן במרכז */
+try{const _w=window.__walk;if(_w)window.__walk=(nx,nz,ox,oz)=>{const r=_w(nx,nz,ox,oz);if(r[0]===nx&&r[1]===nz)return r;const inI=(x,z)=>(x/54)*(x/54)+((z+12)/36.5)*((z+12)/36.5)<=1;if(inI(nx,nz))return[nx,nz];if(inI(nx,oz))return[nx,oz];if(inI(ox,nz))return[ox,nz];return r}}catch(e){}
+/* ---------- ג. היבשות החדשות נראות חלק מהאי: אותו דשא, צוואר יבשה, דקלים ופנסים ---------- */
+let GRASS=null;try{sc.querySelectorAll('a-circle').forEach(e=>{const k=e.getAttribute('scale');if(k&&Math.abs(k.x-52)<.1){const m=e.getObject3D('mesh');if(m&&m.material&&m.material.map)GRASS=m.material}})}catch(e){}
+function grassify(mesh,rx,rz){try{const src=GRASS||(()=>{let g=null;sc.querySelectorAll('a-circle').forEach(e=>{const k=e.getAttribute('scale');if(k&&Math.abs(k.x-52)<.1){const m=e.getObject3D('mesh');if(m&&m.material&&m.material.map)g=m.material}});return GRASS=g})();if(!src)return;
+ const tx=src.map.clone();tx.needsUpdate=true;tx.wrapS=tx.wrapT=T3.RepeatWrapping;tx.repeat.set(rx*.9,rz*.9);const m=mesh.material.clone();m.map=tx;m.color.set('#ffffff');m.needsUpdate=true;mesh.material=m}catch(e){}}
+function rawEll(cx,cz,rx,rz,y,col,po){const geo=new T3.CircleGeometry(1,48);geo.scale(rx,rz,1);const m=new T3.MeshStandardMaterial({color:col,roughness:1,metalness:0,polygonOffset:true,polygonOffsetFactor:po/4,polygonOffsetUnits:po});const o=new T3.Mesh(geo,m);o.rotation.x=-Math.PI/2;o.position.set(cx,y,cz);o.receiveShadow=true;o.frustumCulled=false;o.renderOrder=5+Math.round(-po/4);o.userData.hmB=1;SC.add(o);return o}
+window.__landLook=function(k,l){try{
+ (l.raw||[]).forEach(m=>{try{if(m.geometry&&m.geometry.type==='CircleGeometry'&&m.material&&m.material.color&&m.material.color.getHexString()==='5f8f3e')grassify(m,l.rx,l.rz)}catch(e){}});
+ if(k==='e'){rawEll(56.5,-10,9,8.5,.022,'#e8d6a2',-4);const g=rawEll(56.5,-10,7.5,6,.042,'#ffffff',-9);grassify(g,7.5,6);
+  [[86,-10,1],[83.5,-22,.95],[83.5,2,1.05],[70,10.5,1],[70,-30.5,.9],[58.5,-23.5,1],[58.5,3.5,.95],[52,-17,1.1],[52,-3,1]].forEach(p=>{try{palm18(p[0],p[1],p[2])}catch(e){}});
+  [[50,-7.4],[58,-7.4]].forEach(p=>{try{lamp7(p[0],p[1],null)}catch(e){}})}
+ else{[[31,-60,1],[-31,-60,1.05],[31,-66,.9],[-31,-66,1],[18,-75.5,1],[-18,-75.5,.95],[12,-50.5,1],[-12,-50.5,1.1]].forEach(p=>{try{palm18(p[0],p[1],p[2])}catch(e){}})}
+ setTimeout(()=>{try{POW.scan(true)}catch(e){}},400)}catch(e){console.warn('landLook',e)}};
+/* ---------- ד. חוקי חשמל ---------- */
+const S1IDS=new Set(STG[0].tasks.map(t=>t.id));
+const inst=id=>stage>0?(S1IDS.has(id)||!!done[id]):!!done[id];          /* מה שהותקן בשלב 1 נשאר מותקן */
+const gridOK=()=>!((ISL.pop||0)>0&&ISL.pf!=null&&ISL.pf<.5);            /* רשת האי: אין הפסקת חשמל */
+const genOK=()=>{try{return FINN15()>=3}catch(e){return false}};           /* גנרטור + ATS הותקנו (שלב 3) */
+const feed=()=>stage>0||(!!done.g1&&!!done.g2&&!!done.pn);                  /* כבל מהשנאי, מונה ולוח */
+const housePow=()=>feed()&&!!mainOn&&(gridOK()||genOK());
+const why=()=>!done.g1&&stage===0?'הבית עדיין לא מחובר לשנאי (חסר כבל הזנה)':!done.g2&&stage===0?'אין מונה חשמל':!done.pn&&stage===0?'אין לוח חשמל':!mainOn?'המפסק הראשי בלוח כבוי':(!gridOK()&&!genOK())?'יש הפסקת חשמל באי ואין גנרטור':'';
+const elevPow=()=>inst('el')&&housePow();
+const f2Pow=()=>housePow()&&inst('f2c')&&inst('f2p');
+const ROOMS2={liv:{id:'l1',p:[.5,2.42,-7.5],f:0,n:'הסלון'},kit:{id:'l2',p:[5.5,2.42,-7.5],f:0,n:'המטבח'},bed:{id:'l3',p:[5.5,2.42,-11.5],f:0,n:'חדר השינה'},
+ kids:{id:'f2l1',p:[.5,FH+2.5,-9.5],f:1,n:'חדר הילדים'},work:{id:'f2l2',p:[5.5,FH+2.5,-11],f:1,n:'חדר העבודה'}};
+Object.values(ROOMS2).forEach(r=>r.sw=true);
+const lampOn=r=>inst(r.id)&&r.sw&&(r.f?f2Pow():housePow());
+const inHouse=(x,z)=>x>-2.7&&x<8.7&&z>-14.4&&z<-3.6;
+function zonePow(x,z){if(inHouse(x,z))return housePow();try{for(const b of ISL.blds){if(Math.abs(b.x-x)<3.3&&Math.abs(b.z-z)<3.3)return !!b.conn&&gridOK()}}catch(e){}return gridOK()}
+/* מודלי המשימות (נורות, נוריות): מדליקים לפי מתח אמיתי בבית ולא רק לפי ידית המפסק */
+try{updModels=function(){const s={mainOn:mainOn},sp={mainOn:housePow()};for(let i=MODELS.length-1;i>=0;i--){const m=MODELS[i];if(m.box&&!m.box.parentNode){m.g.parent&&m.g.parent.remove(m.g);MODELS.splice(i,1)}}
+ MODELS.forEach(m=>{if(m.t){sp.done=!!done[m.t.id];try{m.upd(sp)}catch(e){}if(m.halo){const d=sp.done,u=ok(m.t);m.halo.material.color.setHex(d?0x2ecc71:u?0xf1c40f:0x7f8c8d);m.halo.material.opacity=d?.5:u?.85:.35}}else if(m.fn)m.fn(s)})}}catch(e){console.warn('m24 upd',e)}
+/* גופי תאורה קבועים: נשארים בבית גם בשלבים הבאים */
+const GLOW=new T3.MeshStandardMaterial({color:'#fff6d8',emissive:'#ffe3a0',emissiveIntensity:1.6,roughness:.4}),DARK=new T3.MeshStandardMaterial({color:'#d9d6cc',roughness:.5}),RIM=new T3.MeshStandardMaterial({color:'#e8e8e4',roughness:.4,metalness:.3});
+function ceilLamp(p){const g=new T3.Group();g.position.set(p[0],p[1],p[2]);const rod=new T3.Mesh(new T3.CylinderGeometry(.012,.012,.36,6),RIM);rod.position.y=.28;g.add(rod);
+ const sh=new T3.Mesh(new T3.CylinderGeometry(.16,.24,.14,18,1,true),RIM);sh.material=RIM;g.add(sh);const bulb=new T3.Mesh(new T3.SphereGeometry(.11,14,10),DARK);bulb.position.y=-.02;g.add(bulb);g.userData.bulb=bulb;g.visible=false;SC.add(g);return g}
+Object.values(ROOMS2).forEach(r=>{r.fx=ceilLamp(r.p)});
+const HL=new T3.PointLight(0xffe6b8,0,8,1.5);HL.position.set(3,2.4,-8);if(!(typeof LOW!=='undefined'&&LOW))SC.add(HL);
+/* ---------- ה. מעלית: עובדת רק עם חשמל ---------- */
+let cabRun=null;
+function cabSync(on){try{if(on&&!cabRun){cab.setAttribute('animation','property:position;from:9.5 .9 -9;to:9.5 3.7 -9;dir:alternate;loop:true;dur:3500;easing:easeInOutSine');cabRun=1}
+ else if(!on&&cabRun!==0){cab.removeAttribute('animation');cab.setAttribute('position','9.5 .9 -9');cabRun=0}}catch(e){}}
+try{const _wk=work;work=function(t){const r=_wk(t);try{if(t&&t.id==='el'){cabRun=null;cabSync(elevPow())}
+  if(t&&done[t.id]&&/^(l1|l2|l3|f2l1|f2l2|el|pp|y1|y2|f2sd)$/.test(t.id)){const live=t.id==='el'?elevPow():/^f2/.test(t.id)?f2Pow():housePow();
+   if(!live)setTimeout(()=>toast('✓ '+t.n+' מחובר.\nכדי שיעבוד צריך מתח: '+(why()||'חסר חיבור')+'.\nכשתפעיל את המפסק הראשי בלוח, תראה אותו פועל.','#3498db',6500),1600)}}catch(e){}return r}}catch(e){}
+try{const _ms=mainsw;mainsw=function(){const was=housePow();_ms();setTimeout(()=>{try{const now=housePow();if(now===was){if(mainOn&&!now)toast('המפסק פועל, אבל אין מתח בבית: '+why(),'#ff6b5e',5000);return}
+  const L=[];Object.values(ROOMS2).forEach(r=>{if(inst(r.id))L.push(r.n)});
+  if(now){const m=[];if(L.length)m.push('נדלקה תאורה ב'+L.join(', '));if(inst('el'))m.push('המעלית פועלת');if(inst('pp'))m.push('משאבת הבריכה מסחררת מים');if(inst('y1')||inst('y2'))m.push('תאורת הגינה דולקת');if(m.length)toast('⚡ יש מתח בבית:\n'+m.join(' · '),'#f1c40f',5500)}
+  else{const m=[];if(L.length)m.push('התאורה כבתה');if(inst('el'))m.push('המעלית נעצרה');if(inst('pp'))m.push('המשאבה הפסיקה');if(m.length)toast('אין מתח בבית: '+m.join(' · ')+'.\nזה הזמן לבדוק היעדר מתח ולעבוד בבטחה.','#3498db',5500)}}catch(e){}},120)}}catch(e){}
+/* כפתורי המעלית: נדלקים רק כשיש חשמל. בלי חשמל – מסבירים למה ומפנים למדרגות */
+try{const _lf=window.__lift;window.__lift=function(d){if(!inst('el'))return snd('deny'),toast('עדיין אין מעלית: צריך להתקין מנוע ולוח למעלית (משימת "מעלית").','#e67e22',4500);
+  if(!elevPow()){snd('deny');return toast('🛗 המעלית לא פועלת – אין חשמל: '+why()+'.\nאפשר לעלות ולרדת במדרגות שמצפון לבית.','#ff6b5e',6000)}
+  return _lf(d)}}catch(e){}
+/* ---------- ו. מדרגות חיצוניות לקומה 2 (צד צפון) ---------- */
+let STG24=null,STB=null,STT=null,stAnim=null;
+function buildStairs(){if(STG24)return;const g=E('a-entity',{position:'0 0 0'});STG24=g;const N=12,x0=8.5,x1=4.6,run=(x0-x1)/N,rise=FH/N,zc=-14.62,w=1.05;
+ const stone=MT('tile','1 1',.6,.05,'#cfc8bb'),rail={shader:'standard',color:'#3d4247',metalness:.7,roughness:.35};
+ for(let i=0;i<N;i++){const h=rise*(i+1),x=x0-run*(i+.5);bx(g,[x,h/2,zc],[run+.01,h,w],stone,0,0,null,null,1)}
+ bx(g,[3.75,FH-.08,-14.45],[1.9,.16,1.75],stone,0,0,null,null,1);[[2.85,-15.27],[4.65,-15.27],[2.85,-13.65]].forEach(([x,z])=>bx(g,[x,FH/2,z],[.12,FH,.12],'#9a948a',0,.8));
+ /* מעקה: עמודים ומאחז יד לאורך המדרגות והפודסט */
+ for(let i=0;i<=N;i+=3){const x=x0-run*i,y=rise*i;bx(g,[x,y+.5,zc-w/2],[.03,1],rail,0,0,null,'a-cylinder')}
+ const len=Math.hypot(x0-x1,FH),ang=Math.atan2(FH,x0-x1)*180/Math.PI;bx(g,[(x0+x1)/2,FH/2+1,zc-w/2],[len,.05,.05],rail,0,0,[0,0,-ang]);
+ bx(g,[3.75,FH+1,-15.32],[1.9,.05,.05],rail);bx(g,[2.8,FH+1,-14.5],[.05,.05,1.65],rail);[[2.8,-15.3],[4.7,-15.3],[2.8,-13.7]].forEach(([x,z])=>bx(g,[x,FH+.5,z],[.03,1],rail,0,0,null,'a-cylinder'));
+ col(6.35,zc,3.7,w+.1);col(3.75,-14.45,1.9,1.75);COL2.push({x:2.75,z:-14.5,w:.2,d:1.9},{x:3.75,z:-15.42,w:2.2,d:.2},{x:4.78,z:-14.5,w:.2,d:1.9});
+ STB=hit6(g,[8.9,1.1,zc],[.9,2.2,1.3],'stairs:up','מדרגות לקומה 2');E('a-entity',{heb:{t:'🪜 מדרגות לקומה 2',w:1.5,h:.26,bg:'rgba(30,70,40,.92)',c:'#fff',s:38},position:'9.3 2.3 '+zc,'look-at':'#cam'},g);
+ STT=hit6(g,[3.6,FH+1.1,-13.15],[1,2.1,.6],'stairs:dn','ירידה במדרגות');E('a-entity',{heb:{t:'🪜 ירידה במדרגות',w:1.4,h:.24,bg:'rgba(30,70,40,.92)',c:'#fff',s:36},position:'3.6 '+(FH+2.35)+' -13.2','look-at':'#cam'},g)}
+function climb(up){if(stAnim)return;const o=rig.object3D,P=up?[[9.3,0,-14.62],[8.75,0,-14.62],[4.6,FH,-14.62],[3.75,FH,-14.45],[3.6,FH,-12.6]]:[[3.6,FH,-12.9],[3.75,FH,-14.45],[4.6,FH,-14.62],[8.5,0,-14.62],[9.6,0,-14.62],[9.9,0,-15.6]];
+ let L=0;const seg=[];for(let i=1;i<P.length;i++){const d=Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1],P[i][2]-P[i-1][2]);seg.push(d);L+=d}
+ const t0=performance.now(),dur=Math.max(1400,L*330);window.__lk=1;try{snd('step')}catch(e){}
+ stAnim=function(){const k=Math.min(1,(performance.now()-t0)/dur);let s=k*L,i=0;while(i<seg.length-1&&s>seg[i]){s-=seg[i];i++}const f=seg[i]?Math.min(1,s/seg[i]):1,a=P[i],b=P[i+1]||a;
+  const x=a[0]+(b[0]-a[0])*f,y=a[1]+(b[1]-a[1])*f,z=a[2]+(b[2]-a[2])*f;window.__FY=y;o.position.set(x,y+heightOff,z);
+  if(k<1)requestAnimationFrame(stAnim);else{window.__FY=up?FH:0;stAnim=null;window.__lk=0;hov=null;toast(up?'קומה 2 (במדרגות)':'קומה 1','#3498db',2200);try{ref()}catch(e){}}};requestAnimationFrame(stAnim)}
+/* ---------- ז. קומה 2: מתגי תאורה, ספרינקלרים ולוח גילוי אש ---------- */
+let F2X=null;const SPR=[];
+function f2Extras(){if(F2X)return;F2X=1;const g=E('a-entity',{position:'0 0 0'});
+ const plate=(x,y,z,ry,key,lab,txt)=>{const p=gp6(x,y,z,ry,g);const b=bx(p,[0,0,0],[.09,.13,.02],'#f4f2ec',0,.5);bx(p,[0,.012,.012],[.04,.05,.012],'#ffffff',0,.4);const led=bx(p,[0,-.045,.013],[.012],'#555',0,.4,null,'a-sphere');I(b,key,lab);
+  E('a-entity',{heb:{t:txt,w:.7,h:.16,bg:'rgba(0,0,0,.7)',s:30},position:'0 .17 .02'},p);return led};
+ ROOMS2.work.led=plate(3.115,FH+1.2,-7.9,90,'hsw:work','מתג תאורה – חדר העבודה','💡 מתג');
+ ROOMS2.kids.led=plate(2.885,FH+1.2,-10.3,-90,'hsw:kids','מתג תאורה – חדר הילדים','💡 מתג');
+ /* ראשי ספרינקלר בתקרה */
+ [[.5,-6.8],[.5,-11.6],[5.5,-6.6],[5.5,-12.2]].forEach(([x,z])=>{const s=gp6(x,FH+2.8,z,0,g);bx(s,[0,-.03,0],[.035,.06],'#c9ced3',0,.3,null,'a-cylinder');bx(s,[0,-.075,0],[.06,.012],'#d4af37',0,.3,null,'a-cylinder');bx(s,[0,-.09,0],[.012],'#e74c3c',0,.4,null,'a-sphere');SPR.push([x,FH+2.7,z])});
+ /* לוח גילוי ופריצת אש + לחצן הפעלה ידני */
+ const pn=gp6(3.115,FH+1.35,-5.6,90,g);bx(pn,[0,0,0],[.42,.3,.07],'#c0392b',0,.5);bx(pn,[0,.04,.04],[.3,.12,.01],'#1d2228',0,.4);
+ E('a-entity',{heb:{t:'לוח כיבוי אש',w:.42,h:.07,bg:'#1d2228',c:'#7CFC9A',s:26},position:'0 .04 .047'},pn);const pled=bx(pn,[-.15,-.1,.04],[.015],'#2ecc71',0,.3,null,'a-sphere');
+ const cp=gp6(3.115,FH+1.0,-5.0,90,g);const cb=bx(cp,[0,0,0],[.16,.16,.06],'#d62d2d',0,.5);bx(cp,[0,0,.034],[.1,.1,.01],'#f4f4f4',0,.4);bx(cp,[0,0,.04],[.05,.05,.01],'#d62d2d',0,.4);
+ I(cb,'spr:test','לחצן אש ידני – בדיקת ספרינקלרים');E('a-entity',{heb:{t:'🔥 בדיקת ספרינקלרים',w:1.1,h:.2,bg:'rgba(140,20,20,.9)',c:'#fff',s:32},position:'0 .22 .05'},cp);
+ F2X={g,pled}}
+let sprOn=0;
+function sprinklers(){if(sprOn)return;sprOn=1;const bat=!housePow();snd('alarm');setTimeout(()=>{try{snd('alarm')}catch(e){}},900);
+ toast('🔥 בדיקת מערכת כיבוי: לוח הבקרה '+(bat?'עובד על סוללת גיבוי (אין מתח בבית)':'מוזן מהלוח')+'.\nהספרינקלרים נפתחו למשך 6 שניות. בשריפה אמיתית כל ראש נפתח לבד מחום של כ־68°C.','#ff6b5e',8000);
+ const N=46,geo=new T3.BufferGeometry(),pos=new Float32Array(N*3*SPR.length),vel=[];
+ SPR.forEach((s,k)=>{for(let i=0;i<N;i++){const j=(k*N+i)*3;pos[j]=s[0];pos[j+1]=s[1];pos[j+2]=s[2];const a=Math.random()*6.28,r=.6+Math.random()*1.2;vel.push([Math.cos(a)*r,-.2-Math.random()*.5,Math.sin(a)*r,Math.random()])}});
+ geo.setAttribute('position',new T3.BufferAttribute(pos,3));const pts=new T3.Points(geo,new T3.PointsMaterial({color:0x9fd8ff,size:.05,transparent:true,opacity:.8,depthWrite:false}));pts.frustumCulled=false;SC.add(pts);
+ const t0=performance.now();(function tick(){const t=(performance.now()-t0)/1000;const a=geo.attributes.position.array;
+  SPR.forEach((s,k)=>{for(let i=0;i<N;i++){const j=(k*N+i)*3,v=vel[k*N+i],ph=((t+v[3])%0.9)/0.9;a[j]=s[0]+v[0]*ph;a[j+1]=s[1]+v[1]*ph-4.9*ph*ph*.55;a[j+2]=s[2]+v[2]*ph}});
+  geo.attributes.position.needsUpdate=true;if(t<6)requestAnimationFrame(tick);else{SC.remove(pts);geo.dispose();sprOn=0;toast('הבדיקה הסתיימה: המערכת תקינה. סוגרים את הברז הראשי ומאפסים את הלוח.','#2ecc71',5000)}})()}
+/* פעולות חדשות */
+try{const _act=act;act=function(k){const p=k.split(':');if(p[0]==='stairs')return climb(p[1]==='up');
+  if(p[0]==='hsw'){const r=ROOMS2[p[1]];if(r){r.sw=!r.sw;snd('tick');snd('breaker');const live=r.f?f2Pow():housePow();
+   toast(r.sw?(lampOn(r)?'💡 האור ב'+r.n+' דלק':!inst(r.id)?'המתג פועל, אבל עדיין לא הותקן גוף תאורה ב'+r.n:'המתג פועל, אבל אין מתח: '+(why()||(!inst('f2p')?'לוח המשנה בקומה 2 לא מחובר':'חסר כבל הזנה לקומה 2'))):'האור ב'+r.n+' כבה','#f1c40f',3500)}return}
+  if(p[0]==='spr')return sprinklers();return _act(k)}}catch(e){console.warn('m24 act',e)}
+/* ---------- ח. משאבת הבריכה: מים זורמים רק כשהיא מחוברת ויש מתח ---------- */
+let PW=null,JET=null,pumpFx=null;
+function pumpSetup(){if(PW!==null)return;PW=0;try{SC.traverse(o=>{if(PW||!o.isMesh||!o.material||!o.material.color)return;const m=o.material,p=new T3.Vector3().setFromMatrixPosition(o.matrixWorld);if(m.transparent&&Math.abs(m.opacity-.62)<.02&&m.color.getHexString()==='2f9fe8'&&Math.abs(p.x-3)<1&&Math.abs(p.z+2.4)<1)PW=o})}catch(e){}
+ const N=40,geo=new T3.BufferGeometry(),a=new Float32Array(N*3);geo.setAttribute('position',new T3.BufferAttribute(a,3));JET=new T3.Points(geo,new T3.PointsMaterial({color:0xcff0ff,size:.045,transparent:true,opacity:.85,depthWrite:false}));JET.frustumCulled=false;JET.visible=false;SC.add(JET);JET.userData.v=[...Array(N)].map(()=>Math.random())}
+function pumpTick(on,t){if(!JET)return;JET.visible=on;if(PW){PW.position.y=on?-.2+Math.sin(t*3.1)*.012:-.2}
+ if(!on)return;const a=JET.geometry.attributes.position.array,V=JET.userData.v;for(let i=0;i<V.length;i++){const ph=(t*.9+V[i])%1;a[i*3]=4.95-ph*1.1;a[i*3+1]=.12+ph*.55-ph*ph*.75;a[i*3+2]=-2.4+(V[i]-.5)*.18}JET.geometry.attributes.position.needsUpdate=true}
+/* דגם קבוע של המשאבה ושל תאורת הגינה (בשלבים הבאים, כשמודלי המשימה כבר לא מוצגים) */
+const FIX={};function fixPump(){const g=new T3.Group();g.position.set(5.95,.25,-2.4);const b=new T3.Mesh(new T3.CylinderGeometry(.14,.14,.32,14),new T3.MeshStandardMaterial({color:'#2d6fb3',roughness:.4,metalness:.4}));b.rotation.z=Math.PI/2;g.add(b);
+ const base=new T3.Mesh(new T3.BoxGeometry(.4,.06,.28),new T3.MeshStandardMaterial({color:'#333'}));base.position.y=-.17;g.add(base);const led=new T3.Mesh(new T3.SphereGeometry(.025,8,6),DARK.clone());led.position.set(0,.18,0);g.add(led);g.userData.led=led;g.visible=false;SC.add(g);return g}
+function fixBollard(x,z){const g=new T3.Group();g.position.set(x,0,z);const p=new T3.Mesh(new T3.CylinderGeometry(.07,.08,.6,10),new T3.MeshStandardMaterial({color:'#3a3d42',metalness:.5,roughness:.4}));p.position.y=.3;g.add(p);const lens=new T3.Mesh(new T3.CylinderGeometry(.075,.075,.1,10),DARK.clone());lens.position.y=.62;g.add(lens);g.userData.lens=lens;g.visible=false;SC.add(g);return g}
+FIX.pp=fixPump();FIX.y1=fixBollard(0,-1);FIX.y2=fixBollard(6.5,-1);
+/* ---------- ט. רישום תאורה באי: פנסים ובתים נדלקים רק אם מחוברים ויש חשמל ---------- */
+const POW={reg:[],seen:new WeakSet(),last:{}};window.__POW=POW;
+const warm=c=>{const r=c.r,g=c.g,b=c.b;return r>.85&&g>.6&&b<.86&&b<r-.08};
+POW.scan=function(force){const isHum=new Set();try{(window.HUM19||[]).forEach(g=>g&&g.object3D&&isHum.add(g.object3D))}catch(e){}
+ const rigO=rig.object3D,cabO=cab.object3D,lam=new Set(LAMPS7.map(m=>m.object3D));SC.updateMatrixWorld(true);
+ SC.traverse(o=>{if(!o.isMesh||POW.seen.has(o))return;POW.seen.add(o);if(o.isInstancedMesh||o.userData.hmB&&!o.userData.pw24)return;const m=o.material;if(!m||Array.isArray(m))return;
+  let ok=false;if(m.emissive&&m.emissiveIntensity>=.5&&m.emissive.getHex()!==0&&warm(m.emissive))ok=true;else if(m.type==='MeshBasicMaterial'&&!m.map&&warm(m.color)&&o.geometry&&o.geometry.type==='SphereGeometry')ok=true;
+  if(!ok)return;if(m.transparent&&m.opacity<.95||m.depthTest===false||o.renderOrder>=20)return;for(let p=o;p;p=p.parent){if(p===rigO||isHum.has(p)||lam.has(p))return;if(p.el&&p.el.classList&&p.el.classList.contains('interactive'))return}
+  let inCab=false;for(let p=o;p;p=p.parent)if(p===cabO){inCab=true;break}
+  const w=new T3.Vector3().setFromMatrixPosition(o.matrixWorld);if(w.y>9||Math.abs(w.x)>200)return;if(!inCab&&inHouse(w.x,w.z))return;
+  o.userData.hmB=1;POW.reg.push({o:o,on:m,off:null,x:w.x,z:w.z,cab:inCab,st:1})})};
+function setLit(r,lit){if(r.st===(lit?1:0))return;r.st=lit?1:0;const o=r.o;if(!r.off){const m=r.on.clone();if(m.emissive){m.emissiveIntensity=0;if(m.color)m.color.multiplyScalar(.55)}else if(m.color)m.color.set('#8a8a80');r.off=m}o.material=lit?r.on:r.off}
+/* פנסי רחוב: דולקים בלילה רק כשיש חשמל באזור */
+function lampsGate(){const s=Math.sin(dayT7()*2*Math.PI),L=Math.max(0,Math.min(1,(s+.15)/.5)),night=L<.45;
+ LAMPS7.forEach(m=>{try{const o=m.object3D,w=new T3.Vector3().setFromMatrixPosition(o.matrixWorld),lit=night&&zonePow(w.x,w.z);if(m.__pw24===lit)return;m.__pw24=lit;m.setAttribute('material',{color:lit?'#fff3a0':'#777',emissive:lit?'#ffd24a':'#000',emissiveIntensity:lit?1.4:0})}catch(e){}})}
+try{const _el=envLight7;envLight7=function(){const b=lastL7;_el.apply(this,arguments);try{if(lastL7!==b)LAMPS7.forEach(m=>m.__pw24=undefined);lampsGate()}catch(e){}}}catch(e){}
+/* האור הפנימי בבנייני הציבור (BL21): רק כשיש חשמל באי */
+try{if(BL21&&BL21.lightTick){const _lt=BL21.lightTick;BL21.lightTick=function(){const R=BL21.ROOMS||[],sv=R.map(r=>r.on);R.forEach(r=>{if(r.on&&!zonePow(r.x,r.z))r.on=false});try{_lt()}finally{R.forEach((r,i)=>r.on=sv[i])}}}}catch(e){}
+/* ---------- י. לולאת חשמל: פעם בחצי שנייה ---------- */
+let lastHouse=null,lastGrid=null,tScan=0;
+function powTick(){const hp=housePow(),gp=gridOK(),ep=elevPow(),t=performance.now()/1000;
+ /* גופי התאורה בבית */
+ const fxShown=id=>!MODELS.some(m=>m.t&&m.t.id===id&&m.g&&m.g.parent);
+ Object.values(ROOMS2).forEach(r=>{const on=lampOn(r);r.fx.visible=inst(r.id)&&(r.f||fxShown(r.id));r.fx.userData.bulb.material=on?GLOW:DARK;if(r.led)try{r.led.setAttribute('material',{color:r.sw?'#2ecc71':'#555',emissive:r.sw?'#2ecc71':'#000',emissiveIntensity:r.sw?.8:0})}catch(e){}});
+ /* אור אחד שעוקב אחרי השחקן בתוך הבית: מאיר את החדר שבו הוא נמצא, אם הנורה שם דולקת */
+ try{const P=rig.object3D.position,up=(window.__FY||0)>1;let best=null,bd=9;if(inHouse(P.x,P.z))Object.values(ROOMS2).forEach(r=>{if(!!r.f!==up)return;const d=Math.hypot(P.x-r.p[0],P.z-r.p[2]);if(d<bd){bd=d;best=r}});
+  if(best&&lampOn(best)){HL.position.set(best.p[0],best.p[1]-.1,best.p[2]);HL.intensity=1.1}else HL.intensity=0}catch(e){}
+ /* אור כללי בקומה 2 */
+ try{const fl=sc.querySelector('#f2light');if(fl){const on=lampOn(ROOMS2.kids)||lampOn(ROOMS2.work);if(fl.__on!==on){fl.__on=on;fl.setAttribute('light','intensity',on?.6:0)}}}catch(e){}
+ /* מעלית */
+ cabSync(ep&&inst('el'));try{(window.__liftRings||[]).forEach(m=>m.setAttribute('material',{color:ep?'#2ecc71':'#3a3f44',emissive:ep?'#2ecc71':'#000',emissiveIntensity:ep?1.2:0}))}catch(e){}
+ /* משאבה, תאורת גינה (דגמים קבועים כשאין מודל משימה) */
+ pumpSetup();const pOn=inst('pp')&&hp;pumpTick(pOn,t);FIX.pp.visible=inst('pp')&&fxShown('pp');FIX.pp.userData.led.material=pOn?GLOW:DARK;
+ ['y1','y2'].forEach(id=>{FIX[id].visible=inst(id)&&fxShown(id);FIX[id].userData.lens.material=inst(id)&&hp?GLOW:DARK});
+ /* כל שאר התאורה באי */
+ if(t-tScan>6){tScan=t;try{POW.scan()}catch(e){}}
+ POW.reg.forEach(r=>{if(!r.o.parent)return;setLit(r,r.cab?ep:zonePow(r.x,r.z))});
+ if(lastGrid!==null&&gp!==lastGrid){try{lampsGate()}catch(e){}if(!gp&&hp===false&&lastHouse&&!genOK())toast('הבית נשאר בלי חשמל בגלל הפסקת החשמל באי. גנרטור עם בורר ATS (שלב 3) יחזיר אותו אוטומטית.','#ff6b5e',7000);
+  if(!gp&&genOK()&&feed()&&mainOn)toast('הפסקת חשמל באי: בורר ה־ATS העביר את הבית לגנרטור. האור והמעלית ממשיכים לעבוד.','#f1c40f',6500)}
+ if(lastHouse!==null&&hp!==lastHouse){try{updModels()}catch(e){}}
+ lastHouse=hp;lastGrid=gp;
+ /* קומה 2: גם אחרי טעינת משחק שמור בשלבים מתקדמים */
+ try{const F2=window.__F2;if(F2){if(!F2.built&&stage>0&&window.__F2build){const _t=toast,_s=snd,_sp=speak,_r=radio;toast=snd=speak=radio=function(){};try{window.__F2build()}finally{toast=_t;snd=_s;speak=_sp;radio=_r}}
+  if(F2.built){buildStairs();f2Extras();if(STG24)STG24.setAttribute('visible',true)}else if(STG24)STG24.setAttribute('visible',false)}}catch(e){console.warn('m24 f2',e)}}
+setInterval(()=>{try{powTick()}catch(e){if(!powTick.e){powTick.e=1;console.warn('m24 pow',e)}}},500);
+setTimeout(()=>{try{POW.scan(true);lampsGate();updModels()}catch(e){}},1500);
+/* ---------- יא. הנחיות: כשהמעלית לא פועלת – מפנים למדרגות ---------- */
+setTimeout(()=>{try{const _pf=planFor;planFor=function(){const st=_pf();try{if(st&&st.length&&!elevPow()&&STB)st.forEach((x,i)=>{if(x&&x.k==='lift'){const up=(window.__FY||0)>0;st[i]={k:'stairs',name:up?'המדרגות – ירידה':'המדרגות – עלייה',tgt:objT(up?'ירידה במדרגות':'המדרגות לקומה 2',up?STT:STB),msg:'המעלית לא פועלת ('+why()+'). '+(up?'רד במדרגות: הפתח בקיר הצפוני, ליד המחיצה.':'עלה במדרגות החיצוניות שמצפון לבית.')}}})}catch(e){}return st};
+ const _h=hint;hint=function(){const s=_h();try{if(typeof s==='string'&&/מעלית/.test(s)&&!elevPow()&&STB)return s.replace(/לך לכפתור המעלית הירוק[^.]*|לחץ על כפתור המעלית הירוק[^.]*/,'המעלית לא פועלת – השתמש במדרגות שמצפון לבית')}catch(e){}return s}}catch(e){console.warn('m24 plan',e)}},50);
+if(QA)window.__m24={LAY,OLD,inst,housePow,elevPow,f2Pow,gridOK,why,zonePow,ROOMS2,POW,climb,sprinklers,lampOn,HL};
+Object.assign(window.__mod,{M24:{LAY:LAY,housePow:housePow,elevPow:elevPow,POW:POW}});
+}catch(e){console.warn('mod24',e)}})();
 
 /* ===== שכבת תיקוני הקמפוס (מוזרקת בבנייה, בתוך סגירת המשחק). לא משנה את הלוגיקה המקורית ===== */
 try{(function(){
