@@ -983,6 +983,13 @@ toast('נבנה: '+d.n+'\nעכשיו חבר אותו לחשמל (הכפתור ה
 function ensureMat(pg){if(inv[pg]>0)return true;const sc2=secByPg[pg],ch=sc2[3].slice().sort((a,b)=>price(sc2,a)-price(sc2,b))[0];
 if(ORD.some(o=>o.pg===pg)){toast('ההזמנה בדרך. השליח דני יגיע אליך.','#f1c40f',3500);return false}
 if(money>=price(sc2,ch)){const pz=price(sc2,ch);money-=pz;ORD.push({pg:pg,sn:sc2[1],n:ch[1],tl:null});dispatch();snd('cash');toast('חסר '+nm(pg)+'. הזמנתי עבורך ('+pz+' ₪). השליח דני בדרך.','#f1c40f',5000)}else toast('חסר '+nm(pg)+' ואין מספיק כסף','#e67e22',4000);return false}
+/* חיבור על ידי חשמלאי של הממשלה: אותה תוצאה כמו חיבור של השחקן (המבנה מחובר, משפחה מגיעה), בלי תשלום לארנק */
+window.__autoConn=function(id,who){const b=ISL.blds.find(q=>q.id===id);if(!b||b.conn)return false;
+ b.conn=true;try{b.lamp.setAttribute('color','#2ecc71');b.btn.setAttribute('visible',false);b.btn.classList.remove('interactive');H(b.lab,'t',BT[b.t].n+' · מחובר');H(b.lab,'c','#7dffa0')}catch(e){}
+ snd('pliers');setTimeout(()=>snd('powerOn'),400);lg('connect','חובר '+BT[b.t].n+' ('+(who||'חשמלאי')+')');
+ toast('⚡ '+(who||'החשמלאי')+': חיברתי את '+BT[b.t].n+'.\nניתקתי מתח מקומי, בדקתי היעדר מתח וחיברתי פאזה חומה, אפס כחול והארקה צהוב־ירוק.','#2ecc71',5500);
+ if(b.t==='house')arrive();simTick(true);islDraw();try{ref()}catch(e){}return true};
+window.__islApi={BT,BK,cost:t=>cost(t),placeB:t=>placeB(t),blds:()=>ISL.blds,autoJobs:()=>autoJobs(),tutOK:()=>tut>=TUT.length};
 function connectB(id){const b=ISL.blds.find(q=>q.id===id);if(!b)return;if(b.conn)return toast('המבנה כבר מחובר','#2ecc71',2000);
 if(tut<TUT.length)return toast('סיים קודם את שלב ההדרכה','#e67e22');
 if(!lawOK)return snd('deny'),toast('קודם סיים את תדרוך וחידון חוק החשמל','#e67e22',4000);
@@ -2650,8 +2657,8 @@ setTimeout(()=>{try{
     if(!free(P[n])){const j=P.findIndex((q,i)=>i>n&&free(q));if(j>0){const tmp=P[n];P[n]=P[j];P[j]=tmp}}}}}catch(e){}return _pb(t)}}catch(e){console.warn('fp-plot',e)}
 
  /* ---------- ב. מצב הממשלה ---------- */
- const GOV=window.__GOV={tr:300,tax:10,w:{b:0,m:0,s:0,h:0},q:[],built:[],cells:[],sug:null,sugT:0,dec:{},log:[],xpop:0,tick:0,flag:null,indep:false,name:'',hb:0,unpaid:0};
- const WK={b:{n:'בנאים',ic:'👷',pay:15,d:'בונים את הפרויקטים בתור. כל בנאי מקדם את הבנייה.'},m:{n:'תחזוקה וניקיון',ic:'🧹',pay:10,d:'שומרים על האי נקי ומטופח: שביעות רצון עולה.'},s:{n:'ביטחון והצלה',ic:'🚓',pay:12,d:'ביטחון אישי ובטיחות בדרכים.'},h:{n:'צוות בריאות',ic:'🩺',pay:14,d:'מטפלים בתושבים: פחות חולים, יותר שמחה.'}};
+ const GOV=window.__GOV={tr:300,tax:10,w:{b:0,m:0,s:0,h:0,e:0},q:[],built:[],cells:[],sug:null,sugT:0,dec:{},log:[],xpop:0,tick:0,flag:null,indep:false,name:'',hb:0,unpaid:0};
+ const WK={b:{n:'בנאים',ic:'👷',pay:15,d:'בונים את הפרויקטים בתור. כל בנאי מקדם את הבנייה.'},m:{n:'תחזוקה וניקיון',ic:'🧹',pay:10,d:'שומרים על האי נקי ומטופח: שביעות רצון עולה.'},s:{n:'ביטחון והצלה',ic:'🚓',pay:12,d:'ביטחון אישי ובטיחות בדרכים.'},h:{n:'צוות בריאות',ic:'🩺',pay:14,d:'מטפלים בתושבים: פחות חולים, יותר שמחה.'},e:{n:'חשמלאים',ic:'⚡',pay:18,d:'מחברים לחשמל כל מבנה שנקנה במרכז היישוב, לפי נוהלי הבטיחות. כל חשמלאי מחבר מבנה אחד בכל פעם.'}};
  /* ---------- ג. הרחבות יבשה ---------- */
  const LAND={n:{on:0,n:'האי הצפוני',cx:0,cz:-63,rx:30,rz:12,br:{x0:-2,x1:2,z0:-52,z1:-36},box:{x0:-28,x1:28,z0:-74,z1:-51}},
             e:{on:0,n:'האי המזרחי',cx:70,cz:-10,rx:15,rz:19,br:{x0:28,x1:56,z0:-12,z1:-8},box:{x0:57,x1:83,z0:-27,z1:7}}};
@@ -2719,7 +2726,7 @@ setTimeout(()=>{try{
  const WAGES=()=>Object.keys(WK).reduce((a,k)=>a+GOV.w[k]*WK[k].pay,0);
  function econ(){GOV.tick++;const pop=POP(),taxI=Math.round(pop*GOV.tax*.5),jobs=JOBS(),staff=jobs?Math.min(1,pop/jobs):0,biz=Math.round(GOV.built.reduce((a,id)=>a+(PJ[id].inc||0),0)*staff*(GOV.indep?1.1:1)),wage=WAGES();
   GOV.last={taxI,biz,wage,staff};GOV.tr+=taxI+biz-wage;
-  if(GOV.tr<0){GOV.unpaid++;const k=['b','m','s','h'].filter(k=>GOV.w[k]>0)[0];if(GOV.unpaid>=2&&k){GOV.w[k]--;lg2('😟 עובד '+WK[k].n+' התפטר: לא קיבל משכורת');toast('אין כסף בקופה! עובד התפטר. העלה מס או הפחת עובדים.','#e74c3c',6000)}}else GOV.unpaid=0;
+  if(GOV.tr<0){GOV.unpaid++;const k=['b','m','s','h','e'].filter(k=>GOV.w[k]>0)[0];if(GOV.unpaid>=2&&k){GOV.w[k]--;lg2('😟 עובד '+WK[k].n+' התפטר: לא קיבל משכורת');toast('אין כסף בקופה! עובד התפטר. העלה מס או הפחת עובדים.','#e74c3c',6000)}}else GOV.unpaid=0;
   /* בנייה */
   if(GOV.q.length&&GOV.w.b){const j=GOV.q[0];j.p+=GOV.w.b*(1+.15*GOV.w.m*0);if(j.p>=PJ[j.id].pts){GOV.q.shift();GOV.built.push(j.id);placeProject(j.id);lg2('✅ הושלם: '+PJ[j.id].n)}}
   /* שמחה */
@@ -2730,7 +2737,8 @@ setTimeout(()=>{try{
  try{const _st=simTick;simTick=function(q){const r=_st(q);try{if(ISL.pop)ISL.hap=Math.max(0,Math.min(100,Math.round(ISL.hap+GOV.hb)))}catch(e){}return r}}catch(e){}
  /* ---------- ו. הסגנית מאיה: הצעות ---------- */
  function deputy(){if(GOV.sug)return;const pop=POP(),S=[];const qd=id=>GOV.built.indexOf(id)>=0||GOV.q.some(x=>x.id===id);
-  if(!GOV.w.b&&GOV.tick>1)S.push({k:'hireb',t:'כדי שהאי יתפתח לבד, כדאי להעסיק שני בנאים. הם יבנו כל פרויקט שתאשר.',a:()=>{GOV.w.b+=2}});
+  try{const un=(window.__islApi?__islApi.blds():[]).filter(b=>!b.conn).length;if(un>=2&&!GOV.w.e)S.push({k:'hiree',t:'יש '+un+' מבנים שמחכים לחיבור לחשמל. כדאי להעסיק חשמלאי שיחבר אותם בשבילך.',a:()=>{GOV.w.e+=1}})}catch(e){}
+   if(!GOV.w.b&&GOV.tick>1)S.push({k:'hireb',t:'כדי שהאי יתפתח לבד, כדאי להעסיק שני בנאים. הם יבנו כל פרויקט שתאשר.',a:()=>{GOV.w.b+=2}});
   if(!LAND.n.on&&!qd('land_n')&&pop>=6)S.push({k:'land_n',t:'האי מתמלא. מה דעתך להרחיב צפונה? יבשה חדשה תאפשר כבישים, חניה ומקומות עבודה.',a:()=>queue('land_n')});
   if(LAND.n.on&&!qd('road_n'))S.push({k:'road_n',t:'באי הצפוני עוד אין כביש. בלי כביש אי אפשר לבנות שם.',a:()=>queue('road_n')});
   try{if(roadsOk()&&!qd('clinicx')&&window.__life&&__life.ST.treated>=2)S.push({k:'clinicx',t:'תושבים חולים צועדים עד ד״ר מאיה. מרכז רפואי ביבשה החדשה יטפל בהם קרוב לבית, ויוסיף מקומות עבודה ושמחה.',a:()=>queue('clinicx')})}catch(e){}
@@ -2772,7 +2780,7 @@ setTimeout(()=>{try{
  const ov=D.createElement('div');ov.id='gv';ov.innerHTML='<div class="sh"><div class="hd"><h3>🏛️ ממשלת האי</h3><button class="x" data-c aria-label="סגירה">✕</button></div><div class="kp"></div><div class="tabs"></div><div class="bdy"></div></div>';D.body.appendChild(ov);
  const kp=ov.querySelector('.kp'),tb=ov.querySelector('.tabs'),bd=ov.querySelector('.bdy');let cur='home',ACT=[];
  const esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'})[c]);
- const TABS=[['home','🏠 סקירה'],['tax','💰 מס וקופה'],['wk','👷 עובדים'],['pj','🏗️ פרויקטים'],['flag','🏳️ עצמאות']];
+ const TABS=[['home','🏠 סקירה'],['tax','💰 מס וקופה'],['wk','👷 עובדים'],['isl','🏘️ מרכז היישוב'],['pj','🏗️ פרויקטים'],['flag','🏳️ עצמאות']];
  const A=f=>{ACT.push(f);return ACT.length-1};
  function body(){ACT=[];const pop=POP(),L=GOV.last||{taxI:Math.round(pop*GOV.tax*.5),biz:0,wage:WAGES()};let h='';
   if(cur==='home'){if(GOV.sug)h+='<div class="cd" style="border-color:#9b59b6"><b>💬 הסגנית מאיה מציעה:</b><div style="margin:4px 0 8px">'+esc(GOV.sug.t)+'</div><button class="b" data-a="'+A(()=>{const s=GOV.sug;GOV.dec[s.k]=1;GOV.sug=null;s.a();lg2('👍 אושר: '+s.t.slice(0,40))})+'">אשר</button> <button class="b g" data-a="'+A(()=>{GOV.dec[GOV.sug.k]=1;GOV.sug=null})+'">לא עכשיו</button></div>';
@@ -2783,6 +2791,15 @@ setTimeout(()=>{try{
    '<div class="cd"><b>קופת האי: '+GOV.tr+' ₪</b><div class="row"><span class="t">הכנסה ממס (כל 20 שניות)</span><b>+'+L.taxI+'</b></div><div class="row"><span class="t">הכנסה מעסקים</span><b>+'+L.biz+'</b></div><div class="row"><span class="t">משכורות</span><b>−'+L.wage+'</b></div><div class="row"><span class="t">מאזן</span><b style="color:'+(L.taxI+L.biz-L.wage>=0?'#2ecc71':'#e74c3c')+'">'+(L.taxI+L.biz-L.wage)+'</b></div></div>'+
    '<div class="cd"><b>העברה מהארנק שלך ('+money+' ₪)</b><div class="row">'+[100,500].map(v=>'<button class="b g" data-a="'+A(()=>{if(money<v)return toast('אין מספיק בארנק','#e67e22');money-=v;GOV.tr+=v;snd('cash')})+'">העבר '+v+' ₪</button>').join(' ')+'</div></div>'}
   else if(cur==='wk'){h+='<div class="cd"><small style="color:#aab">עובדי האי מקבלים משכורת מהקופה כל 20 שניות. אם אין כסף, הם מתפטרים.</small>'+Object.keys(WK).map(k=>{const w=WK[k];return '<div class="row"><span class="t">'+w.ic+' '+w.n+': <b>'+GOV.w[k]+'</b><small>'+w.d+' · '+w.pay+' ₪ לכל עובד</small></span><button class="b g" data-a="'+A(()=>{if(GOV.w[k]>0){GOV.w[k]--;snd('tick')}})+'">−</button><button class="b" data-a="'+A(()=>{GOV.w[k]++;snd('cash');lg2('🤝 הועסק: '+w.n)})+'">+ העסק</button></div>'}).join('')+'</div>'}
+  else if(cur==='isl'){const IA=window.__islApi;if(!IA)h+='<div class="cd">טוען…</div>';else{const B=IA.blds(),un=B.filter(b=>!b.conn);
+    h+='<div class="cd"><b>🏘️ מרכז היישוב: קנייה מקופת האי ('+GOV.tr+' ₪)</b><small style="color:#aab;display:block">כל מה שאפשר לקנות במרכז היישוב, עכשיו גם כאן. החשבון יורד מהקופה ולא מהארנק.</small>'+
+     '<div class="row"><span class="t">⚡ ממתינים לחיבור: <b>'+un.length+'</b> · חשמלאים: <b>'+GOV.w.e+'</b><small>'+(un.length&&!GOV.w.e?'אין חשמלאים: אתה מחבר בעצמך, או העסק חשמלאים':GOV.w.e?'החשמלאים מחברים לבד כל מבנה חדש':'הכול מחובר')+'</small></span>'+
+     '<button class="b" data-a="'+A(()=>{GOV.w.e++;snd('cash');lg2('🤝 הועסק: חשמלאי')})+'">+ חשמלאי</button>'+(GOV.w.e?'<button class="b g" data-a="'+A(()=>{GOV.w.e--;snd('tick')})+'">−</button>':'')+'</div>'+
+     IA.BK.map(t=>{const d=IA.BT[t],c=IA.cost(t),n=B.filter(b=>b.t===t).length,cn=B.filter(b=>b.t===t&&b.conn).length;
+      return '<div class="row"><span class="t">'+esc(d.n)+' · '+c+' ₪<small>'+esc(d.d)+' · יש '+n+(n?' ('+cn+' מחוברים)':'')+'</small></span><button class="b" data-a="'+A(()=>{
+       if(!IA.tutOK())return toast('סיים קודם את שלב ההדרכה','#e67e22');if(GOV.tr<c){snd('deny');return toast('אין מספיק בקופה ('+c+' ₪). העלה מס או העבר כסף מהארנק בלשונית "מס וקופה".','#e67e22',5000)}
+       const m0=money;money+=c;let ok=false;try{ok=!!IA.placeB(t)}catch(e){}if(money<m0+c-.5){GOV.tr-=c;money=m0;lg2('🏘️ נקנה מהקופה: '+d.n);if(!GOV.w.e)toast('נקנה: '+d.n+'. כדי שיחובר לבד, העסק חשמלאים.','#f1c40f',4500)}else money=m0})+'">קנה</button></div>'}).join('')+
+     '<div class="row"><span class="t">👥 עיסוקים לתושבים<small>התאמה אוטומטית לפי מה שהאי צריך עכשיו</small></span><button class="b g" data-a="'+A(()=>IA.autoJobs())+'">התאם</button></div></div>'}}
   else if(cur==='pj'){if(GOV.q.length)h+='<div class="cd"><b>בתור לבנייה</b>'+GOV.q.map((j,i)=>'<div class="row"><span class="t">'+PJ[j.id].ic+' '+esc(PJ[j.id].n)+(i===0?'<div class="bar"><b style="width:'+Math.round(100*j.p/PJ[j.id].pts)+'%"></b></div>':'')+'</span></div>').join('')+(GOV.w.b?'':'<div style="color:#f1c40f">⚠️ אין בנאים: העסק בנאים בלשונית "עובדים"</div>')+'</div>';
    h+='<div class="cd"><b>פרויקטים (מתשלום מקופת האי: '+GOV.tr+' ₪)</b>'+Object.keys(PJ).map(id=>{const p=PJ[id];if(p.ok&&!p.ok())return '';const r=canQ(id);return '<div class="row"><span class="t">'+p.ic+' '+esc(p.n)+' · '+p.c+' ₪<small>'+esc(p.d)+(r?' · '+esc(r):'')+'</small></span><button class="b" data-a="'+A(()=>queue(id))+'"'+(r?' disabled':'')+'>בנה</button></div>'}).join('')+'</div>'}
   else if(cur==='flag'){const q=indepOk();if(GOV.indep)h+='<div class="cd" style="text-align:center"><b>🎉 מדינת '+esc(GOV.name)+'</b><div><img src="'+flagCanvas(240,150).toDataURL()+'" style="margin-top:8px;border-radius:6px;max-width:60%"></div></div>';
@@ -3698,7 +3715,8 @@ function garments(a,S){const KK=a.K,W=KK.wpos,hip=W.Hips.y,nk=W.Neck.y,knee=W.Le
 /* מדים אחידים לפי תפקיד: מי שעושה אותה עבודה לבוש אותו דבר, כמו במקום עבודה אמיתי */
 function uni19(S,g){let lab='';try{const h=g.querySelector&&g.querySelector('[heb]');lab=h?String((h.getAttribute('heb')||{}).t||''):''}catch(e){}
  const set=o=>{Object.assign(S,o);S.outfit='suit';if(o.helmet!==undefined)S.hairStyle=o.helmet?'none':(S.fem?'long':'short')};
- if(/פועל בניין/.test(lab))set({rk:'build',helmet:'#f5d000',vest:null,vestC:'#ff7a00',top:'#6b7380',pants:'#3a4a63',garm:['vest']});
+ if(/חשמלאי/.test(lab))set({rk:'elec',helmet:'#2d6fd6',vest:null,vestC:'#ff7a00',top:'#1f4e8c',pants:'#2b3340',garm:['vest']});
+ else if(/פועל בניין/.test(lab))set({rk:'build',helmet:'#f5d000',vest:null,vestC:'#ff7a00',top:'#6b7380',pants:'#3a4a63',garm:['vest']});
  else if(/מהנדס|מדריך|מפקח/.test(lab))set({rk:'eng',helmet:'#f2f2f2',vest:null,vestC:'#c8e64a',top:'#2f6fb3',pants:'#394150',garm:['vest']});
  else if(/גינון|גנן/.test(lab))set({rk:'garden',helmet:null,vest:null,vestC:'#c8e64a',top:'#2e7d32',pants:'#3b4a3a',garm:['vest']});
  else if(/שליח/.test(lab))set({rk:'courier',helmet:null,vest:null,top:'#f39c12',pants:'#1d2a44',look:1,garm:[]});
@@ -5487,6 +5505,37 @@ requestAnimationFrame(frame);
 window.__fleet={F,at,LEN,PTS};
 if(QA)window.__m29={F,at,LEN,callAmb:()=>{tAmb=0}};
 }catch(e){console.warn('mod29',e)}})();
+
+/* =====================================================================
+   mod30: צוות החשמלאים של הממשלה – הולכים בעצמם לכל מבנה חדש שנקנה, עובדים עליו כמה שניות ומחברים אותו
+   ===================================================================== */
+(function(){try{
+const NAMES=[['אבי',0],['רונית',1],['סאמר',0],['יעל',1]],DEPOT=[6.5,-14.2];
+const CREW=[];
+function mk(i){const [nm,fem]=NAMES[i%NAMES.length];let h=null;
+ try{h=human({pts:DEPOT[0]+(i*.8)+',0,'+DEPOT[1]+'|'+(DEPOT[0]+i*.8)+',0,'+(DEPOT[1]+.01),mode:'walk',skin:['#e0ac86','#c88f65','#8d5524','#f1c27d'][i%4],shirt:'#1f4e8c',pants:'#2b3340',hair:fem?'#5a3a22':'#222',fem:fem,sleeve:1});
+  E('a-entity',{heb:{t:nm+' · '+(fem?'חשמלאית':'חשמלאי'),w:1.5,h:.2,bg:'rgba(0,0,0,.6)',c:'#fff',s:34},position:'0 2.15 0','look-at':'#cam'},h);
+  h.setAttribute('walker',{pts:DEPOT[0]+(i*.8)+',0,'+DEPOT[1]+'|'+(DEPOT[0]+i*.8)+',0,'+(DEPOT[1]+.01),mode:'walk',sp:1.25});h.work='hit'}catch(e){console.warn('m30 human',e)}
+ return {h,nm:nm+(fem?' החשמלאית':' החשמלאי'),st:'idle',b:null,t:0}}
+function walkTo(c,x,z){c.dst=[x,z];const w=c.h.components&&c.h.components.walker;if(!w)return false;const o=c.h.object3D.position;let P=[[o.x,0,o.z],[x,0,z]];
+ try{if(window.__route)P=window.__route([o.x,0,o.z],[x,0,z])}catch(e){}w.P=P.map(p=>[p[0],0,p[2]]);w.i=Math.min(1,w.P.length-1);w.run=true;w.w=0;return true}
+const arrived=c=>{const w=c.h.components&&c.h.components.walker,o=c.h.object3D.position;if(!c.dst)return true;
+ /* אם מסלול ההליכה אופס (רכיב ההליכה אותחל מחדש), מחשבים אותו שוב */
+ if(w&&w.P){const q=w.P[w.P.length-1];if(Math.hypot(q[0]-c.dst[0],q[2]-c.dst[1])>2.5){walkTo(c,c.dst[0],c.dst[1]);return false}
+  return w.i>=w.P.length-1&&Math.hypot(q[0]-o.x,q[2]-o.z)<.5}return Math.hypot(c.dst[0]-o.x,c.dst[1]-o.z)<2.5};
+setInterval(()=>{try{const G=window.__GOV,IA=window.__islApi;if(!G||!IA)return;const want=Math.min(4,G.w.e||0);
+ while(CREW.length<want){const c=mk(CREW.length);if(!c.h)break;CREW.push(c);try{toast('⚡ '+c.nm+' הצטרף לצוות החשמל של האי.','#3498db',3000)}catch(e){}}
+ while(CREW.length>want){const c=CREW.pop();try{c.h.parentNode&&c.h.parentNode.removeChild(c.h)}catch(e){}}
+ const taken=new Set(CREW.filter(c=>c.b).map(c=>c.b.id)),now=performance.now();
+ CREW.forEach((c,i)=>{c.t+=.5;
+  if(c.st==='idle'||c.st==='home'){const b=IA.blds().find(b=>!b.conn&&!taken.has(b.id));if(b){c.b=b;taken.add(b.id);c.st='go';c.t=0;walkTo(c,b.x+1.6,b.z+1.6)}
+   else if(c.st==='idle'){c.st='home';walkTo(c,DEPOT[0]+i*.9,DEPOT[1])}}
+  else if(c.st==='go'){if(c.b.conn){c.st='idle';c.b=null;return}if(arrived(c)||c.t>75){c.st='work';c.t=0;c.h.hold17=now+7000;
+    try{c.h.look17=[c.b.x,c.b.z];c.tag=E('a-entity',{heb:{t:'🔧 מחבר: '+IA.BT[c.b.t].n,w:1.6,h:.22,bg:'rgba(31,78,140,.9)',c:'#fff',s:34},position:'0 2.45 0','look-at':'#cam'},c.h)}catch(e){}}}
+  else if(c.st==='work'){if(c.t>=7){try{window.__autoConn(c.b.id,c.nm)}catch(e){}try{c.tag&&c.tag.parentNode.removeChild(c.tag)}catch(e){}c.tag=null;c.h.look17=null;c.b=null;c.st='idle';c.t=0}}
+ })}catch(e){if(!window.__m30e){window.__m30e=1;console.warn('m30',e)}}},500);
+if(/[?&]qa=1/.test(location.search))window.__m30={CREW};
+}catch(e){console.warn('mod30',e)}})();
 
 /* ===== שכבת תיקוני הקמפוס (מוזרקת בבנייה, בתוך סגירת המשחק). לא משנה את הלוגיקה המקורית ===== */
 try{(function(){
