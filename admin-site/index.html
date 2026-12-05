@@ -347,6 +347,67 @@ input[type=time]{min-height:48px;padding:0 14px;border-radius:13px;border:1px so
   .two{grid-template-columns:1fr}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+/* ---------- עורך תוכן הקמפוס ---------- */
+.cn-head{display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap}
+.cn-head .tx{flex:1;min-width:220px}
+.cn-head h3{margin:0 0 4px}
+.cn-live{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--mute);margin-top:6px}
+.cn-live i{width:8px;height:8px;border-radius:9px;background:var(--green);box-shadow:0 0 0 4px rgba(52,209,127,.18);animation:cnp 1.6s infinite}
+@keyframes cnp{50%{box-shadow:0 0 0 8px rgba(52,209,127,0)}}
+.cn-chips{display:flex;gap:6px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none;position:sticky;top:0;z-index:4;background:linear-gradient(var(--bg) 75%,transparent)}
+.cn-chips button{flex:none;padding:7px 13px;border-radius:99px;border:1px solid var(--line);background:var(--card);font-weight:700;font-size:13.5px}
+.cn-sec h3{display:flex;align-items:center;gap:8px}
+.cn-sec h3 .rs{margin-inline-start:auto;font-size:12.5px;font-weight:700;color:var(--mute);background:none;border:0;text-decoration:underline}
+.cn-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.cn-row{display:grid;grid-template-columns:auto 1fr;gap:12px;padding:12px;border-radius:14px;background:rgba(2,10,6,.35);border:1px solid var(--line);margin-top:10px}
+.cn-row.off{opacity:.55}
+.cn-row img,.cn-row .emo{width:64px;height:64px;object-fit:contain;border-radius:14px;display:grid;place-items:center;font-size:34px;background:rgba(255,255,255,.04)}
+.cn-row .f{display:flex;flex-direction:column;gap:8px;min-width:0}
+.cn-row .f input,.cn-row .f select,.cn-row .f textarea{min-height:42px}
+.cn-row .f textarea{min-height:64px}
+.cn-tools{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.cn-tools button,.cn-ib{min-width:38px;height:38px;border-radius:11px;border:1px solid var(--line);background:var(--card2);font-weight:700;padding:0 10px}
+.cn-tools button:disabled{opacity:.3}
+.cn-tools label{flex-direction:row;align-items:center;gap:6px;font-size:13.5px}
+.cn-em{display:grid;grid-template-columns:52px 1fr 1fr;gap:8px;padding:10px;border-radius:14px;background:rgba(2,10,6,.35);border:1px solid var(--line);margin-top:8px}
+.cn-em input{min-height:42px;min-width:0}
+.cn-em .ph{direction:ltr;text-align:right}
+.cn-em .cn-tools{grid-column:1/-1}
+.cn-mod{display:inline-block;font-size:11.5px;font-weight:800;padding:2px 8px;border-radius:99px;background:rgba(245,184,61,.15);color:var(--amber);margin-inline-start:6px}
+.cn-prev{margin-top:12px;padding:12px 14px;border-radius:14px;border:1px dashed var(--line)}
+.cn-prev .lb{font-size:12px;color:var(--mute);font-weight:700;margin-bottom:6px}
+.cn-bn{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border-radius:14px;border:1px solid}
+.cn-bn .bi{font-size:24px}.cn-bn b{display:block}.cn-bn p{margin:2px 0 0;font-size:14px}
+.cn-bn .bb{display:inline-block;margin-top:6px;padding:5px 12px;border-radius:10px;font-weight:800;font-size:13.5px}
+.cn-bn.t-g{background:rgba(57,255,122,.08);border-color:rgba(57,255,122,.45)}.cn-bn.t-g .bb{background:#39ff7a;color:#04210f}
+.cn-bn.t-y{background:rgba(255,210,63,.09);border-color:rgba(255,210,63,.5)}.cn-bn.t-y .bb{background:#FFD23F;color:#2a1c00}
+.cn-bn.t-r{background:rgba(255,93,108,.10);border-color:rgba(255,93,108,.55)}.cn-bn.t-r .bb{background:#ff5d6c;color:#fff}
+.cn-bn.t-b{background:rgba(79,179,255,.10);border-color:rgba(79,179,255,.5)}.cn-bn.t-b .bb{background:#4FB3FF;color:#031025}
+#cnBar{position:fixed;inset-inline:0;bottom:calc(var(--nav) + env(safe-area-inset-bottom,0px) + 10px);z-index:30;display:flex;justify-content:center;pointer-events:none;transform:translateY(calc(100% + 140px));visibility:hidden;transition:transform .3s var(--ease),visibility .3s}
+#cnBar.on{transform:none;visibility:visible}
+#cnBar .in{pointer-events:auto;display:flex;align-items:center;gap:10px;padding:10px 10px 10px 14px;margin:0 12px;border-radius:16px;background:#10301f;border:1px solid var(--amber);box-shadow:0 14px 40px rgba(0,0,0,.5);max-width:620px;width:100%}
+#cnBar .in span{flex:1;font-weight:700;font-size:14px}
+@media (min-width:901px){#cnBar{bottom:16px;padding-inline-start:var(--side)}}
+#cnTour{position:fixed;inset:0;z-index:80}
+#cnTour .hole{position:fixed;border-radius:16px;box-shadow:0 0 0 9999px rgba(1,8,4,.78);transition:all .38s var(--ease);pointer-events:none}
+#cnTour .hole::after{content:"";position:absolute;inset:-5px;border-radius:20px;border:3px solid var(--amber);animation:cnt 1.4s ease-in-out infinite}
+#cnTour .hole.c::after{display:none}
+@keyframes cnt{50%{opacity:.35;transform:scale(1.02)}}
+#cnTour .bub{position:fixed;inset-inline:12px;max-width:440px;margin:0 auto;background:#fff;color:#0b2216;border-radius:20px;padding:16px;box-shadow:0 18px 50px rgba(0,0,0,.5);transition:top .38s var(--ease),bottom .38s var(--ease);animation:cnb .35s var(--ease)}
+@keyframes cnb{from{opacity:0;transform:translateY(10px)}}
+#cnTour .hd{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+#cnTour .ic{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-size:24px;background:linear-gradient(180deg,#e3f8ec,#c6efd8);flex:none}
+#cnTour h4{margin:0;flex:1;font:900 18px/1.2 'Rubik','Heebo',sans-serif}
+#cnTour .x{border:0;background:none;color:#5d7768;font-weight:700;font-size:13px;padding:6px}
+#cnTour p{margin:0;font-size:15px;line-height:1.55;color:#20382a}
+#cnTour .ft{display:flex;align-items:center;gap:8px;margin-top:14px}
+#cnTour .dots{display:flex;gap:5px;flex:1}
+#cnTour .dots i{width:7px;height:7px;border-radius:9px;background:#cfe0d6;transition:.25s}
+#cnTour .dots i.on{width:20px;background:#24B56A}
+#cnTour .ft button{min-height:40px;padding:0 16px;border-radius:12px;font-weight:800;border:0;white-space:nowrap}
+#cnTour .nx{background:linear-gradient(180deg,#41DD8A,#24B56A);color:#03140B}
+#cnTour .pv{background:#edf4f0;color:#2e4a3a}
 </style>
 <link rel="stylesheet" href="notif.css">
 <script src="notif.js"></script>
@@ -404,7 +465,7 @@ input[type=time]{min-height:48px;padding:0 14px;border-radius:13px;border:1px so
 <symbol id="i-flag" viewBox="0 0 24 24"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><path d="M4 22v-7"/></symbol>
 <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></symbol>
 <symbol id="i-spark" viewBox="0 0 24 24"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></symbol>
-<symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
+<symbol id="i-edit" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></symbol><symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
 <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
 <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 1 1 12 0v5l1.5 2h-15z"/><path d="M10 20a2 2 0 0 0 4 0"/></symbol>
 <symbol id="i-chev" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
@@ -421,6 +482,7 @@ input[type=time]{min-height:48px;padding:0 14px;border-radius:13px;border:1px so
     <button type="button" data-tab="coh" aria-selected="false"><svg class="i"><use href="#i-cap"/></svg><span class="lb">מחזורים</span><i></i></button>
     <button type="button" data-tab="ann" aria-selected="false"><svg class="i"><use href="#i-mega"/></svg><span class="lb">הודעות</span><i></i></button>
     <button type="button" data-tab="asg" aria-selected="false"><svg class="i"><use href="#i-pin"/></svg><span class="lb">משימות</span><i></i></button>
+    <button type="button" data-tab="cnt" aria-selected="false"><svg class="i"><use href="#i-edit"/></svg><span class="lb">תוכן הקמפוס</span><i></i></button>
     <button type="button" data-tab="log" aria-selected="false"><svg class="i"><use href="#i-cal"/></svg><span class="lb">יומן</span><i></i></button>
     <button type="button" data-tab="set" aria-selected="false"><svg class="i"><use href="#i-gear"/></svg><span class="lb">הגדרות</span><i></i></button>
   </nav>
@@ -459,11 +521,13 @@ input[type=time]{min-height:48px;padding:0 14px;border-radius:13px;border:1px so
 <p class="upd" id="upd"></p>
 <div class="list" id="list" aria-live="polite"></div>
 </div>
-<div class="tpane" id="t-class" hidden></div><div class="tpane" id="t-qs" hidden></div><div class="tpane" id="t-coh" hidden></div><div class="tpane" id="t-ann" hidden></div><div class="tpane" id="t-asg" hidden></div><div class="tpane" id="t-log" hidden></div><div class="tpane" id="t-set" hidden></div>
+<div class="tpane" id="t-class" hidden></div><div class="tpane" id="t-qs" hidden></div><div class="tpane" id="t-coh" hidden></div><div class="tpane" id="t-ann" hidden></div><div class="tpane" id="t-asg" hidden></div><div class="tpane" id="t-cnt" hidden></div><div class="tpane" id="t-log" hidden></div><div class="tpane" id="t-set" hidden></div>
 </main>
 </div>
 
 <!-- כרטיס משתמש -->
+<div id="cnBar" aria-live="polite"><div class="in"><span id="cnBarT">יש שינויים שעוד לא פורסמו</span><button class="btn sec sm" type="button" id="cnUndo">ביטול</button><button class="btn sm" type="button" id="cnSave2">💾 שמירה ופרסום</button></div></div>
+<div id="cnTour" hidden><div class="hole"></div><div class="bub" role="dialog"></div></div>
 <div id="sheet" hidden role="dialog" aria-modal="true" aria-labelledby="sName"><div class="in" id="sheetIn"></div></div>
 <div id="toast" role="status"></div>
 
@@ -864,7 +928,7 @@ function setTab(t){TAB=t;document.querySelectorAll('.tabs [data-tab]').forEach(f
   try{localStorage.setItem('hmadm-tab',t)}catch(e){}renderTab();loadExtra();
   var ab=document.querySelector('.tabs [aria-selected="true"]');if(ab&&ab.scrollIntoView&&innerWidth<=900)try{ab.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'})}catch(e){}}
 function renderTab(){try{
-  if(TAB==='class')renderClass();else if(TAB==='qs')renderQs();else if(TAB==='coh')renderCoh();else if(TAB==='ann')renderAnn();else if(TAB==='asg')renderAsg();else if(TAB==='log')renderLog();else if(TAB==='set')renderSet();
+  if(TAB==='class')renderClass();else if(TAB==='qs')renderQs();else if(TAB==='coh')renderCoh();else if(TAB==='ann')renderAnn();else if(TAB==='asg')renderAsg();else if(TAB==='log')renderLog();else if(TAB==='cnt')renderCnt();else if(TAB==='set')renderSet();
   var nr=REP.filter(function(x){return x.status==='open'}).length,b=document.querySelector('[data-tab="qs"] i');if(b)b.textContent=nr?nr:'';
   var np=ROWS.filter(function(x){return x.st==='pend'}).length,bu=document.querySelector('[data-tab="users"] i');if(bu)bu.textContent=np?np:'';
   renderHello();
@@ -988,7 +1052,7 @@ var ACT={profile:'עדכון משתמש',temp_password:'סיסמה זמנית',d
 function logTxt(x){var d=x.details||{},a=x.action,p=a.split(':');
   if(a==='profile'){var o=[];if('approved' in d)o.push(d.approved?'אושר':'נחסם');if(d.role)o.push('תפקיד: '+({student:'משתמש',staff:'סגל',admin:'מנהל'}[d.role]||d.role));if('cohort' in d)o.push('מחזור: '+(cohName(d.cohort)||'ללא'));if('courses' in d)o.push('קורסים: '+(d.courses?d.courses.map(function(k){return CRS[k]?CRS[k].t:k}).join(', '):'לפי המחזור'));if('until' in d)o.push('תוקף: '+(d.until?new Date(d.until).toLocaleDateString('he-IL'):'ללא'));return esc(d.name||'')+' · '+o.join(' · ')}
   if(a==='reminders')return d.count+' תלמידים (לא נכנסו '+d.days+' ימים)';
-  if(p.length===2){var T={cohorts:'מחזור',announcements:'הודעה',assignments:'משימה',question_fixes:'תיקון שאלה',app_settings:'הגדרות'}[p[0]]||p[0],O={insert:'נוסף/ה',update:'עודכן/ה',delete:'נמחק/ה'}[p[1]]||p[1];return T+' '+O+(d.name?': '+esc(d.name):'')+(d.course&&CRS[d.course]?' ('+CRS[d.course].t+')':'')}
+  if(p.length===2){var T={cohorts:'מחזור',announcements:'הודעה',assignments:'משימה',question_fixes:'תיקון שאלה',app_settings:'הגדרות',campus_content:'תוכן הקמפוס'}[p[0]]||p[0],O={insert:'נוסף/ה',update:'עודכן/ה',delete:'נמחק/ה'}[p[1]]||p[1];return T+' '+O+(d.name?': '+esc(d.name):'')+(d.course&&CRS[d.course]?' ('+CRS[d.course].t+')':'')}
   return esc(d.name||'')}
 function logHtml(){return LOG.length?'<div class="logl">'+LOG.map(function(x){var u=rowById(x.actor);
   return '<div><span class="mute">'+dt(x.created_at)+'</span><b>'+esc(u?(u.full_name||u.email):x.actor?'?':'מערכת')+'</b><span>'+esc(ACT[x.action]||'')+'</span><span>'+logTxt(x)+'</span></div>'}).join('')+'</div>':'<p class="note">היומן ריק.</p>'}
@@ -1102,6 +1166,148 @@ function cert(r,c){var o=cstat(r,c),nm=r.full_name||r.email,d=new Date().toLocal
    '.np{position:fixed;top:10px;left:10px;padding:10px 18px;font-size:15px;background:#145c33;color:#fff;border:0;border-radius:8px;cursor:pointer}</style></head><body><button class="np" onclick="print()">הדפסה / שמירה כ־PDF</button><div class="c"><div class="f">'+
    '<img class="l" src="'+logo+'" alt="">'+'<h1>תעודת סיום</h1><h2>ביה״ס חממ״ה להכשרות טכנולוגיות</h2><div>מוענקת בזאת ל</div><div class="n">'+esc(nm)+'</div><div class="t">על סיום קורס <b>'+esc(CRS[c].t)+'</b> בקמפוס הדיגיטלי</div>'+(det?'<div class="d">'+esc(det)+'</div>':'')+'<div class="d">'+d+'</div>'+
    '<div class="s"><div>מדריך/ת הקורס</div><div>מנהל/ת בית הספר</div></div></div><div class="ft">תעודה פנימית של ביה״ס חממ״ה. אינה מחליפה תעודת גמר של משרד העבודה.</div></div></body></html>');w.document.close()}
+
+/* ---------- 9. תוכן הקמפוס: עריכה, הוספה ושינוי של מה שמוצג בקמפוס חממ״ה ---------- */
+var CN={cat:null,v:null,t:null,by:null,dr:null,loading:null},CN_TONES=[['g','ירוק'],['y','צהוב'],['r','אדום'],['b','כחול']],CN_BADGES=['חדש','מומלץ','עודכן','בקרוב','חובה'];
+function cnClone(o){return JSON.parse(JSON.stringify(o==null?{}:o))}
+function cnLoad(force){if(CN.loading&&!force)return CN.loading;
+  CN.loading=Promise.all([CN.cat?Promise.resolve(CN.cat):fetch('campus-cards.json',{cache:'no-cache'}).then(function(r){return r.json()}),sb.from('campus_content').select('v,updated_at,updated_by').eq('k','campus').maybeSingle()])
+   .then(function(a){CN.cat=a[0];if(a[1].error)throw a[1].error;var d=a[1].data||{};CN.v=d.v||{};CN.t=d.updated_at||null;CN.by=d.updated_by||null;if(!CN.dr||force)CN.dr=cnClone(CN.v);if(TAB==='cnt')renderCnt()})
+   .catch(function(e){CN.loading=null;toast(he(e),true)});return CN.loading}
+function cnDirty(){return CN.v&&JSON.stringify(cnClean(CN.dr))!==JSON.stringify(cnClean(CN.v))}
+function cnClean(v){var o=cnClone(v);
+  if(o.cards){Object.keys(o.cards).forEach(function(k){var c=o.cards[k];Object.keys(c).forEach(function(f){if(c[f]===''||c[f]===false||c[f]==null)delete c[f]});if(!Object.keys(c).length)delete o.cards[k]});if(!Object.keys(o.cards).length)delete o.cards}
+  if(o.hero){Object.keys(o.hero).forEach(function(f){if(!String(o.hero[f]||'').trim())delete o.hero[f]});if(!Object.keys(o.hero).length)delete o.hero}
+  if(o.extra){o.extra=o.extra.filter(function(x){return x&&String(x.t||'').trim()});if(!o.extra.length)delete o.extra}
+  if(o.banner&&!o.banner.on&&!o.banner.title&&!o.banner.text)delete o.banner;
+  return o}
+function cnBar(){var b=$('cnBar');if(b)b.classList.toggle('on',TAB==='cnt'&&!!cnDirty())}
+function cnGet(path){var o=CN.dr,p=path.split('.');for(var i=0;i<p.length;i++){if(o==null)return undefined;o=o[p[i]]}return o}
+function cnSet(path,val){var o=CN.dr,p=path.split('.');for(var i=0;i<p.length-1;i++){var k=p[i];if(o[k]==null||typeof o[k]!=='object')o[k]=/^\d+$/.test(p[i+1])?[]:{};o=o[k]}o[p[p.length-1]]=val}
+function cnEmerg(){if(!CN.dr.emerg||!Array.isArray(CN.dr.emerg.list))CN.dr.emerg={list:cnClone(CN.cat.emerg.list),note:CN.dr.emerg&&CN.dr.emerg.note!=null?CN.dr.emerg.note:CN.cat.emerg.note};return CN.dr.emerg}
+function cnSecOrder(sec){var C=CN.dr.cards||{};return sec.cards.map(function(c,i){return {c:c,i:i,o:C[c.k]&&C[c.k].ord!=null?C[c.k].ord:i}}).sort(function(a,b){return a.o-b.o||a.i-b.i}).map(function(x){return x.c})}
+function cnInp(path,ph,extra){var v=cnGet(path);return '<input type="text" data-cf="'+esc(path)+'" value="'+esc(v==null?'':v)+'" placeholder="'+esc(ph||'')+'"'+(extra||'')+'>'}
+function cnTa(path,ph,rows){var v=cnGet(path);return '<textarea data-cf="'+esc(path)+'" rows="'+(rows||2)+'" placeholder="'+esc(ph||'')+'">'+esc(v==null?'':v)+'</textarea>'}
+function cnSel(path,list,def){var v=cnGet(path);if(v==null)v=def;return '<select data-cf="'+esc(path)+'">'+list.map(function(o){return '<option value="'+esc(o[0])+'"'+(String(o[0])===String(v)?' selected':'')+'>'+esc(o[1])+'</option>'}).join('')+'</select>'}
+function cnChk(path,label){return '<label><input type="checkbox" data-cf="'+esc(path)+'"'+(cnGet(path)?' checked':'')+'> '+label+'</label>'}
+function cnBnPrev(){var B=CN.dr.banner||{};if(!B.on||!(B.title||B.text))return '<div class="lb">תצוגה מקדימה</div><p class="note" style="margin:0">ההודעה כבויה, ולכן היא לא מוצגת בקמפוס.</p>';
+  return '<div class="lb">כך זה ייראה בדף הבית של הקמפוס</div><div class="cn-bn t-'+esc(B.tone||'g')+'"><span class="bi">'+esc(B.ic||'📢')+'</span><div>'+(B.title?'<b>'+esc(B.title)+'</b>':'')+(B.text?'<p>'+esc(B.text).replace(/\n/g,'<br>')+'</p>':'')+(B.url?'<span class="bb">'+esc(B.btn||'לפרטים')+' ←</span>':'')+'</div></div>'}
+function renderCnt(){var el=$('t-cnt'),A=isAdmin();if(!el)return;
+  if(!CN.cat||!CN.v){el.innerHTML='<p class="upd">טוען את תוכן הקמפוס…</p>';cnLoad();return}
+  var D=CN.dr,cat=CN.cat,by=CN.by&&rowById(CN.by),H=cat.hero,E=D.emerg&&Array.isArray(D.emerg.list)?D.emerg:null,dis=A?'':' disabled';
+  var h='<div class="sec cn-head" id="cnHead"><div class="tx"><h3>✏️ תוכן הקמפוס</h3><p class="note" style="margin:0">כאן משנים את מה שהתלמידים רואים בקמפוס חממ״ה: הודעה בראש דף הבית, הכותרת הראשית, כרטיס החירום והכרטיסים של הקורסים, הסימולציות והמשחקים. אחרי <b>שמירה ופרסום</b> הקמפוס מתעדכן אצל כולם לבד, תוך שניות.</p>'+
+    '<span class="cn-live"><i></i>'+(CN.t?'פורסם לאחרונה '+ago(CN.t)+(by?' · '+esc(by.full_name||by.email):''):'עוד לא פורסמו שינויים. כרגע מוצג התוכן המקורי')+'</span></div>'+
+    '<div class="acts2"><button class="btn sm" type="button" id="cnTourB">▶ הדרכה</button><button class="btn sec sm" type="button" id="cnHist">🕘 גרסאות</button><a class="btn sec sm" href="'+esc(APP_URL)+'" target="_blank" rel="noopener">פתיחת הקמפוס ↗</a></div></div>';
+  h+='<nav class="cn-chips" id="cnChips">'+[['cs-banner','📢 הודעה בראש הדף'],['cs-hero','🏠 כותרת ראשית'],['cs-emerg','🚨 כרטיס חירום'],['cs-cards','🧩 כרטיסים קיימים'],['cs-extra','➕ כרטיסים חדשים']].map(function(x){return '<button type="button" data-cngo="'+x[0]+'">'+x[1]+'</button>'}).join('')+'</nav>';
+  h+='<fieldset style="border:0;padding:0;margin:0"'+dis+'>';
+  /* הודעה */
+  h+='<div class="sec cn-sec" id="cs-banner"><h3>📢 הודעה בראש דף הבית</h3><div class="frm">'+cnChk('banner.on','<b>להציג את ההודעה בקמפוס</b>')+
+    '<div class="cn-grid"><label>אייקון'+cnInp('banner.ic','📢',' maxlength="4"')+'</label><label>צבע'+cnSel('banner.tone',CN_TONES,'g')+'</label></div>'+
+    '<label>כותרת'+cnInp('banner.title','למשל: מבחן דמה ביום חמישי',' maxlength="80"')+'</label><label>טקסט'+cnTa('banner.text','פרטים נוספים להודעה (לא חובה)',3)+'</label>'+
+    '<div class="cn-grid"><label>טקסט על הכפתור'+cnInp('banner.btn','לפרטים',' maxlength="24"')+'</label><label>לאן הכפתור מוביל'+cnInp('banner.url','https://… או #practice-elec',' dir="ltr"')+'</label></div>'+
+    cnChk('banner.lock','הודעה קבועה: בלי כפתור סגירה לתלמיד')+'</div><div class="cn-prev" id="cnBnPrev">'+cnBnPrev()+'</div>'+
+    '<p class="note">💡 כשמשנים את ההודעה ושומרים, היא חוזרת להופיע גם אצל מי שסגר את הגרסה הקודמת. בלי כפתור, משאירים את שדה הקישור ריק.</p></div>';
+  /* כותרת ראשית */
+  h+='<div class="sec cn-sec" id="cs-hero"><h3>🏠 הכותרת הראשית בדף הבית <button type="button" class="rs" data-cnrs="hero">שחזור למקור</button></h3><div class="frm">'+
+    '<label>המספר הבולט'+cnInp('hero.stat',H.stat,' maxlength="12"')+'</label><label>הטקסט ליד המספר'+cnInp('hero.statT',H.statT,' maxlength="90"')+'</label><label>משפט הפתיחה'+cnTa('hero.lead',H.lead,2)+'</label></div><p class="note">שדה ריק = הטקסט המקורי (מוצג באפור).</p></div>';
+  /* חירום */
+  var EL=E?E.list:cat.emerg.list;
+  h+='<div class="sec cn-sec" id="cs-emerg"><h3>🚨 כרטיס חירום'+(E?'<span class="cn-mod">נערך</span>':'')+' <button type="button" class="rs" data-cnrs="emerg">שחזור למקור</button></h3><p class="note" style="margin:0 0 4px">מופיע בקמפוס תחת בטיחות בעבודה. מספר שמשנים כאן מתעדכן גם בקישורים שבהוראות העזרה הראשונה.</p>'+
+    EL.map(function(x,i){var p='emerg.list.'+i+'.';return '<div class="cn-em"><input type="text" data-cf="'+p+'ic" data-em="1" value="'+esc(x.ic||'')+'" maxlength="4" aria-label="אייקון" style="text-align:center;font-size:20px;padding:0">'+
+      '<input type="text" data-cf="'+p+'name" data-em="1" value="'+esc(x.name||'')+'" placeholder="תפקיד / שם" aria-label="תפקיד">'+
+      '<input type="tel" class="ph" data-cf="'+p+'phone" data-em="1" value="'+esc(x.phone||'')+'" placeholder="050-0000000" aria-label="טלפון" style="min-height:42px;padding:0 12px;border-radius:13px;border:1px solid var(--line);background:rgba(2,10,6,.55)">'+
+      '<input type="text" data-cf="'+p+'sub" data-em="1" value="'+esc(x.sub||'')+'" placeholder="שורה קטנה (לא חובה)" aria-label="פירוט" style="grid-column:1/-1">'+
+      '<div class="cn-tools"><label><input type="checkbox" data-cf="'+p+'wa" data-em="1"'+(x.wa?' checked':'')+'> 💬 גם וואטסאפ</label><span style="flex:1"></span><button type="button" data-cnem="up|'+i+'"'+(i?'':' disabled')+' aria-label="למעלה">↑</button><button type="button" data-cnem="dn|'+i+'"'+(i<EL.length-1?'':' disabled')+' aria-label="למטה">↓</button><button type="button" data-cnem="del|'+i+'" aria-label="מחיקה">🗑️</button></div></div>'}).join('')+
+    '<div class="acts2" style="margin-top:10px"><button class="btn sec sm" type="button" data-cnem="add|0">＋ איש קשר</button></div>'+
+    '<label style="margin-top:12px">הערה מתחת לכרטיס<textarea data-cf="emerg.note" data-em="1" rows="3">'+esc(E&&E.note!=null?E.note:cat.emerg.note)+'</textarea></label></div>';
+  /* כרטיסים קיימים */
+  h+='<div class="sec cn-sec" id="cs-cards"><h3>🧩 הכרטיסים בקמפוס <button type="button" class="rs" data-cnrs="cards">שחזור הכול למקור</button></h3><p class="note" style="margin:0">משנים שם ותיאור, מסתירים כרטיס, מוסיפים תגית (כמו "חדש") ומשנים את הסדר בחצים. שדה ריק = הטקסט המקורי.</p>'+
+    cat.secs.map(function(sec){var L=cnSecOrder(sec);return '<h4 style="margin:16px 0 0">'+esc(sec.sec)+'</h4>'+L.map(function(c,i){var p='cards.'+c.k+'.',o=(D.cards||{})[c.k]||{},mod=o.t||o.d||o.hide||o.badge;
+      return '<div class="cn-row'+(o.hide?' off':'')+'"><img src="'+esc(APP_URL+c.img)+'" alt="" loading="lazy"><div class="f">'+
+        '<input type="text" data-cf="'+esc(p)+'t" value="'+esc(o.t||'')+'" placeholder="'+esc(c.t)+'" aria-label="שם הכרטיס">'+
+        '<textarea data-cf="'+esc(p)+'d" rows="2" placeholder="'+esc(c.d)+'" aria-label="תיאור">'+esc(o.d||'')+'</textarea>'+
+        '<div class="cn-tools"><select data-cf="'+esc(p)+'badge" aria-label="תגית" style="min-height:38px;padding:0 8px">'+[['','בלי תגית']].concat(CN_BADGES.map(function(b){return [b,'תגית: '+b]})).map(function(q){return '<option value="'+esc(q[0])+'"'+(q[0]===(o.badge||'')?' selected':'')+'>'+esc(q[1])+'</option>'}).join('')+'</select>'+
+        '<select data-cf="'+esc(p)+'bt" aria-label="צבע התגית" style="min-height:38px;padding:0 8px">'+[['','ירוק'],['y','צהוב'],['r','אדום'],['b','כחול']].map(function(q){return '<option value="'+q[0]+'"'+(q[0]===(o.bt||'')?' selected':'')+'>'+q[1]+'</option>'}).join('')+'</select>'+
+        '<label><input type="checkbox" data-cf="'+esc(p)+'hide" data-re="1"'+(o.hide?' checked':'')+'> הסתרה</label><span style="flex:1"></span>'+(mod?'<span class="cn-mod">נערך</span>':'')+
+        '<button type="button" data-cnmv="'+esc(sec.sec+'|'+c.k+'|-1')+'"'+(i?'':' disabled')+' aria-label="להקדים">↑</button><button type="button" data-cnmv="'+esc(sec.sec+'|'+c.k+'|1')+'"'+(i<L.length-1?'':' disabled')+' aria-label="לאחר">↓</button></div></div></div>'}).join('')}).join('')+'</div>';
+  /* כרטיסים חדשים */
+  var X=D.extra||[];
+  h+='<div class="sec cn-sec" id="cs-extra"><h3>➕ כרטיסים חדשים</h3><p class="note" style="margin:0">מוסיפים כרטיס שמוביל לקישור: טופס, סרטון, אתר או עמוד בקמפוס. הכרטיס מופיע בסוף החלק שבוחרים.</p>'+
+    X.map(function(x,i){var p='extra.'+i+'.';return '<div class="cn-row'+(x.hide?' off':'')+'"><span class="emo">'+esc(x.ic||'⭐')+'</span><div class="f">'+
+      '<div class="cn-grid"><label>איפה להציג'+cnSel(p+'sec',cat.secs.map(function(s0){return [s0.sec,s0.sec]}),cat.secs[0].sec)+'</label><label>צבע'+cnSel(p+'col',[['g','ירוק'],['y','צהוב'],['b','כחול'],['r','אדום'],['v','סגול']],'g')+'</label></div>'+
+      '<div class="cn-grid"><label>אייקון (אימוג׳י)<input type="text" data-cf="'+p+'ic" data-re="1" value="'+esc(x.ic||'')+'" maxlength="4" placeholder="⭐"></label><label>טקסט על הכפתור'+cnInp(p+'btn','פתיחה',' maxlength="24"')+'</label></div>'+
+      '<label>כותרת'+cnInp(p+'t','שם הכרטיס',' maxlength="60"')+'</label><label>תיאור'+cnTa(p+'d','משפט קצר על מה יש שם',2)+'</label><label>קישור'+cnInp(p+'url','https://…',' dir="ltr"')+'</label>'+
+      '<div class="cn-tools"><select data-cf="'+p+'badge" aria-label="תגית" style="min-height:38px;padding:0 8px">'+[['','בלי תגית']].concat(CN_BADGES.map(function(b){return [b,'תגית: '+b]})).map(function(q){return '<option value="'+esc(q[0])+'"'+(q[0]===(x.badge||'')?' selected':'')+'>'+esc(q[1])+'</option>'}).join('')+'</select>'+
+      '<label><input type="checkbox" data-cf="'+p+'hide" data-re="1"'+(x.hide?' checked':'')+'> הסתרה</label><span style="flex:1"></span>'+
+      '<button type="button" data-cnx="up|'+i+'"'+(i?'':' disabled')+' aria-label="למעלה">↑</button><button type="button" data-cnx="dn|'+i+'"'+(i<X.length-1?'':' disabled')+' aria-label="למטה">↓</button><button type="button" data-cnx="del|'+i+'" aria-label="מחיקה">🗑️</button></div></div></div>'}).join('')+
+    '<div class="acts2" style="margin-top:10px"><button class="btn sm" type="button" data-cnx="add|0">＋ כרטיס חדש</button></div></div>';
+  h+='</fieldset>'+(A?'<div class="acts2" style="margin:4px 0 90px"><button class="btn" type="button" id="cnSave">💾 שמירה ופרסום</button><button class="btn sec" type="button" id="cnReset">ביטול שינויים</button></div>':'<p class="note">רק מנהל יכול לערוך את תוכן הקמפוס.</p>');
+  var sy=window.scrollY;el.innerHTML=h;window.scrollTo(0,sy);cnBar();
+  if(!cnTourDone()&&A&&!cnTourShown){cnTourShown=true;setTimeout(cnTour,500)}}
+var cnTourShown=false;
+function cnSave(btn){if(!isAdmin())return;var v=cnClean(CN.dr),B=v.banner,B0=CN.v.banner||{};
+  if(B&&(B.title!==B0.title||B.text!==B0.text||B.url!==B0.url||!B.id))B.id=Date.now().toString(36);
+  var bad=[];(v.extra||[]).forEach(function(x){if(x.url&&!/^https?:\/\/\S+$/i.test(x.url)&&!/^#[\w\-\/]*$/.test(x.url))bad.push(x.t)});if(B&&B.url&&!/^https?:\/\/\S+$/i.test(B.url)&&!/^#[\w\-\/]*$/.test(B.url))bad.push('ההודעה');
+  if(bad.length){toast('קישור לא תקין ב: '+bad.join(', ')+'. קישור מתחיל ב־https:// או ב־#',true);return}
+  (v.emerg&&v.emerg.list||[]).forEach(function(x){x.phone=String(x.phone||'').trim()});
+  setBusy(btn,true,'מפרסם…');var b2=$('cnSave2');if(b2&&b2!==btn)b2.disabled=true;
+  sb.from('campus_content').upsert({k:'campus',v:v}).select('v,updated_at,updated_by').maybeSingle().then(function(r){if(r.error)throw r.error;
+    CN.v=r.data.v;CN.t=r.data.updated_at;CN.by=r.data.updated_by;CN.dr=cnClone(CN.v);renderCnt();toast('✅ פורסם! הקמפוס מתעדכן אצל כל התלמידים תוך שניות.')})
+   .catch(function(e){toast(he(e),true)}).finally(function(){setBusy(btn,false);if(b2)b2.disabled=false;cnBar()})}
+function cnHist(){sb.from('campus_content_history').select('id,v,saved_at,saved_by').eq('k','campus').order('id',{ascending:false}).limit(30).then(function(r){if(r.error)throw r.error;var L=r.data||[];
+  $('sheetIn').innerHTML='<div class="sh"><div class="t"><h2>🕘 גרסאות קודמות</h2><div class="em">30 הגרסאות האחרונות של תוכן הקמפוס</div></div><button type="button" class="x" id="sClose" aria-label="סגירה">✕</button></div><div class="sec">'+
+   (L.length?L.map(function(x){var u=x.saved_by&&rowById(x.saved_by),n=Object.keys(x.v||{}).length;return '<div class="qrow"><div class="qt"><b>'+dt(x.saved_at)+'</b><small>'+(u?esc(u.full_name||u.email)+' · ':'')+(n?n+' אזורים ערוכים':'התוכן המקורי')+'</small></div><div class="qa"><button class="btn sec sm" type="button" data-cnrestore="'+x.id+'">שחזור</button></div></div>'}).join(''):'<p class="note" style="margin:0">עוד אין גרסאות קודמות. כל שמירה שומרת כאן את הגרסה שהייתה לפניה.</p>')+
+   '<p class="note">שחזור טוען את הגרסה לעורך. היא מתפרסמת רק אחרי שלוחצים "שמירה ופרסום".</p></div>';
+  $('sheet').hidden=false;document.body.style.overflow='hidden';openId=null;CN.hist=L}).catch(function(e){toast(he(e),true)})}
+document.addEventListener('input',function(e){var t=e.target;if(!t.dataset||!t.dataset.cf||!t.closest('#t-cnt'))return;cnField(t)});
+document.addEventListener('change',function(e){var t=e.target;if(!t.dataset||!t.dataset.cf||!t.closest('#t-cnt'))return;cnField(t);if(t.dataset.re)renderCnt()});
+function cnField(t){if(t.dataset.em)cnEmerg();var v=t.type==='checkbox'?t.checked:t.value;cnSet(t.dataset.cf,v);if(t.dataset.cf.indexOf('banner.')===0){var p=$('cnBnPrev');if(p)p.innerHTML=cnBnPrev()}cnBar()}
+document.addEventListener('click',function(e){var t=e.target;if(!t.closest)return;
+  var g=t.closest('[data-cngo]');if(g){var s0=$(g.dataset.cngo);if(s0)s0.scrollIntoView({behavior:'smooth',block:'start'});return}
+  if(t.closest('#cnSave')||t.closest('#cnSave2')){cnSave(t.closest('button'));return}
+  if(t.closest('#cnReset')||t.closest('#cnUndo')){if(!cnDirty()||confirm('לבטל את כל השינויים שעוד לא פורסמו?')){CN.dr=cnClone(CN.v);renderCnt()}return}
+  if(t.closest('#cnHist')){cnHist();return}
+  if(t.closest('#cnTourB')){cnTour();return}
+  var rs=t.closest('[data-cnrs]');if(rs){var k=rs.dataset.cnrs;if(!confirm('להחזיר את החלק הזה לתוכן המקורי? (זה ייכנס לתוקף אחרי שמירה ופרסום)'))return;delete CN.dr[k];renderCnt();return}
+  var em=t.closest('[data-cnem]');if(em){var q=em.dataset.cnem.split('|'),i=+q[1],L=cnEmerg().list;
+    if(q[0]==='add')L.push({ic:'📞',name:'',sub:'',phone:'',wa:false});else if(q[0]==='del'){if(!confirm('למחוק את איש הקשר מכרטיס החירום?'))return;L.splice(i,1)}else{var j=q[0]==='up'?i-1:i+1;if(j<0||j>=L.length)return;var tmp=L[i];L[i]=L[j];L[j]=tmp}
+    renderCnt();if(q[0]==='add'){var ins=document.querySelectorAll('#cs-emerg .cn-em');var last=ins[ins.length-1];if(last){last.querySelector('[data-cf$=".name"]').focus()}}return}
+  var mv=t.closest('[data-cnmv]');if(mv){var p=mv.dataset.cnmv.split('|'),sec=CN.cat.secs.find(function(s1){return s1.sec===p[0]}),L2=cnSecOrder(sec),ix=L2.findIndex(function(c){return c.k===p[1]}),jx=ix+(+p[2]);if(jx<0||jx>=L2.length)return;
+    var tmp2=L2[ix];L2[ix]=L2[jx];L2[jx]=tmp2;CN.dr.cards=CN.dr.cards||{};L2.forEach(function(c,n){CN.dr.cards[c.k]=CN.dr.cards[c.k]||{};CN.dr.cards[c.k].ord=n});renderCnt();return}
+  var x=t.closest('[data-cnx]');if(x){var q2=x.dataset.cnx.split('|'),i2=+q2[1];CN.dr.extra=CN.dr.extra||[];var X=CN.dr.extra;
+    if(q2[0]==='add'){X.push({sec:CN.cat.secs[0].sec,ic:'⭐',col:'g',t:'',d:'',url:'',btn:''});renderCnt();var rows=document.querySelectorAll('#cs-extra .cn-row');var lr=rows[rows.length-1];if(lr){lr.scrollIntoView({block:'center'});lr.querySelector('[data-cf$=".t"]').focus()}return}
+    if(q2[0]==='del'){if(!confirm('למחוק את הכרטיס?'))return;X.splice(i2,1)}else{var j2=q2[0]==='up'?i2-1:i2+1;if(j2<0||j2>=X.length)return;var t3=X[i2];X[i2]=X[j2];X[j2]=t3}renderCnt();return}
+  var hr=t.closest('[data-cnrestore]');if(hr){var it=(CN.hist||[]).find(function(h0){return String(h0.id)===hr.dataset.cnrestore});if(!it)return;CN.dr=cnClone(it.v);closeSheet();setTab('cnt');toast('הגרסה נטענה לעורך. כדי לפרסם אותה לוחצים "שמירה ופרסום".');return}
+  if(t.closest('#cnTour [data-tn]')){if(CNT.i>=CNT.s.length-1){cnTourEnd();return}CNT.i++;cnStep();return}
+  if(t.closest('#cnTour [data-tp]')){CNT.i=Math.max(0,CNT.i-1);cnStep();return}
+  if(t.closest('#cnTour [data-tx]')){cnTourEnd();return}});
+addEventListener('beforeunload',function(e){if(cnDirty()){e.preventDefault();e.returnValue=''}});
+/* הדרכה על עורך התוכן */
+var CNT={i:0,s:[
+ {ic:'✏️',t:'עורכים את הקמפוס מכאן',p:'בלשונית הזו משנים את מה שהתלמידים רואים בקמפוס חממ״ה, בלי לחכות לעדכון גרסה. ההדרכה לוקחת חצי דקה.'},
+ {sel:'#cnHead',ic:'🟢',t:'מה מוצג עכשיו',p:'כאן רואים מתי התוכן פורסם לאחרונה ומי פרסם אותו. מכאן גם פותחים את הקמפוס כדי לבדוק, ומשחזרים גרסה קודמת בכפתור "גרסאות".'},
+ {sel:'#cnChips',ic:'🧭',t:'קפיצה בין החלקים',p:'הקשה על כפתור מגלגלת ישר לחלק שרוצים לערוך.'},
+ {sel:'#cs-banner',ic:'📢',t:'הודעה בראש דף הבית',p:'מסמנים "להציג", כותבים כותרת וטקסט, ואפשר להוסיף כפתור עם קישור. בתחתית יש תצוגה מקדימה של מה שהתלמידים יראו.'},
+ {sel:'#cs-hero',ic:'🏠',t:'הכותרת הראשית',p:'המספר הבולט, הטקסט לידו ומשפט הפתיחה בדף הבית. שדה שנשאר ריק מציג את הטקסט המקורי.'},
+ {sel:'#cs-emerg',ic:'🚨',t:'כרטיס חירום',p:'מעדכנים טלפונים, מוסיפים או מוחקים אנשי קשר ומסדרים אותם בחצים. ב"גם וואטסאפ" מתווסף כפתור וואטסאפ. מספר שמשתנה מתעדכן גם בהוראות העזרה הראשונה.'},
+ {sel:'#cs-cards',ic:'🧩',t:'הכרטיסים הקיימים',p:'לכל קורס, סימולציה ומשחק: שם ותיאור חדשים, תגית כמו "חדש" או "מומלץ", הסתרה, וסדר בחצים ↑ ↓.'},
+ {sel:'#cs-extra',ic:'➕',t:'כרטיסים חדשים',p:'"＋ כרטיס חדש" מוסיף כרטיס עם אימוג׳י, כותרת וקישור (טופס, סרטון, אתר). בוחרים באיזה חלק בקמפוס הוא יופיע.'},
+ {sel:'#cnSave',ic:'💾',t:'שמירה ופרסום',p:'שום דבר לא משתנה בקמפוס עד שלוחצים כאן. כשיש שינויים, מופיע פס צהוב בתחתית המסך. אחרי השמירה הקמפוס מתעדכן אצל כל התלמידים לבד, תוך שניות, גם אצל מי שכבר פתח אותו.'},
+ {ic:'🎉',t:'זהו!',p:'טיפ: עשו שינוי קטן, שמרו, ופתחו את הקמפוס בטלפון כדי לראות אותו מתעדכן. אם משהו לא יצא טוב, "גרסאות" מחזיר את מה שהיה. ההדרכה זמינה תמיד בכפתור "▶ הדרכה".'}]};
+function cnTourDone(){try{return !!localStorage.getItem('hmadm-cnt-tour')}catch(e){return true}}
+function cnTour(){CNT.i=0;$('cnTour').hidden=false;cnStep()}
+function cnTourEnd(){$('cnTour').hidden=true;try{localStorage.setItem('hmadm-cnt-tour','1')}catch(e){}}
+function cnStep(){var st=CNT.s[CNT.i],T=$('cnTour'),bub=T.querySelector('.bub'),el=st.sel?document.querySelector(st.sel):null;
+  bub.innerHTML='<div class="hd"><span class="ic">'+st.ic+'</span><h4>'+esc(st.t)+'</h4><button class="x" type="button" data-tx>דילוג</button></div><p>'+esc(st.p)+'</p><div class="ft"><div class="dots">'+CNT.s.map(function(_,i){return '<i class="'+(i===CNT.i?'on':'')+'"></i>'}).join('')+'</div>'+(CNT.i?'<button class="pv" type="button" data-tp>הקודם</button>':'')+'<button class="nx" type="button" data-tn>'+(CNT.i===CNT.s.length-1?'סיום':CNT.i?'הבא':'בואו נתחיל')+'</button></div>';
+  bub.style.animation='none';bub.offsetWidth;bub.style.animation='';
+  if(el){var r0=el.getBoundingClientRect(),H=innerHeight,need=r0.height>H*.45;window.scrollTo({top:window.scrollY+r0.top-(need?80:H*.18),behavior:'instant'})}
+  setTimeout(function(){cnPlace(st,el)},el?80:0)}
+function cnPlace(st,el){var T=$('cnTour'),hole=T.querySelector('.hole'),bub=T.querySelector('.bub'),H=innerHeight;
+  if(!el){hole.classList.add('c');hole.style.cssText='left:50%;top:50%;width:0;height:0';bub.style.bottom='auto';bub.style.top=Math.max(20,(H-bub.offsetHeight)/2)+'px';return}
+  hole.classList.remove('c');var r=el.getBoundingClientRect(),top=Math.max(8,r.top-6),bot=Math.min(H-8,r.bottom+6);
+  hole.style.cssText='left:'+(r.left-6)+'px;top:'+top+'px;width:'+(r.width+12)+'px;height:'+Math.max(30,bot-top)+'px';
+  var bh=bub.offsetHeight;if(H-bot>bh+24){bub.style.bottom='auto';bub.style.top=(bot+14)+'px'}else if(top>bh+24){bub.style.top='auto';bub.style.bottom=(H-top+14)+'px'}else{bub.style.top='auto';bub.style.bottom='16px'}}
+addEventListener('resize',function(){if(!$('cnTour').hidden)cnPlace(CNT.s[CNT.i],CNT.s[CNT.i].sel?document.querySelector(CNT.s[CNT.i].sel):null)});
 /* ---------- אירועים ---------- */
 document.addEventListener('click',function(e){var t=e.target;
   var tb=t.closest('.tabs [data-tab]');if(tb){setTab(tb.dataset.tab);return}

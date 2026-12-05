@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ביה״ס חממ״ה להכשרות טכנולוגיות – קמפוס חממ״ה</title>
 <meta name="theme-color" content="#06180F">
-<meta name="build" content="b2a7d4c19e">
+<meta name="build" content="b2b5e08c3d">
 <script>/* כניסה למערכת: התוכן מוסתר עד שמתברר שהמשתמש מחובר ומאושר */(function(){var ok=false;try{var a=JSON.parse(localStorage.getItem('hamama-auth')||'null');ok=!!(a&&a.approved&&localStorage.getItem('sb-wyceomianzohukvsmgwz-auth-token'))&&!/[?&](code|reset)=/.test(location.search)}catch(e){}if(!ok)document.documentElement.classList.add('hm-lock')})()</script>
 <meta name="color-scheme" content="dark">
 <meta name="mobile-web-app-capable" content="yes">
@@ -662,6 +662,21 @@ dialog#staffDlg::backdrop{background:rgba(0,0,0,.7)}
 /* ממשיכים מאיפה שעצרת */
 .resume{display:grid;grid-template-columns:1fr auto;gap:2px 12px;align-items:center;margin:0 0 16px;padding:14px 16px;border-radius:14px;border:1px solid var(--green);background:linear-gradient(180deg,rgba(47,191,113,.16),rgba(47,191,113,.05));color:var(--ink)}
 .resume[hidden]{display:none}
+.cbadge{position:absolute;top:12px;inset-inline-start:12px;z-index:2;padding:4px 11px;border-radius:99px;font-size:12.5px;font-weight:800;background:#39ff7a;color:#04210f;box-shadow:0 4px 14px rgba(0,0,0,.35)}
+.cbadge.y{background:#FFD23F;color:#2a1c00}.cbadge.r{background:#ff5d6c;color:#fff}.cbadge.b{background:#4FB3FF;color:#031025}
+.cimg.cemo{display:grid;place-items:center;font-size:min(104px,26vw);line-height:1;border-radius:28%;border:2px solid rgba(255,255,255,.14);background:linear-gradient(160deg,#1f5c3a,#0b2417)}
+.cemo-y{background:linear-gradient(160deg,#7a5a0c,#2e2205)!important}.cemo-b{background:linear-gradient(160deg,#1d4f8a,#0a1c33)!important}.cemo-r{background:linear-gradient(160deg,#7d1f2a,#2e0a0f)!important}.cemo-v{background:linear-gradient(160deg,#4c2f8a,#1a0f33)!important}
+.hmbn{position:relative;display:flex;gap:12px;align-items:flex-start;margin:0 0 16px;padding:14px 44px 14px 16px;border-radius:16px;border:1px solid;animation:bnIn .5s ease-out}
+@keyframes bnIn{from{opacity:0;transform:translateY(-8px)}}
+.hmbn .hbI{font-size:28px;line-height:1.1}.hmbn .hbT{flex:1;min-width:0}.hmbn .hbT b{display:block;font-size:17px}.hmbn .hbT p{margin:2px 0 0;font-size:15px;line-height:1.5}
+.hmbn .hbB{display:inline-block;margin-top:8px;padding:7px 14px;border-radius:11px;font-weight:800;text-decoration:none;color:#04210f;background:#39ff7a}
+.hmbn .hbX{position:absolute;top:8px;left:8px;width:32px;height:32px;border-radius:10px;border:0;background:rgba(255,255,255,.08);color:inherit;cursor:pointer}
+[dir=rtl] .hmbn{padding:14px 16px 14px 44px}
+.hmbn.t-g{background:rgba(57,255,122,.08);border-color:rgba(57,255,122,.45)}
+.hmbn.t-y{background:rgba(255,210,63,.09);border-color:rgba(255,210,63,.5)}.hmbn.t-y .hbB{background:#FFD23F;color:#2a1c00}
+.hmbn.t-r{background:rgba(255,93,108,.10);border-color:rgba(255,93,108,.55)}.hmbn.t-r .hbB{background:#ff5d6c;color:#fff}
+.hmbn.t-b{background:rgba(79,179,255,.10);border-color:rgba(79,179,255,.5)}.hmbn.t-b .hbB{background:#4FB3FF;color:#031025}
+
 .resume .rk{grid-column:1;font-size:12.5px;font-weight:700;color:var(--green)}
 .resume b{grid-column:1;font-size:17px}
 .resume small{grid-column:1;color:var(--mute);font-size:13px}
@@ -1124,7 +1139,7 @@ body.imm #abar,body.imm nav[aria-label="ניווט ראשי"]{display:none!impor
 </dialog>
 </section>
 
-<p class="foot">ביה״ס חממ״ה · הכשרות טכנולוגיות. אחרי שמירה במכשיר הכלים זמינים גם בלי אינטרנט. הכניסה הראשונה, הסרטון, סרטוני ההעשרה, הכתבות והקישורים החיצוניים דורשים חיבור.<br><span id="ver">גרסה b2a7d4c19e</span> · <button id="chk" class="lnk" type="button">בדיקת עדכון</button> · <button id="tourAgain" class="lnk" type="button">הדרכה על האפליקציה</button> · <button id="offAgain" class="lnk" type="button">שימוש בלי אינטרנט</button> · <button id="logoutF" class="lnk" type="button">התנתקות</button> <span id="chkR" role="status"></span></p>
+<p class="foot">ביה״ס חממ״ה · הכשרות טכנולוגיות. אחרי שמירה במכשיר הכלים זמינים גם בלי אינטרנט. הכניסה הראשונה, הסרטון, סרטוני ההעשרה, הכתבות והקישורים החיצוניים דורשים חיבור.<br><span id="ver">גרסה b2b5e08c3d</span> · <button id="chk" class="lnk" type="button">בדיקת עדכון</button> · <button id="tourAgain" class="lnk" type="button">הדרכה על האפליקציה</button> · <button id="offAgain" class="lnk" type="button">שימוש בלי אינטרנט</button> · <button id="logoutF" class="lnk" type="button">התנתקות</button> <span id="chkR" role="status"></span></p>
 </div>
 </div>
 <div id="courses" class="pane hide"><div class="wrap">
@@ -1215,7 +1230,7 @@ function isNet(e){return navigator.onLine===false||!!(e&&(e.name==='AuthRetryabl
 
 /* ---------- סנכרון התקדמות ---------- */
 /* כל מה שהכלים שומרים במכשיר, חוץ מהגדרות תצוגה, נתוני כניסה, תורים זמניים ותמונות */
-var EXR=/^(sb-|hamama-auth$|hamama-sync$|hamama-intro$|hamama-tour|hamama-offline$|hamama-feed-auto$|hamama-tip-|hamama-patch$|hamama-study-open$|hamama-game-open$|hamama-nudge-|hamama-vr-intro|hm-gfx|elec_logo$|elec_ph$|hamama-safety-queue$|hamama-lead-queue$|hamama-ctx$|hamama-qreport-queue$|hamama-notif-|hamama-push-)/;
+var EXR=/^(sb-|hamama-content$|hamama-auth$|hamama-sync$|hamama-intro$|hamama-tour|hamama-offline$|hamama-feed-auto$|hamama-tip-|hamama-patch$|hamama-study-open$|hamama-game-open$|hamama-nudge-|hamama-vr-intro|hm-gfx|elec_logo$|elec_ph$|hamama-safety-queue$|hamama-lead-queue$|hamama-ctx$|hamama-qreport-queue$|hamama-notif-|hamama-push-)/;
 var uidNow=null,pushing=null,syncOn=false;
 function syncKeys(){var a=[];try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k&&!EXR.test(k))a.push(k)}}catch(e){}return a.sort()}
 function snap(){var o={};syncKeys().forEach(function(k){try{var v=localStorage.getItem(k);if(v!=null&&v.length<=60000)o[k]=v}catch(e){}});return o}
@@ -1250,6 +1265,13 @@ function flushReports(){
 /* הקשר המשתמש: מחזור, קורסים מותרים, תוקף, הודעות, משימות ותיקוני שאלות */
 var CXK='hamama-ctx';
 function getCtx(){try{return JSON.parse(localStorage.getItem(CXK)||'null')}catch(e){return null}}
+/* תוכן הקמפוס שנערך באפליקציית הניהול: נטען אחרי כניסה, ומתעדכן מיד אחרי כל שמירה (Realtime) */
+var CNK='hamama-content',cnT=0,cnCh=null;
+function setContent(o){var s0=JSON.stringify(o),old=null;try{old=localStorage.getItem(CNK)}catch(e){}if(old===s0)return;try{localStorage.setItem(CNK,s0)}catch(e){}try{window.dispatchEvent(new CustomEvent('hamama-content'))}catch(e){}}
+async function loadContent(){if(!sb)return;cnT=Date.now();var r;try{r=await sb.from('campus_content').select('v,updated_at').eq('k','campus').maybeSingle()}catch(e){return}
+  if(r&&!r.error&&r.data)setContent({v:r.data.v||{},t:r.data.updated_at})}
+function liveContent(){if(cnCh||!sb||!sb.channel)return;try{cnCh=sb.channel('campus-content').on('postgres_changes',{event:'*',schema:'public',table:'campus_content',filter:'k=eq.campus'},function(p){if(p&&p.new&&p.new.v)setContent({v:p.new.v,t:p.new.updated_at})}).subscribe()}catch(e){}}
+document.addEventListener('visibilitychange',function(){if(!document.hidden&&sb&&uidNow&&Date.now()-cnT>15000)loadContent()});
 async function loadCtx(){
   var r;try{r=await sb.rpc('my_context')}catch(e){r={error:e}}
   if(r.error||!r.data)return getCtx();
@@ -1342,7 +1364,7 @@ function check(){
       lock('auPending');pendMsg(isNet(res.error)?'אין חיבור לאינטרנט כרגע.':'לא הצלחנו לבדוק את הסטטוס כרגע. נסו שוב בעוד רגע.');return}
     var p=res.data,ok=!!(p&&p.approved),name=(p&&p.full_name)||meta;
     setC({uid:u.id,email:u.email,name:name,approved:ok,t:Date.now()});
-    var cx=null;if(ok){try{cx=await loadCtx()}catch(e){}}
+    var cx=null;if(ok){try{cx=await loadCtx()}catch(e){}loadContent();liveContent()}
     if(ok&&cx&&cx.active===false&&cx.reason==='expired'){setC({uid:u.id,email:u.email,name:name,approved:false,expired:true,t:Date.now()});var pv=$a('auPending');pv.querySelector('.ic').textContent='⌛';pv.querySelector('h2').textContent='תוקף הגישה הסתיים';pv.querySelector('p').hidden=true;lock('auPending');pendMsg('תוקף הגישה שלך הסתיים'+(cx.until?' ב־'+new Date(cx.until).toLocaleDateString('he-IL'):'')+'. לחידוש הגישה פנו להנהלת בית הספר.');return}
     if(ok){
       var changed=false;try{changed=await prepare(u.id)}catch(e){uidNow=u.id}
@@ -1623,6 +1645,35 @@ addEventListener('hamama-ctx',function(){hmBoard();if(!hmAllowed(location.hash.s
 addEventListener('storage',function(e){if(e.key==='hamama-ctx'||/study-1$/.test(e.key||''))hmBoard()});
 document.addEventListener('visibilitychange',function(){if(!document.hidden)hmBoard()});
 try{hmBoard()}catch(e){}
+/* ---------- תוכן שנערך באפליקציית הניהול ---------- */
+function hmContent(){var c=null;try{c=JSON.parse(lsGet('hamama-content')||'null')}catch(e){}var v=(c&&c.v)||{},esc=function(x){return String(x==null?'':x).replace(/[&<>"']/g,function(m){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]})};
+  var CD=v.cards||{};
+  document.querySelectorAll('a.crsc:not(.cx)').forEach(function(a){var k=a.getAttribute('href'),h=a.querySelector('h2'),p=a.querySelector('p'),o=CD[k]||{};
+    if(a.dataset.ot==null){a.dataset.ot=h?h.textContent:'';a.dataset.op=p?p.textContent:'';a.dataset.oa=a.getAttribute('aria-label')||''}
+    if(h)h.textContent=o.t||a.dataset.ot;if(p)p.textContent=o.d||a.dataset.op;a.setAttribute('aria-label',o.t?o.t+(o.d?': '+o.d:''):a.dataset.oa);
+    a.style.display=o.hide?'none':'';a.style.order=o.ord!=null?o.ord:'';
+    var b=a.querySelector('.cbadge');if(b)b.remove();if(o.badge){b=document.createElement('span');b.className='cbadge '+(o.bt||'');b.textContent=o.badge;a.appendChild(b)}});
+  document.querySelectorAll('a.crsc.cx').forEach(function(a){a.remove()});
+  (v.extra||[]).forEach(function(x,i){if(!x||!x.t||x.hide)return;var sec=document.querySelector('section.crs[aria-label="'+String(x.sec||'').replace(/"/g,'')+'"]');if(!sec)return;
+    var url=String(x.url||'').trim(),ext=/^https?:\/\//i.test(url),safe=ext||/^#[\w\-\/]*$/.test(url),a=document.createElement('a');
+    a.className='crsc cx';a.href=safe&&url?url:'#home';if(ext){a.target='_blank';a.rel='noopener'}a.style.order=x.ord!=null?x.ord:100+i;a.setAttribute('aria-label',x.t+(x.d?': '+x.d:''));
+    a.innerHTML='<span class="cimg cemo cemo-'+esc(x.col||'g')+'" aria-hidden="true">'+esc(x.ic||'⭐')+'</span><h2>'+esc(x.t)+'</h2>'+(x.d?'<p>'+esc(x.d)+'</p>':'')+'<span class="sw">'+esc(x.btn||(ext?'פתיחה':'כניסה'))+'<b></b></span>'+(x.badge?'<span class="cbadge '+esc(x.bt||'')+'">'+esc(x.badge)+'</span>':'');
+    sec.appendChild(a)});
+  var hr=v.hero||{},sn=document.getElementById('statN');
+  if(sn){var st=sn.parentNode.querySelector('span'),ld=document.querySelector('#home .hero .lead');
+    if(sn.dataset.o==null){sn.dataset.o=sn.textContent;if(st)st.dataset.o=st.textContent;if(ld)ld.dataset.o=ld.textContent}
+    sn.textContent=hr.stat||sn.dataset.o;if(st)st.textContent=hr.statT||st.dataset.o;if(ld)ld.textContent=hr.lead||ld.dataset.o}
+  var bn=document.getElementById('hmBanner'),B=v.banner||{},hid=lsGet('hamama-bn-hide');
+  if(!bn){var bd=document.getElementById('hmBoard');if(!bd)return;bn=document.createElement('div');bn.id='hmBanner';bd.parentNode.insertBefore(bn,bd)}
+  if(!B.on||!(B.title||B.text)||hid===String(B.id||'')){bn.hidden=true;bn.innerHTML='';return}
+  var u=String(B.url||'').trim(),ex=/^https?:\/\//i.test(u),ok=ex||/^#[\w\-\/]*$/.test(u);
+  bn.hidden=false;bn.className='hmbn t-'+(B.tone||'g');
+  bn.innerHTML='<span class="hbI">'+esc(B.ic||'📢')+'</span><div class="hbT">'+(B.title?'<b>'+esc(B.title)+'</b>':'')+(B.text?'<p>'+esc(B.text).replace(/\n/g,'<br>')+'</p>':'')+(u&&ok?'<a class="hbB" href="'+esc(u)+'"'+(ex?' target="_blank" rel="noopener"':'')+'>'+esc(B.btn||'לפרטים')+' ←</a>':'')+'</div>'+(!B.lock?'<button type="button" class="hbX" aria-label="הסתרת ההודעה" data-bnx="'+esc(B.id||'')+'">✕</button>':'')}
+document.addEventListener('click',function(e){var x=e.target.closest&&e.target.closest('[data-bnx]');if(x){lsSet('hamama-bn-hide',x.dataset.bnx);hmContent()}});
+addEventListener('hamama-content',hmContent);
+addEventListener('storage',function(e){if(e.key==='hamama-content')hmContent()});
+try{hmContent()}catch(e){}
+
 
 /* טיפ קצר בכניסה הראשונה לכל מסך (נשמר במכשיר שהוצג) */
 var VTIPS={courses:'בוחרים קורס לפי הלוגו. ההתקדמות נשמרת לכל קורס בנפרד, ושאלות שטעיתם בהן נאספות ל„שאלות לחזרה”.',
@@ -2384,7 +2435,7 @@ function legacyCopy(t){var a=document.createElement('textarea');a.value=t;a.setA
 })();
 
 /* ---------- עדכון אוטומטי ---------- */
-var BUILD='b2a7d4c19e',reg=null,shown=false,applying=false,CTL0=navigator.serviceWorker&&navigator.serviceWorker.controller;
+var BUILD='b2b5e08c3d',reg=null,shown=false,applying=false,CTL0=navigator.serviceWorker&&navigator.serviceWorker.controller;
 function showUpd(){if(shown)return;shown=true;$('#upd').hidden=false}
 function check(manual){
   var r=$('#chkR');

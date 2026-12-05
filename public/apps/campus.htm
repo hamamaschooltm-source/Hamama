@@ -802,5 +802,24 @@ function btn(){var top=document.querySelector('#quiz .top');if(!top||document.ge
 var r=function(){var x=m();b.textContent=x?'🔇':'🔊';b.setAttribute('aria-label',x?'הפעלת צלילים':'השתקת צלילים');b.setAttribute('aria-pressed',String(!x))};r();b.onclick=function(){try{localStorage.setItem(K,m()?'0':'1')}catch(e){}r();if(!m())qSnd(true)};top.appendChild(b)}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',btn);else btn()})();
 </script>
+<script>
+/* כרטיס חירום: אנשי קשר שנערכו באפליקציית הניהול (hamama-content). בלי עריכה נשאר הכרטיס המקורי. */
+(function(){var DEF={hamal:'035487211',medic:'0526028547',safety:'0526949004',cmdr:'0549703980',clinic:'035482639',clinicm:'0529416141'};
+function esc(x){return String(x==null?'':x).replace(/[&<>"']/g,function(m){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]})}
+function dg(p){return String(p||'').replace(/[^\d+]/g,'')}
+function apply(){var box=document.querySelector('#s-emerg .emerg'),note=document.querySelector('#s-emerg .emnote');if(!box)return;
+  if(box.dataset.o==null){box.dataset.o=box.innerHTML;if(note)note.dataset.o=note.innerHTML;document.querySelectorAll('a.tl[href^="tel:"]').forEach(function(a){a.dataset.oh=a.getAttribute('href')})}
+  var c=null;try{c=JSON.parse(localStorage.getItem('hamama-content')||'null')}catch(e){}var E=c&&c.v&&c.v.emerg;
+  document.querySelectorAll('a.tl[data-oh]').forEach(function(a){a.setAttribute('href',a.dataset.oh)});
+  if(!E||!Array.isArray(E.list)||!E.list.length){box.innerHTML=box.dataset.o;if(note)note.innerHTML=note.dataset.o;return}
+  box.innerHTML=E.list.filter(function(x){return x&&x.name&&x.phone}).map(function(x){var d=dg(x.phone),w=d.replace(/^\+/,'').replace(/^0/,'972'),
+     inner='<span class="ci">'+esc(x.ic||'📞')+'</span><strong>'+esc(x.name)+'</strong>'+(x.sub?'<small>'+esc(x.sub)+'</small>':'')+'<b class="num" dir="ltr">'+esc(x.phone)+'</b>';
+    return x.wa?'<div class="call cp">'+inner+'<span class="cact"><a href="tel:'+esc(d)+'">📞 חיוג</a><a href="https://wa.me/'+esc(w)+'" target="_blank" rel="noopener">💬 וואטסאפ</a></span></div>':'<a class="call cp" href="tel:'+esc(d)+'">'+inner+'</a>'}).join('');
+  if(note){if(E.note!=null&&String(E.note).trim()){note.hidden=false;note.innerHTML=esc(E.note).replace(/\n/g,'<br>')}else if(E.note!=null){note.hidden=true}else{note.hidden=false;note.innerHTML=note.dataset.o}}
+  /* מספרים שהשתנו מתעדכנים גם בהוראות העזרה הראשונה */
+  E.list.forEach(function(x){if(!x||!x.id||!DEF[x.id])return;var nd=dg(x.phone);if(!nd||nd===DEF[x.id])return;document.querySelectorAll('a.tl[data-oh="tel:'+DEF[x.id]+'"]').forEach(function(a){a.setAttribute('href','tel:'+nd)})})}
+apply();addEventListener('storage',function(e){if(e.key==='hamama-content')apply()});addEventListener('message',function(e){if(e.data&&e.data.hamama==='resume')apply()});
+})();
+</script>
 </body>
 </html>
