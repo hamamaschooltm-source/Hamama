@@ -270,6 +270,40 @@ input[type=checkbox]{width:18px;height:18px;accent-color:var(--green)}
 .logl{display:flex;flex-direction:column;font-size:14px}
 .logl div{display:grid;grid-template-columns:130px 140px 120px 1fr;gap:8px;padding:8px 0;border-top:1px solid var(--line2)}
 
+/* ============ לוח שנה ============ */
+.calh{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.calh h3{margin:0;flex:1;font:800 20px/1.2 'Rubik','Heebo',sans-serif}
+.calh .ib svg{width:18px;height:18px}
+.calh .nx svg{transform:scaleX(-1)}
+.legend{display:flex;gap:6px 14px;flex-wrap:wrap;font-size:12.5px;color:var(--mute);margin:0 0 10px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:9px;height:9px;border-radius:3px;background:var(--c)}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.cal .dn{text-align:center;font-size:12.5px;font-weight:700;color:var(--dim);padding:2px 0 4px}
+.cd{position:relative;min-height:104px;padding:6px;border-radius:12px;border:1px solid var(--line2);background:rgba(255,255,255,.02);text-align:right;display:flex;flex-direction:column;gap:3px;overflow:hidden;transition:border-color .15s,background .15s}
+.cd:hover{border-color:rgba(52,209,127,.4)}
+.cd.out{opacity:.38}
+.cd.past .num{color:var(--dim)}
+.cd .num{align-self:flex-start;font:700 13.5px/1 'Rubik','Heebo',sans-serif;margin-bottom:2px;display:inline-flex;align-items:center;justify-content:center;min-width:24px;height:24px;border-radius:8px}
+.cd.today .num{background:var(--green);color:#03140B}
+.cd.sel{border-color:var(--green);background:rgba(52,209,127,.08);box-shadow:0 0 0 1px var(--green) inset}
+.ev{display:block;font-size:11.5px;line-height:1.3;padding:2px 6px;border-radius:6px;background:color-mix(in srgb,var(--c) 18%,transparent);color:color-mix(in srgb,var(--c) 70%,#fff);border-inline-start:3px solid var(--c);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.more{font-size:11px;color:var(--mute);padding:0 4px}
+.dots{display:none;gap:3px;flex-wrap:wrap;justify-content:center}
+.dots i{width:6px;height:6px;border-radius:50%;background:var(--c)}
+.day{margin-top:14px}
+.day .dh{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.day .dh h3{margin:0;flex:1}
+.it{display:flex;gap:12px;align-items:flex-start;padding:12px;border-radius:14px;background:rgba(2,10,6,.4);border:1px solid var(--line2);border-inline-start:4px solid var(--c);margin-bottom:8px}
+.it .tx{flex:1;min-width:0}
+.it .tx b{display:block}
+.it .tx small{display:block;color:var(--mute);font-size:12.5px}
+.it .tx p{margin:4px 0 0;font-size:14px;white-space:pre-wrap}
+.addf{margin-top:10px;padding:14px;border-radius:14px;border:1px dashed rgba(52,209,127,.45);background:rgba(52,209,127,.04)}
+.addf h4{margin:0 0 10px;font:800 15.5px/1.3 'Rubik','Heebo',sans-serif}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+input[type=time]{min-height:48px;padding:0 14px;border-radius:13px;border:1px solid var(--line);background:rgba(2,10,6,.55);color:var(--ink);outline:none}
+
 /* ============ טלפון וטאבלט ============ */
 @media (max-width:900px){
   :root{--side:0px}
@@ -304,6 +338,12 @@ input[type=checkbox]{width:18px;height:18px;accent-color:var(--green)}
   .list{grid-template-columns:1fr}
   .logl div{grid-template-columns:1fr;gap:0}
   .row2 select{flex:1 1 100%}
+  .cal{gap:3px}
+  .cd{min-height:54px;padding:4px 2px;align-items:center;border-radius:10px}
+  .cd .ev,.cd .more{display:none}
+  .cd .dots{display:flex}
+  .cd .num{font-size:13px;align-self:center}
+  .two{grid-template-columns:1fr}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 </style>
@@ -363,6 +403,8 @@ input[type=checkbox]{width:18px;height:18px;accent-color:var(--green)}
 <symbol id="i-flag" viewBox="0 0 24 24"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><path d="M4 22v-7"/></symbol>
 <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></symbol>
 <symbol id="i-spark" viewBox="0 0 24 24"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></symbol>
+<symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
 <symbol id="i-chev" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
 </svg>
 
@@ -377,7 +419,7 @@ input[type=checkbox]{width:18px;height:18px;accent-color:var(--green)}
     <button type="button" data-tab="coh" aria-selected="false"><svg class="i"><use href="#i-cap"/></svg><span class="lb">מחזורים</span><i></i></button>
     <button type="button" data-tab="ann" aria-selected="false"><svg class="i"><use href="#i-mega"/></svg><span class="lb">הודעות</span><i></i></button>
     <button type="button" data-tab="asg" aria-selected="false"><svg class="i"><use href="#i-pin"/></svg><span class="lb">משימות</span><i></i></button>
-    <button type="button" data-tab="log" aria-selected="false"><svg class="i"><use href="#i-clock"/></svg><span class="lb">יומן</span><i></i></button>
+    <button type="button" data-tab="log" aria-selected="false"><svg class="i"><use href="#i-cal"/></svg><span class="lb">יומן</span><i></i></button>
     <button type="button" data-tab="set" aria-selected="false"><svg class="i"><use href="#i-gear"/></svg><span class="lb">הגדרות</span><i></i></button>
   </nav>
   <div class="me"><span class="av" id="meAv">?</span><div class="t"><b id="meName"></b><span class="ltr" id="meEm"></span></div><button class="ib" type="button" id="bOut" title="התנתקות" aria-label="התנתקות"><svg class="i"><use href="#i-out"/></svg></button></div>
@@ -908,8 +950,8 @@ function fillTarget(pre){var s=document.querySelector('[data-tsw="'+pre+'"]'),w=
   g.innerHTML=v==='course'?crsOpts(null):v==='cohort'?opts(COH.map(function(c){return [c.id,c.name]})):v==='user'?opts(ROWS.filter(function(r){return r.role==='student'}).map(function(r){return [r.id,r.full_name||r.email]})):''}
 function tgName(tt,tg){return tt==='all'?'כל התלמידים':tt==='course'?'קורס: '+(CRS[tg]?CRS[tg].t:tg):tt==='cohort'?'מחזור: '+(cohName(tg)||'?'):(function(){var r=rowById(tg);return 'תלמיד: '+(r?(r.full_name||r.email):'?')})()}
 function renderAnn(){var el=$('t-ann'),A=isAdmin();
-  var h=A?'<div class="sec"><h3>הודעה חדשה</h3><div class="frm" id="annF"><label>כותרת<input type="text" name="title" maxlength="120" placeholder="לדוגמה: מבחן דמה ביום שלישי"></label><label>תוכן<textarea name="body" rows="3" maxlength="2000"></textarea></label>'+targetSel('ann')+'<label>להציג עד (לא חובה)<input type="date" name="exp"></label><button class="btn sm" type="button" id="annGo">פרסום</button></div><p class="note">ההודעה מופיעה בראש דף הבית באפליקציה. כל תלמיד יכול להסתיר אותה אצלו.</p></div>':'';
-  h+=ANN.length?ANN.map(function(a){var exp=a.expires_at&&ts(a.expires_at)<Date.now();return '<div class="sec"><h3>📢 '+esc(a.title)+(exp?' <span class="badge b-view">פג תוקף</span>':'')+'</h3>'+(a.body?'<p style="white-space:pre-wrap;margin:0 0 6px">'+esc(a.body)+'</p>':'')+'<p class="note">'+esc(tgName(a.target_type,a.target))+' · פורסם '+ago(a.created_at)+(a.expires_at?' · עד '+new Date(a.expires_at).toLocaleDateString('he-IL'):'')+'</p>'+(A?'<button class="btn danger sm" type="button" data-adel="'+a.id+'">מחיקה</button>':'')+'</div>'}).join(''):'<p class="empty">אין הודעות.</p>';
+  var h=A?'<div class="sec"><h3>הודעה חדשה</h3><div class="frm" id="annF"><label>כותרת<input type="text" name="title" maxlength="120" placeholder="לדוגמה: מבחן דמה ביום שלישי"></label><label>תוכן<textarea name="body" rows="3" maxlength="2000"></textarea></label>'+targetSel('ann')+'<div class="two"><label>תזמון שליחה (לא חובה)<input type="date" name="pd"></label><label>שעה<input type="time" name="pt" value="09:00"></label></div><label>להציג עד (לא חובה)<input type="date" name="exp"></label><button class="btn sm" type="button" id="annGo">פרסום</button></div><p class="note">ההודעה מופיעה בראש דף הבית באפליקציה, ונשלחת כהתראה לטלפון של מי שהפעיל התראות. בלי תזמון היא נשלחת מיד; עם תזמון היא מוסתרת מהתלמידים עד השעה שנקבעה.</p></div>':'';
+  h+=ANN.length?ANN.map(function(a){var exp=a.expires_at&&ts(a.expires_at)<Date.now(),fut=a.publish_at&&ts(a.publish_at)>Date.now();return '<div class="sec"><h3>📢 '+esc(a.title)+(exp?' <span class="badge b-view">פג תוקף</span>':fut?' <span class="badge b-staff">מתוזמן ל־'+dt(a.publish_at)+'</span>':'')+'</h3>'+(a.body?'<p style="white-space:pre-wrap;margin:0 0 6px">'+esc(a.body)+'</p>':'')+'<p class="note">'+esc(tgName(a.target_type,a.target))+' · פורסם '+ago(a.created_at)+(a.expires_at?' · עד '+new Date(a.expires_at).toLocaleDateString('he-IL'):'')+'</p>'+(A?'<button class="btn danger sm" type="button" data-adel="'+a.id+'">מחיקה</button>':'')+'</div>'}).join(''):'<p class="empty">אין הודעות.</p>';
   el.innerHTML=h;if(A)fillTarget('ann')}
 /* ---------- 8. משימות ---------- */
 function refOpts(c,kind){var I=QI[c];if(kind==='quiz')return opts((I?I.mods:[]).map(function(m,i){return [String(i),m.ic+' '+m.t]}));
@@ -924,10 +966,11 @@ function renderAsg(){var el=$('t-asg'),A=isAdmin();
      '<p class="note">'+esc(CRS[t.course]?CRS[t.course].t:'כללי')+' · '+esc(tgName(t.target_type,t.target))+(t.due_at?' · יעד '+new Date(t.due_at).toLocaleDateString('he-IL'):'')+'</p>'+bar(T.length?100*D.length/T.length:0)+
      '<details><summary>מי ביצע ומי לא</summary><div class="mods">'+T.map(function(r){var d=taskDone(t,r);return '<span>'+esc(r.full_name||r.email)+'</span><span class="'+(d?'ok':'no')+'">'+(d?'✓ בוצע':'עדיין לא')+'</span>'}).join('')+'</div></details>'+
      (A?'<button class="btn danger sm" type="button" data-tdel="'+t.id+'" style="margin-top:8px">מחיקה</button>':'')+'</div>'}).join(''):'<p class="empty">אין משימות.</p>';
-  el.innerHTML=h;if(A){fillTarget('asg');var f=$('asgF'),up=function(){var c=f.querySelector('[name=course]').value,k=f.querySelector('[name=kind]').value,w=f.querySelector('[data-refw]');
+  el.innerHTML=h;if(A){fillTarget('asg');asgWire($('asgF'))}}
+function asgWire(f){var up=function(){var c=f.querySelector('[name=course]').value,k=f.querySelector('[name=kind]').value,w=f.querySelector('[data-refw]');
     if(k==='custom'||c==='general'||!CRS[c]||!CRS[c].eng){w.hidden=true;if(c==='general'||!CRS[c]||!CRS[c].eng)f.querySelector('[name=kind]').value='custom';return}
     w.hidden=false;qidx(c).then(function(){f.querySelector('[name=ref]').innerHTML=refOpts(c,k)})};
-    f.querySelector('[name=course]').onchange=up;f.querySelector('[name=kind]').onchange=up;up()}}
+    f.querySelector('[name=course]').onchange=up;f.querySelector('[name=kind]').onchange=up;up()}
 /* ---------- 12. יומן ---------- */
 var ACT={profile:'עדכון משתמש',temp_password:'סיסמה זמנית',delete_user:'מחיקת משתמש',reminders:'נשלחו תזכורות'};
 function logTxt(x){var d=x.details||{},a=x.action,p=a.split(':');
@@ -935,8 +978,72 @@ function logTxt(x){var d=x.details||{},a=x.action,p=a.split(':');
   if(a==='reminders')return d.count+' תלמידים (לא נכנסו '+d.days+' ימים)';
   if(p.length===2){var T={cohorts:'מחזור',announcements:'הודעה',assignments:'משימה',question_fixes:'תיקון שאלה',app_settings:'הגדרות'}[p[0]]||p[0],O={insert:'נוסף/ה',update:'עודכן/ה',delete:'נמחק/ה'}[p[1]]||p[1];return T+' '+O+(d.name?': '+esc(d.name):'')+(d.course&&CRS[d.course]?' ('+CRS[d.course].t+')':'')}
   return esc(d.name||'')}
-function renderLog(){var el=$('t-log');el.innerHTML='<div class="sec"><h3>🕘 יומן פעולות <small class="mute">200 האחרונות</small></h3>'+(LOG.length?'<div class="logl">'+LOG.map(function(x){var u=rowById(x.actor);
-  return '<div><span class="mute">'+dt(x.created_at)+'</span><b>'+esc(u?(u.full_name||u.email):x.actor?'?':'מערכת')+'</b><span>'+esc(ACT[x.action]||'')+'</span><span>'+logTxt(x)+'</span></div>'}).join('')+'</div>':'<p class="note">היומן ריק.</p>')+'</div>'}
+function logHtml(){return LOG.length?'<div class="logl">'+LOG.map(function(x){var u=rowById(x.actor);
+  return '<div><span class="mute">'+dt(x.created_at)+'</span><b>'+esc(u?(u.full_name||u.email):x.actor?'?':'מערכת')+'</b><span>'+esc(ACT[x.action]||'')+'</span><span>'+logTxt(x)+'</span></div>'}).join('')+'</div>':'<p class="note">היומן ריק.</p>'}
+/* ---------- לוח שנה ---------- */
+var CAL=(function(){var d=new Date();return {y:d.getFullYear(),m:d.getMonth(),sel:null,add:null}})();
+var EVC={task:'#F5B83D',ann:'#73B9FF',sched:'#B79BFF',coh:'#34D17F',exp:'#F47272'};
+var MONTHS=['ינואר','פברואר','מרץ','אפריל','מאי','יוני','יולי','אוגוסט','ספטמבר','אוקטובר','נובמבר','דצמבר'];
+function dkey(d){return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
+function kOf(x){var t=ts(x);return t?dkey(new Date(t)):null}
+function hm(x){var t=ts(x);return t?new Date(t).toLocaleTimeString('he-IL',{hour:'2-digit',minute:'2-digit'}):''}
+function pubAt(d,t){if(!d||!t)return null;var x=new Date(d+'T'+(t||'09:00')+':00');return isNaN(x)||x.getTime()<=Date.now()+60000?null:x.toISOString()}
+function calEvents(){var E=[];
+  ASG.forEach(function(t){var k=kOf(t.due_at);if(k)E.push({k:k,ty:'task',id:t.id,t:'📌 '+t.title,s:'יעד משימה · '+(CRS[t.course]?CRS[t.course].t:'כללי')+' · '+tgName(t.target_type,t.target),del:'tdel'})});
+  ANN.forEach(function(a){var at=a.publish_at||a.created_at,fut=a.publish_at&&ts(a.publish_at)>Date.now(),k=kOf(at);
+    if(k)E.push({k:k,ty:fut?'sched':'ann',id:a.id,t:'📢 '+a.title,s:(fut?'תישלח ב־'+hm(at):'נשלחה ב־'+hm(at))+' · '+tgName(a.target_type,a.target)+(a.expires_at?' · מוצגת עד '+new Date(a.expires_at).toLocaleDateString('he-IL'):''),b:a.body,del:'adel'})});
+  COH.forEach(function(c){var k=kOf(c.ends_at);if(k)E.push({k:k,ty:'coh',t:'🎓 סיום מחזור: '+c.name,s:'הגישה של תלמידי המחזור מסתיימת'})});
+  ROWS.forEach(function(r){var k=r.role==='student'&&kOf(r.access_until);if(k)E.push({k:k,ty:'exp',uid:r.id,t:'⌛ '+(r.full_name||r.email),s:'תוקף הגישה האישית מסתיים'})});
+  return E}
+function renderLog(){var el=$('t-log'),A=isAdmin(),E=calEvents(),by={};E.forEach(function(e){(by[e.k]=by[e.k]||[]).push(e)});
+  var first=new Date(CAL.y,CAL.m,1),start=new Date(CAL.y,CAL.m,1-first.getDay()),tk=dkey(new Date());
+  if(!CAL.sel)CAL.sel=tk;
+  var h='<div class="sec"><div class="calh"><h3>'+MONTHS[CAL.m]+' '+CAL.y+'</h3>'+
+    '<button class="btn sec sm" type="button" data-cal="today">היום</button>'+
+    '<button class="ib" type="button" data-cal="prev" aria-label="החודש הקודם"><svg class="i" style="transform:scaleX(-1)"><use href="#i-chev"/></svg></button>'+
+    '<button class="ib" type="button" data-cal="next" aria-label="החודש הבא"><svg class="i"><use href="#i-chev"/></svg></button></div>'+
+    '<div class="legend"><span style="--c:'+EVC.task+'"><i></i>משימה</span><span style="--c:'+EVC.ann+'"><i></i>הודעה שנשלחה</span><span style="--c:'+EVC.sched+'"><i></i>הודעה מתוזמנת</span><span style="--c:'+EVC.coh+'"><i></i>סיום מחזור</span><span style="--c:'+EVC.exp+'"><i></i>סיום גישה</span></div>'+
+    '<div class="cal">'+['א׳','ב׳','ג׳','ד׳','ה׳','ו׳','ש׳'].map(function(d){return '<div class="dn">'+d+'</div>'}).join('');
+  for(var i=0;i<42;i++){var d=new Date(start.getFullYear(),start.getMonth(),start.getDate()+i),k=dkey(d),L=by[k]||[];
+    if(i===35&&d.getMonth()!==CAL.m)break;
+    h+='<button type="button" class="cd'+(d.getMonth()!==CAL.m?' out':'')+(k===tk?' today':'')+(k<tk?' past':'')+(k===CAL.sel?' sel':'')+'" data-day="'+k+'" aria-label="'+d.toLocaleDateString('he-IL',{weekday:'long',day:'numeric',month:'long'})+(L.length?', '+L.length+' פריטים':'')+'">'+
+      '<span class="num">'+d.getDate()+'</span>'+L.slice(0,3).map(function(e){return '<span class="ev" style="--c:'+EVC[e.ty]+'">'+esc(e.t)+'</span>'}).join('')+
+      (L.length>3?'<span class="more">ועוד '+(L.length-3)+'</span>':'')+
+      (L.length?'<span class="dots">'+L.slice(0,4).map(function(e){return '<i style="--c:'+EVC[e.ty]+'"></i>'}).join('')+'</span>':'')+'</button>'}
+  h+='</div></div>';
+  /* היום שנבחר */
+  var sd=new Date(CAL.sel+'T12:00:00'),L=by[CAL.sel]||[],past=CAL.sel<tk;
+  h+='<div class="sec day"><div class="dh"><h3>'+sd.toLocaleDateString('he-IL',{weekday:'long',day:'numeric',month:'long'})+'</h3>'+
+    (A?'<button class="btn sm'+(CAL.add==='task'?'':' sec')+'" type="button" data-cal="addtask">'+ic('plus')+'משימה</button><button class="btn sm'+(CAL.add==='ann'?'':' sec')+'" type="button" data-cal="addann">'+ic('plus')+'הודעה / התראה</button>':'')+'</div>'+
+    (L.length?L.map(function(e){return '<div class="it" style="--c:'+EVC[e.ty]+'"><div class="tx"><b>'+esc(e.t)+'</b><small>'+esc(e.s)+'</small>'+(e.b?'<p>'+esc(e.b)+'</p>':'')+'</div>'+
+      (e.uid?'<button class="btn sec sm" type="button" data-openu="'+e.uid+'">לכרטיס</button>':'')+(A&&e.del?'<button class="btn danger sm" type="button" data-'+e.del+'="'+e.id+'">מחיקה</button>':'')+'</div>'}).join(''):'<p class="note" style="margin:0 0 4px">אין אירועים ביום הזה.'+(A?' אפשר להוסיף משימה או הודעה.':'')+'</p>');
+  if(A&&CAL.add==='task')h+='<div class="addf"><h4>📌 משימה עם תאריך יעד '+sd.toLocaleDateString('he-IL')+'</h4><div class="frm" id="calAsgF"><label>כותרת<input type="text" name="title" maxlength="160" placeholder="לדוגמה: לסיים את תחום הזרם החילופין"></label>'+
+    '<label>קורס<select name="course">'+crsOpts('svc')+'<option value="general">כללי</option></select></label>'+
+    '<label>סוג<select name="kind">'+opts([['quiz','לעבור בוחן תחום (60+)'],['mock','לעבור מבחן דמה (60+)'],['custom','משימה חופשית (התלמיד מסמן שביצע)']],'quiz')+'</select></label>'+
+    '<label data-refw>מה<select name="ref"></select></label>'+targetSel('casg')+
+    '<button class="btn" type="button" id="calAsgGo">הקצאת המשימה</button></div><p class="note">התלמידים מקבלים התראה על משימה חדשה, ותזכורת יום לפני תאריך היעד.</p></div>';
+  if(A&&CAL.add==='ann')h+='<div class="addf"><h4>📢 הודעה שתישלח ב־'+sd.toLocaleDateString('he-IL')+'</h4><div class="frm" id="calAnnF"><label>כותרת<input type="text" name="title" maxlength="120" placeholder="לדוגמה: מבחן דמה מחר ב־10:00"></label><label>תוכן<textarea name="body" rows="3" maxlength="2000"></textarea></label>'+targetSel('cann')+
+    '<div class="two"><label>שעת שליחה<input type="time" name="pt" value="'+(past||CAL.sel===tk?'':'09:00')+'"></label><label>להציג עד (לא חובה)<input type="date" name="exp"></label></div>'+
+    '<button class="btn" type="button" id="calAnnGo">'+(past||CAL.sel===tk?'שליחה':'תזמון ההודעה')+'</button></div><p class="note">'+(past?'היום הזה עבר, אז ההודעה תישלח מיד.':CAL.sel===tk?'בלי שעה, או בשעה שכבר עברה, ההודעה נשלחת מיד.':'ההודעה מוסתרת מהתלמידים עד השעה שנקבעה, ואז נשלחת כהתראה לטלפון ומופיעה בדף הבית.')+'</p></div>';
+  h+='</div>';
+  h+='<div class="sec"><details><summary style="font-weight:700;color:var(--ink)">🕘 יומן פעולות <span class="mute">(200 האחרונות)</span></summary>'+logHtml()+'</details></div>';
+  el.innerHTML=h;
+  if(A&&CAL.add==='task'){fillTarget('casg');asgWire($('calAsgF'))}
+  if(A&&CAL.add==='ann')fillTarget('cann')}
+document.addEventListener('click',function(e){var t=e.target;if(!t.closest||!t.closest('#t-log'))return;
+  var c=t.closest('[data-cal]');if(c){var a=c.dataset.cal;
+    if(a==='prev'||a==='next'){CAL.m+=a==='prev'?-1:1;if(CAL.m<0){CAL.m=11;CAL.y--}if(CAL.m>11){CAL.m=0;CAL.y++}}
+    else if(a==='today'){var n=new Date();CAL.y=n.getFullYear();CAL.m=n.getMonth();CAL.sel=dkey(n)}
+    else if(a==='addtask'||a==='addann'){var w=a==='addtask'?'task':'ann';CAL.add=CAL.add===w?null:w}
+    renderLog();if(a.indexOf('add')===0){var f=document.querySelector('#t-log .addf');if(f){f.scrollIntoView({behavior:'smooth',block:'center'});var i=f.querySelector('input');if(i)setTimeout(function(){i.focus()},300)}}return}
+  var d=t.closest('[data-day]');if(d){CAL.sel=d.dataset.day;var dd=new Date(CAL.sel+'T12:00:00');if(dd.getMonth()!==CAL.m){CAL.y=dd.getFullYear();CAL.m=dd.getMonth()}renderLog();
+    var p=document.querySelector('#t-log .day');if(p&&innerWidth<=900)p.scrollIntoView({behavior:'smooth',block:'start'});return}
+  var o=t.closest('[data-openu]');if(o){openUser(o.dataset.openu);return}
+  if(t.id==='calAsgGo'){var g=frmVals('#calAsgF');if(!g.title){toast('צריך כותרת',true);return}var kind=g.course==='general'||!CRS[g.course]||!CRS[g.course].eng?'custom':g.kind;setBusy(t,true,'שומר…');
+    sb.from('assignments').insert({title:g.title,course:g.course,kind:kind,ref:kind==='custom'?null:g.ref,due_at:dateIn(CAL.sel),target_type:g.tt,target:g.tt==='all'?null:g.tg}).then(function(x){if(x.error)throw x.error;CAL.add=null;toast('המשימה נוספה ליומן ונשלחה לתלמידים');return loadExtra(true)}).catch(function(er){toast(he(er),true)}).finally(function(){setBusy(t,false)});return}
+  if(t.id==='calAnnGo'){var a2=frmVals('#calAnnF');if(!a2.title){toast('צריך כותרת',true);return}var pub=pubAt(CAL.sel,a2.pt);setBusy(t,true,'שומר…');
+    sb.from('announcements').insert({title:a2.title,body:a2.body||'',target_type:a2.tt,target:a2.tt==='all'?null:a2.tg,expires_at:dateIn(a2.exp),publish_at:pub}).then(function(x){if(x.error)throw x.error;CAL.add=null;toast(pub?'ההודעה תוזמנה ל־'+dt(pub):'ההודעה נשלחה');return loadExtra(true)}).catch(function(er){toast(he(er),true)}).finally(function(){setBusy(t,false)});return}
+});
 /* ---------- 9. הגדרות ותזכורות ---------- */
 var PUSHK=[['signup','👤 הרשמה חדשה ממתינה לאישור','למנהלים'],['reports','🚩 דיווח של תלמיד על טעות בשאלה','לסגל'],['pending','⏳ סיכום יומי של מה שממתין לטיפול','לסגל'],['deadline','📌 משימה שתאריך היעד שלה עבר','לסגל'],['approved','✅ החשבון אושר','לתלמיד'],['ann','📢 הודעה חדשה','לתלמידים שההודעה מיועדת להם'],['task','📌 משימה חדשה','לתלמידים שהמשימה מיועדת להם'],['due','⏰ תזכורת יום לפני תאריך היעד של משימה','לתלמידים'],['expiry','⌛ הגישה מסתיימת בעוד 3 ימים ומחר','לתלמיד, ולמנהלים סיכום'],['inactive','👋 תזכורת למי שלא נכנס (לפי מספר הימים של התזכורות במייל)','לתלמידים שהפעילו התראות']],PST=null;
 function pushSec(A){var p=SET.push||{};
@@ -999,7 +1106,7 @@ document.addEventListener('click',function(e){var t=e.target;
     if(!ops.length){toast('לא היו שינויים');return}setBusy(cm,true,'שומר…');Promise.all(ops).then(function(R){var er=R.find(function(x){return x.error});if(er)throw er.error;toast('השיוך עודכן ('+ops.length+')');return load(true)}).catch(function(er){toast(he(er),true)}).finally(function(){setBusy(cm,false)});return}
   var cd=t.closest('[data-cdel]');if(cd){if(!confirm('למחוק את המחזור? התלמידים יישארו, בלי מחזור.'))return;sb.from('cohorts').delete().eq('id',cd.dataset.cdel).then(function(x){if(x.error)throw x.error;toast('המחזור נמחק');return Promise.all([loadExtra(true),load(true)])}).catch(function(er){toast(he(er),true)});return}
   if(t.id==='annGo'){var a=frmVals('#annF');if(!a.title){toast('צריך כותרת',true);return}setBusy(t,true,'מפרסם…');
-    sb.from('announcements').insert({title:a.title,body:a.body||'',target_type:a.tt,target:a.tt==='all'?null:a.tg,expires_at:dateIn(a.exp)}).then(function(x){if(x.error)throw x.error;toast('ההודעה פורסמה');return loadExtra(true)}).catch(function(er){toast(he(er),true)}).finally(function(){setBusy(t,false)});return}
+    var pub=pubAt(a.pd,a.pt);sb.from('announcements').insert({title:a.title,body:a.body||'',target_type:a.tt,target:a.tt==='all'?null:a.tg,expires_at:dateIn(a.exp),publish_at:pub}).then(function(x){if(x.error)throw x.error;toast(pub?'ההודעה תוזמנה ל־'+dt(pub):'ההודעה פורסמה ונשלחה');return loadExtra(true)}).catch(function(er){toast(he(er),true)}).finally(function(){setBusy(t,false)});return}
   var ad=t.closest('[data-adel]');if(ad){if(!confirm('למחוק את ההודעה?'))return;sb.from('announcements').delete().eq('id',ad.dataset.adel).then(function(x){if(x.error)throw x.error;toast('ההודעה נמחקה');return loadExtra(true)}).catch(function(er){toast(he(er),true)});return}
   if(t.id==='asgGo'){var g=frmVals('#asgF');if(!g.title){toast('צריך כותרת',true);return}var kind=g.course==='general'||!CRS[g.course]||!CRS[g.course].eng?'custom':g.kind;setBusy(t,true,'שומר…');
     sb.from('assignments').insert({title:g.title,course:g.course,kind:kind,ref:kind==='custom'?null:g.ref,due_at:dateIn(g.due),target_type:g.tt,target:g.tt==='all'?null:g.tg}).then(function(x){if(x.error)throw x.error;toast('המשימה הוקצתה');return loadExtra(true)}).catch(function(er){toast(he(er),true)}).finally(function(){setBusy(t,false)});return}
