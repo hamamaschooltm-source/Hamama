@@ -650,9 +650,9 @@ function progHtml(S){
     '<div class="s">'+v.answered+' שאלות נענו · '+v.sims.length+' מבחני דמה'+(v.last?' · אחרון: '+(+v.last.p||0)+'% ('+(v.last.n||'?')+' שאלות, '+(v.last.d?new Date(v.last.d).toLocaleDateString('he-IL'):'')+')':'')+'</div></div>'}
   if(S.lab){var l=S.lab;h+='<div class="prow"><div class="l"><b>המעבדה הדיגיטלית</b><span>'+(l.cert?'🎓 עבר מבחן ('+l.cert.pct+'%)':'')+'</span></div><div class="s">ניקוד '+(l.score!=null?l.score:'—')+' · שלב '+((+l.lv||0)+1)+(l.cert&&l.cert.date?' · תעודה מ-'+esc(l.cert.date):'')+'</div></div>'}
   if(S.vr){var r=S.vr;h+='<div class="prow"><div class="l"><b>סימולטור VR</b><span>'+r.lvl+'</span></div><div class="s">'+r.xp+' XP · '+r.done+' קריאות הושלמו · '+r.perfect+' מושלמות · '+r.shocks+' התחשמלויות</div></div>'}
-  if(S.games){var gg=S.games,GN={ohm:'אוהם ראש',circuit:'מעגל סגור',color:'קוד צבעים',hazard:'צייד המפגעים',seq:'סדר נכון'};
+  if(S.games){var gg=S.games,GN={wire:'חיווט',circuit:'מעגל סגור',logic:'לוח פיקוד',hazard:'צייד המפגעים',word:'חשמלדל'};
     h+='<div class="prow"><div class="l"><b>🕹️ ארקייד המשחקים</b><span>'+esc(gg.rank)+' · '+gg.xp+' XP</span></div><div class="s">'+gg.plays+' משחקים · 🔥 רצף '+gg.streak+' ימים · '+gg.badges+' הישגים'+
-      (Object.keys(GN).filter(function(k){return gg.g[k]&&gg.g[k].plays}).length?' · '+Object.keys(GN).filter(function(k){return gg.g[k]&&gg.g[k].plays}).map(function(k){var x=gg.g[k],st=Object.keys(x.stars||{}).reduce(function(a,q){return a+x.stars[q]},0);return GN[k]+' ('+(k==='circuit'||k==='seq'?st+'⭐':'שיא '+x.best)+')'}).join(', '):'')+'</div></div>'}
+      (Object.keys(GN).filter(function(k){return gg.g[k]&&gg.g[k].plays}).length?' · '+Object.keys(GN).filter(function(k){return gg.g[k]&&gg.g[k].plays}).map(function(k){var x=gg.g[k],st=Object.keys(x.stars||{}).reduce(function(a,q){return a+x.stars[q]},0);return GN[k]+' ('+(k==='word'?(x.wins||0)+' ניצחונות':k==='hazard'?'שיא '+x.best:st+'⭐')+')'}).join(', '):'')+'</div></div>'}
   if(S.last)h+='<p class="note">הכלי האחרון שנפתח: <b>'+esc(S.last.t)+'</b> '+ago(S.last.at)+'</p>';
   return h}
 

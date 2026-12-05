@@ -186,6 +186,43 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 .setb i{font-style:normal;font-size:30px}
 .setb b{display:block}
 .setb small{color:var(--mute)}
+
+/* חיווט */
+.wb{touch-action:none;user-select:none;-webkit-user-select:none;max-width:520px;margin:6px auto 0;border-radius:18px;overflow:hidden;background:#0b1a2b;border:1px solid var(--line)}
+.wb svg{display:block;width:100%;height:auto}
+.wfl{animation:flow .6s linear infinite}
+.wleg{display:flex;flex-wrap:wrap;gap:6px 12px;justify-content:center;margin-top:10px;font-size:13px;color:var(--mute)}
+.wleg span{display:inline-flex;align-items:center;gap:6px}
+.wleg i{width:22px;height:10px;border-radius:5px;border:1px solid rgba(255,255,255,.4)}
+.wleg i.pe{background:repeating-linear-gradient(45deg,#F2D33B 0 5px,#2E9E44 5px 9px)!important}
+.wleg b{color:var(--ink)}
+/* לוח פיקוד */
+.lgw{border-radius:18px;background:#081524;border:1px solid var(--line);padding:6px;overflow:hidden}
+.lgs{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+.tg{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:86px;padding:12px 10px;border-radius:18px;background:var(--card2);border:2px solid var(--line);box-shadow:0 4px 0 #0a1626;transition:transform .08s}
+.tg:active{transform:translateY(3px);box-shadow:0 1px 0 #0a1626}
+.tg .kn{width:56px;height:30px;border-radius:99px;background:#26384f;position:relative;transition:background .2s}
+.tg .kn i{position:absolute;top:3px;right:3px;width:24px;height:24px;border-radius:50%;background:#cfd8e3;transition:transform .2s var(--ease)}
+.tg.on{border-color:var(--y)}
+.tg.on .kn{background:linear-gradient(90deg,#FFB800,#FFE066)}
+.tg.on .kn i{transform:translateX(-26px);background:#fff}
+.tg b{font-size:14.5px}.tg small{font-size:12px;color:var(--mute)}.tg.on small{color:var(--y)}
+/* חשמלדל */
+.wg{display:grid;gap:6px;max-width:330px;margin:4px auto 10px}
+.wr{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.wt{aspect-ratio:1;display:grid;place-items:center;border-radius:10px;border:2px solid #2a3f5c;font:900 30px/1 'Rubik','Heebo',sans-serif;background:#0b1a2b}
+.wt.f{border-color:#6f86a6;animation:pop .15s}
+.wt.g{background:#3a9b55;border-color:#3a9b55}
+.wt.y{background:#c9a227;border-color:#c9a227}
+.wt.b{background:#3a4658;border-color:#3a4658}
+.wt.flp{animation:flp .5s ease both}
+@keyframes flp{0%{transform:rotateX(0)}50%{transform:rotateX(90deg)}100%{transform:rotateX(0)}}
+.kb{display:grid;gap:6px;margin-top:6px;direction:rtl}
+.kb div{display:flex;gap:5px;justify-content:center}
+.ky{flex:1;max-width:44px;height:54px;border-radius:9px;background:#2a3f5c;font:800 19px/1 'Heebo',sans-serif}
+.ky.wide{max-width:72px;flex:1.6;font-size:14px}
+.ky.g{background:#3a9b55}.ky.y{background:#c9a227}.ky.b{background:#1a2638;color:#6b7c93}
+.ky:active{transform:scale(.94)}
 @media (max-width:520px){.gl{grid-template-columns:1fr;gap:10px}.gc{flex-direction:row;align-items:center}.gc .art{width:112px;flex:none;aspect-ratio:1;align-self:stretch}.gc .art svg{width:78%}.gc .tx{padding:12px}.gc p{font-size:13px;margin:3px 0 6px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.gc .x2{top:8px;left:auto;right:8px;font-size:11.5px;padding:3px 8px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 </style>
@@ -207,11 +244,11 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 <linearGradient id="lgO" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFC27A"/><stop offset="1" stop-color="#F06A12"/></linearGradient>
 </defs>
 <symbol id="L-arcade" viewBox="0 0 200 200"><rect x="22" y="22" width="156" height="156" rx="40" fill="url(#lgB)"/><rect x="22" y="22" width="156" height="156" rx="40" fill="none" stroke="#fff" stroke-opacity=".25" stroke-width="4"/><rect x="52" y="58" width="96" height="62" rx="12" fill="#0a1a33"/><path d="M104 66 84 94h16l-6 20 24-30h-16l6-18z" fill="url(#lgY)"/><circle cx="72" cy="146" r="12" fill="#FF5D6C"/><circle cx="72" cy="146" r="12" fill="none" stroke="#fff" stroke-opacity=".4" stroke-width="3"/><rect x="104" y="140" width="44" height="12" rx="6" fill="#FFD23F"/><rect x="120" y="124" width="12" height="44" rx="6" fill="#FFD23F"/></symbol>
-<symbol id="L-ohm" viewBox="0 0 200 200"><circle cx="100" cy="100" r="80" fill="url(#lgO)"/><circle cx="100" cy="100" r="80" fill="none" stroke="#fff" stroke-opacity=".3" stroke-width="5"/><circle cx="100" cy="100" r="64" fill="#2a1200" fill-opacity=".35"/><text x="100" y="128" text-anchor="middle" font-family="Rubik,Heebo,sans-serif" font-weight="900" font-size="92" fill="#fff">Ω</text><path d="M150 34 128 70h18l-8 30 30-42h-18l10-24z" fill="#FFE45C" stroke="#7a3d00" stroke-width="4" stroke-linejoin="round"/></symbol>
+<symbol id="L-wire" viewBox="0 0 200 200"><rect x="20" y="20" width="160" height="160" rx="34" fill="url(#lgO)"/><rect x="20" y="20" width="160" height="160" rx="34" fill="none" stroke="#fff" stroke-opacity=".3" stroke-width="5"/><pattern id="lgPE" width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="16" height="16" fill="#F2D33B"/><rect width="7" height="16" fill="#2E9E44"/></pattern><path d="M52 58h40q16 0 16 16v52q0 16 16 16h24" fill="none" stroke="#3b1d00" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" opacity=".35"/><path d="M52 58h40q16 0 16 16v52q0 16 16 16h24" fill="none" stroke="#9C6B3C" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/><path d="M52 100h24q12 0 12-12V82" fill="none" stroke="#1E88E5" stroke-width="13" stroke-linecap="round"/><path d="M52 142h28q14 0 14 14" fill="none" stroke="url(#lgPE)" stroke-width="13" stroke-linecap="round"/><circle cx="52" cy="58" r="13" fill="#9C6B3C" stroke="#fff" stroke-width="4"/><circle cx="148" cy="142" r="13" fill="#9C6B3C" stroke="#fff" stroke-width="4"/><circle cx="52" cy="100" r="13" fill="#1E88E5" stroke="#fff" stroke-width="4"/><circle cx="88" cy="78" r="13" fill="#1E88E5" stroke="#fff" stroke-width="4"/><circle cx="52" cy="142" r="13" fill="url(#lgPE)" stroke="#fff" stroke-width="4"/><circle cx="94" cy="160" r="11" fill="url(#lgPE)" stroke="#fff" stroke-width="4"/><path d="M150 40 136 66h12l-6 22 20-30h-12l8-18z" fill="#FFE45C" stroke="#7a3d00" stroke-width="3" stroke-linejoin="round"/></symbol>
 <symbol id="L-circuit" viewBox="0 0 200 200"><rect x="20" y="20" width="160" height="160" rx="34" fill="url(#lgG)"/><rect x="20" y="20" width="160" height="160" rx="34" fill="none" stroke="#fff" stroke-opacity=".3" stroke-width="5"/><path d="M60 140V70a10 10 0 0 1 10-10h60a10 10 0 0 1 10 10v70" fill="none" stroke="#063d22" stroke-width="12" stroke-linecap="round"/><path d="M60 140V70a10 10 0 0 1 10-10h60a10 10 0 0 1 10 10v70" fill="none" stroke="#FFE45C" stroke-width="5" stroke-linecap="round" stroke-dasharray="6 9"/><rect x="74" y="128" width="52" height="26" rx="6" fill="#063d22"/><rect x="80" y="134" width="14" height="14" rx="2" fill="#FF5D6C"/><rect x="106" y="134" width="14" height="14" rx="2" fill="#4FB3FF"/><circle cx="100" cy="60" r="20" fill="#FFF6B0" stroke="#063d22" stroke-width="6"/><path d="M92 60l5 6 6-10 5 4" fill="none" stroke="#c98a00" stroke-width="4" stroke-linecap="round"/></symbol>
-<symbol id="L-color" viewBox="0 0 200 200"><rect x="20" y="20" width="160" height="160" rx="34" fill="url(#lgP)"/><rect x="20" y="20" width="160" height="160" rx="34" fill="none" stroke="#fff" stroke-opacity=".3" stroke-width="5"/><path d="M30 100h28M142 100h28" stroke="#d8d8e0" stroke-width="8" stroke-linecap="round"/><rect x="52" y="74" width="96" height="52" rx="24" fill="#F1D9A8" stroke="#3b2a6b" stroke-width="5"/><rect x="70" y="76" width="10" height="48" fill="#8B4513"/><rect x="88" y="76" width="10" height="48" fill="#111"/><rect x="106" y="76" width="10" height="48" fill="#E53935"/><rect x="126" y="76" width="8" height="48" fill="#D4AF37"/><circle cx="62" cy="52" r="10" fill="#FFD23F"/><circle cx="140" cy="150" r="9" fill="#3DDC84"/><circle cx="58" cy="148" r="7" fill="#4FB3FF"/></symbol>
+<symbol id="L-logic" viewBox="0 0 200 200"><rect x="20" y="20" width="160" height="160" rx="34" fill="url(#lgB)"/><rect x="20" y="20" width="160" height="160" rx="34" fill="none" stroke="#fff" stroke-opacity=".3" stroke-width="5"/><path d="M40 60V150M160 60V150" stroke="#0a1a33" stroke-width="6" opacity=".55"/><path d="M40 80h22M78 80h20M98 80h0" stroke="#FFD23F" stroke-width="6" stroke-linecap="round"/><path d="M62 66v28M78 66v28" stroke="#fff" stroke-width="6"/><path d="M62 80h16" stroke="#FFD23F" stroke-width="6"/><path d="M78 80h34" stroke="#FFD23F" stroke-width="6"/><circle cx="128" cy="80" r="16" fill="#FFF3A0" stroke="#FFD23F" stroke-width="5"/><circle cx="128" cy="80" r="26" fill="#FFE45C" opacity=".3"/><path d="M144 80h16" stroke="#FFD23F" stroke-width="6"/><rect x="56" y="114" width="88" height="40" rx="20" fill="#0a1a33"/><circle cx="122" cy="134" r="16" fill="#3DDC84" stroke="#fff" stroke-width="4"/><text x="80" y="141" text-anchor="middle" font-family="Rubik,sans-serif" font-weight="900" font-size="18" fill="#3DDC84">ON</text></symbol>
 <symbol id="L-hazard" viewBox="0 0 200 200"><path d="M100 22 182 166H18z" fill="url(#lgR)" stroke="#fff" stroke-opacity=".35" stroke-width="5" stroke-linejoin="round"/><path d="M106 60 80 114h18l-8 34 30-50H102l10-38z" fill="#FFE45C" stroke="#5a0010" stroke-width="4" stroke-linejoin="round"/><circle cx="138" cy="128" r="30" fill="#0a1a33" fill-opacity=".85" stroke="#fff" stroke-width="7"/><path d="m160 150 22 22" stroke="#fff" stroke-width="12" stroke-linecap="round"/></symbol>
-<symbol id="L-seq" viewBox="0 0 200 200"><rect x="20" y="20" width="160" height="160" rx="34" fill="url(#lgB)"/><rect x="20" y="20" width="160" height="160" rx="34" fill="none" stroke="#fff" stroke-opacity=".3" stroke-width="5"/><rect x="48" y="50" width="104" height="26" rx="10" fill="#fff" fill-opacity=".95"/><rect x="48" y="86" width="104" height="26" rx="10" fill="#fff" fill-opacity=".75"/><rect x="48" y="122" width="104" height="26" rx="10" fill="#FFD23F"/><text x="62" y="70" font-family="Rubik,sans-serif" font-weight="900" font-size="20" fill="#3A5BFF">1</text><text x="62" y="106" font-family="Rubik,sans-serif" font-weight="900" font-size="20" fill="#3A5BFF">2</text><text x="62" y="142" font-family="Rubik,sans-serif" font-weight="900" font-size="20" fill="#7a5200">3</text><path d="M150 40l14 14-14 14" fill="none" stroke="#FFD23F" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="L-word" viewBox="0 0 200 200"><rect x="20" y="20" width="160" height="160" rx="34" fill="url(#lgG)"/><rect x="20" y="20" width="160" height="160" rx="34" fill="none" stroke="#fff" stroke-opacity=".3" stroke-width="5"/><g font-family="Rubik,Heebo,sans-serif" font-weight="900" font-size="30" text-anchor="middle"><rect x="38" y="48" width="38" height="38" rx="8" fill="#787c7e"/><rect x="81" y="48" width="38" height="38" rx="8" fill="#c9b458"/><rect x="124" y="48" width="38" height="38" rx="8" fill="#6aaa64"/><text x="57" y="78" fill="#fff">ח</text><text x="100" y="78" fill="#fff">ת</text><text x="143" y="78" fill="#fff">מ</text><rect x="38" y="94" width="38" height="38" rx="8" fill="#6aaa64"/><rect x="81" y="94" width="38" height="38" rx="8" fill="#6aaa64"/><rect x="124" y="94" width="38" height="38" rx="8" fill="#6aaa64"/><text x="57" y="124" fill="#fff">ם</text><text x="100" y="124" fill="#fff">ר</text><text x="143" y="124" fill="#fff">ז</text></g><path d="M104 138 88 164h12l-6 22 22-32h-13l9-16z" fill="#FFE45C" stroke="#0b5c2c" stroke-width="3" stroke-linejoin="round"/></symbol>
 </svg>
 
 <script>
@@ -232,16 +269,16 @@ function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 function G(id){return S.g[id]=S.g[id]||{best:0,plays:0,stars:{}}}
 var RANKS=[[0,'🔌','חניך מתחיל'],[150,'🪛','עוזר חשמלאי'],[400,'🔧','חשמלאי מעשי'],[900,'⚡','חשמלאי מוסמך'],[1800,'🧰','חשמלאי בודק'],[3200,'🏆','מאסטר הקמפוס']];
 function rank(x){var i=0;RANKS.forEach(function(r,k){if(x>=r[0])i=k});var n=RANKS[i+1];return {i:i,ic:RANKS[i][1],t:RANKS[i][2],from:RANKS[i][0],to:n?n[0]:null,nt:n?n[2]:null}}
-var BADGES=[['first','🎮','צעד ראשון','שיחקת משחק ראשון'],['combo10','🔥','רצף לוהט','10 תשובות נכונות ברצף'],['nofuse','🛡️','בלי קצר','שלב במעגל סגור בלי אף קצר'],['color10','🌈','עין חדה','10/10 בקוד צבעים'],['hunter','🔍','צייד מומחה','מצאת את כל המפגעים בלי טעות'],['order','🧩','סדר מופתי','רצף שלם בלי טעות'],['streak3','📅','שלושה ימים','שיחקת 3 ימים ברצף'],['xp1000','💎','1000 XP','צברת 1000 נקודות ניסיון'],['allgames','🕹️','שחקן מלא','שיחקת בכל חמשת המשחקים']];
+var BADGES=[['first','🎮','צעד ראשון','שיחקת משחק ראשון'],['wireperfect','🔌','חיווט נקי','שלב בחיווט עם קו אחד לכל חוט'],['nofuse','🛡️','בלי קצר','שלב במעגל סגור בלי אף קצר'],['logicpar','🎛️','מהנדס פיקוד','שלב בלוח פיקוד במינימום לחיצות'],['hunter','🔍','צייד מומחה','מצאת את כל המפגעים בלי טעות'],['word2','🧠','קורא מחשבות','פתרת חשמלדל ב־2 ניסיונות או פחות'],['streak3','📅','שלושה ימים','שיחקת 3 ימים ברצף'],['xp1000','💎','1000 XP','צברת 1000 נקודות ניסיון'],['allgames','🕹️','שחקן מלא','שיחקת בכל חמשת המשחקים']];
 function badge(id){if(S.bd.indexOf(id)>=0)return null;S.bd.push(id);var b=BADGES.find(function(x){return x[0]===id});return b}
 
 /* אתגר יומי: משחק אחד ביום שווה כפול XP */
 var GAMES=[
- {id:'ohm',ac:'#FF9F43',t:'אוהם ראש',d:'מרוץ חישובים נגד השעון: חוק אוהם, הספק, טור ומקביל. כל רצף מכפיל את הניקוד.',tags:['חוק אוהם','מהירות']},
+ {id:'wire',ac:'#F2D33B',t:'חיווט',d:'בהשראת Flow Free: גוררים חוטים מהדק להדק באותו צבע וממלאים את כל הלוח. פאזה, אפס והארקה בצבעי התקן.',tags:['צבעי מוליכים','חידה']},
  {id:'circuit',ac:'#3DDC84',t:'מעגל סגור',d:'מסובבים חלקי מעגל עד שכל הנורות דולקות. זהירות: מעגל שעוקף נורה עושה קצר ושורף נתיך.',tags:['מעגלים','חידה']},
- {id:'color',ac:'#B57CFF',t:'קוד צבעים',d:'קוראים נגדים לפי הפסים, ובונים נגד לפי ערך. מיומנות בסיסית של כל טכנאי אלקטרוניקה.',tags:['נגדים','זיהוי']},
+ {id:'logic',ac:'#4FB3FF',t:'לוח פיקוד',d:'מפעילים מתגים כדי שהנורות הנכונות ידלקו והאחרות יישארו כבויות: טור, מקביל, מגע סגור במנוחה ומחליף.',tags:['פיקוד','לוגיקה']},
  {id:'hazard',ac:'#FF5D6C',t:'צייד המפגעים',d:'סורקים את התמונה ומוצאים את המפגעים לפני שהזמן נגמר. בכל משחק המפגעים מתחלפים.',tags:['בטיחות','תצפית']},
- {id:'seq',ac:'#4FB3FF',t:'סדר נכון',d:'מסדרים פעולות בסדר הנכון: נעילה ותיוג, 5 כללי הזהב, מחזור הקירור ועוד.',tags:['נהלים','זיכרון']}];
+ {id:'word',ac:'#3DDC84',t:'חשמלדל',d:'בהשראת Wordle: מנחשים מושג מעולם החשמל ב־6 ניסיונות. מילה יומית אחת לכולם, ואימון חופשי.',tags:['מושגים','מילה יומית']}];
 function daily(){var d=today(),h=0;for(var i=0;i<d.length;i++)h=(h*31+d.charCodeAt(i))%9973;return GAMES[h%GAMES.length].id}
 
 /* ===================== צלילים, רטט וקונפטי ===================== */
@@ -284,15 +321,15 @@ function renderHub(){
     '<div class="gl">'+GAMES.map(function(g,i){var s=G(g.id),st=Object.keys(s.stars).reduce(function(a,k){return a+s.stars[k]},0);
       return '<button class="gc" type="button" data-go="'+g.id+'" style="--ac:'+g.ac+';animation-delay:'+(.12+i*.05)+'s">'+(g.id===dg&&!dd?'<span class="x2">XP ×2</span>':'')+
         '<span class="art">'+logo(g.id)+'</span><span class="tx"><h2>'+esc(g.t)+'</h2><p>'+esc(g.d)+'</p><span class="meta">'+g.tags.map(function(t){return '<span class="tag ac">'+esc(t)+'</span>'}).join('')+
-        (s.plays?'<span class="tag">🏅 '+(g.id==='circuit'?st+' ⭐':g.id==='seq'?Object.keys(s.stars).length+'/'+SEQ.length+' רצפים':'שיא '+s.best)+'</span>':'<span class="tag">חדש!</span>')+'</span></span></button>'}).join('')+'</div>'+
-    '<h2 class="sec2">🏅 הישגים ('+S.bd.length+'/'+BADGES.length+')</h2><div class="bdg">'+BADGES.map(function(b){var on=S.bd.indexOf(b[0])>=0;return '<div class="bd'+(on?'':' off')+'" title="'+esc(b[3])+'"><i>'+b[1]+'</i><b>'+esc(b[2])+'</b>'+esc(b[3])+'</div>'}).join('')+'</div>';
+        (s.plays?'<span class="tag">🏅 '+(g.id==='word'?(s.wins||0)+' ניצחונות':g.id==='hazard'?'שיא '+s.best:st+' ⭐')+'</span>':'<span class="tag">חדש!</span>')+'</span></span></button>'}).join('')+'</div>'+
+    '<h2 class="sec2">🏅 הישגים ('+BADGES.filter(function(b){return S.bd.indexOf(b[0])>=0}).length+'/'+BADGES.length+')</h2><div class="bdg">'+BADGES.map(function(b){var on=S.bd.indexOf(b[0])>=0;return '<div class="bd'+(on?'':' off')+'" title="'+esc(b[3])+'"><i>'+b[1]+'</i><b>'+esc(b[2])+'</b>'+esc(b[3])+'</div>'}).join('')+'</div>';
   $('#hub').innerHTML=h;window.scrollTo(0,0)}
 document.addEventListener('click',function(e){var g=e.target.closest('[data-go]');if(g){sfx('click');openGame(g.dataset.go)}});
 
 var CUR=null,TM=[];
 function stopTimers(){TM.forEach(function(t){clearInterval(t);clearTimeout(t)});TM=[]}
 function openGame(id){stopTimers();CUR=id;$('#hub').hidden=true;$('#mute').hidden=true;var el=$('#game');el.hidden=false;window.scrollTo(0,0);
-  ({ohm:Ohm,circuit:Circuit,color:Color,hazard:Hazard,seq:Seq}[id]||renderHub).intro(el)}
+  ({wire:Wire,circuit:Circuit,logic:Logic,hazard:Hazard,word:Word}[id]||renderHub).intro(el)}
 function shell(title,right){return '<div class="gh"><button class="bk" type="button" data-hub aria-label="חזרה לארקייד">→</button><h2>'+esc(title)+'</h2><div class="hs">'+(right||'')+'<button class="pill" type="button" data-mt aria-label="צלילים">'+(muted()?'🔇':'🔊')+'</button></div></div><div class="gb" id="gb"></div>'}
 document.addEventListener('click',function(e){if(e.target.closest('[data-hub]')){sfx('click');closeRes();renderHub()}var m=e.target.closest('[data-mt]');if(m){try{localStorage.setItem(MK,muted()?'0':'1')}catch(x){}m.textContent=muted()?'🔇':'🔊';paintMute();sfx('click')}});
 function introHtml(id,steps,btn){var g=GAMES.find(function(x){return x.id===id});
@@ -300,7 +337,7 @@ function introHtml(id,steps,btn){var g=GAMES.find(function(x){return x.id===id})
 
 /* ===================== סיום משחק: XP, דרגה, הישגים ===================== */
 function finish(id,o){/* o: {score,stars,xp,title,stats:[[v,l]],learn:[html],badges:[]} */
-  var g=G(id),first=!S.plays,isD=daily()===id&&g.dd!==today(),xp=Math.max(5,Math.round(o.xp))*(isD?2:1),r0=rank(S.xp).i;
+  var g=G(id),first=!S.plays,isD=daily()===id&&g.dd!==today(),xp=(o.xp===0?0:Math.max(5,Math.round(o.xp)))*(isD?2:1),r0=rank(S.xp).i;
   g.plays++;S.plays++;if(o.score>g.best)g.best=o.score;if(isD)g.dd=today();
   S.xp+=xp;
   var t=today(),y=today(new Date(Date.now()-864e5));if(S.st.d!==t){S.st.n=S.st.d===y?S.st.n+1:1;S.st.d=t}
@@ -323,52 +360,77 @@ function finish(id,o){/* o: {score,stars,xp,title,stats:[[v,l]],learn:[html],bad
 function closeRes(){var r=$('#res');if(r)r.remove()}
 
 /* ======================================================================
-   משחק 1: אוהם ראש — חישובים מהירים עם רצפים, לבבות וזמן שמתקצר
+   משחק 1: חיווט — בהשראת Flow Free. מחברים כל חוט להדק התואם לו,
+   בלי הצטלבויות, וממלאים את כל הלוח. צבעי החוטים לפי התקן (IEC 60445).
    ====================================================================== */
-var Ohm={};
-function fmt(v,u){var s=Math.round(v*1000)/1000;if(u==='Ω'&&s>=1000)return (s/1000).toString().replace(/\.0+$/,'')+'kΩ';if(u==='W'&&s>=1000)return (s/1000)+'kW';return s+u}
-function opts4(ans,cands,u){var o=[ans];cands.forEach(function(c){c=Math.round(c*1000)/1000;if(c>0&&isFinite(c)&&o.indexOf(c)<0&&o.length<4)o.push(c)});
-  var k=2;while(o.length<4){var c=Math.round(ans*(k%2?1+k/4:1/(1+k/4))*100)/100;if(c>0&&o.indexOf(c)<0)o.push(c);k++}
-  return shuffle(o).map(function(v){return {v:v,t:fmt(v,u),ok:v===ans}})}
-function genOhm(n){var tier=n<4?1:n<8?2:n<13?3:4,T=tier===4?rnd([1,2,3,4]):tier;
-  if(T===1){var I,R,V;do{I=rnd([0.5,1,2,3,4,5,6,8,10]);R=rnd([2,4,5,10,12,20,22,24,46,100]);V=I*R}while(V>240||V<2||V!==Math.round(V));var ask=rnd(['V','I','R']);
-    if(ask==='V')return {k:'חוק אוהם',q:'זרם של '+I+'A עובר בנגד של '+fmt(R,'Ω')+'. מה המתח על הנגד?',o:opts4(V,[R/I,I+R,V/10,V*2],'V'),ex:'<code>V = I·R = '+I+'·'+R+' = '+V+'V</code>',tri:'V'};
-    if(ask==='I')return {k:'חוק אוהם',q:'מתח של '+V+'V מחובר לנגד של '+fmt(R,'Ω')+'. מה הזרם?',o:opts4(I,[V*R,R/V,I*2,I/2],'A'),ex:'<code>I = V/R = '+V+'/'+R+' = '+I+'A</code>',tri:'I'};
-    return {k:'חוק אוהם',q:'במתח של '+V+'V עובר זרם של '+I+'A. מה ההתנגדות?',o:opts4(R,[V*I,I/V,R*2,R+I],'Ω'),ex:'<code>R = V/I = '+V+'/'+I+' = '+R+'Ω</code>',tri:'R'}}
-  if(T===2){var v=rnd([12,24,230]),i=v===230?rnd([2,4,5,8,10]):rnd([2,3,5,10]),P=v*i;
-    if(Math.random()<.5)return {k:'הספק',q:'מכשיר מחובר ל־'+v+'V וצורך '+i+'A. מה ההספק שלו?',o:opts4(P,[v/i,v+i,P/10,P*2],'W'),ex:'<code>P = V·I = '+v+'·'+i+' = '+fmt(P,'W')+'</code>',tri:'P'};
-    var r=rnd([2,4,5,10]),ii=rnd([2,3,4,5]),pp=ii*ii*r;return {k:'הספק',q:'זרם של '+ii+'A עובר בנגד של '+r+'Ω. כמה הספק מתבזבז בו כחום?',o:opts4(pp,[ii*r,ii*ii+r,pp*2,ii*r*2],'W'),ex:'<code>P = I²·R = '+ii+'²·'+r+' = '+pp+'W</code>',tri:'P'}}
-  if(T===3){var pr=rnd([[6,3],[12,6],[10,10],[20,5],[30,15],[4,4],[60,30],[12,4],[100,100]]),a=pr[0],b=pr[1],par=a*b/(a+b),ser=a+b;
-    if(Math.random()<.5)return {k:'חיבור במקביל',q:'שני נגדים, '+a+'Ω ו־'+b+'Ω, מחוברים במקביל. מה ההתנגדות השקולה?',o:opts4(par,[ser,Math.abs(a-b)||a*2,a*b,(a+b)/4],'Ω'),ex:'במקביל ההתנגדות קטנה מהנגד הקטן ביותר: <code>R = R1·R2/(R1+R2) = '+a*b+'/'+ser+' = '+par+'Ω</code>',tri:'R'};
-    return {k:'חיבור בטור',q:'שני נגדים, '+a+'Ω ו־'+b+'Ω, מחוברים בטור. מה ההתנגדות השקולה?',o:opts4(ser,[par,a*b,Math.abs(a-b)||a/2,ser*2],'Ω'),ex:'בטור פשוט מחברים: <code>R = R1+R2 = '+a+'+'+b+' = '+ser+'Ω</code>',tri:'R'}}
-  var kind=rnd(['brk','cost','brk2']);
-  if(kind==='cost'){var kw=rnd([1,1.5,2,2.5,3]),hr=rnd([2,3,4,5,10]),pr2=.6,c=Math.round(kw*hr*pr2*100)/100;
-    return {k:'צריכת חשמל',q:'תנור של '+kw+'kW פועל '+hr+' שעות. מחיר קוט״ש הוא 0.6₪. כמה עולה ההפעלה?',o:opts4(c,[kw*hr,kw*pr2,c*10,c/2],'₪'),ex:'אנרגיה = הספק × זמן = <code>'+kw+'kW·'+hr+'h = '+(kw*hr)+'kWh</code>, ובכסף: <code>'+(kw*hr)+'·0.6 = '+c+'₪</code>'}}
-  var dev=rnd([['קומקום',2000],['מזגן',2500],['תנור חימום',1500],['מכונת כביסה',2200],['מייבש שיער',1800]]),cur=dev[1]/230,need=[6,10,16,20,25].find(function(x){return x>=cur});
-  return {k:'בחירת מפסק',q:dev[0]+' של '+dev[1]+'W מחובר ל־230V על מעגל נפרד. מה המפסק הקטן ביותר שיחזיק אותו בלי לנתק?',o:shuffle([6,10,16,25].map(function(x){return {v:x,t:x+'A',ok:x===need}})),ex:'<code>I = P/V = '+dev[1]+'/230 ≈ '+(Math.round(cur*10)/10)+'A</code>, ולכן צריך מפסק של לפחות '+need+'A'}}
-Ohm.intro=function(el){el.innerHTML=shell('אוהם ראש')+'';$('#gb').innerHTML=introHtml('ohm',[['⏱️','לכל שאלה יש זמן, והוא מתקצר ככל שמתקדמים'],['🔥','כל 3 תשובות נכונות ברצף מעלות את המכפיל, עד ×4'],['❤️','3 לבבות. טעות או זמן שנגמר מורידים לב'],['📈','השלבים: חוק אוהם ← הספק ← טור ומקביל ← שאלות מהשטח']]);
-  $('[data-start]').onclick=function(){sfx('click');Ohm.play(el)}};
-Ohm.play=function(el){var n=0,score=0,lives=3,combo=0,best=0,right=0,learn=[],q,tLeft,tMax,lock;
-  el.innerHTML=shell('אוהם ראש','<span class="pill r" id="lv">❤️❤️❤️</span><span class="pill y" id="sc">0</span>');
-  function hud(){$('#lv').textContent='❤️'.repeat(lives)+'🖤'.repeat(3-lives);$('#sc').textContent=score}
-  function next(){stopTimers();if(lives<=0||n>=30)return end();q=genOhm(n);n++;lock=false;tMax=Math.max(6,15-n*.35);tLeft=tMax;
-    var mult=Math.min(4,1+Math.floor(combo/3));
-    $('#gb').innerHTML='<div class="tbar" id="tb"><i style="width:100%"></i></div><div class="card"><div class="qk"><span>'+esc(q.k)+' · שאלה '+n+'</span><span>'+(combo>=3?'🔥 ×'+mult+' (רצף '+combo+')':'רצף '+combo)+'</span></div><p class="qt">'+esc(q.q)+'</p>'+
-      '<div class="opts">'+q.o.map(function(o,i){return '<button class="op" type="button" data-i="'+i+'">'+esc(o.t)+'</button>'}).join('')+'</div><div id="fbk"></div></div>';
-    $$('.op').forEach(function(b){b.onclick=function(e){pick(+b.dataset.i,e)}});
-    TM.push(setInterval(function(){tLeft-=.1;var tb=$('#tb');if(!tb)return;tb.firstChild.style.width=Math.max(0,100*tLeft/tMax)+'%';tb.classList.toggle('low',tLeft<3);
-      if(tLeft<3&&Math.abs(tLeft-Math.round(tLeft))<.05)sfx('tick');if(tLeft<=0&&!lock)pick(-1)},100))}
-  function pick(i,e){if(lock)return;lock=true;stopTimers();var ok=i>=0&&q.o[i].ok,bs=$$('.op');
-    q.o.forEach(function(o,k){if(o.ok)bs[k].classList.add('ok');else if(k===i)bs[k].classList.add('no')});
-    if(ok){combo++;right++;best=Math.max(best,combo);var mult=Math.min(4,1+Math.floor((combo-1)/3)),pts=Math.round((100+tLeft*10)*mult);score+=pts;sfx(combo%3===0?'combo':'ok');buzz(15);
-      if(e)floatTxt('+'+pts,e.clientX,e.clientY);if(combo%3===0)bigTxt('🔥 ×'+Math.min(4,1+Math.floor(combo/3)));
-      $('#fbk').innerHTML='<div class="fb ok">✓ נכון! '+q.ex+'</div>'}
-    else{combo=0;lives--;sfx('bad');buzz([60,40,60]);$('.card').classList.add('shake');learn.push('<b>'+esc(q.q)+'</b><br>'+q.ex);
-      $('#fbk').innerHTML='<div class="fb no">'+(i<0?'⏰ נגמר הזמן. ':'✗ לא נכון. ')+q.ex+'</div>'}
-    hud();TM.push(setTimeout(next,ok?1100:2600))}
-  function end(){stopTimers();var stars=right>=20?3:right>=12?2:right>=5?1:0,bd=[];if(best>=10)bd.push('combo10');
-    finish('ohm',{score:score,stars:stars,xp:score/25,title:lives>0?'🏁 סיימת את כל המרוץ!':'💥 נגמרו הלבבות',stats:[[score,'נקודות'],[right+'/'+n,'נכונות'],['🔥'+best,'רצף שיא']],learn:learn.slice(0,6),badges:bd,again:function(){Ohm.play(el)}})}
-  hud();next()};
+var Wire={};
+var WT={L1:{c:'#9C6B3C',t:'L1',n:'חום · פאזה'},L2:{c:'#262626',t:'L2',n:'שחור · פאזה 2'},L3:{c:'#9AA0A6',t:'L3',n:'אפור · פאזה 3'},N:{c:'#1E88E5',t:'N',n:'כחול · אפס'},PE:{c:'#F2D33B',t:'PE',n:'צהוב־ירוק · הארקה',pe:1}};
+var WSETS={3:['L1','N','PE'],4:['L1','L2','N','PE'],5:['L1','L2','L3','N','PE']};
+var WFACTS=['🟫 <b>חום (L1)</b> הוא מוליך הפאזה: עליו נמצא המתח. כמו בשקע הביתי.','🟦 <b>כחול (N)</b> הוא האפס: הוא מחזיר את הזרם לשנאי ולכן לא נוגעים בו "כי הוא אפס".','🟨🟩 <b>צהוב־ירוק (PE)</b> שמור להארקה בלבד. אסור להשתמש בו כפאזה או כאפס, גם אם חסר חוט.',
+  '⚡ בתלת־פאזי הצבעים הם: <b>L1 חום, L2 שחור, L3 אפור</b>. כך כל חשמלאי מזהה מיד מה מחובר לאן.','🔒 לפני שפותחים קופסת חיבורים: מנתקים, נועלים ובודקים היעדר מתח. הצבע לא מבטיח שאין מתח!','🔁 בצבעים הישנים (לפני התקן הנוכחי) הפאזה הייתה לפעמים אדומה או שחורה. במתקן ישן תמיד בודקים במכשיר.'];
+var WLV=[[5,3],[5,3],[5,3],[5,4],[5,4],[6,4],[6,4],[6,5],[6,5],[7,5],[7,5],[7,5]];
+function srand(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+/* יצירת שלב: מסלול המילטוני אקראי (אלגוריתם backbite) שנחתך לקטעים. כך לכל שלב יש פתרון שממלא את כל הלוח. */
+function genWire(li){var n=WLV[li][0],k=WLV[li][1],R=srand(1000+li*7919),p=[];
+  for(var y=0;y<n;y++)for(var x=0;x<n;x++)p.push(y*n+(y%2?n-1-x:x));
+  function nb(c){var x=c%n,y=(c-x)/n,o=[];if(x>0)o.push(c-1);if(x<n-1)o.push(c+1);if(y>0)o.push(c-n);if(y<n-1)o.push(c+n);return o}
+  for(var it=0;it<n*n*60;it++){if(R()<.5)p.reverse();var e=p[0],c=nb(e).filter(function(z){return z!==p[1]});var m=c[Math.floor(R()*c.length)],i=p.indexOf(m);p=p.slice(0,i).reverse().concat(p.slice(i))}
+  var L=n*n,cuts;for(var tr=0;tr<200;tr++){cuts=[];for(var j=0;j<k-1;j++)cuts.push(3+Math.floor(R()*(L-6)));cuts.sort(function(a,b){return a-b});var ok=true,prev=0;
+    cuts.concat([L]).forEach(function(c){if(c-prev<3)ok=false;prev=c});if(ok)break}
+  var segs=[],prev2=0;cuts.concat([L]).forEach(function(c){segs.push(p.slice(prev2,c));prev2=c});
+  var types=WSETS[k].slice();
+  return {n:n,pairs:segs.map(function(s,i){return {t:types[i],a:s[0],b:s[s.length-1],sol:s}})}}
+Wire.intro=function(el){var g=G('wire'),un=g.un||1;el.innerHTML=shell('חיווט');
+  $('#gb').innerHTML=introHtml('wire',[['👆','גוררים מאצבע מהדק להדק באותו צבע (L1 ל־L1, N ל־N...)'],['🚫','חוטים לא חוצים זה את זה. חוט שעובר דרך חוט אחר חותך אותו'],['🟩','מנצחים כשכל החוטים מחוברים וכל הלוח מלא'],['⭐','קו אחד לכל חוט בלי תיקונים = 3 כוכבים']],'<div class="lvls">'+WLV.map(function(L,i){var s=g.stars[i]||0,lk=i+1>un;
+    return '<button type="button" class="lv'+(lk?' lock':'')+(i+1===un?' cur':'')+'" '+(lk?'disabled':'data-l="'+i+'"')+'>'+(lk?'🔒':i+1)+'<small>'+(s?'★'.repeat(s):L[0]+'×'+L[0])+'</small></button>'}).join('')+'</div><button class="btn" type="button" data-l="'+Math.min(un-1,WLV.length-1)+'">▶ '+(un>1?'המשך משלב '+Math.min(un,WLV.length):'התחלה')+'</button>');
+  $$('[data-l]').forEach(function(b){b.onclick=function(){sfx('click');Wire.play(el,+b.dataset.l)}})};
+Wire.play=function(el,li){var P=genWire(li),n=P.n,term={},paths={},act=null,strokes=0,changed=false,done=false,shown=false;
+  P.pairs.forEach(function(q){term[q.a]=q.t;term[q.b]=q.t;paths[q.t]=[]});
+  el.innerHTML=shell('חיווט · שלב '+(li+1),'<span class="pill y" id="mv">✏️ 0</span>');
+  $('#gb').innerHTML='<div class="tip"><i>💡</i><span>'+WFACTS[li%WFACTS.length]+'</span></div><div class="wb" id="wb"></div>'+
+    '<div class="wleg">'+P.pairs.map(function(q){return '<span><i class="'+(WT[q.t].pe?'pe':'')+'" style="background:'+WT[q.t].c+'"></i><b class="ltr">'+WT[q.t].t+'</b> '+WT[q.t].n+'</span>'}).join('')+'</div>'+
+    '<p class="qs" id="wst" style="text-align:center;min-height:24px;margin-top:8px"></p><div style="display:flex;gap:8px;justify-content:center"><button class="btn sec" type="button" id="wrs" style="min-height:42px;font-size:15px">🔄 התחלה מחדש</button></div>';
+  function owner(){var o={};Object.keys(paths).forEach(function(k){paths[k].forEach(function(c){o[c]=k})});return o}
+  function complete(k){var p=paths[k],q=P.pairs.find(function(x){return x.t===k});return p.length>1&&((p[0]===q.a&&p[p.length-1]===q.b)||(p[0]===q.b&&p[p.length-1]===q.a))}
+  function draw(){var S=60,W=n*S,o=owner(),h='<svg viewBox="0 0 '+W+' '+W+'" id="wsv"><defs><pattern id="peS" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="14" height="14" fill="#F2D33B"/><rect width="6" height="14" fill="#2E9E44"/></pattern></defs>';
+    for(var c=0;c<n*n;c++){var x=c%n,y=(c-x)/n,k=o[c];h+='<rect x="'+(x*S+1.5)+'" y="'+(y*S+1.5)+'" width="'+(S-3)+'" height="'+(S-3)+'" rx="9" fill="'+(k?WT[k].c:'#0e1f33')+'" fill-opacity="'+(k?.22:1)+'" stroke="#1d3654"/>'}
+    Object.keys(paths).forEach(function(k){var p=paths[k];if(p.length<2)return;var d=p.map(function(c,i){var x=c%n,y=(c-x)/n;return (i?'L':'M')+(x*S+S/2)+' '+(y*S+S/2)}).join(' ');
+      h+='<path d="'+d+'" stroke="rgba(255,255,255,.35)" stroke-width="24" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="'+d+'" stroke="'+(WT[k].pe?'url(#peS)':WT[k].c)+'" stroke-width="18" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'+(complete(k)?'<path d="'+d+'" stroke="#fff" stroke-opacity=".55" stroke-width="3" fill="none" stroke-dasharray="3 10" stroke-linecap="round" class="wfl"/>':'')});
+    Object.keys(term).forEach(function(c){c=+c;var x=c%n,y=(c-x)/n,k=term[c],t=WT[k],dark=k==='L2'||k==='L1'||k==='N';
+      h+='<circle cx="'+(x*S+S/2)+'" cy="'+(y*S+S/2)+'" r="22" fill="'+(t.pe?'url(#peS)':t.c)+'" stroke="#fff" stroke-width="3"/><circle cx="'+(x*S+S/2)+'" cy="'+(y*S+S/2)+'" r="22" fill="none" stroke="'+(complete(k)?'#FFD23F':'rgba(0,0,0,.4)')+'" stroke-width="'+(complete(k)?4:2)+'"/><text x="'+(x*S+S/2)+'" y="'+(y*S+S/2+6)+'" text-anchor="middle" font-family="Rubik,sans-serif" font-weight="900" font-size="'+(t.t.length>1?15:18)+'" fill="'+(dark?'#fff':'#111')+'">'+t.t+'</text>'});
+    $('#wb').innerHTML=h+'</svg>';status()}
+  function status(){var o=owner(),filled=Object.keys(o).length,all=Object.keys(paths).every(complete);
+    $('#wst').textContent=all?(filled<n*n?'כל החוטים מחוברים, אבל נשארו '+(n*n-filled)+' תאים ריקים. צריך למלא את כל הלוח!':''):'מחוברים '+Object.keys(paths).filter(complete).length+' מתוך '+P.pairs.length+' · מלא '+Math.round(100*filled/(n*n))+'%';
+    if(all&&filled===n*n&&!done){done=true;win()}}
+  function adj(a,b){var ax=a%n,ay=(a-ax)/n,bx=b%n,by=(b-bx)/n;return Math.abs(ax-bx)+Math.abs(ay-by)===1}
+  function step(c){var k=act,p=paths[k];if(!p.length)return false;var last=p[p.length-1];if(c===last)return true;if(!adj(c,last))return false;
+    var bi=p.indexOf(c);if(bi>=0){paths[k]=p.slice(0,bi+1);changed=true;return true}
+    if(complete(k))return false;
+    if(term[c]!=null&&term[c]!==k)return false;
+    if(term[c]===k&&c===p[0])return false;
+    var o=owner();if(o[c]&&o[c]!==k){var q=paths[o[c]],qi=q.indexOf(c);paths[o[c]]=q.slice(0,qi);sfx('zap');buzz(25)}
+    p.push(c);changed=true;if(term[c]===k){sfx('ok');buzz(20)}else if(p.length%2)sfx('tick');return true}
+  function cellAt(e){var sv=$('#wsv'),r=sv.getBoundingClientRect(),x=Math.floor((e.clientX-r.left)/r.width*n),y=Math.floor((e.clientY-r.top)/r.height*n);return x<0||y<0||x>=n||y>=n?null:y*n+x}
+  var wb=$('#wb');
+  wb.addEventListener('pointerdown',function(e){if(done)return;var c=cellAt(e);if(c==null)return;e.preventDefault();try{wb.setPointerCapture(e.pointerId)}catch(x){}
+    var o=owner();changed=false;
+    if(term[c]){act=term[c];paths[act]=[c];changed=true;sfx('click')}
+    else if(o[c]){act=o[c];var p=paths[act];paths[act]=p.slice(0,p.indexOf(c)+1);changed=true}
+    else act=null;draw()});
+  wb.addEventListener('pointermove',function(e){if(!act||done)return;var c=cellAt(e);if(c==null)return;var p=paths[act],last=p[p.length-1];if(c===last)return;
+    /* תנועה מהירה: מתקדמים תא אחרי תא לכיוון האצבע */
+    var guard=0;while(last!==c&&guard++<20){var lx=last%n,ly=(last-lx)/n,cx2=c%n,cy2=(c-cx2)/n,nx=lx,ny=ly;
+      if(Math.abs(cx2-lx)>=Math.abs(cy2-ly))nx+=Math.sign(cx2-lx);else ny+=Math.sign(cy2-ly);
+      if(!step(ny*n+nx))break;p=paths[act];last=p[p.length-1]}
+    draw()});
+  function up(){if(act&&changed&&!done){strokes++;$('#mv').textContent='✏️ '+strokes}act=null;changed=false;if(!done)draw()}
+  wb.addEventListener('pointerup',up);wb.addEventListener('pointercancel',up);
+  $('#wrs').onclick=function(){Object.keys(paths).forEach(function(k){paths[k]=[]});sfx('click');draw()};
+  function win(){var k=P.pairs.length;if(act&&changed){strokes++;changed=false;$('#mv').textContent='✏️ '+strokes}var used=strokes,stars=used<=k?3:used<=k+3?2:1,g=G('wire');g.stars[li]=Math.max(g.stars[li]||0,stars);g.un=Math.max(g.un||1,li+2);
+    var tot=Object.keys(g.stars).reduce(function(a,q){return a+g.stars[q]},0);sfx('win');
+    TM.push(setTimeout(function(){finish('wire',{score:tot,stars:stars,xp:25+stars*10+n*2,title:'🔌 החיווט מושלם!',stats:[[used,'קווים'],[k,'מינימום'],[n+'×'+n,'לוח']],
+      learn:[WFACTS[li%WFACTS.length],WFACTS[(li+1)%WFACTS.length]],badges:used<=k?['wireperfect']:[],again:function(){Wire.play(el,li)},next:li+1<WLV.length?function(){Wire.play(el,li+1)}:null})},700))}
+  draw()};
 
 /* ======================================================================
    משחק 2: מעגל סגור — מסובבים חלקים; פתרון רשת אמיתי (מתחים בכל צומת)
@@ -455,46 +517,66 @@ Circuit.play=function(el,li){var L=LEVELS[li],P=parseLvl(L),moves=0,par=0,shorts
   check(draw())};
 
 /* ======================================================================
-   משחק 3: קוד צבעים — קריאה ובנייה של נגדים
+   משחק 3: לוח פיקוד — בהשראת Circuit Scramble ומשחקי שערים לוגיים,
+   אבל בשפה של חשמלאים: מגעים בטור (וגם), במקביל (או), מגע סגור במנוחה (לא) ומפסק מחליף.
    ====================================================================== */
-var Color={},CC=[['שחור','#111111'],['חום','#8B4513'],['אדום','#E53935'],['כתום','#FB8C00'],['צהוב','#FDD835'],['ירוק','#43A047'],['כחול','#1E88E5'],['סגול','#8E24AA'],['אפור','#9E9E9E'],['לבן','#F5F5F5']];
-var E12=[10,12,15,18,22,27,33,39,47,56,68,82];
-function rval(d1,d2,m){return (d1*10+d2)*Math.pow(10,m)}
-function rfmt(v){if(v>=1e6)return (v/1e6).toString().replace(/\.?0+$/,'')+'MΩ';if(v>=1e3)return (v/1e3).toString().replace(/\.?0+$/,'')+'kΩ';return v+'Ω'}
-function resSvg(b,sel){var c=function(i){return b[i]==null?'#c9b38a':CC[b[i]][1]};
-  return '<svg class="rsvg" viewBox="0 0 440 150"><path d="M0 75H90M350 75H440" stroke="#c0c4cc" stroke-width="10" stroke-linecap="round"/><rect x="80" y="30" width="280" height="90" rx="44" fill="#E9CF9C" stroke="#8a6d3b" stroke-width="4"/>'+
-   '<rect x="80" y="30" width="280" height="30" rx="15" fill="#fff" opacity=".22"/>'+[[128,0],[170,1],[212,2]].map(function(p){return '<rect class="band" data-b="'+p[1]+'" x="'+p[0]+'" y="32" width="24" height="86" fill="'+c(p[1])+'" '+(sel===p[1]?'stroke="#FFD23F" stroke-width="5"':'')+'/>'}).join('')+
-   '<rect x="296" y="32" width="18" height="86" fill="#D4AF37"/></svg>'}
-Color.intro=function(el){el.innerHTML=shell('קוד צבעים');$('#gb').innerHTML=introHtml('color',[['🔍','סבב "קריאה": רואים נגד ובוחרים את הערך הנכון'],['🛠️','סבב "בנייה": מקבלים ערך וצובעים את הפסים בעצמכם'],['📖','פס 1 ופס 2 הם ספרות, פס 3 הוא כמה אפסים להוסיף. הזהב הוא הסבולת ±5%'],['⚡','10 סבבים. תשובה מהירה = בונוס']]);
-  $('[data-start]').onclick=function(){sfx('click');Color.play(el)}};
-Color.play=function(el){var n=0,score=0,right=0,learn=[],t0,cur,leg=false;
-  el.innerHTML=shell('קוד צבעים','<span class="pill" id="rn">1/10</span><span class="pill y" id="sc">0</span>');
-  function legend(){return '<div class="legend">'+CC.map(function(c,i){return '<span><i style="background:'+c[1]+'"></i>'+i+' '+c[0]+'</span>'}).join('')+'</div>'}
-  function round(){if(n>=10)return end();n++;$('#rn').textContent=n+'/10';t0=Date.now();var d1=1+Math.floor(Math.random()*9),e=rnd(E12);d1=Math.floor(e/10);var d2=e%10,m=Math.floor(Math.random()*(n<4?3:6));
-    cur={b:[d1,d2,m],v:rval(d1,d2,m),mode:n%2?'read':'build'};
-    if(cur.mode==='read'){var o=[cur.v,rval(d2||1,d1,m),rval(d1,d2,m+1),rval(d1,d2,Math.max(0,m-1))===cur.v?rval(d1,d2,m+2):rval(d1,d2,Math.max(0,m-1)),rval(d1,(d2+1)%10,m)];
-      var u=[];o.forEach(function(x){if(u.indexOf(x)<0&&u.length<4)u.push(x)});cur.o=shuffle(u);
-      $('#gb').innerHTML='<div class="card"><div class="qk"><span>🔍 קריאת נגד</span><span>סבב '+n+'</span></div><p class="qt">מה הערך של הנגד?</p><div class="res-wrap">'+resSvg(cur.b)+'</div><div class="opts">'+cur.o.map(function(v,i){return '<button class="op" type="button" data-i="'+i+'">'+rfmt(v)+'</button>'}).join('')+'</div><div id="fbk"></div>'+(leg?legend():'<p class="qs" style="text-align:center;margin-top:10px"><button type="button" class="tag" id="hint">📖 הצגת טבלת הצבעים (‎-20 נקודות)</button></p>')+'</div>';
-      $$('.op').forEach(function(b){b.onclick=function(e){answer(cur.o[+b.dataset.i]===cur.v,e,b)}})}
-    else{cur.u=[null,null,null];cur.sel=0;drawBuild()}
-    var h=$('#hint');if(h)h.onclick=function(){leg=true;score=Math.max(0,score-20);$('#sc').textContent=score;sfx('click');h.parentNode.outerHTML=legend()}}
-  function drawBuild(){$('#gb').innerHTML='<div class="card"><div class="qk"><span>🛠️ בניית נגד</span><span>סבב '+n+'</span></div><p class="qt">צבעו נגד של <span class="ltr" style="color:var(--y)">'+rfmt(cur.v)+'</span></p><p class="qs">בוחרים פס ואז צבע. '+(cur.sel===2?'הפס השלישי: כמה אפסים להוסיף.':'הפס '+(cur.sel+1)+': ספרה.')+'</p><div class="res-wrap">'+resSvg(cur.u,cur.sel)+'</div>'+
-    '<div class="bt">'+[0,1,2].map(function(i){return '<button type="button" class="'+(cur.sel===i?'on':'')+'" data-s="'+i+'">פס '+(i+1)+'</button>'}).join('')+'</div>'+
-    '<div class="bandsel">'+CC.map(function(c,i){return (cur.sel<2&&i===0&&cur.sel===0)?'<button class="sw" type="button" disabled style="background:'+c[1]+';opacity:.25">'+i+'</button>':'<button class="sw'+(cur.u[cur.sel]===i?' sel':'')+'" type="button" data-c="'+i+'" style="background:'+c[1]+'">'+i+'</button>'}).join('')+'</div>'+
-    '<div style="margin-top:14px;display:grid"><button class="btn g" type="button" id="chk" '+(cur.u.indexOf(null)>=0?'disabled':'')+'>✓ בדיקה</button></div><div id="fbk"></div>'+(leg?legend():'<p class="qs" style="text-align:center;margin-top:10px"><button type="button" class="tag" id="hint">📖 הצגת טבלת הצבעים (‎-20 נקודות)</button></p>')+'</div>';
-    $$('[data-s]').forEach(function(b){b.onclick=function(){cur.sel=+b.dataset.s;sfx('click');drawBuild()}});
-    $$('.band').forEach(function(b){b.onclick=function(){cur.sel=+b.dataset.b;sfx('click');drawBuild()}});
-    $$('[data-c]').forEach(function(b){b.onclick=function(){cur.u[cur.sel]=+b.dataset.c;sfx('click');if(cur.sel<2&&cur.u[cur.sel+1]==null)cur.sel++;drawBuild()}});
-    $('#chk').onclick=function(e){answer(rval(cur.u[0],cur.u[1],cur.u[2])===cur.v,e,this)};
-    var h=$('#hint');if(h)h.onclick=function(){leg=true;score=Math.max(0,score-20);$('#sc').textContent=score;sfx('click');drawBuild()}}
-  function answer(ok,e,btn){var sec=(Date.now()-t0)/1000,ex='פסים: '+CC[cur.b[0]][0]+' ('+cur.b[0]+'), '+CC[cur.b[1]][0]+' ('+cur.b[1]+'), '+CC[cur.b[2]][0]+' (×10<sup>'+cur.b[2]+'</sup>) = <span class="ltr">'+(cur.b[0]*10+cur.b[1])+'×10<sup>'+cur.b[2]+'</sup> = '+rfmt(cur.v)+'</span>';
-    $$('.op,.sw,#chk,[data-s]').forEach(function(b){b.disabled=true});
-    if(ok){right++;var pts=100+Math.max(0,Math.round((15-sec)*8));score+=pts;sfx('ok');buzz(15);if(e)floatTxt('+'+pts,e.clientX,e.clientY);if(btn)btn.classList.add('ok');$('#fbk').innerHTML='<div class="fb ok">✓ נכון! '+ex+'</div>'}
-    else{sfx('bad');buzz([60,40,60]);if(btn)btn.classList.add('no');$$('.op').forEach(function(b,i){if(cur.o&&cur.o[i]===cur.v)b.classList.add('ok')});learn.push(ex);$('#fbk').innerHTML='<div class="fb no">✗ '+ex+'</div>'}
-    $('#sc').textContent=score;TM.push(setTimeout(round,ok?1300:3000))}
-  function end(){finish('color',{score:score,stars:right>=9?3:right>=6?2:right>=3?1:0,xp:right*8+score/50,title:right>=9?'🌈 עין של טכנאי!':'🎯 סיימת!',stats:[[right+'/10','נכונות'],[score,'נקודות'],[leg?'כן':'לא','טבלה']],
-    learn:['זוכרים את הסדר: 0 שחור, 1 חום, 2 אדום, 3 כתום, 4 צהוב, 5 ירוק, 6 כחול, 7 סגול, 8 אפור, 9 לבן.'].concat(learn.slice(0,4)),badges:right===10?['color10']:[],again:function(){Color.play(el)}})}
-  round()};
+var Logic={};
+function Cn(s){return {c:s}}function Nc(s){return {c:s,nc:1}}function Sr(){return {s:[].slice.call(arguments)}}function Pr(){return {p:[].slice.call(arguments)}}
+var LGL=[
+ {t:'מפסק פשוט',sw:{S1:'מפסק'},init:{S1:0},l:[{n:'נורה',e:Cn('S1'),w:1}],tip:'מפסק שמופעל סוגר את המעגל. הזרם עובר מהפאזה (L), דרך המגע, אל הנורה וחזרה לאפס (N).'},
+ {t:'שני מגעים בטור',sw:{S1:'S1',S2:'S2'},init:{S1:0,S2:0},l:[{n:'נורה',e:Sr(Cn('S1'),Cn('S2')),w:1}],tip:'בטור כל המגעים צריכים להיות סגורים: S1 <b>וגם</b> S2. מספיק מגע פתוח אחד כדי שהנורה תכבה.'},
+ {t:'מגעים במקביל',sw:{S1:'S1',S2:'S2'},init:{S1:1,S2:1},l:[{n:'נורה',e:Pr(Cn('S1'),Cn('S2')),w:1},{n:'אזעקה',e:Sr(Cn('S1'),Cn('S2')),w:0}],tip:'במקביל מספיק מגע אחד סגור: S1 <b>או</b> S2. האזעקה מחוברת בטור, ולכן היא נדלקת רק כששניהם סגורים.'},
+ {t:'מגע סגור במנוחה',sw:{S1:'S1',S2:'S2'},init:{S1:0,S2:0},l:[{n:'נורת סימון',e:Nc('S1'),w:0},{n:'מנוע',e:Sr(Cn('S1'),Cn('S2')),w:1}],tip:'מגע עם קו אלכסוני הוא <b>סגור במנוחה (NC)</b>: הוא מוליך כשהמתג לא מופעל, ונפתח כשמפעילים אותו. זה ה"לא" של החשמלאים.'},
+ {t:'מפסק מחליף (חדר מדרגות)',sw:{S1:'למטה',S2:'למעלה'},init:{S1:1,S2:0},l:[{n:'נורת מדרגות',e:Pr(Sr(Cn('S1'),Cn('S2')),Sr(Nc('S1'),Nc('S2'))),w:1}],tip:'שני מפסקים מחליפים מאפשרים להדליק ולכבות את אותה נורה משתי קומות. כל לחיצה, בכל אחד מהם, הופכת את המצב.'},
+ {t:'התנעה ועצירה',sw:{S1:'התנעה',S2:'עצירה'},init:{S1:0,S2:1},l:[{n:'מנוע',e:Sr(Cn('S1'),Nc('S2')),w:1},{n:'נורת עצירה',e:Cn('S2'),w:0}],tip:'כפתור העצירה מחובר כמגע <b>סגור במנוחה</b> בטור למנוע. אם הכבל שלו נקרע, המנוע נעצר: זה תכנון בטוח (Fail-safe).'},
+ {t:'שלוש נורות',sw:{S1:'S1',S2:'S2',S3:'S3'},init:{S1:0,S2:1,S3:0},l:[{n:'נורה 1',e:Sr(Cn('S1'),Nc('S2')),w:1},{n:'נורה 2',e:Pr(Cn('S2'),Cn('S3')),w:1},{n:'אזעקה',e:Sr(Nc('S1'),Cn('S3')),w:0}],tip:'כשיש כמה דרישות, מתחילים מהמגבלה החזקה: נורה 1 דורשת S2 פתוח, ולכן נורה 2 חייבת לקבל זרם דרך S3.'},
+ {t:'משאבה ותקלה',sw:{S1:'ידני',S2:'אוטומטי',S3:'ראשי'},init:{S1:1,S2:0,S3:0},l:[{n:'משאבה',e:Sr(Pr(Cn('S1'),Cn('S2')),Cn('S3')),w:1},{n:'נורת תקלה',e:Sr(Cn('S1'),Nc('S3')),w:0}],tip:'המפסק הראשי בטור לכל המעגל: בלעדיו שום דבר לא עובד, לא משנה מה מצב שאר המתגים.'},
+ {t:'מזגן עם שתי דרכים',sw:{S1:'S1',S2:'S2',S3:'S3',S4:'S4'},init:{S1:0,S2:0,S3:0,S4:0},l:[{n:'מזגן',e:Pr(Sr(Cn('S1'),Cn('S2')),Sr(Cn('S3'),Cn('S4'))),w:1},{n:'אזעקה',e:Sr(Cn('S1'),Cn('S3')),w:0},{n:'סימון',e:Sr(Nc('S2'),Nc('S4')),w:0}],tip:'שני ענפים במקביל, ובכל ענף שני מגעים בטור. מספיק שענף אחד שלם כדי שהמזגן יעבוד.'},
+ {t:'האתגר של המהנדס',sw:{S1:'S1',S2:'S2',S3:'S3',S4:'S4'},init:{S1:1,S2:0,S3:0,S4:1},l:[{n:'מנוע',e:Sr(Pr(Cn('S1'),Cn('S2')),Pr(Nc('S1'),Cn('S3')),Pr(Nc('S2'),Cn('S4'))),w:1},{n:'אזעקה',e:Sr(Cn('S3'),Cn('S4')),w:0}],tip:'תרגמו כל ענף לתנאי: "S1 או S2", "אם S1 אז גם S3", "אם S2 אז גם S4". והאזעקה אוסרת על S3 ו־S4 יחד.'}];
+function lev(e,st){if(e.c)return e.nc?!st[e.c]:!!st[e.c];if(e.s)return e.s.every(function(x){return lev(x,st)});return e.p.some(function(x){return lev(x,st)})}
+function lsz(e){if(e.c)return {w:1,h:1};var z=(e.s||e.p).map(lsz);if(e.s)return {w:z.reduce(function(a,b){return a+b.w},0),h:Math.max.apply(null,z.map(function(b){return b.h}))};return {w:Math.max.apply(null,z.map(function(b){return b.w})),h:z.reduce(function(a,b){return a+b.h},0)}}
+var LU=74,LH=58,LOFF='#5b6f88',LON='#FFD23F';
+function ldraw(e,x,y,pin,st,sw,out){var cy=y+LH/2,col=function(b){return b?LON:LOFF};
+  if(e.c){var on=e.nc?!st[e.c]:!!st[e.c],po=pin&&on,a=x+LU*.32,b=x+LU*.68;
+    out.push('<path d="M'+x+' '+cy+'H'+a+'" stroke="'+col(pin)+'" stroke-width="4"/>');
+    out.push('<path d="M'+b+' '+cy+'H'+(x+LU)+'" stroke="'+col(po)+'" stroke-width="4"/>');
+    out.push('<path d="M'+a+' '+(cy-14)+'V'+(cy+14)+'M'+b+' '+(cy-14)+'V'+(cy+14)+'" stroke="'+(on?'#e8f2ff':'#8aa0bb')+'" stroke-width="5"/>');
+    if(e.nc)out.push('<path d="M'+(a-6)+' '+(cy+16)+'L'+(b+6)+' '+(cy-16)+'" stroke="#FF8A65" stroke-width="3"/>');
+    if(on)out.push('<path d="M'+a+' '+cy+'H'+b+'" stroke="'+col(po)+'" stroke-width="4" stroke-dasharray="'+(po?'none':'3 3')+'"/>');
+    out.push('<text x="'+(x+LU/2)+'" y="'+(cy-20)+'" text-anchor="middle" font-size="13" font-weight="800" fill="#cfe3ff" font-family="Heebo,sans-serif">'+esc(sw[e.c]||e.c)+'</text>');
+    return po}
+  var z=lsz(e);
+  if(e.s){var p=pin,xx=x;e.s.forEach(function(c){var w=lsz(c).w;p=ldraw(c,xx,y,p,st,sw,out);xx+=w*LU});return p}
+  var any=false,yy=y,ends=[];e.p.forEach(function(c){var s=lsz(c),po=ldraw(c,x,yy,pin,st,sw,out);if(s.w<z.w)out.push('<path d="M'+(x+s.w*LU)+' '+(yy+LH/2)+'H'+(x+z.w*LU)+'" stroke="'+col(po)+'" stroke-width="4"/>');ends.push([yy+LH/2,po]);any=any||po;yy+=s.h*LH});
+  var top=ends[0][0],bot=ends[ends.length-1][0];out.push('<path d="M'+x+' '+top+'V'+bot+'" stroke="'+col(pin)+'" stroke-width="4"/>');out.push('<path d="M'+(x+z.w*LU)+' '+top+'V'+bot+'" stroke="'+col(any)+'" stroke-width="4"/>');
+  return any}
+Logic.intro=function(el){var g=G('logic'),un=g.un||1;el.innerHTML=shell('לוח פיקוד');
+  $('#gb').innerHTML=introHtml('logic',[['🎛️','לוחצים על המתגים למטה כדי להפעיל ולנתק אותם'],['✅','נורה עם ✓ חייבת לדלוק, נורה עם ✗ חייבת להישאר כבויה'],['⚡','הזרם (בצהוב) עובר רק דרך מגעים סגורים, משמאל (L) לימין (N)'],['⭐','פתרון במינימום לחיצות = 3 כוכבים']],'<div class="lvls">'+LGL.map(function(L,i){var s=g.stars[i]||0,lk=i+1>un;
+    return '<button type="button" class="lv'+(lk?' lock':'')+(i+1===un?' cur':'')+'" '+(lk?'disabled':'data-l="'+i+'"')+'>'+(lk?'🔒':i+1)+'<small>'+(s?'★'.repeat(s):'')+'</small></button>'}).join('')+'</div><button class="btn" type="button" data-l="'+Math.min(un-1,LGL.length-1)+'">▶ '+(un>1?'המשך משלב '+Math.min(un,LGL.length):'התחלה')+'</button>');
+  $$('[data-l]').forEach(function(b){b.onclick=function(){sfx('click');Logic.play(el,+b.dataset.l)}})};
+function lpar(L){var K=Object.keys(L.sw),best=99;for(var m=0;m<(1<<K.length);m++){var st={},d=0;K.forEach(function(k,i){st[k]=(m>>i)&1;if(st[k]!==(L.init[k]?1:0))d++});if(L.l.every(function(x){return lev(x.e,st)===!!x.w}))best=Math.min(best,d)}return best}
+Logic.play=function(el,li){var L=LGL[li],st={},moves=0,done=false,par=lpar(L);Object.keys(L.init).forEach(function(k){st[k]=L.init[k]});
+  el.innerHTML=shell('לוח פיקוד · שלב '+(li+1),'<span class="pill y" id="mv">👆 0</span>');
+  $('#gb').innerHTML='<div class="tip"><i>💡</i><span><b>'+esc(L.t)+'.</b> '+L.tip+'</span></div><div class="lgw" id="lgw"></div><div class="lgs" id="lgs"></div><p class="qs" id="lgt" style="text-align:center;margin-top:10px">מינימום לחיצות לפתרון: '+par+'</p>';
+  function draw(){var out=[],W=Math.max.apply(null,L.l.map(function(r){return lsz(r.e).w})),x0=20,y=10,lampX=x0+W*LU+40;
+    var ok=0;L.l.forEach(function(r){var z=lsz(r.e),cy=y+LH/2,po=ldraw(r.e,x0,y,true,st,L.sw,out),good=po===!!r.w;if(good)ok++;
+      out.push('<path d="M'+(x0+z.w*LU)+' '+cy+'H'+(lampX-22)+'M'+(lampX+22)+' '+cy+'H'+(lampX+48)+'" stroke="'+(po?LON:LOFF)+'" stroke-width="4"/>');
+      out.push((po?'<circle cx="'+lampX+'" cy="'+cy+'" r="34" fill="#FFE45C" opacity=".25"/>':'')+'<circle cx="'+lampX+'" cy="'+cy+'" r="20" fill="'+(po?'#FFF3A0':'#22344d')+'" stroke="'+(po?'#FFD23F':'#4d6788')+'" stroke-width="4"/><path d="M'+(lampX-14)+' '+(cy-14)+'L'+(lampX+14)+' '+(cy+14)+'M'+(lampX+14)+' '+(cy-14)+'L'+(lampX-14)+' '+(cy+14)+'" stroke="'+(po?'#c98a00':'#4d6788')+'" stroke-width="3"/>');
+      out.push('<text x="'+lampX+'" y="'+(cy+44)+'" text-anchor="middle" font-size="13" font-weight="800" fill="#e8f2ff" font-family="Heebo,sans-serif">'+esc(r.n)+'</text>');
+      out.push('<g transform="translate('+(lampX+30)+','+(cy-30)+')"><circle r="12" fill="'+(good?'#3DDC84':'#FF5D6C')+'"/><text y="5" text-anchor="middle" font-size="14" font-weight="900" fill="#fff">'+(r.w?'✓':'✗')+'</text></g>');
+      y+=z.h*LH+34});
+    var H=y,Wd=lampX+66;
+    var svg='<svg viewBox="0 0 '+Wd+' '+H+'" style="width:100%;height:auto"><path d="M20 0V'+H+'" stroke="#FF8A65" stroke-width="6"/><path d="M'+(lampX+48)+' 0V'+H+'" stroke="#4FB3FF" stroke-width="6"/><text x="20" y="'+(H-4)+'" text-anchor="middle" font-size="14" font-weight="900" fill="#FF8A65">L</text><text x="'+(lampX+48)+'" y="'+(H-4)+'" text-anchor="middle" font-size="14" font-weight="900" fill="#4FB3FF">N</text>'+
+      out.join('')+'</svg>';
+    $('#lgw').innerHTML=svg;
+    $('#lgs').innerHTML=Object.keys(L.sw).map(function(k){return '<button type="button" class="tg'+(st[k]?' on':'')+'" data-k="'+k+'"><span class="kn"><i></i></span><b>'+esc(L.sw[k])+'</b><small>'+(st[k]?'מופעל':'מנותק')+'</small></button>'}).join('');
+    $$('#lgs [data-k]').forEach(function(b){b.onclick=function(){if(done)return;var k=b.dataset.k,before=L.l.map(function(r){return lev(r.e,st)});st[k]=st[k]?0:1;moves++;$('#mv').textContent='👆 '+moves;
+      var after=L.l.map(function(r){return lev(r.e,st)});sfx(after.some(function(a,i){return a&&!before[i]})?'zap':'click');buzz(12);draw()}});
+    if(ok===L.l.length&&!done){done=true;win()}}
+  function win(){var stars=moves<=par?3:moves<=par+2?2:1,g=G('logic');g.stars[li]=Math.max(g.stars[li]||0,stars);g.un=Math.max(g.un||1,li+2);var tot=Object.keys(g.stars).reduce(function(a,q){return a+g.stars[q]},0);
+    sfx('win');TM.push(setTimeout(function(){finish('logic',{score:tot,stars:stars,xp:25+stars*10,title:'🎛️ הלוח עובד!',stats:[[moves,'לחיצות'],[par,'מינימום'],[L.l.length,'נורות']],
+      learn:[L.tip,'<b>במילים של חשמלאי:</b> טור = "וגם", מקביל = "או", מגע סגור במנוחה = "לא".'],badges:moves<=par?['logicpar']:[],again:function(){Logic.play(el,li)},next:li+1<LGL.length?function(){Logic.play(el,li+1)}:null})},800))}
+  draw()};
 
 /* ======================================================================
    משחק 4: צייד המפגעים — סצנות מאוירות, מפגעים אקראיים בכל משחק
@@ -582,30 +664,54 @@ Hazard.play=function(el,si){var sc=SCN[si],act=shuffle(sc.spots).slice(0,5),foun
       badges:n===5&&!miss&&!hints?['hunter']:[],again:function(){Hazard.play(el,si)},next:SCN[si+1]?function(){Hazard.play(el,si+1)}:null})}};
 
 /* ======================================================================
-   משחק 5: סדר נכון — מסדרים נהלים ותהליכים
+   משחק 5: חשמלדל — בהשראת Wordle. מנחשים מושג חשמלי בן 5 אותיות ב־6 ניסיונות.
    ====================================================================== */
-var Seq={},SEQ=[
- {ic:'🔒',t:'נעילה ותיוג (LOTO)',s:['מודיעים לכל מי שעובד באזור שהמכונה תושבת','מזהים את כל מקורות האנרגיה של המכונה','מכבים את המכונה בדרך הרגילה','מנתקים את המפסק או המנתק הראשי','נועלים במנעול אישי ותולים תג עם השם','משחררים אנרגיה אגורה (קבלים, קפיצים, לחץ)','מוודאים בבדיקה שאין מתח ושהמכונה לא מופעלת'],
-  tip:'הנעילה האישית מבטיחה שרק מי ששם את המנעול יכול להסיר אותו. בדיקת היעדר המתח באה תמיד אחרונה, לפני שנוגעים.'},
- {ic:'⚡',t:'5 כללי הזהב לעבודה בלי מתח',s:['ניתוק מלא של כל מקורות המתח','הבטחה נגד חיבור חוזר (נעילה ושילוט)','בדיקת היעדר מתח בכל המוליכים','הארקה וקיצור של המוליכים','כיסוי או גידור של חלקים חיים סמוכים'],
-  tip:'הסדר חשוב: לא מאריקים לפני שבדקנו שאין מתח, ולא בודקים לפני שהבטחנו שאף אחד לא יחבר מחדש.'},
- {ic:'❄️',t:'מחזור הקירור',s:['מדחס: דוחס את הגז ומעלה את הלחץ והטמפרטורה שלו','מעבה: הגז החם פולט חום לסביבה ומתעבה לנוזל','שסתום התפשטות: הלחץ והטמפרטורה של הנוזל יורדים בחדות','מאייד: הנוזל הקר קולט חום מהחדר ומתאדה, וחוזר למדחס'],
-  tip:'הקירור קורה במאייד (קליטת חום), והחום נפלט החוצה במעבה. המדחס הוא ה"לב" שמזרים את הקרר.'},
- {ic:'🚑',t:'עזרה ראשונה בהתחשמלות',s:['לא נוגעים בנפגע! מנתקים את מקור החשמל, או מרחיקים אותו בחפץ מבודד','מזעיקים עזרה: מד״א 101','בודקים אם הנפגע בהכרה ונושם','אם אינו נושם: מתחילים החייאה ומשתמשים בדפיברילטור אם יש','מטפלים בכוויות ומשגיחים עד שמגיע צוות רפואי'],
-  tip:'הסכנה הראשונה היא להפוך לנפגע שני. גם אחרי שהנפגע מרגיש טוב, הוא חייב בדיקה רפואית: התחשמלות עלולה לפגוע בקצב הלב.'},
- {ic:'🔍',t:'מדידת התנגדות בידוד',s:['מנתקים את המתח מהמעגל ונועלים','בודקים היעדר מתח','מנתקים צרכנים ורכיבים רגישים מהמעגל','מחברים את מכשיר המגר בין המוליך להארקה','מודדים במתח הבדיקה המתאים (למשל 500V למתקן ביתי)','פורקים את המטען שנשאר בכבל אחרי המדידה'],
-  tip:'מגר מפעיל מתח גבוה. צרכנים מחוברים יכולים להיפגע או לשבש את התוצאה, ובסוף הכבל טעון כמו קבל, ולכן פורקים אותו.'}];
-Seq.intro=function(el){var g=G('seq');el.innerHTML=shell('סדר נכון');$('#gb').innerHTML=introHtml('seq',[['👆','לוחצים על השלבים לפי הסדר הנכון, מהראשון לאחרון'],['❤️','3 לבבות. לחיצה על שלב לא נכון מורידה לב'],['📚','בסוף מקבלים הסבר: למה הסדר הזה']],'<div class="sets">'+SEQ.map(function(s,i){var st=g.stars[i];return '<button class="setb" type="button" data-q="'+i+'"><i>'+s.ic+'</i><span><b>'+esc(s.t)+'</b><small>'+s.s.length+' שלבים'+(st?' · '+'⭐'.repeat(st):'')+'</small></span></button>'}).join('')+'</div>');
-  $$('[data-q]').forEach(function(b){b.onclick=function(){sfx('click');Seq.play(el,+b.dataset.q)}})};
-Seq.play=function(el,qi){var Q=SEQ[qi],k=0,lives=3,miss=0,t0=Date.now(),pool=shuffle(Q.s.map(function(s,i){return {s:s,i:i}}));
-  el.innerHTML=shell(Q.ic+' '+Q.t,'<span class="pill r" id="lv">❤️❤️❤️</span>');
-  function draw(){$('#gb').innerHTML='<div class="seq">'+Q.s.map(function(s,i){return '<div class="slot'+(i<k?' f':'')+'"><b>'+(i+1)+'</b><span>'+(i<k?esc(s):'?')+'</span></div>'}).join('')+'</div><div class="pool">'+pool.map(function(p,j){return '<button class="ch" type="button" data-j="'+j+'" style="animation-delay:'+j*.04+'s">'+esc(p.s)+'</button>'}).join('')+'</div>';
-    $$('.ch').forEach(function(b){b.onclick=function(e){var p=pool[+b.dataset.j];
-      if(p.i===k){k++;pool.splice(+b.dataset.j,1);sfx('ok');buzz(15);floatTxt('✓',e.clientX,e.clientY,'#3DDC84');if(k===Q.s.length)return done();draw()}
-      else{lives--;miss++;sfx('bad');buzz([60,40,60]);b.classList.add('no','shake');$('#lv').textContent='❤️'.repeat(lives)+'🖤'.repeat(3-lives);if(lives<=0)TM.push(setTimeout(done,600));else setTimeout(function(){b.classList.remove('no','shake')},500)}}})}
-  function done(){var ok=k===Q.s.length,stars=!ok?0:miss===0?3:miss===1?2:1,g=G('seq');if(ok)g.stars[qi]=Math.max(g.stars[qi]||0,stars);var sec=Math.round((Date.now()-t0)/1000);
-    finish('seq',{score:Object.keys(g.stars).length,stars:stars,xp:ok?20+stars*10:5,title:ok?(miss?'🧩 סידרת!':'🧩 בלי אף טעות!'):'💔 נגמרו הלבבות',stats:[[k+'/'+Q.s.length,'שלבים'],[miss,'טעויות'],[sec+'s','זמן']],
-      learn:['<b>הסדר הנכון:</b><br>'+Q.s.map(function(s,i){return (i+1)+'. '+esc(s)}).join('<br>'),'💡 '+esc(Q.tip)],badges:ok&&!miss?['order']:[],again:function(){Seq.play(el,qi)},next:SEQ[qi+1]?function(){Seq.play(el,qi+1)}:null})}
+var Word={};
+var WORDS=[['הארקה','חיבור גופים מתכתיים לאדמה, כדי שזרם תקלה יזרום לאדמה ולא דרך האדם'],['מוליך','חומר שמעביר זרם בקלות, כמו נחושת ואלומיניום'],['מבודד','חומר שכמעט לא מעביר זרם, כמו PVC, גומי וזכוכית'],['סוללה','מקור מתח ישר שהופך אנרגיה כימית לאנרגיה חשמלית'],
+ ['שנאים','רבים של שנאי: מכונה שמעלה או מורידה מתח חילופין בלי חלקים נעים'],['קבלים','רבים של קבל: רכיב שאוגר מטען חשמלי. הקיבול נמדד בפראד'],['דיודה','רכיב מוליך־למחצה שמעביר זרם בכיוון אחד בלבד'],['כבלים','כמה מוליכים מבודדים בתוך מעטה משותף'],
+ ['בידוד','השכבה שמונעת מגע בחלקים חיים. בודקים אותה במגר'],['מחולל','גנרטור: מכונה שהופכת אנרגיה מכנית לאנרגיה חשמלית'],['רוטור','החלק המסתובב במנוע או בגנרטור'],['סטטור','החלק הנייח של מכונה חשמלית, שבו נמצאים הליפופים הקבועים'],
+ ['השראה','תכונה של סליל להתנגד לשינוי בזרם. נמדדת בהנרי'],['קיבול','היכולת של קבל לאגור מטען. נמדד בפראד'],['נגדים','רבים של נגד: רכיב שמגביל זרם. ההתנגדות נמדדת באוהם'],['תדרים','רבים של תדר. תדר רשת החשמל בישראל הוא 50 הרץ'],
+ ['זרמים','רבים של זרם: תנועת מטענים חשמליים. נמדד באמפר'],['מתחים','רבים של מתח: הפרש הפוטנציאלים שדוחף את הזרם. נמדד בוולט'],['נורות','מקורות אור חשמליים: ליבון, פלורסנט ו־LED'],['שקעים','נקודות חיבור בקיר שאליהן מחברים תקע של מכשיר'],
+ ['פאזות','המופעים במערכת תלת־פאזית: L1, L2 ו־L3'],['אנודה','האלקטרודה שדרכה הזרם נכנס לרכיב, למשל בדיודה'],['קתודה','האלקטרודה שדרכה הזרם יוצא מהרכיב. בדיודה היא מסומנת בפס'],['מדידה','בדיקה במכשיר: מתח, זרם, התנגדות או בידוד'],
+ ['תאורה','מערכת המאור במבנה: גופי תאורה, מפסקים ומעגלים'],['קצרים','רבים של קצר: חיבור ישיר בין פאזה לאפס או להארקה, בלי עומס'],['ליבות','המוליכים שבתוך כבל, כל אחד בבידוד משלו ובצבע משלו'],['לוחות','לוחות חשמל: שם נמצאים המפסקים, המאמ״תים וממסר הפחת'],
+ ['צינור','צנרת מגן שדרכה משחילים מוליכים בקיר או ברצפה'],['תקעים','החלק שבקצה כבל המכשיר, שנכנס לשקע']];
+var FIN={'ך':'כ','ם':'מ','ן':'נ','ף':'פ','ץ':'צ'},TOFIN={'כ':'ך','מ':'ם','נ':'ן','פ':'ף','צ':'ץ'};
+function nrm(s){return s.split('').map(function(c){return FIN[c]||c}).join('')}
+function shw(ch,i){return i===4&&TOFIN[ch]?TOFIN[ch]:ch}
+var KB=[['ק','ר','א','ט','ו','פ'],['ש','ד','ג','כ','ע','י','ח','ל'],['⌫','ז','ס','ב','ה','נ','מ','צ','ת','✓']];
+function dayN(){var d0=new Date(2026,11,1),d=new Date();d.setHours(0,0,0,0);return Math.max(0,Math.round((d-d0)/864e5))}
+Word.intro=function(el){var g=G('word'),d=today(),todayDone=g.wd&&g.wd.d===d;el.innerHTML=shell('חשמלדל');
+  $('#gb').innerHTML=introHtml('word',[['🔤','מנחשים מושג מעולם החשמל בן 5 אותיות. יש 6 ניסיונות'],['🟩','ירוק: האות במקום הנכון'],['🟨','צהוב: האות במילה, אבל במקום אחר'],['⬛','אפור: האות לא במילה'],['📖','בסוף מקבלים הסבר על המושג']],
+    '<div class="sets"><button class="setb" type="button" data-wm="day"><i>📅</i><span><b>מילת היום #'+(dayN()+1)+'</b><small>'+(todayDone?(g.wd.w?'✓ פתרת היום ב־'+g.wd.n+' ניסיונות':'✗ היום לא הצליח. מחר מילה חדשה')+' · אפשר לראות שוב':'אותה מילה לכל החניכים. השוו תוצאות!')+'</small></span></button>'+
+    '<button class="setb" type="button" data-wm="free"><i>🔁</i><span><b>אימון חופשי</b><small>מילים אקראיות בלי הגבלה</small></span></button></div>'+
+    '<p class="qs" style="text-align:center">🏆 '+(g.wins||0)+' ניצחונות · 🔥 רצף ניצחונות '+(g.ws||0)+'</p>');
+  $$('[data-wm]').forEach(function(b){b.onclick=function(){sfx('click');Word.play(el,b.dataset.wm)}})};
+Word.play=function(el,mode){var g=G('word'),d=today(),idx=mode==='day'?(dayN()*7)%WORDS.length:Math.floor(Math.random()*WORDS.length),W=WORDS[idx],ans=nrm(W[0]).split(''),rows=[],cur=[],done=false,ks={};
+  if(mode==='day'&&g.wd&&g.wd.d===d&&g.wd.rows){rows=g.wd.rows.slice();done=true}
+  el.innerHTML=shell(mode==='day'?'חשמלדל · מילת היום':'חשמלדל · אימון','<span class="pill" id="wn">'+(rows.length+1>6?6:rows.length+1)+'/6</span>');
+  function score(gs){var r=['b','b','b','b','b'],left={};ans.forEach(function(c,i){if(gs[i]===c)r[i]='g';else left[c]=(left[c]||0)+1});gs.forEach(function(c,i){if(r[i]!=='g'&&left[c]){r[i]='y';left[c]--}});return r}
+  function paintKeys(){ks={};rows.forEach(function(gs){var sc=score(gs);gs.forEach(function(c,i){var v=sc[i],o=ks[c];if(o==='g'||(o==='y'&&v==='b'))return;ks[c]=v})})}
+  function draw(flip){paintKeys();var h='<div class="wg">';for(var r=0;r<6;r++){var gs=rows[r],sc=gs?score(gs):null;h+='<div class="wr'+(r===rows.length&&!done?' cur':'')+'">';
+      for(var i=0;i<5;i++){var ch=gs?gs[i]:(r===rows.length?cur[i]:'');h+='<span class="wt'+(sc?' '+sc[i]:'')+(ch&&!sc?' f':'')+(flip&&r===rows.length-1?' flp':'')+'" style="animation-delay:'+(i*.12)+'s">'+(ch?shw(ch,i):'')+'</span>'}h+='</div>'}
+    h+='</div><div id="wfb"></div><div class="kb">'+KB.map(function(row){return '<div>'+row.map(function(k){return '<button type="button" class="ky'+(k.length>1||k==='⌫'||k==='✓'?' wide':'')+(ks[k]?' '+ks[k]:'')+'" data-ky="'+k+'">'+(k==='✓'?'בדיקה':k==='⌫'?'⌫':k)+'</button>'}).join('')+'</div>'}).join('')+'</div>';
+    $('#gb').innerHTML=h;$('#wn').textContent=Math.min(6,rows.length+(done?0:1))+'/6';
+    $$('[data-ky]').forEach(function(b){b.onclick=function(){key(b.dataset.ky)}});
+    if(done)TM.push(setTimeout(end,flip?900:200))}
+  function key(k){if(done)return;if(k==='⌫'){cur.pop();sfx('click')}else if(k==='✓'){if(cur.length<5){$('.wr.cur').classList.add('shake');sfx('bad');setTimeout(function(){var e=$('.wr.cur');if(e)e.classList.remove('shake')},400);return}
+      rows.push(cur.slice());var ok=cur.join('')===ans.join('');cur=[];sfx(ok?'win':'ok');if(ok||rows.length>=6)done=true;
+      if(mode==='day'){g.wd={d:d,rows:rows,w:ok,n:rows.length};save()}draw(true);return}
+    else if(cur.length<5){cur.push(FIN[k]||k);sfx('tick')}draw()}
+  function onKey(e){if($('#game').hidden||!$('.kb')){removeEventListener('keydown',onKey);return}var k=e.key;if(k==='Backspace')key('⌫');else if(k==='Enter')key('✓');else if(/^[א-ת]$/.test(k))key(k)}
+  addEventListener('keydown',onKey);
+  var ended=false;function end(){if(ended)return;ended=true;removeEventListener('keydown',onKey);var win=rows.length&&rows[rows.length-1].join('')===ans.join(''),n=rows.length,first=!(mode==='day'&&g.wdDone===d);
+    if(first){if(win){g.wins=(g.wins||0)+1;g.ws=(g.ws||0)+1}else g.ws=0;if(mode==='day')g.wdDone=d}
+    var grid=rows.map(function(gs){return score(gs).map(function(v){return v==='g'?'🟩':v==='y'?'🟨':'⬛'}).reverse().join('')}).join('\n');
+    var share='⚡ חשמלדל '+(mode==='day'?'#'+(dayN()+1)+' ':'')+(win?n:'X')+'/6\n'+grid;
+    finish('word',{score:win?7-n:0,stars:win?(n<=3?3:n<=5?2:1):0,xp:first?(win?15+(7-n)*8:5):0,title:win?'⚡ '+['גאון!','מבריק!','מצוין!','יפה מאוד!','הצלחת!','בנשימה האחרונה!'][n-1]:'המילה הייתה: '+W[0],
+      stats:[[W[0],'המילה'],[win?n+'/6':'✗','ניסיונות'],['🔥'+(g.ws||0),'רצף']],
+      learn:['<b>'+W[0]+':</b> '+esc(W[1]),'<button type="button" class="tag" id="wsh" style="font-size:14px;padding:8px 14px">📤 שיתוף התוצאה</button><pre style="direction:ltr;text-align:center;font-size:18px;line-height:1.2;margin:8px 0 0">'+grid+'</pre>'],
+      badges:win&&n<=2?['word2']:[],again:function(){Word.play(el,'free')}});
+    var sb=$('#wsh');if(sb)sb.onclick=function(){if(navigator.share){navigator.share({text:share}).catch(function(){})}else if(navigator.clipboard){navigator.clipboard.writeText(share).then(function(){sb.textContent='✓ הועתק'})}}}
   draw()};
 
 /* כפתור החזרה של הקמפוס: מתוך משחק חוזרים לארקייד, ומהארקייד יוצאים לסימולציות */
