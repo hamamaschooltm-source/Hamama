@@ -914,6 +914,11 @@ var CRS={elec:{t:'חשמלאי מוסמך',k:'study-elec-1'},hamam:{t:'קורס 
 var CK=Object.keys(CRS),ENG=CK.filter(function(k){return CRS[k].eng});
 var TAB='users',COH=[],ANN=[],ASG=[],FIX=[],REP=[],LOG=[],SET={},REMLOG=[],QI={},extraAt=0,extraBusy=null;
 var CB={c:'svc',h:'all',sort:'risk',dir:1},HQ={c:'svc',h:'all',q:''};
+/* מאגרי השאלות שאפשר לערוך בלשונית "שאלות". הוספה = קובץ q/<מפתח>.json + תמיכה בתיקונים בכלי עצמו */
+var QBK=[['elec','חשמלאי מוסמך · חומרי לימוד'],['prac','חשמלאי מוסמך · תורת החשמל (מאגר)'],['mach','חשמלאי מוסמך · מכונות חשמל (מאגר)'],['inst','חשמלאי מוסמך · מתקני חשמל (מאגר)'],['vaada','הכנה לוועדה'],['hamam','קורס חמ״מ'],['hvac','קירור ומיזוג אוויר'],['svc','מכשור אלקטרוני']],QBN={};QBK.forEach(function(x){QBN[x[0]]=x[1]});
+var QPAR={prac:'elec',mach:'elec',inst:'elec'};
+function qbName(c){return QBN[c]||(CRS[c]?CRS[c].t:c)}
+function qbOpts(sel){return QBK.map(function(x){return '<option value="'+x[0]+'"'+(x[0]===sel?' selected':'')+'>'+esc(x[1])+'</option>'}).join('')}
 function lsOf(r){return (r.progress&&r.progress.ls)||{}}
 function cohName(id){var c=COH.find(function(x){return x.id===id});return c?c.name:''}
 function effCourses(r){if(r.courses)return r.courses;var c=COH.find(function(x){return x.id===r.cohort_id});return c&&c.courses&&c.courses.length?c.courses:null}
@@ -999,14 +1004,14 @@ function renderClass(){var el=$('t-class');if(!QI[CB.c]){el.innerHTML='<p class=
 function dl(name,txt,type){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:type}));a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},1500)}
 /* ---------- 2+10+11. שאלות קשות, דיווחים ועריכה ---------- */
 function renderQs(){var el=$('t-qs'),c=HQ.c;if(!QI[c]){el.innerHTML='<p class="upd">טוען שאלות…</p>';qidx(c).then(renderQs);return}
-  var S=students(HQ.h).filter(function(r){return inCourse(r,c)}),cnts={},nwith=0;
+  var SC=CRS[c]&&c!=='vaada'?c:null,S=SC?students(HQ.h).filter(function(r){return inCourse(r,SC)}):[],cnts={},nwith=0;
   S.forEach(function(r){var o=cstat(r,c);if(!o.has)return;nwith++;Object.keys(o.w||{}).forEach(function(id){if(o.w[id])cnts[id]=(cnts[id]||0)+1})});
   var top=Object.keys(cnts).sort(function(a,b){return cnts[b]-cnts[a]}).slice(0,30);
   var openR=REP.filter(function(x){return x.status==='open'}),fx=FIX.filter(function(f){return f.course===c});
-  var h='<div class="row2" style="margin-bottom:10px"><select id="hqC">'+crsOpts(c,ENG)+'</select><select id="hqH">'+cohOpts(HQ.h)+'</select></div>';
+  var h='<div class="row2" style="margin-bottom:10px"><select id="hqC">'+qbOpts(c)+'</select><select id="hqH">'+cohOpts(HQ.h)+'</select></div>';
   h+='<div class="sec"><h3>🚩 דיווחים של תלמידים <span class="badge '+(openR.length?'b-pend':'b-view')+'">'+openR.length+' פתוחים</span></h3>'+
    (openR.length?openR.map(function(x){var u=rowById(x.user_id),q=QI[x.course]?qget2(x.course,x.qid):null;
-     return '<div class="qrow"><div class="qt"><small>'+esc(CRS[x.course]?CRS[x.course].t:x.course)+' · '+esc(qwhere(x.course,x.qid)||x.qid)+' · '+esc(u?(u.full_name||u.email):'תלמיד')+' · '+ago(x.created_at)+'</small><b>'+esc(q?strip(q[0]):x.qtext||'')+'</b><p>💬 '+esc(x.note||'(בלי הערה)')+'</p></div>'+
+     return '<div class="qrow"><div class="qt"><small>'+esc(qbName(x.course))+' · '+esc(qwhere(x.course,x.qid)||x.qid)+' · '+esc(u?(u.full_name||u.email):'תלמיד')+' · '+ago(x.created_at)+'</small><b>'+esc(q?strip(q[0]):x.qtext||'')+'</b><p>💬 '+esc(x.note||'(בלי הערה)')+'</p></div>'+
       '<div class="qa">'+(isAdmin()?'<button class="btn sm" type="button" data-qedit="'+esc(x.course+'|'+x.qid)+'" data-rep="'+x.id+'">✏️ עריכה</button><button class="btn sec sm" type="button" data-rst="fixed|'+x.id+'">✓ טופל</button><button class="btn sec sm" type="button" data-rst="dismissed|'+x.id+'">דחייה</button>':'')+'</div></div>'}).join(''):'<p class="note" style="margin:0">אין דיווחים פתוחים.</p>')+'</div>';
   h+='<div class="sec"><h3>📉 השאלות הקשות ביותר <small class="mute">'+nwith+' תלמידים עם נתונים</small></h3>'+
    (top.length?top.map(function(id){var q=qget2(c,id),pc=nwith?Math.round(100*cnts[id]/nwith):0;if(!q)return '';
@@ -1020,11 +1025,11 @@ function renderQs(){var el=$('t-qs'),c=HQ.c;if(!QI[c]){el.innerHTML='<p class="u
     $('hqR').innerHTML=out.map(function(id){var q=qget2(c,id);return '<div class="qrow"><div class="qt"><small>'+esc(qwhere(c,id))+'</small><b>'+esc(strip(q[0]))+'</b></div><div class="qa">'+(isAdmin()?'<button class="btn sec sm" type="button" data-qedit="'+esc(c+'|'+id)+'">✏️</button>':'')+'</div></div>'}).join('')||(t.length>=2?'<p class="note">לא נמצאו שאלות.</p>':'')};
   $('hqS').oninput=sr;sr()}
 function qEdit(c,id,repId){qidx(c).then(function(){var q=qget2(c,id);if(!q){toast('השאלה לא נמצאה',true);return}
-  var f=FIX.find(function(x){return x.course===c&&x.qid===id})||{fix:{},hidden:false},x=f.fix||{},img=q[3]?APP_URL+q[3]:'';
-  var h='<div class="sh"><div class="t"><h2>עריכת שאלה</h2><div class="em">'+esc(CRS[c].t)+' · '+esc(qwhere(c,id))+'</div></div><button type="button" class="x" id="sClose" aria-label="סגירה">✕</button></div>'+
+  var f=FIX.find(function(x){return x.course===c&&x.qid===id})||{fix:{},hidden:false},x=f.fix||{},img=q[3]?APP_URL+q[3]:'',RO=c==='vaada'||/מופיעות באיור/.test(q[0])?' readonly style="opacity:.7"':'';
+  var h='<div class="sh"><div class="t"><h2>עריכת שאלה</h2><div class="em">'+esc(qbName(c))+' · '+esc(qwhere(c,id))+'</div></div><button type="button" class="x" id="sClose" aria-label="סגירה">✕</button></div>'+
    '<div class="sec">'+(img?'<img src="'+esc(img)+'" alt="" style="max-width:100%;background:#fff;border-radius:10px;margin-bottom:8px">':'')+
-   '<label>נוסח השאלה<textarea id="qeQ" rows="3">'+esc(x.q||strip(q[0]))+'</textarea></label>'+
-   [0,1,2,3].map(function(i){return '<label>תשובה '+'אבגד'[i]+'׳<input type="text" id="qeO'+i+'" value="'+esc(x.o&&x.o[i]!=null?x.o[i]:strip(q[1][i]))+'"></label>'}).join('')+
+   '<label>נוסח השאלה'+(RO?' <small class="mute">(מוצג בתמונה בקמפוס, ולכן לא נערך כאן)</small>':'')+'<textarea id="qeQ" rows="3"'+RO+'>'+esc(x.q||strip(q[0]))+'</textarea></label>'+
+   [0,1,2,3].map(function(i){return q[1][i]==null||RO?'<input type="hidden" id="qeO'+i+'" value="'+esc(q[1][i]==null?'':strip(q[1][i]))+'">':'<label>תשובה '+'אבגד'[i]+'׳<input type="text" id="qeO'+i+'" value="'+esc(x.o&&x.o[i]!=null?x.o[i]:strip(q[1][i]))+'"'+RO+'></label>'}).join('')+
    '<label>התשובה הנכונה<select id="qeA">'+[0,1,2,3].map(function(i){var a=x.a!=null?+x.a:q[2];return '<option value="'+i+'"'+(a===i?' selected':'')+'>'+'אבגד'[i]+'׳'+(i===q[2]?' (במקור)':'')+'</option>'}).join('')+'</select></label>'+
    '<label>הסבר שיוצג אחרי התשובה<textarea id="qeE" rows="2">'+esc(x.e!=null?x.e:strip(q[4]||''))+'</textarea></label>'+
    '<label style="flex-direction:row;align-items:center;gap:8px"><input type="checkbox" id="qeH"'+(f.hidden?' checked':'')+'> להסתיר את השאלה מהתרגול ומהמבחנים</label>'+
@@ -1198,7 +1203,7 @@ function cert(r,c){var o=cstat(r,c),nm=r.full_name||r.email,d=new Date().toLocal
    'img.l{height:30mm;margin-bottom:4mm}h1{font-size:34pt;margin:0;color:#145c33}h2{font-size:15pt;margin:2mm 0 8mm;font-weight:400}.n{font-size:30pt;font-weight:800;border-bottom:2px solid #e5c56b;padding:0 10mm 2mm;margin:2mm 0}.t{font-size:16pt;margin:6mm 0 2mm}.d{font-size:12pt;color:#40584a;margin-top:3mm}'+
    '.s{display:flex;justify-content:space-between;width:80%;margin-top:14mm;font-size:12pt}.s div{border-top:1px solid #10291c;padding-top:2mm;width:40%}.ft{position:absolute;bottom:20mm;left:0;right:0;text-align:center;font-size:9pt;color:#7a8b80}@media print{body{background:#fff}.np{display:none}}'+
    '.np{position:fixed;top:10px;left:10px;padding:10px 18px;font-size:15px;background:#145c33;color:#fff;border:0;border-radius:8px;cursor:pointer}</style></head><body><button class="np" onclick="print()">הדפסה / שמירה כ־PDF</button><div class="c"><div class="f">'+
-   '<img class="l" src="'+logo+'" alt="">'+'<h1>תעודת סיום</h1><h2>ביה״ס חממ״ה להכשרות טכנולוגיות</h2><div>מוענקת בזאת ל</div><div class="n">'+esc(nm)+'</div><div class="t">על סיום קורס <b>'+esc(CRS[c].t)+'</b> בקמפוס הדיגיטלי</div>'+(det?'<div class="d">'+esc(det)+'</div>':'')+'<div class="d">'+d+'</div>'+
+   '<img class="l" src="'+logo+'" alt="">'+'<h1>תעודת סיום</h1><h2>ביה״ס חממ״ה להכשרות טכנולוגיות</h2><div>מוענקת בזאת ל</div><div class="n">'+esc(nm)+'</div><div class="t">על סיום קורס <b>'+esc(qbName(c))+'</b> בקמפוס הדיגיטלי</div>'+(det?'<div class="d">'+esc(det)+'</div>':'')+'<div class="d">'+d+'</div>'+
    '<div class="s"><div>מדריך/ת הקורס</div><div>מנהל/ת בית הספר</div></div></div><div class="ft">תעודה פנימית של ביה״ס חממ״ה. אינה מחליפה תעודת גמר של משרד העבודה.</div></div></body></html>');w.document.close()}
 
 /* ---------- 9. תוכן הקמפוס: עריכה, הוספה ושינוי של מה שמוצג בקמפוס חממ״ה ---------- */

@@ -636,9 +636,17 @@ var D=null,Q={},ALL=[];
 function loadData(){
  return fetch(BASE+'data.json').then(function(r){if(!r.ok)throw r.status;return r.json()}).then(function(j){
   D=j;var c=j.cols;j.q.forEach(function(a){var o={};c.forEach(function(k,i){o[k]=a[i]});Q[o.n]=o;ALL.push(o.n)});
-  $('#qcount').textContent=ALL.length;refreshHome();
+  try{vfix()}catch(e){}$('#qcount').textContent=ALL.length;refreshHome();
  });
 }
+/* תיקוני שאלות מאפליקציית הניהול: המזהה הוא נושא.מספר, לפי סדר הנושאים (TORD) והסדר במאגר */
+function vfix(){if(!D)return;var cx=null;try{cx=JSON.parse(localStorage.getItem('hamama-ctx')||'null')}catch(e){}var F=((cx&&cx.fixes)||[]).filter(function(f){return f.c==='vaada'}),sig=JSON.stringify(F);if(sig===vfix.s)return;vfix.s=sig;
+ if(!vfix.A)vfix.A=ALL.slice();var A0=vfix.A,L=TORD.map(function(t){return A0.filter(function(n){return Q[n].topic===t})}),H={};
+ A0.forEach(function(n){var q=Q[n];if(q._o){q.ans=q._o.ans;q.exp=q._o.exp}});
+ F.forEach(function(f){var p=String(f.q).split('.'),n=(L[+p[0]]||[])[+p[1]],q=n!=null&&Q[n];if(!q)return;if(!q._o)q._o={ans:q.ans,exp:q.exp};var x=f.f||{};
+  if(x.a!=null&&x.a!=='')q.ans=+x.a+1;if(x.e!=null&&x.e!=='')q.exp=String(x.e);if(f.h)H[n]=1});
+ ALL.length=0;A0.forEach(function(n){if(!H[n])ALL.push(n)})}
+addEventListener('storage',function(e){if(e.key==='hamama-ctx'){try{vfix();$('#qcount').textContent=ALL.length}catch(x){}}});
 function pool(){return ALL.filter(function(n){var p=Q[n].pop;return S.pop==='e'?true:S.pop==='h'?p<=1:p===0})}
 /* ---------- תמונות שאלות (חבילות) ---------- */
 var packs={},urls={},urlOrder=[];
