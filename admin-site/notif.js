@@ -175,6 +175,49 @@ window.HMNotif = (function () {
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
   }
 
+  /* ---------- בקשה להפעיל התראות (חלון בכניסה) ----------
+     מוצג רק כשההתראות עוד לא הופעלו במכשיר. "אחר כך" דוחה את החלון לכמה ימים. */
+  var NI = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 1 1 12 0v5l1.5 2h-15z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg>';
+  var SHARE = '<svg class="hn-sh" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12"/><path d="m8 7 4-4 4 4"/><path d="M6 11H5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-1"/></svg>';
+  function NK() { return 'hamama-nudge-' + O.app; }
+  function snooze(days) { try { localStorage.setItem(NK(), String(Date.now() + days * 864e5)); } catch (e) {} }
+  function snoozed() { try { return +(localStorage.getItem(NK()) || 0) > Date.now(); } catch (e) { return false; } }
+  function nudge(force) {
+    if (!O || document.querySelector('.hn-nd')) return Promise.resolve(false);
+    if (!force && snoozed()) return Promise.resolve(false);
+    return pushState().then(function (st) {
+      if (st !== 'off' && st !== 'ios') return false;
+      var w = document.createElement('div'), other = ios() && /CriOS|FxiOS|EdgiOS/.test(navigator.userAgent);
+      w.className = 'hn-nd'; w.setAttribute('dir', 'rtl');
+      var body = st === 'ios'
+        ? '<h2>מתקינים את האפליקציה ומקבלים התראות</h2><p>באייפון התראות מגיעות רק מהאפליקציה שעל מסך הבית. זה לוקח 20 שניות:</p>' +
+          '<ol class="hn-steps"><li><span>1</span><div>לוחצים על כפתור <b>השיתוף</b> ' + SHARE + (other ? ' (בתפריט הדפדפן)' : ' בתחתית ספארי') + '</div></li>' +
+          '<li><span>2</span><div>גוללים ובוחרים <b>„הוספה למסך הבית"</b></div></li>' +
+          '<li><span>3</span><div>פותחים את <b>הסמל החדש</b> במסך הבית ומאשרים התראות</div></li></ol>' +
+          '<div class="hn-nb"><button type="button" class="hn-b" data-nd="later">הבנתי</button></div>'
+        : '<h2>לא לפספס אף הודעה</h2><p>' + esc(O.pitch || 'כדאי להפעיל התראות כדי לא לפספס דברים חשובים.') + '</p>' +
+          '<p class="hn-sm">ההתראות מגיעות לטלפון גם כשהאפליקציה סגורה. אפשר לכבות אותן בכל רגע דרך הפעמון.</p>' +
+          '<div class="hn-nb"><button type="button" class="hn-b" data-nd="on">🔔 הפעלת התראות</button><button type="button" class="hn-b sec" data-nd="later">אחר כך</button></div>';
+      w.innerHTML = '<div class="hn-bg" data-nd="later"></div><section class="hn-ndp" role="dialog" aria-modal="true" aria-label="הפעלת התראות"><div class="hn-ndi">' + NI + '</div>' + body + '<p class="hn-msg" role="status"></p></section>';
+      document.body.appendChild(w);
+      var close = function (days) { if (days) snooze(days); w.classList.add('out'); setTimeout(function () { w.remove(); }, 250); };
+      w.addEventListener('click', function (e) {
+        var a = e.target.closest('[data-nd]'); if (!a) return;
+        if (a.dataset.nd === 'later') { close(st === 'ios' ? 4 : 3); return; }
+        var m = w.querySelector('.hn-msg'); a.disabled = true; a.textContent = 'מפעיל…';
+        enable().then(function () {
+          w.querySelector('.hn-nb').innerHTML = ''; m.className = 'hn-msg ok'; m.textContent = '✓ ההתראות הופעלו! מעכשיו כל הודעה תגיע לטלפון.';
+          setTimeout(function () { close(0); }, 1800);
+        }, function (er) {
+          a.disabled = false; a.textContent = '🔔 הפעלת התראות'; m.textContent = msgErr(er);
+          if (er && er.message === 'denied') snooze(30);
+        });
+      });
+      setTimeout(function () { var b = w.querySelector('[data-nd="on"],[data-nd="later"].hn-b'); if (b) b.focus(); }, 60);
+      return true;
+    }).catch(function () { return false; });
+  }
+
   /* ---------- הפעלה ---------- */
   function init(o) {
     if (!O) { O = o; loadLocal(); } else if (!o.headless) { O = o; }
@@ -203,5 +246,5 @@ window.HMNotif = (function () {
     if (!supported()) return Promise.resolve();
     return Promise.race([disable(true).catch(function () {}), new Promise(function (r) { setTimeout(r, 2500); })]);
   }
-  return { init: init, enable: enable, disable: disable, refresh: refresh, open: open, logout: logout, state: pushState, msg: msgErr };
+  return { init: init, enable: enable, disable: disable, refresh: refresh, open: open, logout: logout, state: pushState, msg: msgErr, nudge: nudge };
 })();

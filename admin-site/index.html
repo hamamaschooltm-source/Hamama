@@ -190,6 +190,7 @@ button.stat:hover{border-color:rgba(52,209,127,.5);transform:translateY(-1px)}
 .u .meta{font-size:13px;color:var(--mute);display:flex;gap:6px 14px;flex-wrap:wrap}
 .u .meta span{display:inline-flex;align-items:center;gap:5px}
 .u .meta svg{width:15px;height:15px;opacity:.8}
+.u .meta .pon{color:#86EDB4}.u .meta .poff{color:var(--dim)}
 .pchips{display:flex;gap:6px;flex-wrap:wrap}
 .pc{font-size:12.5px;padding:4px 9px;border-radius:9px;background:rgba(2,10,6,.5);border:1px solid var(--line2);color:var(--ink)}
 .pc em{font-style:normal;color:var(--green);font-weight:800}
@@ -405,6 +406,7 @@ input[type=time]{min-height:48px;padding:0 14px;border-radius:13px;border:1px so
 <symbol id="i-spark" viewBox="0 0 24 24"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></symbol>
 <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
 <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 1 1 12 0v5l1.5 2h-15z"/><path d="M10 20a2 2 0 0 0 4 0"/></symbol>
 <symbol id="i-chev" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
 </svg>
 
@@ -473,7 +475,7 @@ var SB_URL='https://wyceomianzohukvsmgwz.supabase.co',SB_KEY='sb_publishable_Pmw
 /* כתובת אפליקציית המשתמשים: בכתובת נפרדת (admin.…) מפנים ל-bis.…, אחרת לתיקייה שמעל */
 var APP_URL=/^admin\./.test(location.hostname)?location.protocol+'//'+location.hostname.replace(/^admin\./,'bis.')+'/':/^(127\.0\.0\.1|localhost)$/.test(location.hostname)?new URL('../',location.href).href:'https://bis.apphamama.dev/';
 Array.prototype.forEach.call(document.querySelectorAll('a[data-app]'),function(a){a.href=APP_URL});
-var sb=null,ME=null,ROWS=[],F='pend',busyLoad=null,loadedAt=0,openId=null;
+var PUSH={},sb=null,ME=null,ROWS=[],F='pend',busyLoad=null,loadedAt=0,openId=null;
 var $=function(id){return document.getElementById(id)};
 var EMRX=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
@@ -555,8 +557,9 @@ function activity(r){return Math.max(ts(r.progress_at),ts(r.last_sign_in_at))}
 function load(quiet){
   if(busyLoad)return busyLoad;
   if(!quiet)$('upd').textContent='טוען…';
-  busyLoad=sb.rpc('admin_list_users').then(function(r){
-    if(r.error)throw r.error;
+  busyLoad=Promise.all([sb.rpc('admin_list_users'),sb.rpc('admin_push_users').then(null,function(){return {}})]).then(function(R){
+    var r=R[0],pu=R[1];if(r.error)throw r.error;
+    if(pu&&!pu.error&&pu.data){PUSH={};pu.data.forEach(function(x){PUSH[x.user_id]=x})}
     ROWS=(r.data||[]).map(function(x){x.S=summarize(x);x.st=status(x);x.act=activity(x);return x});
     loadedAt=Date.now();render();renderTab();if(openId&&!$('sheet').hidden&&rowById(openId))openUser(openId,true)
   }).catch(function(e){$('upd').textContent='';toast(he(e),true)}).finally(function(){busyLoad=null});
@@ -570,7 +573,7 @@ function render(){
   renderHello();
   $('stats').innerHTML=[
     ['ok',c.ok,'משתמשים מאושרים'],['all',c.all,'סה״כ רשומים'],
-    ['act7',c.act7,'פעילים ב-7 הימים האחרונים'],['avg',avgScore(),'ממוצע התקדמות תלמידים'],['new7',c.new7,'נרשמו ב-7 הימים האחרונים'],['staff',c.staff,'סגל ומנהלים']
+    ['act7',c.act7,'פעילים ב-7 הימים האחרונים'],['avg',avgScore(),'ממוצע התקדמות תלמידים'],['new7',c.new7,'נרשמו ב-7 הימים האחרונים'],['push',pushCount(),'תלמידים עם התראות בטלפון']
   ].map(function(s){var f=['pend','ok','all','staff'].indexOf(s[0])>=0;
     return (f?'<button type="button" class="stat'+(s[3]?' hot':'')+'" data-f="'+s[0]+'">':'<div class="stat">')+'<b>'+s[1]+'</b><span>'+s[2]+'</span>'+(f?'</button>':'</div>')}).join('');
   $('chips').innerHTML=[['pend','ממתינים',c.pend],['ok','מאושרים',c.ok],['block','חסומים',c.block],['staff','סגל ומנהלים',c.staff],['all','הכול',c.all]].map(function(x){
@@ -589,6 +592,7 @@ function render(){
 }
 
 /* "דורש טיפול": ארבעה כרטיסים בראש המסך, כל אחד מוביל לפעולה */
+function pushCount(){var L=ROWS.filter(function(r){return r.role==='student'&&r.approved});return L.filter(function(r){return PUSH[r.id]}).length+'/'+L.length}
 function avgScore(){var L=ROWS.filter(function(r){return r.role==='student'&&r.S.score>=0});return L.length?Math.round(L.reduce(function(a,r){return a+r.S.score},0)/L.length)+'%':'—'}
 function renderHello(){var el=$('hello');if(!el)return;
   var c=counts(),w7=Date.now()-7*864e5,d1=Date.now()-864e5;
@@ -619,7 +623,7 @@ function card(r){
   return '<div class="u'+(r.st==='pend'?' pend':'')+'" role="button" tabindex="0" data-id="'+r.id+'">'+
     '<div class="top2"><span class="av" style="--h:'+hue(r.email)+'">'+esc(initials(r.full_name||r.email))+'</span><div class="nm"><b>'+esc(r.full_name||'(ללא שם)')+'</b><small class="ltr">'+esc(r.email)+'</small></div>'+ring+'</div>'+
     '<div class="bd"><span class="badge '+st[1]+'">'+st[0]+'</span>'+(r.role!=='student'?'<span class="badge '+ro[1]+'">'+ro[0]+'</span>':'')+'</div>'+
-    '<div class="meta"><span>'+ic('clock')+'פעילות: '+ago(r.act)+'</span><span>'+ic('users')+'נרשם '+ago(r.created_at)+'</span></div>'+chipsFor(r.S)+
+    '<div class="meta"><span>'+ic('clock')+'פעילות: '+ago(r.act)+'</span><span>'+ic('users')+'נרשם '+ago(r.created_at)+'</span>'+(r.role==='student'?'<span class="'+(PUSH[r.id]?'pon':'poff')+'">'+ic('bell')+(PUSH[r.id]?'התראות פעילות':'בלי התראות')+'</span>':'')+'</div>'+chipsFor(r.S)+
     (r.st==='pend'&&isAdmin()?'<div class="acts"><button type="button" class="btn sm" data-approve="'+r.id+'">✓ אישור</button></div>':'')+
   '</div>'}
 
@@ -674,6 +678,7 @@ function openUser(id,refresh){
     '<dt>כניסה אחרונה</dt><dd>'+(r.last_sign_in_at?dt(r.last_sign_in_at)+' ('+ago(r.last_sign_in_at)+')':'—')+'</dd>'+
     '<dt>סנכרון אחרון</dt><dd>'+(r.progress_at?dt(r.progress_at)+' ('+ago(r.progress_at)+')':'—')+'</dd>'+
     '<dt>מכשיר</dt><dd>'+esc(r.device||'—')+'</dd>'+
+    '<dt>התראות בטלפון</dt><dd>'+(PUSH[r.id]?'<span class="ok">✓ פעילות</span>'+(PUSH[r.id].devices>1?' ('+PUSH[r.id].devices+' מכשירים)':'')+(PUSH[r.id].last_ok?' · התראה אחרונה הגיעה '+ago(PUSH[r.id].last_ok):''):'<span class="no">לא הופעלו</span> · הודעות יופיעו לו רק כשייכנס לאפליקציה')+'</dd>'+
     '<dt>אימות מייל</dt><dd>'+(r.email_confirmed_at?'✓ '+dt(r.email_confirmed_at):'לא אומת')+'</dd>'+
     (S.me?'<dt>טלפון</dt><dd class="ltr" style="text-align:right">'+esc(S.me.phone||'—')+'</dd><dt>מידות ציוד</dt><dd>'+esc([S.me.shoe&&'נעליים '+S.me.shoe,S.me.cloth&&'ביגוד '+S.me.cloth].filter(Boolean).join(' · ')||'—')+'</dd>':'')+
     '</dl></div>';
@@ -763,7 +768,8 @@ async function boot(){
   try{if(window.HMNotif){HMNotif.init({app:'admin',client:function(){return sb},inline:true,sw:'sw.js',mount:document.querySelector('#app .hbtns'),
     pitch:'כדאי להפעיל התראות כדי לדעת מיד על הרשמות חדשות, דיווחים על שאלות ודברים שממתינים לטיפול.',emptyHint:'הרשמות חדשות, דיווחים על שאלות ותזכורות לסגל',
     go:function(u){var h=u.hash.slice(1);if(h&&document.querySelector('.tabs [data-tab="'+h+'"]')){try{closeSheet()}catch(e){}setTab(h);if(h==='users'){F='pend';try{load(true)}catch(e){}}return true}}});}}catch(e){}
-  load().then(function(){loadExtra(true);setTab(t0)})}
+  load().then(function(){loadExtra(true);setTab(t0)});
+  try{if(window.HMNotif&&HMNotif.nudge)setTimeout(function(){HMNotif.nudge()},3500)}catch(e){}}
 
 function logout(){var done=function(){location.reload()};var so=function(){try{sb.auth.signOut({scope:'local'}).then(done,done)}catch(e){done()}};setTimeout(done,5000);if(window.HMNotif)HMNotif.logout().then(so,so);else so();return;try{sb.auth.signOut({scope:'local'}).then(done,done)}catch(e){done()};setTimeout(done,2500)}
 
