@@ -195,7 +195,7 @@ mark{background:#ffd23f;color:#000;border-radius:3px}
  <div class="qwrap" id="qWrap"><div class="qin" id="qIn"></div><span class="zhint">הקשה לזום · לחצו על תשובה</span></div>
  <div class="abtns" id="qBtns"><button data-a="1">1</button><button data-a="2">2</button><button data-a="3">3</button><button data-a="4">4</button></div>
  <div id="qExp"></div>
- <div class="qnav"><button class="btn sec" id="qPrev">→ הקודמת</button><button class="star" id="qStar" aria-pressed="false" title="סימון שאלה">☆</button><button class="btn sec" id="qBook" title="פתיחה בספר">📘</button><button class="btn" id="qNext">הבאה ←</button></div>
+ <div class="qnav"><button class="btn sec" id="qPrev">→ הקודמת</button><button class="star" id="qStar" aria-pressed="false" title="סימון שאלה">☆</button><button class="btn sec" id="qBook" title="פתיחה בספר">📘</button><button class="btn sec" id="qRep" type="button" title="דיווח למדריך על טעות בשאלה">🚩</button><button class="btn" id="qNext">הבאה ←</button></div>
  <div id="qPal"></div>
 </section>
 
@@ -647,6 +647,11 @@ function vfix(){if(!D)return;var cx=null;try{cx=JSON.parse(localStorage.getItem(
   if(x.a!=null&&x.a!=='')q.ans=+x.a+1;if(x.e!=null&&x.e!=='')q.exp=String(x.e);if(f.h)H[n]=1});
  ALL.length=0;A0.forEach(function(n){if(!H[n])ALL.push(n)})}
 addEventListener('storage',function(e){if(e.key==='hamama-ctx'){try{vfix();$('#qcount').textContent=ALL.length}catch(x){}}});
+function hmReport(c,id,txt,done){if(id==null){alert('לא הצלחנו לזהות את השאלה.');return}var n=prompt('מה לדעתך לא נכון בשאלה הזו? (התשובה, ההסבר, האיור…)\nהדיווח יישלח למדריך.','');if(n==null)return;
+ var Q0=[];try{Q0=JSON.parse(localStorage.getItem('hamama-qreport-queue')||'[]')}catch(e){}Q0.push({c:c,q:id,t:String(txt||'').replace(/<[^>]+>/g,'').slice(0,600),n:String(n).slice(0,1000),at:Date.now()});
+ try{localStorage.setItem('hamama-qreport-queue',JSON.stringify(Q0.slice(-50)))}catch(e){}try{if(parent&&parent.HMAUTH&&parent.HMAUTH.sync)parent.HMAUTH.sync(true)}catch(e){}if(done)done();else alert('תודה! הדיווח נשלח למדריך.')}
+function vqid(n){var A0=vfix.A||ALL,q=Q[n];if(!q)return null;var mi=TORD.indexOf(q.topic),L=A0.filter(function(m){return Q[m].topic===q.topic}),k=L.indexOf(n);return mi<0||k<0?null:mi+'.'+k}
+document.addEventListener('click',function(e){if(!e.target.closest||!e.target.closest('#qRep'))return;if(!QZ||!QZ.list)return;var n=QZ.list[QZ.i],q=Q[n];if(!q)return;hmReport('vaada',vqid(n),(q.txt||'').slice(0,500)+' (שאלה '+q.code+')',function(){toast('תודה! הדיווח נשלח למדריך.')})});
 function pool(){return ALL.filter(function(n){var p=Q[n].pop;return S.pop==='e'?true:S.pop==='h'?p<=1:p===0})}
 /* ---------- תמונות שאלות (חבילות) ---------- */
 var packs={},urls={},urlOrder=[];

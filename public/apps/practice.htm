@@ -168,6 +168,7 @@ p.sub,.sub{color:var(--onbg2)}
     <div class="exp hide" id="exp"></div>
   </div>
   <button class="btn hide" id="nx">לשאלה הבאה</button>
+  <button class="btn" id="qrep" type="button" style="background:transparent;border:1px solid rgba(255,255,255,.25);color:inherit;margin-top:8px">🚩 טעות בשאלה?</button>
 </div>
 
 <div id="end" class="card hide">
@@ -345,7 +346,12 @@ function ap(){var cx=null;try{cx=JSON.parse(localStorage.getItem('hamama-ctx')||
   if(p[0]==='0'){if(x.q)q[0]=String(x.q);if(x.o)q[1]=q[1].map(function(v,k){return x.o[k]?String(x.o[k]):v})}
   if(x.a!=null&&x.a!=='')q[2]=+x.a;if(x.e!=null&&x.e!=='')q[3]=String(x.e);if(f.h)H[p[0]+'.'+p[1]]=1});
  Q.length=0;OQ.forEach(function(q,k){if(!H['0.'+k])Q.push(q)});QM.length=0;OM.forEach(function(q,k){if(!H['1.'+k])QM.push(q)})}
+window.__qidOf=function(q){var k=OQ.indexOf(q);if(k>=0)return '0.'+k;k=OM.indexOf(q);return k>=0?'1.'+k:null};
 try{ap()}catch(e){}addEventListener('storage',function(e){if(e.key==='hamama-ctx')try{ap()}catch(x){}})})();
+function hmReport(c,id,txt,done){if(id==null){alert('לא הצלחנו לזהות את השאלה.');return}var n=prompt('מה לדעתך לא נכון בשאלה הזו? (התשובה, ההסבר, האיור…)\nהדיווח יישלח למדריך.','');if(n==null)return;
+ var Q0=[];try{Q0=JSON.parse(localStorage.getItem('hamama-qreport-queue')||'[]')}catch(e){}Q0.push({c:c,q:id,t:String(txt||'').replace(/<[^>]+>/g,'').slice(0,600),n:String(n).slice(0,1000),at:Date.now()});
+ try{localStorage.setItem('hamama-qreport-queue',JSON.stringify(Q0.slice(-50)))}catch(e){}try{if(parent&&parent.HMAUTH&&parent.HMAUTH.sync)parent.HMAUTH.sync(true)}catch(e){}if(done)done();else alert('תודה! הדיווח נשלח למדריך.')}
+document.getElementById('qrep').onclick=function(){var q=QC[order[cur]];if(!q)return;hmReport('prac',window.__qidOf(q),q[0]||('שאלה '+((q[4]||0)+1)+' (באיור)'))};
 
 
 function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
