@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<script>/* כניסה למערכת: כלי שנפתח ישירות, לא מתוך הקמפוס, דורש משתמש מאושר */try{if(window.top===window.self){var a=JSON.parse(localStorage.getItem('hamama-auth')||'null');if(!a||!a.approved)location.replace('../')}}catch(e){}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b1b33">
+<title>מתכנן החשמל · שרטוט תוכניות לפי תקנות החשמל</title>
+<style>
+:root{color-scheme:dark;--bg:#07111f;--bar:#0c1c33;--card:#10233f;--card2:#152c4f;--line:#24426c;--ink:#ECF3FF;--mute:#93a9c6;--y:#FFD23F;--g:#3DDC84;--r:#FF5D6C;--b:#4FB3FF;--o:#FF9F43;--paper:#fbfdff;--grid:#dbe7f6;--grid2:#b9cce6;--ease:cubic-bezier(.2,.8,.2,1)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:400 15px/1.45 'Heebo','Rubik',system-ui,-apple-system,Arial,sans-serif;overflow:hidden;overscroll-behavior:none}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+[hidden]{display:none!important}
+.ltr{direction:ltr;unicode-bidi:isolate}
+/* מסך פרויקטים */
+#home{position:fixed;inset:0;overflow:auto;padding:calc(env(safe-area-inset-top,0px) + 16px) 16px 30px;background:radial-gradient(900px 500px at 80% -10%,rgba(79,179,255,.18),transparent 60%),var(--bg)}
+.hw{max-width:760px;margin:0 auto}
+.hero{display:flex;gap:14px;align-items:center;margin-bottom:16px}
+.hero svg{width:82px;height:82px;flex:none;filter:drop-shadow(0 10px 24px rgba(79,179,255,.35))}
+.hero h1{margin:0;font:900 26px/1.15 'Rubik','Heebo',sans-serif}
+.hero p{margin:4px 0 0;color:var(--mute);font-size:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 18px;border-radius:14px;font-weight:800;background:linear-gradient(180deg,#5cc8ff,#2f86ff);color:#031025;box-shadow:0 4px 0 #1b56b0}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #1b56b0}
+.btn.sec{background:var(--card2);color:var(--ink);box-shadow:0 4px 0 #091527}
+.btn.y{background:linear-gradient(180deg,#FFE066,#FFB800);color:#241700;box-shadow:0 4px 0 #b37e00}
+.btn.sm{min-height:36px;padding:0 12px;font-size:14px;border-radius:11px}
+.tpl{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;margin:10px 0 20px}
+.tc{display:flex;gap:12px;align-items:center;padding:14px;border-radius:18px;background:var(--card);border:1px solid var(--line);text-align:right}
+.tc i{font-style:normal;font-size:30px}
+.tc b{display:block}.tc small{color:var(--mute);font-size:13px}
+.pl{display:grid;gap:8px}
+.pi{display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:16px;background:var(--card);border:1px solid var(--line)}
+.pi .t{flex:1;min-width:0}.pi b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pi small{color:var(--mute);font-size:12.5px}
+.pi button{width:38px;height:38px;border-radius:11px;background:var(--card2)}
+h2.s{margin:18px 0 8px;font:800 17px/1.2 'Rubik','Heebo',sans-serif}
+.note{color:var(--mute);font-size:12.5px;line-height:1.5;margin-top:18px;padding:12px;border-radius:14px;background:rgba(255,255,255,.03);border:1px solid var(--line)}
+/* עורך */
+#ed{position:fixed;inset:0;display:flex;flex-direction:column}
+.top{display:flex;align-items:center;gap:6px;padding:calc(env(safe-area-inset-top,0px) + 8px) 8px 8px;background:var(--bar);border-bottom:1px solid var(--line);z-index:5}
+.top .nm{flex:1;min-width:0;background:transparent;border:0;font-weight:800;font-size:16px;padding:6px 4px;border-radius:8px}
+.top .nm:focus{outline:2px solid var(--b);background:rgba(255,255,255,.04)}
+.ib{width:38px;height:38px;border-radius:11px;background:var(--card2);display:inline-grid;place-items:center;font-size:17px;flex:none}
+.ib:disabled{opacity:.35}
+.ib.on{background:var(--b);color:#031025}
+#cv{flex:1;position:relative;overflow:hidden;background:#e9f0f9;touch-action:none}
+#sv{position:absolute;inset:0;width:100%;height:100%;display:block;user-select:none;-webkit-user-select:none}
+.hint{position:absolute;top:10px;right:10px;left:10px;margin:auto;width:max-content;max-width:calc(100% - 20px);padding:8px 14px;border-radius:12px;background:rgba(12,28,51,.92);color:#fff;font-size:13.5px;font-weight:600;box-shadow:0 6px 20px rgba(0,0,0,.3);pointer-events:none;text-align:center}
+.zm{position:absolute;bottom:12px;left:12px;display:flex;flex-direction:column;gap:6px}
+.zm .ib{background:rgba(12,28,51,.9);color:#fff;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.circ{position:absolute;bottom:12px;right:12px;display:flex;align-items:center;gap:6px;padding:6px 8px 6px 6px;border-radius:14px;background:rgba(12,28,51,.92);box-shadow:0 4px 14px rgba(0,0,0,.25);max-width:calc(100% - 80px)}
+.circ i{width:16px;height:16px;border-radius:5px;flex:none}
+.circ select{background:transparent;border:0;color:#fff;font-weight:700;max-width:180px}
+.circ select option{color:#000}
+.tools{display:flex;gap:4px;padding:6px 6px calc(env(safe-area-inset-bottom,0px) + 6px);background:var(--bar);border-top:1px solid var(--line);overflow-x:auto;scrollbar-width:none;z-index:5}
+.tools::-webkit-scrollbar{display:none}
+.tl{flex:1 0 62px;display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 4px;border-radius:12px;color:var(--mute);font-size:11.5px;font-weight:700}
+.tl span{font-size:20px;line-height:1}
+.tl.on{background:rgba(79,179,255,.16);color:#fff}
+.tl.on span{filter:drop-shadow(0 0 6px rgba(79,179,255,.8))}
+/* מגירה */
+#sh{position:fixed;inset:auto 0 0 0;z-index:20;max-height:72vh;display:flex;flex-direction:column;background:var(--card);border-top:1px solid var(--line);border-radius:22px 22px 0 0;box-shadow:0 -20px 60px rgba(0,0,0,.45);transform:translateY(105%);transition:transform .28s var(--ease);padding-bottom:env(safe-area-inset-bottom,0px)}
+#sh.on{transform:none}
+.shh{display:flex;align-items:center;gap:8px;padding:12px 14px 8px}
+.shh h3{margin:0;flex:1;font:800 17px/1.2 'Rubik','Heebo',sans-serif}
+.shb{overflow:auto;padding:4px 14px 16px;-webkit-overflow-scrolling:touch}
+.grab{width:44px;height:5px;border-radius:9px;background:rgba(255,255,255,.2);margin:8px auto 0}
+@media (min-width:900px){#sh{inset:auto auto 0 0;width:400px;top:auto;max-height:calc(100vh - 140px);border-radius:0 22px 0 0;border-right:1px solid var(--line)}}
+.cats{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;scrollbar-width:none}
+.cats button{flex:none;padding:6px 12px;border-radius:99px;background:var(--card2);color:var(--mute);font-weight:700;font-size:13px}
+.cats button.on{background:var(--b);color:#031025}
+.syms{display:grid;grid-template-columns:repeat(auto-fill,minmax(80px,1fr));gap:8px;margin-top:6px}
+.sy{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 4px;border-radius:14px;background:#f5f9ff;color:#0b1b33;font-size:11.5px;font-weight:700;line-height:1.2;text-align:center;border:2px solid transparent}
+.sy svg{width:46px;height:46px}
+.sy.on{border-color:var(--b);box-shadow:0 0 0 3px rgba(79,179,255,.35)}
+.srch{width:100%;height:40px;border-radius:12px;border:1px solid var(--line);background:var(--bg);padding:0 12px;margin-bottom:8px}
+.fr{display:grid;grid-template-columns:auto 1fr;gap:8px 10px;align-items:center;margin:8px 0}
+.fr label{color:var(--mute);font-size:13.5px}
+.fr input,.fr select{height:40px;border-radius:11px;border:1px solid var(--line);background:var(--bg);padding:0 10px;min-width:0}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.cl{display:grid;gap:8px}
+.ci{padding:10px 12px;border-radius:14px;background:var(--card2);border:1px solid var(--line)}
+.ci .h{display:flex;align-items:center;gap:8px}
+.ci .h i{width:18px;height:18px;border-radius:6px;flex:none}
+.ci .h b{flex:1}
+.ci .g{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px}
+.ci .g select,.ci .g input{height:36px;border-radius:10px;border:1px solid var(--line);background:var(--bg);padding:0 6px;font-size:13px;min-width:0}
+.ci small{color:var(--mute);font-size:12px}
+.bar{height:7px;border-radius:9px;background:rgba(255,255,255,.08);overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;border-radius:9px;background:var(--g)}
+.chk{display:grid;gap:8px}
+.ck{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:14px;background:var(--card2);border-inline-start:4px solid var(--g);font-size:14px;line-height:1.5}
+.ck.w{border-color:var(--o)}.ck.e{border-color:var(--r)}
+.ck i{font-style:normal;font-size:18px;line-height:1.3}
+.ck small{display:block;color:var(--mute);font-size:12px;margin-top:2px}
+.ck button{color:var(--b);font-weight:700;text-decoration:underline;padding:0}
+.sum{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}
+.sum div{text-align:center;padding:10px 4px;border-radius:14px;background:var(--card2)}
+.sum b{display:block;font:900 22px/1.1 'Rubik',sans-serif}
+.sum small{color:var(--mute);font-size:12px}
+.lt{width:100%;border-collapse:collapse;font-size:13px}
+.lt th,.lt td{padding:7px 6px;border-bottom:1px solid var(--line);text-align:right}
+.lt th{color:var(--mute);font-weight:700}
+#toast{position:fixed;left:0;right:0;bottom:calc(env(safe-area-inset-bottom,0px) + 80px);margin:auto;width:max-content;max-width:calc(100% - 30px);padding:10px 16px;border-radius:12px;background:#0c1c33;border:1px solid var(--b);font-weight:700;z-index:40;opacity:0;transform:translateY(10px);transition:.22s;pointer-events:none}
+#toast.on{opacity:1;transform:none}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<linearGradient id="lpB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1f6fd6"/><stop offset="1" stop-color="#0b2f6b"/></linearGradient>
+<linearGradient id="lpY" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE45C"/><stop offset="1" stop-color="#FF9F1A"/></linearGradient>
+</defs>
+<symbol id="L-plan" viewBox="0 0 200 200"><rect x="16" y="16" width="168" height="168" rx="38" fill="url(#lpB)"/><rect x="16" y="16" width="168" height="168" rx="38" fill="none" stroke="#fff" stroke-opacity=".3" stroke-width="5"/>
+<g stroke="#8fc3ff" stroke-opacity=".35" stroke-width="1.5"><path d="M40 40V160M60 40V160M80 40V160M100 40V160M120 40V160M140 40V160M160 40V160M40 40H160M40 60H160M40 80H160M40 100H160M40 120H160M40 140H160M40 160H160"/></g>
+<path d="M42 48h116v104H42z" fill="none" stroke="#fff" stroke-width="7" stroke-linejoin="round"/><path d="M100 48v44M100 116v36M42 100h34M118 100h40" stroke="#fff" stroke-width="6"/>
+<path d="M76 100a24 24 0 0 1 24-24" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="4 4"/>
+<circle cx="70" cy="74" r="10" fill="none" stroke="#FFD23F" stroke-width="4"/><path d="M63 67l14 14M77 67l-14 14" stroke="#FFD23F" stroke-width="3"/>
+<path d="M132 128a10 10 0 0 1 20 0z" fill="none" stroke="#FFD23F" stroke-width="4"/><path d="M142 128v8" stroke="#FFD23F" stroke-width="4"/>
+<path d="M70 84q30 30 62 44" fill="none" stroke="#3DDC84" stroke-width="4" stroke-dasharray="6 5"/>
+<path d="M128 22 104 66h18l-10 36 34-48h-20l14-32z" fill="url(#lpY)" stroke="#5a3200" stroke-width="4" stroke-linejoin="round"/></symbol>
+</defs></svg>
+
+<!-- מסך הבית -->
+<div id="home"><div class="hw">
+ <div class="hero"><svg viewBox="0 0 200 200"><use href="#L-plan"/></svg><div><h1>מתכנן החשמל</h1><p>משרטטים תוכנית חשמל לדירה, מחברים מעגלים, ובודקים אותה מול תקנות החשמל בישראל.</p></div></div>
+ <button class="btn y" type="button" id="hNew" style="width:100%">＋ תוכנית חדשה</button>
+ <h2 class="s">מתחילים מתבנית</h2>
+ <div class="tpl" id="tpl"></div>
+ <h2 class="s">התוכניות שלי</h2>
+ <div class="pl" id="plist"></div>
+ <div class="note">⚠️ <b>כלי לימוד והמחשה.</b> הבדיקות עוזרות לזהות טעויות שרטוט ותכנון, אבל הן לא תכנון מאושר ולא מחליפות חישוב מלא, בדיקה ואישור של חשמלאי בעל רישיון מתאים לפי תקנות החשמל.</div>
+</div></div>
+
+<!-- עורך -->
+<div id="ed" hidden>
+ <div class="top">
+  <button class="ib" type="button" id="bBack" aria-label="לתוכניות שלי">→</button>
+  <input class="nm" id="pName" aria-label="שם התוכנית">
+  <button class="ib" type="button" id="bUndo" aria-label="ביטול">↶</button>
+  <button class="ib" type="button" id="bRedo" aria-label="חזרה">↷</button>
+  <button class="ib" type="button" id="bMenu" aria-label="ייצוא ועוד">⋯</button>
+ </div>
+ <div id="cv"><svg id="sv"></svg><div class="hint" id="hint"></div>
+  <div class="zm"><button class="ib" type="button" id="zIn" aria-label="הגדלה">＋</button><button class="ib" type="button" id="zOut" aria-label="הקטנה">－</button><button class="ib" type="button" id="zFit" aria-label="התאמה למסך">⤢</button></div>
+  <div class="circ" id="circBox"><i id="circDot"></i><select id="circSel" aria-label="מעגל פעיל"></select></div>
+ </div>
+ <div class="tools" id="tools">
+  <button class="tl on" data-m="sel" type="button"><span>👆</span>בחירה</button>
+  <button class="tl" data-m="room" type="button"><span>⬜</span>חדר</button>
+  <button class="tl" data-m="sym" type="button"><span>🔌</span>סמלים</button>
+  <button class="tl" data-m="wire" type="button"><span>〰️</span>חיווט</button>
+  <button class="tl" data-m="sim" type="button"><span>💡</span>הדמיה</button>
+  <button class="tl" data-p="circ" type="button"><span>🎨</span>מעגלים</button>
+  <button class="tl" data-p="load" type="button"><span>📊</span>עומסים</button>
+  <button class="tl" data-p="chk" type="button"><span>✅</span>בדיקה</button>
+  <button class="tl" data-m="del" type="button"><span>🗑️</span>מחיקה</button>
+ </div>
+</div>
+<div id="sh"><div class="grab"></div><div class="shh"><h3 id="shT"></h3><button class="ib" type="button" id="shX" aria-label="סגירה">✕</button></div><div class="shb" id="shB"></div></div>
+<div id="toast" role="status"></div>
+
+<script>
+(function(){
+'use strict';
+var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function uid(){return Math.random().toString(36).slice(2,9)}
+function toast(t){var e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(function(){e.classList.remove('on')},2400)}
+var K='hamama-plans-1';
+function loadAll(){try{return JSON.parse(localStorage.getItem(K)||'null')||{list:[]}}catch(e){return {list:[]}}}
+function saveAll(D){try{localStorage.setItem(K,JSON.stringify(D))}catch(e){toast('אין מספיק מקום לשמירה במכשיר')}}
+
+/* ===================== סמלים (בסגנון IEC 60617, מפושט) ===================== */
+var INK='#13233d';
+function T(t,y,s){return '<text x="0" y="'+(y||5)+'" text-anchor="middle" font-family="Rubik,Heebo,sans-serif" font-weight="800" font-size="'+(s||13)+'" fill="'+INK+'">'+t+'</text>'}
+var sk='<path d="M-16 4a16 16 0 0 1 32 0" fill="none" stroke="'+INK+'" stroke-width="3.5"/><path d="M-16 4H16M0 4V18" stroke="'+INK+'" stroke-width="3.5"/>';
+function box(t,s){return '<rect x="-20" y="-16" width="40" height="32" rx="5" fill="#fff" stroke="'+INK+'" stroke-width="3"/>'+T(t,5,s||12)}
+var SYM=[
+ /* שקעים */
+ {id:'so',c:'שקעים',n:'בית תקע',k:'socket',va:200,d:sk},
+ {id:'so2',c:'שקעים',n:'בית תקע כפול',k:'socket',va:300,d:sk+'<path d="M-20 -6a20 20 0 0 1 40 0" fill="none" stroke="'+INK+'" stroke-width="3"/>'},
+ {id:'soip',c:'שקעים',n:'בית תקע מוגן מים',k:'socket',ip:1,va:200,d:sk+T('IP44',-16,10)},
+ {id:'so16',c:'שקעים',n:'שקע כוח 16A ייעודי',k:'socket',ded:1,va:2000,d:sk+'<path d="M-16 4a16 16 0 0 1 32 0z" fill="'+INK+'"/>'+T('16A',-16,10)},
+ {id:'sowm',c:'שקעים',n:'שקע למכונת כביסה',k:'socket',ded:1,wm:1,va:2200,d:sk+'<path d="M-16 4a16 16 0 0 1 32 0z" fill="'+INK+'"/>'+T('WM',-16,10)},
+ {id:'so3',c:'שקעים',n:'שקע תלת־פאזי',k:'socket',ded:1,ph3:1,va:6000,d:sk+'<path d="M-6 -2v-8M0 -2v-8M6 -2v-8" stroke="'+INK+'" stroke-width="2.5"/>'+T('3~',-18,10)},
+ {id:'soov',c:'שקעים',n:'נקודת תנור / כיריים',k:'socket',ded:1,oven:1,va:3500,d:box('תנור',11)},
+ {id:'ev',c:'שקעים',n:'עמדת טעינה לרכב',k:'load',ded:1,va:7400,d:box('EV',14)},
+ /* מפסקים */
+ {id:'sw',c:'מפסקים',n:'מפסק יחיד',k:'switch',va:0,d:'<circle r="6" fill="#fff" stroke="'+INK+'" stroke-width="3"/><path d="M4 -4l12 -14l5 4" fill="none" stroke="'+INK+'" stroke-width="3"/>'},
+ {id:'sw2g',c:'מפסקים',n:'מפסק כפול',k:'switch',va:0,d:'<circle r="6" fill="#fff" stroke="'+INK+'" stroke-width="3"/><path d="M4 -4l12 -14l5 4M8 0l14 -10l4 5" fill="none" stroke="'+INK+'" stroke-width="3"/>'},
+ {id:'sw2w',c:'מפסקים',n:'מפסק מחליף',k:'switch',x2:1,va:0,d:'<circle r="6" fill="#fff" stroke="'+INK+'" stroke-width="3"/><path d="M4 -4l12 -14l5 4M-4 4l-12 14l-5 -4" fill="none" stroke="'+INK+'" stroke-width="3"/>'},
+ {id:'swdp',c:'מפסקים',n:'מפסק דו־קוטבי לדוד',k:'switch',va:0,d:'<circle r="6" fill="#fff" stroke="'+INK+'" stroke-width="3"/><path d="M4 -4l12 -14l5 4M10 -10l4 4" fill="none" stroke="'+INK+'" stroke-width="3"/>'+T('2P',20,10)},
+ {id:'swdim',c:'מפסקים',n:'עמעם',k:'switch',va:0,d:'<circle r="6" fill="#fff" stroke="'+INK+'" stroke-width="3"/><path d="M4 -4l12 -14l5 4" fill="none" stroke="'+INK+'" stroke-width="3"/><path d="M-14 12l12 -6" stroke="'+INK+'" stroke-width="2.5"/><path d="M-4 3l3 3-5 1" fill="'+INK+'"/>'},
+ {id:'swbl',c:'מפסקים',n:'מפסק תריס',k:'switch',va:0,d:box('⇅',16)},
+ {id:'pb',c:'מפסקים',n:'לחצן',k:'switch',va:0,d:'<circle r="9" fill="#fff" stroke="'+INK+'" stroke-width="3"/><circle r="4" fill="'+INK+'"/>'},
+ /* תאורה */
+ {id:'lc',c:'תאורה',n:'נקודת מאור תקרה',k:'light',va:60,d:'<circle r="14" fill="#fff" stroke="'+INK+'" stroke-width="3"/><path d="M-10 -10L10 10M10 -10L-10 10" stroke="'+INK+'" stroke-width="3"/>'},
+ {id:'lw',c:'תאורה',n:'מנורת קיר',k:'light',va:40,d:'<circle r="12" fill="#fff" stroke="'+INK+'" stroke-width="3"/><path d="M-8 -8L8 8M8 -8L-8 8" stroke="'+INK+'" stroke-width="3"/><path d="M-16 14H16" stroke="'+INK+'" stroke-width="4"/>'},
+ {id:'lled',c:'תאורה',n:'פס לד / פלורסנט',k:'light',va:36,d:'<rect x="-24" y="-6" width="48" height="12" rx="3" fill="#fff" stroke="'+INK+'" stroke-width="3"/><path d="M-24 0H24" stroke="'+INK+'" stroke-width="2"/>'},
+ {id:'lspot',c:'תאורה',n:'ספוט שקוע',k:'light',va:10,d:'<circle r="8" fill="#fff" stroke="'+INK+'" stroke-width="3"/><circle r="3" fill="'+INK+'"/>'},
+ {id:'lem',c:'תאורה',n:'תאורת חירום',k:'light',va:8,d:'<circle r="14" fill="#fff" stroke="'+INK+'" stroke-width="3"/><path d="M-10 -10L10 10M10 -10L-10 10" stroke="'+INK+'" stroke-width="3"/><circle r="6" fill="#16a34a"/>'},
+ {id:'lout',c:'תאורה',n:'גוף תאורה חוץ',k:'light',va:40,d:'<circle r="13" fill="#fff" stroke="'+INK+'" stroke-width="3"/><path d="M-9 -9L9 9M9 -9L-9 9" stroke="'+INK+'" stroke-width="3"/>'+T('IP',-17,10)},
+ {id:'fan',c:'תאורה',n:'מאוורר תקרה',k:'load',va:70,d:'<circle r="14" fill="#fff" stroke="'+INK+'" stroke-width="3"/><path d="M0 0l0 -12M0 0l10 7M0 0l-10 7" stroke="'+INK+'" stroke-width="4" stroke-linecap="round"/>'},
+ /* מכשירים קבועים */
+ {id:'ac',c:'מכשירים',n:'מזגן',k:'load',ded:1,va:2500,d:box('AC',14)},
+ {id:'boil',c:'מכשירים',n:'דוד חשמל',k:'load',ded:1,va:2500,d:'<circle r="16" fill="#fff" stroke="'+INK+'" stroke-width="3"/>'+T('דוד',5,12)},
+ {id:'cook',c:'מכשירים',n:'כיריים חשמליות',k:'load',ded:1,va:7000,d:box('כיריים',10)},
+ {id:'dw',c:'מכשירים',n:'מדיח כלים',k:'load',ded:1,va:2000,d:box('מדיח',11)},
+ {id:'dry',c:'מכשירים',n:'מייבש כביסה',k:'load',ded:1,va:2500,d:box('מייבש',10)},
+ {id:'bell',c:'מכשירים',n:'פעמון',k:'load',va:10,d:'<path d="M-12 8a12 12 0 0 1 24 0z" fill="#fff" stroke="'+INK+'" stroke-width="3"/><path d="M-14 8H14" stroke="'+INK+'" stroke-width="3"/>'},
+ /* בטיחות ותקשורת */
+ {id:'smk',c:'בטיחות ותקשורת',n:'גלאי עשן',k:'sensor',va:5,d:'<circle r="14" fill="#fff" stroke="'+INK+'" stroke-width="3"/>'+T('S',6,16)},
+ {id:'heat',c:'בטיחות ותקשורת',n:'גלאי חום',k:'sensor',va:5,d:'<circle r="14" fill="#fff" stroke="'+INK+'" stroke-width="3"/>'+T('H',6,16)},
+ {id:'co',c:'בטיחות ותקשורת',n:'גלאי CO',k:'sensor',va:5,d:'<circle r="14" fill="#fff" stroke="'+INK+'" stroke-width="3"/>'+T('CO',5,12)},
+ {id:'rj',c:'בטיחות ותקשורת',n:'נקודת תקשורת',k:'comm',va:0,d:'<path d="M-14 10L0 -12L14 10z" fill="#fff" stroke="'+INK+'" stroke-width="3"/>'+T('RJ',7,10)},
+ {id:'tv',c:'בטיחות ותקשורת',n:'נקודת טלוויזיה',k:'comm',va:0,d:'<path d="M-14 10L0 -12L14 10z" fill="#fff" stroke="'+INK+'" stroke-width="3"/>'+T('TV',7,10)},
+ {id:'cam',c:'בטיחות ותקשורת',n:'מצלמה',k:'comm',va:10,d:'<rect x="-14" y="-8" width="20" height="16" rx="3" fill="#fff" stroke="'+INK+'" stroke-width="3"/><path d="M6 -4l10 -5v18l-10 -5" fill="#fff" stroke="'+INK+'" stroke-width="3"/>'},
+ {id:'intc',c:'בטיחות ותקשורת',n:'אינטרקום',k:'comm',va:10,d:box('☎',15)},
+ /* לוח ואנרגיה */
+ {id:'panel',c:'לוח ואנרגיה',n:'לוח חשמל דירתי',k:'panel',va:0,d:'<rect x="-22" y="-14" width="44" height="28" fill="#fff" stroke="'+INK+'" stroke-width="3.5"/><path d="M-22 14L22 -14V14z" fill="'+INK+'"/>'},
+ {id:'meter',c:'לוח ואנרגיה',n:'מונה',k:'comm',va:0,d:box('kWh',10)},
+ {id:'pv',c:'לוח ואנרגיה',n:'ממיר סולארי',k:'comm',va:0,d:box('PV',13)},
+ {id:'jb',c:'לוח ואנרגיה',n:'קופסת חיבורים',k:'jb',va:0,d:'<circle r="8" fill="'+INK+'"/>'},
+ /* אדריכלות */
+ {id:'door',c:'אדריכלות',n:'דלת',k:'arch',va:0,big:1,d:'<path d="M-30 20H30" stroke="#fff" stroke-width="10"/><path d="M-30 20V-40" stroke="'+INK+'" stroke-width="4"/><path d="M-30 -40A60 60 0 0 1 30 20" fill="none" stroke="'+INK+'" stroke-width="2" stroke-dasharray="5 4"/>'},
+ {id:'win',c:'אדריכלות',n:'חלון',k:'arch',va:0,big:1,d:'<rect x="-40" y="-6" width="80" height="12" fill="#fff" stroke="'+INK+'" stroke-width="3"/><path d="M-40 0H40" stroke="'+INK+'" stroke-width="2"/>'},
+ {id:'bath',c:'אדריכלות',n:'אמבטיה / מקלחת',k:'arch',va:0,big:1,d:'<rect x="-45" y="-22" width="90" height="44" rx="14" fill="#fff" stroke="'+INK+'" stroke-width="3"/><circle cx="-30" cy="0" r="4" fill="'+INK+'"/>'},
+ {id:'sink',c:'אדריכלות',n:'כיור',k:'arch',va:0,big:1,d:'<rect x="-22" y="-16" width="44" height="32" rx="8" fill="#fff" stroke="'+INK+'" stroke-width="3"/><ellipse rx="12" ry="8" fill="none" stroke="'+INK+'" stroke-width="2"/>'}];
+var SM={};SYM.forEach(function(s){SM[s.id]=s});
+var CATS=['שקעים','מפסקים','תאורה','מכשירים','בטיחות ותקשורת','לוח ואנרגיה','אדריכלות'];
+var RT=['חדר שינה','סלון','חדר','מטבח','חדר רחצה','שירותים','מרפסת','מסדרון','ממ״ד','מחסן'];
+var LIVING={'חדר שינה':1,'סלון':1,'חדר':1,'מטבח':1,'ממ״ד':1};
+var COLS=['#e53935','#1e88e5','#43a047','#fb8c00','#8e24aa','#00897b','#d81b60','#6d4c41','#3949ab','#c0ca33','#00acc1','#f4511e'];
+var CTYPE={light:'מאור',socket:'שקעים',ded:'ייעודי',ph3:'תלת־פאזי'};
+
+/* ===================== תבניות ===================== */
+function tplApt(){var r=function(x,y,w,h,n,t){return {id:uid(),x:x,y:y,w:w,h:h,name:n,type:t}};
+  return {rooms:[r(0,0,450,400,'סלון','סלון'),r(450,0,300,250,'מטבח','מטבח'),r(450,250,150,150,'רחצה','חדר רחצה'),r(600,250,150,150,'שירותים','שירותים'),r(0,400,350,330,'חדר שינה הורים','חדר שינה'),r(350,400,400,140,'מסדרון','מסדרון'),r(350,540,400,190,'חדר ילדים','חדר שינה')],
+    items:[{id:uid(),t:'panel',x:420,y:380,rot:0},{id:uid(),t:'door',x:200,y:-20,rot:0}],cables:[],circuits:[]}}
+var TPL=[{ic:'🏠',n:'דירת 3 חדרים',d:'7 חללים מוכנים, רק להוסיף נקודות',f:tplApt},{ic:'🛏️',n:'חדר בודד',d:'חדר 4×3.5 מ׳ עם לוח',f:function(){return {rooms:[{id:uid(),x:0,y:0,w:400,h:350,name:'חדר',type:'חדר'}],items:[{id:uid(),t:'panel',x:30,y:320,rot:0}],cables:[],circuits:[]}}},{ic:'📄',n:'דף ריק',d:'משרטטים הכול מאפס',f:function(){return {rooms:[],items:[],cables:[],circuits:[]}}}];
+
+/* ===================== מצב ===================== */
+var D=loadAll(),P=null,mode='sel',pick=null,wireA=null,selId=null,view={x:-60,y:-60,s:1},hist=[],fut=[],dirty=false;
+function newPlan(name,f){var b=f();P={id:uid(),name:name,created:Date.now(),upd:Date.now(),rooms:b.rooms,items:b.items,cables:b.cables,circuits:b.circuits,scale:1};
+  if(!P.circuits.length)P.circuits=[{id:uid(),name:'מאור 1',type:'light',A:10,mm:1.5,rcd:1,col:COLS[0]},{id:uid(),name:'שקעים 1',type:'socket',A:16,mm:2.5,rcd:1,col:COLS[1]}];
+  P.circ=P.circuits[0].id;D.list.unshift(P);saveAll(D);openEd()}
+function persist(){if(!P)return;P.upd=Date.now();var i=D.list.findIndex(function(x){return x.id===P.id});if(i>=0)D.list[i]=P;saveAll(D)}
+function snap(){hist.push(JSON.stringify(P));if(hist.length>60)hist.shift();fut=[];ub()}
+function ub(){$('#bUndo').disabled=!hist.length;$('#bRedo').disabled=!fut.length}
+function changed(){persist();draw()}
+
+/* ===================== מסך הבית ===================== */
+function renderHome(){$('#home').hidden=false;$('#ed').hidden=true;closeSheet();
+  $('#tpl').innerHTML=TPL.map(function(t,i){return '<button class="tc" type="button" data-t="'+i+'"><i>'+t.ic+'</i><span><b>'+esc(t.n)+'</b><small>'+esc(t.d)+'</small></span></button>'}).join('');
+  $('#plist').innerHTML=D.list.length?D.list.map(function(p){return '<div class="pi"><span style="font-size:24px">📐</span><button class="t" type="button" data-o="'+p.id+'" style="text-align:right"><b>'+esc(p.name)+'</b><small>'+p.items.filter(function(x){return SM[x.t]&&SM[x.t].k!=='arch'}).length+' נקודות · '+p.circuits.length+' מעגלים · עודכן '+new Date(p.upd).toLocaleDateString('he-IL')+'</small></button><button type="button" data-dup="'+p.id+'" aria-label="שכפול">⧉</button><button type="button" data-del="'+p.id+'" aria-label="מחיקה">🗑️</button></div>'}).join(''):'<p style="color:var(--mute)">עוד אין תוכניות. בחרו תבנית כדי להתחיל.</p>'}
+$('#home').addEventListener('click',function(e){var t=e.target.closest('[data-t]');if(t){var T0=TPL[+t.dataset.t];newPlan(T0.n,T0.f);return}
+  var o=e.target.closest('[data-o]');if(o){P=D.list.find(function(x){return x.id===o.dataset.o});hist=[];fut=[];openEd();return}
+  var du=e.target.closest('[data-dup]');if(du){var src=D.list.find(function(x){return x.id===du.dataset.dup}),c=JSON.parse(JSON.stringify(src));c.id=uid();c.name=src.name+' (עותק)';c.upd=Date.now();D.list.unshift(c);saveAll(D);renderHome();return}
+  var de=e.target.closest('[data-del]');if(de){if(!confirm('למחוק את התוכנית?'))return;D.list=D.list.filter(function(x){return x.id!==de.dataset.del});saveAll(D);renderHome()}});
+$('#hNew').onclick=function(){newPlan('תוכנית חדשה',TPL[0].f)};
+
+/* ===================== עורך: ציור ===================== */
+var sv=$('#sv');
+function openEd(){$('#home').hidden=true;$('#ed').hidden=false;$('#pName').value=P.name;if(!P.circ&&P.circuits[0])P.circ=P.circuits[0].id;ub();setMode('sel');fillCirc();requestAnimationFrame(fit)}
+$('#pName').addEventListener('input',function(){P.name=this.value||'תוכנית';persist()});
+function C(id){return P.circuits.find(function(c){return c.id===id})}
+function I(id){return P.items.find(function(x){return x.id===id})}
+function fit(){var xs=[],ys=[];P.rooms.forEach(function(r){xs.push(r.x,r.x+r.w);ys.push(r.y,r.y+r.h)});P.items.forEach(function(i){xs.push(i.x);ys.push(i.y)});
+  if(!xs.length){xs=[0,600];ys=[0,500]}var x0=Math.min.apply(null,xs)-60,x1=Math.max.apply(null,xs)+60,y0=Math.min.apply(null,ys)-60,y1=Math.max.apply(null,ys)+60,r=sv.getBoundingClientRect();
+  var s=Math.min(r.width/(x1-x0),r.height/(y1-y0));view={s:s,x:x0-(r.width/s-(x1-x0))/2,y:y0-(r.height/s-(y1-y0))/2};draw()}
+function toW(cx,cy){var r=sv.getBoundingClientRect();return {x:view.x+(cx-r.left)/view.s,y:view.y+(cy-r.top)/view.s}}
+function bez(a,b){var mx=(a.x+b.x)/2,my=(a.y+b.y)/2,dx=b.x-a.x,dy=b.y-a.y,L=Math.hypot(dx,dy)||1,k=Math.min(60,L*.18);return {cx:mx-dy/L*k,cy:my+dx/L*k}}
+var SIM=null;
+function draw(){if(!P)return;var r=sv.getBoundingClientRect(),W=r.width/view.s,H=r.height/view.s;sv.setAttribute('viewBox',view.x+' '+view.y+' '+W+' '+H);
+  var h='<defs><pattern id="g1" width="50" height="50" patternUnits="userSpaceOnUse"><path d="M50 0H0V50" fill="none" stroke="#dbe7f6" stroke-width="1"/></pattern><pattern id="g2" width="100" height="100" patternUnits="userSpaceOnUse"><rect width="100" height="100" fill="url(#g1)"/><path d="M100 0H0V100" fill="none" stroke="#c3d4ea" stroke-width="1.5"/></pattern></defs>';
+  h+='<rect x="'+(view.x-5000)+'" y="'+(view.y-5000)+'" width="'+(W+10000)+'" height="'+(H+10000)+'" fill="url(#g2)"/>';
+  /* חדרים */
+  P.rooms.forEach(function(rm){var s=selId===rm.id;h+='<g data-room="'+rm.id+'"><rect x="'+rm.x+'" y="'+rm.y+'" width="'+rm.w+'" height="'+rm.h+'" fill="'+(rm.type==='חדר רחצה'||rm.type==='שירותים'?'#eaf6ff':rm.type==='מטבח'?'#fff8e6':'#ffffff')+'" fill-opacity=".85" stroke="'+(s?'#1e88e5':'#2b3b55')+'" stroke-width="'+(s?10:8)+'"/>'+
+    '<text x="'+(rm.x+rm.w-14)+'" y="'+(rm.y+30)+'" text-anchor="start" font-family="Heebo,sans-serif" font-weight="800" font-size="20" fill="#5b6f8a">'+esc(rm.name)+'</text><text x="'+(rm.x+rm.w-14)+'" y="'+(rm.y+50)+'" text-anchor="start" font-family="Rubik,sans-serif" font-size="14" fill="#8aa0bb">'+(rm.w*rm.h/1e4).toFixed(1)+' מ״ר</text>'+
+    (s?'<rect data-rh="'+rm.id+'" x="'+(rm.x+rm.w-14)+'" y="'+(rm.y+rm.h-14)+'" width="28" height="28" rx="6" fill="#1e88e5"/>':'')+'</g>'});
+  /* כבלים */
+  P.cables.forEach(function(c){var a=I(c.a),b=I(c.b);if(!a||!b)return;var cc=C(c.c),col=cc?cc.col:'#888',q=bez(a,b),live=SIM&&SIM.live[c.id];
+    h+='<path data-cab="'+c.id+'" d="M'+a.x+' '+a.y+'Q'+q.cx+' '+q.cy+' '+b.x+' '+b.y+'" fill="none" stroke="'+col+'" stroke-width="'+(live?6:4)+'" stroke-dasharray="'+(SIM&&!live?'6 6':'none')+'" stroke-linecap="round" opacity="'+(SIM&&!live?.45:.9)+'"/>'});
+  if(mode==='wire'&&wireA){var a0=I(wireA);if(a0)h+='<circle cx="'+a0.x+'" cy="'+a0.y+'" r="34" fill="none" stroke="#1e88e5" stroke-width="4" stroke-dasharray="6 5"/>'}
+  /* סמלים */
+  var sc=P.scale||1;
+  P.items.forEach(function(it){var s=SM[it.t];if(!s)return;var cc=C(it.c),on=SIM&&SIM.lit[it.id],isSel=selId===it.id;
+    h+='<g data-it="'+it.id+'" transform="translate('+it.x+' '+it.y+') rotate('+(it.rot||0)+') scale('+(s.big?1:sc)+')">'+
+      '<circle r="'+(s.big?50:30)+'" fill="'+(isSel?'rgba(30,136,229,.15)':'transparent')+'" stroke="'+(isSel?'#1e88e5':'none')+'" stroke-width="2"/>'+
+      (on&&s.k==='light'?'<circle r="34" fill="#FFE45C" opacity=".55"/><circle r="20" fill="#FFF59D"/>':'')+s.d+
+      (cc&&s.k!=='arch'&&s.k!=='panel'?'<circle cx="18" cy="-18" r="6" fill="'+cc.col+'" stroke="#fff" stroke-width="2"/>':'')+
+      (s.k==='switch'&&SIM?'<g transform="translate(-20,-22)"><rect x="-12" y="-8" width="24" height="16" rx="8" fill="'+(it.on?'#3DDC84':'#94a3b8')+'"/><circle cx="'+(it.on?6:-6)+'" r="6" fill="#fff"/></g>':'')+
+      (it.label?'<text x="0" y="'+(s.big?62:40)+'" text-anchor="middle" font-family="Heebo,sans-serif" font-weight="700" font-size="13" fill="#1e3a5f" transform="rotate('+(-(it.rot||0))+')">'+esc(it.label)+'</text>':'')+'</g>'});
+  if(drag&&drag.kind==='newroom'){var d=drag;h+='<rect x="'+Math.min(d.x0,d.x1)+'" y="'+Math.min(d.y0,d.y1)+'" width="'+Math.abs(d.x1-d.x0)+'" height="'+Math.abs(d.y1-d.y0)+'" fill="rgba(30,136,229,.12)" stroke="#1e88e5" stroke-width="4" stroke-dasharray="10 6"/>'}
+  sv.innerHTML=h;hint()}
+function hint(){var t={sel:'גוררים סמל או חדר כדי להזיז. הקשה על פריט פותחת את המאפיינים',room:'גוררים על השרטוט כדי לצייר חדר',sym:pick?'מקישים על השרטוט כדי למקם: '+SM[pick].n:'בוחרים סמל מהרשימה',wire:wireA?'עכשיו מקישים על הנקודה השנייה':'מקישים על הלוח או על נקודה, ואז על הנקודה הבאה במעגל',sim:'מקישים על מפסקים כדי להדליק ולכבות. הנורות נדלקות לפי החיווט',del:'מקישים על סמל, כבל או חדר כדי למחוק'}[mode];$('#hint').textContent=t||'';$('#hint').hidden=!t}
+
+/* ===================== מצבים וכלים ===================== */
+function setMode(m){mode=m;wireA=null;if(m!=='sim')SIM=null;else simRun();$$('#tools [data-m]').forEach(function(b){b.classList.toggle('on',b.dataset.m===m)});
+  $('#circBox').hidden=!(m==='wire'||m==='sym');if(m==='sym')openSyms();else if(m!=='sel')closeSheet();draw()}
+$('#tools').addEventListener('click',function(e){var b=e.target.closest('.tl');if(!b)return;if(b.dataset.m)setMode(b.dataset.m);else if(b.dataset.p){({circ:openCirc,load:openLoad,chk:openChk})[b.dataset.p]()}});
+function fillCirc(){var s=$('#circSel');s.innerHTML=P.circuits.map(function(c){return '<option value="'+c.id+'"'+(c.id===P.circ?' selected':'')+'>'+esc(c.name)+' · '+c.A+'A</option>'}).join('')+'<option value="__new">＋ מעגל חדש</option>';var c=C(P.circ);$('#circDot').style.background=c?c.col:'#888'}
+$('#circSel').onchange=function(){if(this.value==='__new'){var c=addCirc('socket');P.circ=c.id;fillCirc();openCirc();return}P.circ=this.value;fillCirc();persist()};
+function addCirc(type){snap();var n=P.circuits.filter(function(c){return c.type===type}).length+1,c={id:uid(),name:CTYPE[type]+' '+n,type:type,A:type==='light'?10:type==='ph3'?16:16,mm:type==='light'?1.5:2.5,rcd:1,col:COLS[P.circuits.length%COLS.length]};P.circuits.push(c);persist();return c}
+
+/* ===================== מגירות ===================== */
+function openSheet(t,h){$('#shT').textContent=t;$('#shB').innerHTML=h;$('#sh').classList.add('on')}
+function closeSheet(){$('#sh').classList.remove('on')}
+$('#shX').onclick=function(){closeSheet();if(mode==='sym'){}};
+var CAT=CATS[0],Q='';
+function openSyms(){var L=SYM.filter(function(s){return Q?s.n.indexOf(Q)>=0:s.c===CAT});
+  openSheet('סמלים · '+(Q?'חיפוש':CAT),'<input class="srch" id="sq" placeholder="חיפוש סמל…" value="'+esc(Q)+'"><div class="cats">'+CATS.map(function(c){return '<button type="button" class="'+(c===CAT&&!Q?'on':'')+'" data-cat="'+c+'">'+c+'</button>'}).join('')+'</div><div class="syms">'+
+   L.map(function(s){return '<button type="button" class="sy'+(pick===s.id?' on':'')+'" data-sy="'+s.id+'"><svg viewBox="'+(s.big?'-55 -55 110 110':'-30 -30 60 60')+'">'+s.d+'</svg>'+esc(s.n)+'</button>'}).join('')+'</div><p class="ci" style="margin-top:10px"><small>💡 אחרי שבוחרים סמל, כל הקשה על השרטוט ממקמת עוד אחד. הסמל משויך אוטומטית למעגל שנבחר למטה.</small></p>');
+  var q=$('#sq');q.oninput=function(){Q=q.value.trim();var p=q.selectionStart;openSyms();var n=$('#sq');n.focus();n.setSelectionRange(p,p)}}
+$('#shB').addEventListener('click',function(e){var c=e.target.closest('[data-cat]');if(c){CAT=c.dataset.cat;Q='';openSyms();return}
+  var s=e.target.closest('[data-sy]');if(s){pick=s.dataset.sy;openSyms();hint();if(innerWidth<900)closeSheet();toast('מקישים על השרטוט כדי למקם: '+SM[pick].n)}});
+
+/* ===================== מאפיינים ===================== */
+function openProps(){var it=I(selId),rm=P.rooms.find(function(r){return r.id===selId});
+  if(it){var s=SM[it.t];openSheet(s.n,'<div class="fr"><label>תווית</label><input id="pLab" value="'+esc(it.label||'')+'" placeholder="למשל: מעל השיש">'+
+     (s.k!=='arch'&&s.k!=='panel'?'<label>מעגל</label><select id="pCirc"><option value="">— לא משויך —</option>'+P.circuits.map(function(c){return '<option value="'+c.id+'"'+(c.id===it.c?' selected':'')+'>'+esc(c.name)+'</option>'}).join('')+'</select><label>הספק (VA)</label><input id="pVA" type="number" inputmode="numeric" value="'+(it.va!=null?it.va:s.va)+'">':'')+
+     (s.k==='panel'?'<label>ממסר פחת 30mA</label><select id="pRcd"><option value="1"'+(P.rcd!==0?' selected':'')+'>מותקן בלוח</option><option value="0"'+(P.rcd===0?' selected':'')+'>לא מותקן</option></select>':'')+
+     '</div><div class="row"><button class="btn sec sm" type="button" id="pRot">⟳ סיבוב 90°</button><button class="btn sec sm" type="button" id="pDup">⧉ שכפול</button><button class="btn sec sm" type="button" id="pDel" style="color:var(--r)">🗑️ מחיקה</button></div>');
+    $('#pLab').oninput=function(){it.label=this.value;changed()};
+    if($('#pCirc'))$('#pCirc').onchange=function(){snap();it.c=this.value||null;changed()};
+    if($('#pVA'))$('#pVA').oninput=function(){it.va=Math.max(0,+this.value||0);persist()};
+    if($('#pRcd'))$('#pRcd').onchange=function(){snap();P.rcd=+this.value;changed()};
+    $('#pRot').onclick=function(){snap();it.rot=((it.rot||0)+90)%360;changed()};
+    $('#pDup').onclick=function(){snap();var n=JSON.parse(JSON.stringify(it));n.id=uid();n.x+=50;n.y+=50;P.items.push(n);selId=n.id;changed();openProps()};
+    $('#pDel').onclick=function(){delItem(it.id);closeSheet()};return}
+  if(rm){openSheet('חדר: '+rm.name,'<div class="fr"><label>שם</label><input id="rN" value="'+esc(rm.name)+'"><label>סוג</label><select id="rT">'+RT.map(function(t){return '<option'+(t===rm.type?' selected':'')+'>'+t+'</option>'}).join('')+'</select><label>רוחב (ס״מ)</label><input id="rW" type="number" value="'+rm.w+'"><label>אורך (ס״מ)</label><input id="rH" type="number" value="'+rm.h+'"></div><p class="ci"><small>שטח: '+(rm.w*rm.h/1e4).toFixed(1)+' מ״ר. סוג החדר קובע אילו בדיקות חלות עליו (מטבח, חדר רחצה וכו׳).</small></p><div class="row"><button class="btn sec sm" type="button" id="rDel" style="color:var(--r)">🗑️ מחיקת החדר</button></div>');
+    $('#rN').oninput=function(){rm.name=this.value;changed()};$('#rT').onchange=function(){snap();rm.type=this.value;changed()};
+    $('#rW').onchange=function(){snap();rm.w=Math.max(50,Math.round(+this.value/10)*10||rm.w);changed()};$('#rH').onchange=function(){snap();rm.h=Math.max(50,Math.round(+this.value/10)*10||rm.h);changed()};
+    $('#rDel').onclick=function(){snap();P.rooms=P.rooms.filter(function(r){return r!==rm});selId=null;closeSheet();changed()}}}
+function delItem(id){snap();P.items=P.items.filter(function(x){return x.id!==id});P.cables=P.cables.filter(function(c){return c.a!==id&&c.b!==id});if(selId===id)selId=null;changed()}
+
+/* ===================== מעגלים ===================== */
+function loads(){var L={};P.circuits.forEach(function(c){L[c.id]={va:0,n:0,lights:0,sockets:0,rooms:{},devs:[]}});
+  P.items.forEach(function(it){var s=SM[it.t];if(!s||!it.c||!L[it.c])return;var o=L[it.c],va=it.va!=null?it.va:s.va;o.va+=va;o.n++;o.devs.push(it);if(s.k==='light')o.lights++;if(s.k==='socket')o.sockets++;var rm=roomOf(it);if(rm&&s.k==='socket')o.rooms[rm.id]=rm});return L}
+function openCirc(){var L=loads();openSheet('מעגלים','<div class="cl">'+P.circuits.map(function(c){var l=L[c.id],I0=l.va/(c.type==='ph3'?(230*3):230),p=Math.min(100,Math.round(100*I0/c.A));
+   return '<div class="ci"><div class="h"><i style="background:'+c.col+'"></i><b><input data-cn="'+c.id+'" value="'+esc(c.name)+'" style="background:transparent;border:0;font-weight:800;width:100%"></b><button class="ib" type="button" data-cdel="'+c.id+'" aria-label="מחיקת מעגל" style="width:32px;height:32px">🗑️</button></div>'+
+    '<div class="g"><select data-ct="'+c.id+'">'+Object.keys(CTYPE).map(function(k){return '<option value="'+k+'"'+(k===c.type?' selected':'')+'>'+CTYPE[k]+'</option>'}).join('')+'</select>'+
+    '<select data-ca="'+c.id+'">'+[6,10,16,20,25,32].map(function(a){return '<option'+(a===c.A?' selected':'')+'>'+a+'</option>'}).join('')+'</select>'+
+    '<select data-cm="'+c.id+'">'+[1.5,2.5,4,6,10].map(function(m){return '<option'+(m===c.mm?' selected':'')+'>'+m+'</option>'}).join('')+'</select>'+
+    '<select data-cr="'+c.id+'"><option value="1"'+(c.rcd?' selected':'')+'>פחת ✓</option><option value="0"'+(c.rcd?'':' selected')+'>בלי פחת</option></select></div>'+
+    '<small>סוג · מאמ״ת (A) · חתך (ממ״ר) · פחת — '+l.n+' נקודות · '+l.va+'VA · '+I0.toFixed(1)+'A</small><div class="bar"><i style="width:'+p+'%;background:'+(p>100?'var(--r)':p>80?'var(--o)':'var(--g)')+'"></i></div></div>'}).join('')+'</div>'+
+   '<div class="row"><button class="btn sm" type="button" data-cadd="light">＋ מעגל מאור</button><button class="btn sm" type="button" data-cadd="socket">＋ מעגל שקעים</button><button class="btn sm sec" type="button" data-cadd="ded">＋ ייעודי</button><button class="btn sm sec" type="button" data-cadd="ph3">＋ תלת־פאזי</button></div>');
+  $$('[data-cn]').forEach(function(i){i.oninput=function(){C(i.dataset.cn).name=i.value;fillCirc();persist()}});
+  $$('[data-ct]').forEach(function(i){i.onchange=function(){snap();C(i.dataset.ct).type=i.value;changed();openCirc()}});
+  $$('[data-ca]').forEach(function(i){i.onchange=function(){snap();C(i.dataset.ca).A=+i.value;fillCirc();changed();openCirc()}});
+  $$('[data-cm]').forEach(function(i){i.onchange=function(){snap();C(i.dataset.cm).mm=+i.value;changed();openCirc()}});
+  $$('[data-cr]').forEach(function(i){i.onchange=function(){snap();C(i.dataset.cr).rcd=+i.value;changed()}});
+  $$('[data-cadd]').forEach(function(b){b.onclick=function(){var c=addCirc(b.dataset.cadd);P.circ=c.id;fillCirc();openCirc()}});
+  $$('[data-cdel]').forEach(function(b){b.onclick=function(){if(P.circuits.length<2){toast('צריך לפחות מעגל אחד');return}if(!confirm('למחוק את המעגל? הנקודות שלו יישארו בלי מעגל.'))return;snap();var id=b.dataset.cdel;P.circuits=P.circuits.filter(function(c){return c.id!==id});P.items.forEach(function(x){if(x.c===id)x.c=null});P.cables=P.cables.filter(function(c){return c.c!==id});if(P.circ===id)P.circ=P.circuits[0].id;fillCirc();changed();openCirc()}})}
+
+/* ===================== חישובים ===================== */
+function roomOf(it){return P.rooms.find(function(r){return it.x>=r.x&&it.x<=r.x+r.w&&it.y>=r.y&&it.y<=r.y+r.h})}
+function panel(){return P.items.find(function(x){return x.t==='panel'})}
+function graph(){var G={};P.cables.forEach(function(c){(G[c.a]=G[c.a]||[]).push({to:c.b,c:c});(G[c.b]=G[c.b]||[]).push({to:c.a,c:c})});return G}
+/* אורך הכבל מהלוח לכל נקודה (במטרים), לאורך החיווט */
+function dist(){var p=panel(),G=graph(),d={};if(!p)return d;d[p.id]=0;var q=[p.id];while(q.length){var u=q.shift(),a=I(u);(G[u]||[]).forEach(function(e){if(d[e.to]!=null)return;var b=I(e.to);if(!b)return;d[e.to]=d[u]+Math.hypot(a.x-b.x,a.y-b.y)/100*1.15;q.push(e.to)})}return d}
+function simRun(){var p=panel(),G=graph(),lit={},live={};if(!p){SIM={lit:lit,live:live};return}
+  /* חיפוש לרוחב על (נקודה, זוגיות מחליפים): מפסק רגיל עובר רק כשהוא מופעל; מחליף תמיד עובר והופך זוגיות */
+  var seen={},q=[[p.id,0,[]]];seen[p.id+'|0']=1;
+  while(q.length){var cur=q.shift(),u=cur[0],par=cur[1],path=cur[2],it=I(u),s=it&&SM[it.t];
+    if(s&&(s.k==='light'||s.k==='load'||s.k==='socket'||s.k==='sensor')){var hasX=cur[3];if(!hasX||par===1){lit[u]=1;path.forEach(function(cid){live[cid]=1})}}
+    (G[u]||[]).forEach(function(e){var b=I(e.to);if(!b)return;var sb=SM[b.t],np=par,hx=cur[3];
+      if(sb&&sb.k==='switch'&&!sb.x2&&!b.on)return;
+      if(sb&&sb.x2){np=par^(b.on?1:0);hx=true}
+      var key=e.to+'|'+np+'|'+(hx?1:0);if(seen[key])return;seen[key]=1;q.push([e.to,np,path.concat([e.c.id]),hx])})}
+  SIM={lit:lit,live:live}}
+
+/* ===================== עומסים ===================== */
+function openLoad(){var L=loads(),tot=0,rows=P.circuits.map(function(c){var l=L[c.id],I0=c.type==='ph3'?l.va/(Math.sqrt(3)*400):l.va/230;tot+=l.va;
+   return '<tr><td><span style="display:inline-block;width:10px;height:10px;border-radius:3px;background:'+c.col+'"></span> '+esc(c.name)+'</td><td>'+l.n+'</td><td class="ltr">'+l.va+'</td><td class="ltr">'+I0.toFixed(1)+'</td><td class="ltr" style="color:'+(I0>c.A?'var(--r)':I0>.8*c.A?'var(--o)':'inherit')+'">'+c.A+'A</td></tr>'}).join('');
+  var I1=tot/230,I3=tot/(Math.sqrt(3)*400);
+  openSheet('עומסים','<div class="sum"><div><b class="ltr">'+(tot/1000).toFixed(1)+'</b><small>kVA מותקן</small></div><div><b class="ltr">'+I1.toFixed(0)+'A</b><small>אם הכול על פאזה אחת</small></div><div><b class="ltr">'+I3.toFixed(0)+'A</b><small>לכל פאזה בתלת־פאזי מאוזן</small></div></div>'+
+   '<table class="lt"><tr><th>מעגל</th><th>נק׳</th><th>VA</th><th>זרם</th><th>מאמ״ת</th></tr>'+rows+'</table>'+
+   '<p class="ci" style="margin-top:10px"><small>הזרם מחושב מהספק מותקן ב־230V (תלת־פאזי: 400V), בלי מקדם ביקוש. בפועל לא כל הצרכנים פועלים יחד, ולכן חיבור הדירה נקבע לפי חישוב ביקוש של מתכנן מוסמך. כהמלצה כללית: דירה קטנה חד־פאזי 40A, דירת 3–4 חדרים תלת־פאזי 3×25A, ודירה גדולה 3×40A.</small></p>')}
+
+/* ===================== בדיקה מול התקנות ===================== */
+var REF={a:'תקנות החשמל (העמסה והגנה על מוליכים מבודדים וכבלים במתח נמוך), התשע״ד־2014, תקנה 3(ו)',b:'תקנות החשמל (מעגלים סופיים הניזונים במתח עד 1000 וולט), התשמ״ה־1984',c:'תקנות החשמל (מעגלים סופיים), תקנה 9 (חתך מזערי)',d:'חובת ממסר פחת בלוח דירתי'};
+function checks(){var R=[],L=loads(),p=panel(),d=dist();
+  var add=function(lv,t,ref,id){R.push({lv:lv,t:t,ref:ref,id:id})};
+  if(!p)add('e','אין לוח חשמל בתוכנית. כל המעגלים מתחילים בלוח.','');
+  else{if(P.rcd===0)add('e','בלוח הדירתי חסר ממסר פחת (30mA).',REF.d,p.id);
+    var pr=roomOf(p);if(pr&&(pr.type==='חדר רחצה'||pr.type==='שירותים'))add('w','הלוח ממוקם ב'+pr.type+'. מקום הלוח צריך להיות נגיש ויבש, בתוך הדירה.','תקנות החשמל (התקנת לוחות), תקנה 27',p.id)}
+  /* חיווט */
+  var un=P.items.filter(function(it){var s=SM[it.t];return s&&s.k!=='arch'&&s.k!=='panel'&&s.k!=='comm'&&s.k!=='jb'&&d[it.id]==null});
+  if(un.length)add('e',un.length+' נקודות לא מחוברות ללוח בחיווט: '+un.slice(0,4).map(function(x){return SM[x.t].n}).join(', ')+(un.length>4?'…':''),'',un[0].id);
+  var nc=P.items.filter(function(it){var s=SM[it.t];return s&&s.k!=='arch'&&s.k!=='panel'&&s.k!=='comm'&&s.k!=='jb'&&!it.c});
+  if(nc.length)add('w',nc.length+' נקודות לא משויכות לאף מעגל.','',nc[0].id);
+  /* מעגלים */
+  P.circuits.forEach(function(c){var l=L[c.id];if(!l.n)return;var I0=c.type==='ph3'?l.va/(Math.sqrt(3)*400):l.va/230;
+    if(c.mm<1.5)add('e',c.name+': חתך '+c.mm+' ממ״ר קטן מהמותר. החתך המזערי במעגל סופי הוא 1.5 ממ״ר נחושת.',REF.c);
+    if(c.mm===1.5&&c.A>10)add('e',c.name+': מוליך 1.5 ממ״ר מוגן במאמ״ת '+c.A+'A. לפי התקנות מותר לכל היותר 10A.',REF.a);
+    else if(c.mm===2.5&&c.A>16)add('e',c.name+': מוליך 2.5 ממ״ר מוגן במאמ״ת '+c.A+'A. לפי התקנות מותר לכל היותר 16A.',REF.a);
+    else if((c.mm===4&&c.A>32)||(c.mm===6&&c.A>40))add('e',c.name+': המאמ״ת גדול מכושר ההעמסה של המוליך.','תקנות העמסה והגנה, טבלת זרם מתמיד מרבי');
+    if(c.mm===1.5&&l.sockets)add('e',c.name+': יש בתי תקע על מוליך 1.5 ממ״ר. מוליך 1.5 ממ״ר מותר לתאורה בלבד.','תקנות העמסה והגנה, תקנה 11(ה)');
+    if(I0>c.A)add('e',c.name+': העומס המותקן ('+I0.toFixed(1)+'A) גדול מהמאמ״ת ('+c.A+'A).','');
+    else if(I0>.8*c.A)add('w',c.name+': העומס המותקן קרוב לגבול המאמ״ת ('+Math.round(100*I0/c.A)+'%).','');
+    if(l.sockets&&!c.rcd)add('w',c.name+': מעגל בתי תקע בלי הגנת פחת.',REF.d);
+    var rms=Object.keys(l.rooms).map(function(k){return l.rooms[k]}),area=rms.reduce(function(a,r){return a+r.w*r.h/1e4},0);
+    if(c.type==='socket'&&rms.length>2&&area>40)add('e',c.name+': בתי התקע פרוסים ב־'+rms.length+' חדרים ('+area.toFixed(0)+' מ״ר). מעגל בתי תקע בדירה יוגבל לשני חדרים או 40 מ״ר.',REF.b+', תקנה 11(ג)');
+    var ded=l.devs.filter(function(x){return SM[x.t].ded});if(ded.length&&l.n>ded.length)ded.forEach(function(x){var s=SM[x.t];if(s.wm||s.oven)add('e',s.n+' חייב/ת מעגל סופי מיוחד רק לו/לה, אבל במעגל "'+c.name+'" יש עוד נקודות.',REF.b+', תקנה 11',x.id);else add('w',s.n+' מחובר/ת למעגל משותף. מומלץ מעגל ייעודי.','',x.id)});
+    ded.forEach(function(x){var s=SM[x.t];if((s.wm||s.oven)&&c.mm<2.5)add('e',s.n+': מוליכי המעגל צריכים להיות בחתך 2.5 ממ״ר לפחות.',REF.b+', תקנה 11',x.id)});
+    /* מפל מתח: 2·ρ·L·I/(A·U) */
+    if((c.type==='light'||c.type==='socket')&&l.n){var Lm=Math.max.apply(null,l.devs.map(function(x){return d[x.id]||0})),du=200*0.0178*Lm*I0/(c.mm*230);
+      if(du>1.5)add('w',c.name+': מפל מתח משוער '+du.toFixed(2)+'% (כבל עד '+Lm.toFixed(0)+' מ׳) עולה על 1.5%.',REF.b+', מפל מתח במעגלי תאורה ובתי תקע')}});
+  /* חדרים */
+  var lightCircs={};P.items.forEach(function(it){if(SM[it.t]&&SM[it.t].k==='light'&&it.c)lightCircs[it.c]=1});
+  if(P.items.filter(function(x){return SM[x.t]&&SM[x.t].k==='light'}).length>1&&Object.keys(lightCircs).length<2)add('e','כל נקודות המאור מוזנות ממעגל אחד. זינת נקודות המאור צריכה להתחלק בין שני מעגלים סופיים לפחות.',REF.b+', תקנה 11(א)');
+  P.rooms.forEach(function(rm){var its=P.items.filter(function(it){return roomOf(it)===rm}),sk=its.filter(function(x){return SM[x.t].k==='socket'}),lt=its.filter(function(x){return SM[x.t].k==='light'}),A=rm.w*rm.h/1e4,need=Math.max(1,Math.ceil(A/40));
+    if(LIVING[rm.type]){if(lt.length<need)add('e',rm.name+': חסרה נקודת מאור. בכל חדר נדרשת לפחות נקודה אחת (לכל 40 מ״ר).',REF.b+', תקנה 11(א)',rm.id);
+      var nsk=sk.reduce(function(a,x){return a+(x.t==='so2'?2:1)},0);if(nsk<2*need)add('e',rm.name+': יש '+nsk+' בתי תקע. בכל חדר נדרשים לפחות שניים (לכל 40 מ״ר).',REF.b+', תקנה 11(א)',rm.id);
+      else{var far=sk.some(function(a){return sk.some(function(b){return a!==b&&Math.hypot(a.x-b.x,a.y-b.y)>200})})||sk.some(function(x){return x.t==='so2'})&&sk.length>1;if(sk.length>1&&!far)add('w',rm.name+': בתי התקע קרובים מדי. שניים מהם צריכים להיות במרחק של יותר מ־2 מ׳ זה מזה.',REF.b+', תקנה 11(א)',rm.id)}}
+    if(rm.type==='מטבח'){var k=sk.reduce(function(a,x){return a+(x.t==='so2'?2:1)},0);if(k<3)add('e',rm.name+': במטבח נדרשים לפחות 3 בתי תקע (יש '+k+').',REF.b+', תקנה 11(ב)',rm.id);
+      if(!its.some(function(x){return x.t==='soov'||x.t==='cook'}))add('w',rm.name+': אין נקודה לתנור או לכיריים. אחד מבתי התקע במטבח מיועד לתנור, על מעגל מיוחד 2.5 ממ״ר.',REF.b+', תקנה 11(ב)',rm.id)}
+    if(rm.type==='חדר רחצה'||rm.type==='שירותים'){sk.forEach(function(x){var cc=C(x.c);if(x.t!=='soip')add('w',rm.name+': בית תקע רגיל בחדר רטוב. משתמשים בבית תקע מוגן מים, מחוץ לאזורים 1 ו־2.',REF.b+', אזורים בחדר רחצה',x.id);
+        if(cc&&!cc.rcd)add('e',rm.name+': בית תקע בחדר רחצה חייב הגנה של מפסק מגן (פחת) עד 30mA.',REF.b+', אזור 3',x.id)});
+      if(sk.length)add('i',rm.name+': ודאו שבתי התקע מחוץ לאזורים 1 ו־2 (סביב האמבטיה והמקלחת). שם אסור להתקין בתי תקע.',REF.b,rm.id)}});
+  var smk=P.items.some(function(x){return x.t==='smk'||x.t==='heat'});if(!smk&&P.rooms.length>2)add('i','מומלץ להוסיף גלאי עשן במסדרון ובאזור השינה.','');
+  if(!R.filter(function(r){return r.lv==='e'||r.lv==='w'}).length)add('ok','לא נמצאו בעיות בבדיקות שהכלי יודע לבצע. 👏','');
+  return R}
+function openChk(){var R=checks(),ne=R.filter(function(r){return r.lv==='e'}).length,nw=R.filter(function(r){return r.lv==='w'}).length;
+  var ic={e:'⛔',w:'⚠️',i:'ℹ️',ok:'✅'};
+  openSheet('בדיקה מול תקנות החשמל','<div class="sum"><div><b style="color:var(--r)">'+ne+'</b><small>שגיאות</small></div><div><b style="color:var(--o)">'+nw+'</b><small>אזהרות</small></div><div><b>'+P.circuits.length+'</b><small>מעגלים</small></div></div><div class="chk">'+
+   R.sort(function(a,b){return 'ewiok'.indexOf(a.lv)-'ewiok'.indexOf(b.lv)}).map(function(r){return '<div class="ck '+(r.lv==='e'?'e':r.lv==='w'?'w':'')+'"><i>'+ic[r.lv]+'</i><div>'+esc(r.t)+(r.ref?'<small>📖 '+esc(r.ref)+'</small>':'')+(r.id?'<small><button type="button" data-goto="'+r.id+'">להצגה בשרטוט</button></small>':'')+'</div></div>'}).join('')+'</div>'+
+   '<p class="ci" style="margin-top:10px"><small>הבדיקות מבוססות על תקנות החשמל, כמה מהן מפושטות לצורך לימוד. הן לא בודקות גבהים, מעבר בקירות, הארקה, סלקטיביות ועוד. כלי לימוד בלבד, לא תכנון מאושר.</small></p>');
+  $$('[data-goto]').forEach(function(b){b.onclick=function(){var id=b.dataset.goto,it=I(id),rm=P.rooms.find(function(r){return r.id===id}),x=it?it.x:rm.x+rm.w/2,y=it?it.y:rm.y+rm.h/2,r=sv.getBoundingClientRect();
+    view.s=Math.max(view.s,.9);view.x=x-r.width/view.s/2;view.y=y-r.height/view.s/3;selId=id;setMode('sel');if(innerWidth<900)closeSheet();draw()}})}
+
+/* ===================== תפריט: ייצוא ===================== */
+function legendRows(){var used={};P.items.forEach(function(x){if(SM[x.t]&&SM[x.t].k!=='arch')used[x.t]=(used[x.t]||0)+1});return Object.keys(used).map(function(k){return [SM[k],used[k]]})}
+function exportSvg(){var xs=[],ys=[];P.rooms.forEach(function(r){xs.push(r.x,r.x+r.w);ys.push(r.y,r.y+r.h)});P.items.forEach(function(i){xs.push(i.x-50,i.x+50);ys.push(i.y-50,i.y+50)});if(!xs.length)return null;
+  var x0=Math.min.apply(null,xs)-40,y0=Math.min.apply(null,ys)-40,w=Math.max.apply(null,xs)+40-x0,h=Math.max.apply(null,ys)+40-y0,sel0=selId,sim0=SIM;selId=null;SIM=null;var v0=view;
+  view={x:x0,y:y0,s:1};var r=sv.getBoundingClientRect();draw();var inner=sv.innerHTML;view=v0;selId=sel0;SIM=sim0;draw();
+  inner=inner.replace(/<rect x="[^"]*" y="[^"]*" width="[^"]*" height="[^"]*" fill="url\(#g2\)"\/>/,'<rect x="'+x0+'" y="'+y0+'" width="'+w+'" height="'+h+'" fill="#fff"/>');
+  return {svg:'<svg xmlns="http://www.w3.org/2000/svg" viewBox="'+x0+' '+y0+' '+w+' '+h+'" width="'+w+'" height="'+h+'">'+inner+'</svg>',w:w,h:h}}
+function openMenu(){openSheet('ייצוא ועוד','<div class="cl"><button class="btn" type="button" id="mPdf">🖨️ הדפסה / שמירה כ־PDF (עם מקרא וטבלת מעגלים)</button><button class="btn sec" type="button" id="mPng">🖼️ שמירה כתמונה</button>'+
+  '<div class="ci"><b>גודל הסמלים</b><input id="mSc" type="range" min="0.6" max="1.8" step="0.1" value="'+(P.scale||1)+'" style="width:100%"></div>'+
+  '<button class="btn sec" type="button" id="mHelp">❓ איך משתמשים</button></div>');
+  $('#mSc').oninput=function(){P.scale=+this.value;changed()};
+  $('#mHelp').onclick=function(){openSheet('איך משתמשים','<div class="chk">'+[['⬜','<b>חדר:</b> גוררים על השרטוט כדי לצייר חדר. אחר כך בוחרים את סוג החדר במאפיינים (מטבח, חדר רחצה...).'],['🔌','<b>סמלים:</b> בוחרים סמל ומקישים על השרטוט כדי למקם אותו. הוא משויך למעגל שנבחר למטה.'],['〰️','<b>חיווט:</b> מקישים על הלוח, ואז על כל נקודה לפי הסדר. כל כבל מקבל את צבע המעגל.'],['💡','<b>הדמיה:</b> מקישים על מפסקים ורואים אילו נורות נדלקות. מפסק צריך להיות בין הלוח לנורה בחיווט.'],['🎨','<b>מעגלים:</b> קובעים לכל מעגל מאמ״ת, חתך מוליך והגנת פחת.'],['✅','<b>בדיקה:</b> מקבלים רשימת שגיאות ואזהרות מול תקנות החשמל, עם הפניה לתקנה.']].map(function(x){return '<div class="ck"><i>'+x[0]+'</i><div>'+x[1]+'</div></div>'}).join('')+'</div>')};
+  $('#mPng').onclick=function(){var e=exportSvg();if(!e){toast('השרטוט ריק');return}var img=new Image(),k=Math.min(2,2400/Math.max(e.w,e.h)*1.5);img.onload=function(){var c=document.createElement('canvas');c.width=e.w*k;c.height=e.h*k;var x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(img,0,0,c.width,c.height);
+      c.toBlob(function(b){var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=(P.name||'plan')+'.png';document.body.appendChild(a);a.click();setTimeout(function(){a.remove()},500);toast('התמונה נשמרה')})};img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(e.svg)};
+  $('#mPdf').onclick=function(){var e=exportSvg();if(!e){toast('השרטוט ריק');return}var L=loads(),R=checks(),w=window.open('','_blank');if(!w){toast('הדפדפן חסם חלון חדש');return}
+    w.document.write('<!DOCTYPE html><html dir="rtl" lang="he"><head><meta charset="utf-8"><title>'+esc(P.name)+'</title><style>body{font-family:Heebo,Arial,sans-serif;color:#13233d;margin:18px}h1{margin:0 0 4px;font-size:22px}.m{color:#5b6f8a;font-size:12px;margin-bottom:10px}.pl{border:1px solid #c3d4ea;border-radius:8px;padding:6px}.pl svg{width:100%;height:auto;max-height:62vh}h2{font-size:15px;margin:14px 0 6px}table{border-collapse:collapse;width:100%;font-size:12px}td,th{border:1px solid #c3d4ea;padding:4px 6px;text-align:right}.lg{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;font-size:11.5px}.lg div{display:flex;align-items:center;gap:6px}.lg svg{width:30px;height:30px}.ft{margin-top:12px;font-size:10.5px;color:#5b6f8a}@media print{button{display:none}}</style></head><body><button onclick="print()" style="float:left;padding:8px 14px">הדפסה / PDF</button>'+
+      '<h1>'+esc(P.name)+'</h1><div class="m">תוכנית חשמל · נוצרה במתכנן החשמל, קמפוס חממ״ה · '+new Date().toLocaleDateString('he-IL')+'</div><div class="pl">'+e.svg+'</div>'+
+      '<h2>מקרא</h2><div class="lg">'+legendRows().map(function(x){return '<div><svg viewBox="-30 -30 60 60">'+x[0].d+'</svg>'+esc(x[0].n)+' ×'+x[1]+'</div>'}).join('')+'</div>'+
+      '<h2>מעגלים</h2><table><tr><th>מעגל</th><th>סוג</th><th>מאמ״ת</th><th>חתך</th><th>פחת</th><th>נקודות</th><th>VA</th></tr>'+P.circuits.map(function(c){var l=L[c.id];return '<tr><td><span style="display:inline-block;width:10px;height:10px;background:'+c.col+'"></span> '+esc(c.name)+'</td><td>'+CTYPE[c.type]+'</td><td>'+c.A+'A</td><td>'+c.mm+' ממ״ר</td><td>'+(c.rcd?'✓':'—')+'</td><td>'+l.n+'</td><td>'+l.va+'</td></tr>'}).join('')+'</table>'+
+      '<h2>תוצאות בדיקה</h2><table>'+R.map(function(r){return '<tr><td>'+({e:'⛔ שגיאה',w:'⚠️ אזהרה',i:'ℹ️ הערה',ok:'✅'})[r.lv]+'</td><td>'+esc(r.t)+(r.ref?'<br><small>'+esc(r.ref)+'</small>':'')+'</td></tr>'}).join('')+'</table>'+
+      '<div class="ft">כלי לימוד בלבד. אינו תכנון מאושר ואינו מחליף חישוב, בדיקה ואישור של חשמלאי בעל רישיון מתאים לפי תקנות החשמל.</div></body></html>');w.document.close()}}
+$('#bMenu').onclick=openMenu;
+$('#bBack').onclick=function(){persist();P=null;renderHome()};
+$('#bUndo').onclick=function(){if(!hist.length)return;fut.push(JSON.stringify(P));var o=JSON.parse(hist.pop());P=o;selId=null;ub();changed();fillCirc()};
+$('#bRedo').onclick=function(){if(!fut.length)return;hist.push(JSON.stringify(P));P=JSON.parse(fut.pop());ub();changed();fillCirc()};
+$('#zIn').onclick=function(){zoom(1.25)};$('#zOut').onclick=function(){zoom(.8)};$('#zFit').onclick=fit;
+function zoom(f,cx,cy){var r=sv.getBoundingClientRect();cx=cx==null?r.left+r.width/2:cx;cy=cy==null?r.top+r.height/2:cy;var w=toW(cx,cy);view.s=Math.max(.15,Math.min(5,view.s*f));view.x=w.x-(cx-r.left)/view.s;view.y=w.y-(cy-r.top)/view.s;draw()}
+addEventListener('resize',function(){if(P)draw()});
+
+/* ===================== מגע ועכבר ===================== */
+var ptrs={},drag=null,pinch=null,moved=false,downT=null;
+function hitIt(t){var g=t.closest&&t.closest('[data-it]');return g?g.dataset.it:null}
+function hitRoom(t){var g=t.closest&&t.closest('[data-room]');return g?g.dataset.room:null}
+sv.addEventListener('pointerdown',function(e){if(!P)return;downT=e.target;sv.setPointerCapture(e.pointerId);ptrs[e.pointerId]={x:e.clientX,y:e.clientY};moved=false;
+  if(Object.keys(ptrs).length===2){var k=Object.keys(ptrs),a=ptrs[k[0]],b=ptrs[k[1]];pinch={d:Math.hypot(a.x-b.x,a.y-b.y),cx:(a.x+b.x)/2,cy:(a.y+b.y)/2,v:JSON.parse(JSON.stringify(view))};drag=null;return}
+  var w=toW(e.clientX,e.clientY),it=hitIt(e.target),rh=e.target.dataset&&e.target.dataset.rh,rm=hitRoom(e.target);
+  if(mode==='sel'&&rh){var R0=P.rooms.find(function(r){return r.id===rh});snap();drag={kind:'resize',r:R0,w0:w};return}
+  if(mode==='sel'&&it){var o=I(it);snap();drag={kind:'item',o:o,dx:w.x-o.x,dy:w.y-o.y};return}
+  if(mode==='sel'&&rm){var r1=P.rooms.find(function(r){return r.id===rm});snap();drag={kind:'room',r:r1,dx:w.x-r1.x,dy:w.y-r1.y,its:P.items.filter(function(x){return roomOf(x)===r1}).map(function(x){return [x,x.x-r1.x,x.y-r1.y]})};return}
+  if(mode==='room'){var sx=Math.round(w.x/50)*50,sy=Math.round(w.y/50)*50;drag={kind:'newroom',x0:sx,y0:sy,x1:sx,y1:sy};return}
+  drag={kind:'pan',sx:e.clientX,sy:e.clientY,v:{x:view.x,y:view.y}}});
+sv.addEventListener('pointermove',function(e){if(!ptrs[e.pointerId])return;var p0=ptrs[e.pointerId];if(Math.hypot(e.clientX-p0.x,e.clientY-p0.y)>6)moved=true;ptrs[e.pointerId]={x:e.clientX,y:e.clientY};
+  if(pinch&&Object.keys(ptrs).length===2){var k=Object.keys(ptrs),a=ptrs[k[0]],b=ptrs[k[1]],d=Math.hypot(a.x-b.x,a.y-b.y),r=sv.getBoundingClientRect();
+    view.s=Math.max(.15,Math.min(5,pinch.v.s*d/pinch.d));var wc={x:pinch.v.x+(pinch.cx-r.left)/pinch.v.s,y:pinch.v.y+(pinch.cy-r.top)/pinch.v.s},cx=(a.x+b.x)/2,cy=(a.y+b.y)/2;view.x=wc.x-(cx-r.left)/view.s;view.y=wc.y-(cy-r.top)/view.s;draw();return}
+  if(!drag||!moved)return;var w=toW(e.clientX,e.clientY);
+  if(drag.kind==='pan'){view.x=drag.v.x-(e.clientX-drag.sx)/view.s;view.y=drag.v.y-(e.clientY-drag.sy)/view.s;draw()}
+  else if(drag.kind==='item'){drag.o.x=Math.round((w.x-drag.dx)/10)*10;drag.o.y=Math.round((w.y-drag.dy)/10)*10;draw()}
+  else if(drag.kind==='room'){var nx=Math.round((w.x-drag.dx)/10)*10,ny=Math.round((w.y-drag.dy)/10)*10;drag.r.x=nx;drag.r.y=ny;drag.its.forEach(function(q){q[0].x=nx+q[1];q[0].y=ny+q[2]});draw()}
+  else if(drag.kind==='resize'){drag.r.w=Math.max(50,Math.round((w.x-drag.r.x)/10)*10);drag.r.h=Math.max(50,Math.round((w.y-drag.r.y)/10)*10);draw()}
+  else if(drag.kind==='newroom'){drag.x1=Math.round(w.x/50)*50;drag.y1=Math.round(w.y/50)*50;draw()}});
+function up(e){var had=!!ptrs[e.pointerId];delete ptrs[e.pointerId];if(pinch){if(Object.keys(ptrs).length<2)pinch=null;drag=null;return}if(!had)return;
+  var d=drag;drag=null;
+  if(d&&d.kind==='newroom'){var w=Math.abs(d.x1-d.x0),h=Math.abs(d.y1-d.y0);if(w>=100&&h>=100){snap();var rm={id:uid(),x:Math.min(d.x0,d.x1),y:Math.min(d.y0,d.y1),w:w,h:h,name:'חדר '+(P.rooms.length+1),type:'חדר'};P.rooms.push(rm);selId=rm.id;changed();openProps()}else draw();return}
+  if(d&&moved&&(d.kind==='item'||d.kind==='room'||d.kind==='resize')){changed();return}
+  if(d&&d.kind==='item'&&!moved)hist.pop();if(d&&(d.kind==='room'||d.kind==='resize')&&!moved)hist.pop();ub();
+  if(moved)return;tap(e)}
+sv.addEventListener('pointerup',up);sv.addEventListener('pointercancel',up);
+sv.addEventListener('wheel',function(e){e.preventDefault();zoom(e.deltaY<0?1.12:.89,e.clientX,e.clientY)},{passive:false});
+function tap(e){var tg=downT||e.target,w=toW(e.clientX,e.clientY),it=hitIt(tg),rm=hitRoom(tg),cab=tg.dataset&&tg.dataset.cab;
+  if(mode==='sel'){selId=it||rm||null;draw();if(selId)openProps();else closeSheet();return}
+  if(mode==='sym'){if(!pick){openSyms();return}snap();var s=SM[pick],n={id:uid(),t:pick,x:Math.round(w.x/10)*10,y:Math.round(w.y/10)*10,rot:0};if(s.k!=='arch'&&s.k!=='panel'&&s.k!=='comm')n.c=P.circ;P.items.push(n);changed();return}
+  if(mode==='wire'){if(!it){wireA=null;draw();return}var s2=SM[I(it).t];if(s2.k==='arch'){toast('אי אפשר לחווט סמל אדריכלי');return}
+    if(!wireA){wireA=it;draw();return}if(wireA===it){wireA=null;draw();return}
+    var a=I(wireA),b=I(it);if(P.cables.some(function(c){return (c.a===a.id&&c.b===b.id)||(c.a===b.id&&c.b===a.id)})){wireA=it;draw();return}
+    snap();P.cables.push({id:uid(),a:a.id,b:b.id,c:P.circ});[a,b].forEach(function(x){var sx=SM[x.t];if(sx.k!=='panel'&&sx.k!=='arch'&&sx.k!=='jb')x.c=P.circ});wireA=it;changed();return}
+  if(mode==='sim'){if(it){var o=I(it);if(SM[o.t].k==='switch'){o.on=!o.on;simRun();persist();draw();try{navigator.vibrate&&navigator.vibrate(10)}catch(x){}}}return}
+  if(mode==='del'){if(it){delItem(it);return}if(cab){snap();P.cables=P.cables.filter(function(c){return c.id!==cab});changed();return}if(rm){if(!confirm('למחוק את החדר? הסמלים שבתוכו יישארו.'))return;snap();P.rooms=P.rooms.filter(function(r){return r.id!==rm});changed()}}}
+
+/* פתיחה */
+renderHome();
+window.hamamaBack=function(){if($('#sh').classList.contains('on')){closeSheet();return true}if(!$('#ed').hidden){persist();P=null;renderHome();return true}return false};
+})();
+</script>
+</body>
+</html>
