@@ -160,6 +160,41 @@ h2.s{margin:18px 0 8px;font:800 17px/1.2 'Rubik','Heebo',sans-serif}
 #tour .hand{position:absolute;font-size:40px;pointer-events:none;filter:drop-shadow(0 4px 8px rgba(0,0,0,.4));animation:thand 2.2s ease-in-out infinite}
 @keyframes thand{0%,100%{transform:translate(30px,0)}50%{transform:translate(-30px,-10px)}}
 .hbtn{display:inline-flex;align-items:center;gap:6px;margin-top:8px;padding:6px 12px;border-radius:99px;background:rgba(79,179,255,.14);border:1px solid rgba(79,179,255,.35);color:#cfe6ff;font-weight:700;font-size:13.5px}
+/* ===== CAD ===== */
+#cst{position:absolute;top:10px;left:10px;display:flex;gap:4px;align-items:center;z-index:3;max-width:calc(100% - 128px);overflow-x:auto;scrollbar-width:none}#cst::-webkit-scrollbar{display:none}#cst button{flex:none}@media (max-width:700px){#cst .xy{display:none}}
+#cst button{height:30px;padding:0 9px;border-radius:9px;background:rgba(12,28,51,.88);color:#9fb3cf;font-size:12px;font-weight:800;box-shadow:0 3px 10px rgba(0,0,0,.2)}
+#cst button.on{background:#1e88e5;color:#fff}
+#cst .xy{padding:0 8px;height:30px;line-height:30px;border-radius:9px;background:rgba(255,255,255,.85);color:#13233d;font:700 11.5px Rubik,sans-serif;direction:ltr}
+.hint{top:48px}
+#cadBar,#grp{position:absolute;left:0;right:0;margin:auto;width:max-content;max-width:calc(100% - 20px);display:flex;gap:6px;align-items:center;padding:6px;border-radius:14px;background:rgba(12,28,51,.94);box-shadow:0 6px 20px rgba(0,0,0,.3);z-index:4;overflow-x:auto}
+#cadBar{bottom:66px}#grp{bottom:66px}
+#cadBar button,#grp button{flex:none;height:36px;padding:0 11px;border-radius:10px;background:#1b3358;color:#fff;font-size:13px;font-weight:700}
+#cadBar button.p,#grp button.p{background:#FFD23F;color:#241700}
+#cadBar select{height:36px;border-radius:10px;background:#1b3358;color:#fff;border:0;padding:0 6px}
+#grp b{color:#FFD23F;padding:0 6px;font-size:13px;white-space:nowrap}
+#bMS{position:absolute;top:10px;right:10px;height:30px;padding:0 10px;border-radius:9px;background:rgba(12,28,51,.88);color:#fff;font-size:12px;font-weight:800;z-index:3}
+#bMS.on{background:#FFD23F;color:#241700}
+.hint{right:auto}
+#cmdBar{display:flex;flex-direction:column;gap:4px;padding:6px 8px;background:#081426;border-top:1px solid var(--line)}
+#cmdBar .ln{display:flex;gap:6px;align-items:center}
+#cmdBar .pr{font:800 13px Rubik,monospace;color:#FFD23F;direction:ltr}
+#cmdIn{flex:1;height:36px;border-radius:9px;border:1px solid var(--line);background:#0d1d36;color:#fff;padding:0 10px;font:600 14px Rubik,monospace;direction:ltr;text-align:left}
+#cmdLog{font:600 12px Rubik,monospace;color:#9fb3cf;direction:ltr;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#cmdSug{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+#cmdSug button{flex:none;padding:4px 9px;border-radius:8px;background:#13284a;color:#cfe3ff;font:700 12px Rubik,monospace}
+.lay{display:grid;grid-template-columns:auto 1fr auto auto;gap:8px;align-items:center;padding:8px 10px;border-radius:12px;background:var(--card2);margin-bottom:6px}
+.lay i{width:14px;height:14px;border-radius:4px}
+.lay button{width:36px;height:32px;border-radius:9px;background:#0d1d36;font-size:15px}
+.lay button.off{opacity:.35}
+#v3{position:fixed;inset:0;z-index:30;background:radial-gradient(900px 600px at 50% 30%,#1a3358,#060f1d);display:flex;flex-direction:column}
+#v3 canvas{flex:1;width:100%;touch-action:none;display:block}
+#v3 .vt{display:flex;gap:6px;align-items:center;padding:calc(env(safe-area-inset-top,0px) + 8px) 8px 8px;flex-wrap:wrap}
+#v3 .vt b{flex:1;font:900 17px Rubik,sans-serif}
+#v3 .vt button{height:36px;padding:0 11px;border-radius:10px;background:#1b3358;color:#fff;font-size:13px;font-weight:700}
+#v3 .vt button.on{background:#FFD23F;color:#241700}
+#v3 .vh{position:absolute;bottom:calc(env(safe-area-inset-bottom,0px) + 14px);left:0;right:0;text-align:center;color:#9fb3cf;font-size:13px;pointer-events:none}
+.sld{overflow-x:auto;background:#fff;border-radius:14px;padding:8px}
+.sld svg{display:block}
 </style>
 </head>
 <body>
@@ -217,24 +252,34 @@ h2.s{margin:18px 0 8px;font:800 17px/1.2 'Rubik','Heebo',sans-serif}
   <input class="nm" id="pName" aria-label="שם התוכנית">
   <button class="ib" type="button" id="bUndo" aria-label="ביטול">↶</button>
   <button class="ib" type="button" id="bRedo" aria-label="חזרה">↷</button>
-  <button class="ib" type="button" id="bMenu" aria-label="ייצוא ועוד">⋯</button>
+  <button class="ib" type="button" id="bCmd" aria-label="שורת פקודות">⌨️</button><button class="ib" type="button" id="bMenu" aria-label="ייצוא ועוד">⋯</button>
  </div>
  <div id="cv"><svg id="sv"></svg><div class="hint" id="hint"></div>
+  <div id="cst"><button type="button" data-st="grid" title="רשת (F7)">▦ רשת</button><button type="button" data-st="snap" title="הצמדה לרשת (F9)">⌗ הצמדה</button><button type="button" data-st="osnap" title="הצמדה לנקודות (F3)">◎ נקודות</button><button type="button" data-st="ortho" title="אורתו (F8)">⟂ אורתו</button><span class="xy" id="cxy">X 0.00  Y 0.00</span></div>
+  <button type="button" id="bMS" aria-label="בחירה מרובה">⬚ מרובה</button><div id="cadBar" hidden></div><div id="grp" hidden></div>
   <div class="zm"><button class="ib" type="button" id="zIn" aria-label="הגדלה">＋</button><button class="ib" type="button" id="zOut" aria-label="הקטנה">－</button><button class="ib" type="button" id="zFit" aria-label="התאמה למסך">⤢</button></div>
   <div class="circ" id="circBox"><i id="circDot"></i><select id="circSel" aria-label="מעגל פעיל"></select></div>
  </div>
+ <div id="cmdBar" hidden><div class="ln"><span class="pr">Command:</span><input id="cmdIn" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go" placeholder="LINE, DIM, MOVE, 3D, DXFOUT, HELP…" aria-label="שורת פקודות"></div><div id="cmdLog">› הקלידו פקודה כמו ב־AutoCAD, או בחרו מהרשימה</div><div id="cmdSug"></div></div>
  <div class="tools" id="tools">
   <button class="tl on" data-m="sel" type="button"><span>👆</span>בחירה</button>
   <button class="tl" data-m="room" type="button"><span>⬜</span>חדר</button>
+  <button class="tl" data-m="wall" type="button"><span>🧱</span>קיר</button>
   <button class="tl" data-m="sym" type="button"><span>🔌</span>סמלים</button>
   <button class="tl" data-m="wire" type="button"><span>〰️</span>חיווט</button>
   <button class="tl" data-m="sim" type="button"><span>💡</span>הדמיה</button>
+  <button class="tl" data-p="v3" type="button"><span>🧊</span>תלת־ממד</button>
+  <button class="tl" data-m="dim" type="button"><span>📏</span>מידה</button>
+  <button class="tl" data-m="meas" type="button"><span>📐</span>מדידה</button>
+  <button class="tl" data-m="txt" type="button"><span>🔤</span>טקסט</button>
+  <button class="tl" data-p="lay" type="button"><span>🗂️</span>שכבות</button>
   <button class="tl" data-p="circ" type="button"><span>🎨</span>מעגלים</button>
   <button class="tl" data-p="load" type="button"><span>📊</span>עומסים</button>
   <button class="tl" data-p="chk" type="button"><span>✅</span>בדיקה</button>
   <button class="tl" data-m="del" type="button"><span>🗑️</span>מחיקה</button>
  </div>
 </div>
+<div id="v3" hidden><div class="vt"><button type="button" data-v="x">✕</button><b>🧊 תלת־ממד</b><button type="button" data-v="low">קירות נמוכים</button><button type="button" data-v="cab" class="on">כבלים</button><button type="button" data-v="sim">💡 להדליק</button><button type="button" data-v="top">מבט על</button><button type="button" data-v="rot">⟳</button></div><canvas id="v3c"></canvas><div class="vh">גוררים לסיבוב · צביטה או גלגלת לזום · הקשה כפולה לאיפוס</div></div>
 <div id="sh"><div class="grab"></div><div class="shh"><h3 id="shT"></h3><button class="ib" type="button" id="shX" aria-label="סגירה">✕</button></div><div class="shb" id="shB"></div></div>
 <div id="tour" hidden><div class="hole"></div><div class="bub" role="dialog" aria-live="polite"></div></div>
 <div id="toast" role="status"></div>
@@ -341,7 +386,7 @@ $('#hNew').onclick=function(){newPlan('תוכנית חדשה',TPL[0].f)};
 
 /* ===================== עורך: ציור ===================== */
 var sv=$('#sv');
-function openEd(){$('#home').hidden=true;$('#ed').hidden=false;$('#pName').value=P.name;if(!P.circ&&P.circuits[0])P.circ=P.circuits[0].id;ub();setMode('sel');fillCirc();requestAnimationFrame(fit);if(!tourDone())setTimeout(startTour,650)}
+function openEd(){cadInit(P);SELS={};MSEL=false;WD=null;$('#home').hidden=true;$('#ed').hidden=false;$('#pName').value=P.name;if(!P.circ&&P.circuits[0])P.circ=P.circuits[0].id;ub();setMode('sel');fillCirc();requestAnimationFrame(fit);if(!tourDone())setTimeout(startTour,650)}
 $('#pName').addEventListener('input',function(){P.name=this.value||'תוכנית';persist()});
 function C(id){return P.circuits.find(function(c){return c.id===id})}
 function I(id){return P.items.find(function(x){return x.id===id})}
@@ -351,34 +396,65 @@ function fit(){var xs=[],ys=[];P.rooms.forEach(function(r){xs.push(r.x,r.x+r.w);
 function toW(cx,cy){var r=sv.getBoundingClientRect();return {x:view.x+(cx-r.left)/view.s,y:view.y+(cy-r.top)/view.s}}
 function bez(a,b){var mx=(a.x+b.x)/2,my=(a.y+b.y)/2,dx=b.x-a.x,dy=b.y-a.y,L=Math.hypot(dx,dy)||1,k=Math.min(60,L*.18);return {cx:mx-dy/L*k,cy:my+dx/L*k}}
 var SIM=null;
-function draw(){if(!P)return;var r=sv.getBoundingClientRect(),W=r.width/view.s,H=r.height/view.s;sv.setAttribute('viewBox',view.x+' '+view.y+' '+W+' '+H);
+var LAYERS=[['wal','קירות וחדרים','#2b3b55'],['arc','אדריכלות','#5b6f8a'],['lgt','תאורה','#f59e0b'],['skt','שקעים','#1e88e5'],['swt','מפסקים','#8e24aa'],['dev','מכשירים קבועים','#00897b'],['com','תקשורת ובטיחות','#6d4c41'],['pnl','לוח וקופסאות','#e53935'],['cab','כבלים','#43a047'],['dim','מידות','#0f766e'],['txt','טקסט','#334155'],['und','רקע מיובא','#94a3b8']];
+function LV(l){return !(P.layers&&P.layers[l]&&P.layers[l].off)}
+function LK(l){return !!(P.layers&&P.layers[l]&&P.layers[l].lock)}
+function layIt(it){var s=SM[it.t];return s?({arch:'arc',light:'lgt',socket:'skt','switch':'swt',load:'dev',sensor:'com',comm:'com',panel:'pnl',jb:'pnl'}[s.k]||'dev'):'dev'}
+function PE(l){return LK(l)?' pointer-events="none" opacity=".75"':''}
+var SELS={},MSEL=false,WD=null,DM=null,MEAS=null,CAL=null,HOV=null,BOX=null,DXFC={n:-1,d:''};
+function dimSvg(d){var a=d.a,b=d.b,dx=b[0]-a[0],dy=b[1]-a[1],L=Math.hypot(dx,dy)||1,nx=-dy/L,ny=dx/L,o=d.o==null?40:d.o,A=[a[0]+nx*o,a[1]+ny*o],B=[b[0]+nx*o,b[1]+ny*o],ang=Math.atan2(dy,dx)*180/Math.PI,sel=selId===d.id||SELS[d.id],col=sel?'#1e88e5':'#0f766e';
+  if(ang>90)ang-=180;if(ang<-90)ang+=180;var mx=(A[0]+B[0])/2+nx*12,my=(A[1]+B[1])/2+ny*12,tk=function(p){return 'M'+(p[0]-7)+' '+(p[1]+7)+'L'+(p[0]+7)+' '+(p[1]-7)};
+  var e=o>=0?1:-1;
+  return '<g data-dim="'+d.id+'"'+PE('dim')+'><path d="M'+a[0]+' '+a[1]+'L'+(A[0]+nx*8*e)+' '+(A[1]+ny*8*e)+'M'+b[0]+' '+b[1]+'L'+(B[0]+nx*8*e)+' '+(B[1]+ny*8*e)+'" stroke="'+col+'" stroke-width="1.5" fill="none"/>'+
+   '<path d="M'+A[0]+' '+A[1]+'L'+B[0]+' '+B[1]+tk(A)+tk(B)+'" stroke="'+col+'" stroke-width="2.5" fill="none"/><path d="M'+A[0]+' '+A[1]+'L'+B[0]+' '+B[1]+'" stroke="transparent" stroke-width="22"/>'+
+   '<text x="'+mx+'" y="'+my+'" transform="rotate('+ang+' '+mx+' '+my+')" text-anchor="middle" dominant-baseline="middle" font-family="Rubik,sans-serif" font-weight="800" font-size="17" fill="'+col+'" stroke="#fff" stroke-width="5" paint-order="stroke">'+(L/100).toFixed(2)+' מ׳</text></g>'}
+function draw(){if(!P)return;var r=sv.getBoundingClientRect(),W=r.width/view.s,H=r.height/view.s,st=P.set||{};sv.setAttribute('viewBox',view.x+' '+view.y+' '+W+' '+H);
   var h='<defs><pattern id="g1" width="50" height="50" patternUnits="userSpaceOnUse"><path d="M50 0H0V50" fill="none" stroke="#dbe7f6" stroke-width="1"/></pattern><pattern id="g2" width="100" height="100" patternUnits="userSpaceOnUse"><rect width="100" height="100" fill="url(#g1)"/><path d="M100 0H0V100" fill="none" stroke="#c3d4ea" stroke-width="1.5"/></pattern></defs>';
-  h+='<rect x="'+(view.x-5000)+'" y="'+(view.y-5000)+'" width="'+(W+10000)+'" height="'+(H+10000)+'" fill="url(#g2)"/>';
+  h+='<rect x="'+(view.x-5000)+'" y="'+(view.y-5000)+'" width="'+(W+10000)+'" height="'+(H+10000)+'" fill="'+(st.grid===0?'#fbfdff':'url(#g2)')+'"/>';
+  /* רקע מיובא: תמונה וקווי DXF */
+  if(LV('und')){if(P.under&&P.under.src)h+='<image href="'+P.under.src+'" x="'+P.under.x+'" y="'+P.under.y+'" width="'+P.under.w+'" height="'+P.under.h+'" opacity="'+(P.under.op==null?.5:P.under.op)+'" preserveAspectRatio="none" pointer-events="none"/>';
+    if(P.dxf&&P.dxf.length){if(DXFC.n!==P.dxf.length||DXFC.r!==P.dxf){var a=P.dxf,s='';for(var i=0;i+3<a.length;i+=4)s+='M'+a[i]+' '+a[i+1]+'L'+a[i+2]+' '+a[i+3];DXFC={n:a.length,d:s,r:a}}h+='<path d="'+DXFC.d+'" stroke="#6f819c" stroke-width="'+(1.3/view.s)+'" fill="none" pointer-events="none"/>'}}
   /* חדרים */
-  P.rooms.forEach(function(rm){var s=selId===rm.id;h+='<g data-room="'+rm.id+'"><rect x="'+rm.x+'" y="'+rm.y+'" width="'+rm.w+'" height="'+rm.h+'" fill="'+(rm.type==='חדר רחצה'||rm.type==='שירותים'?'#eaf6ff':rm.type==='מטבח'?'#fff8e6':'#ffffff')+'" fill-opacity=".85" stroke="'+(s?'#1e88e5':'#2b3b55')+'" stroke-width="'+(s?10:8)+'"/>'+
+  if(LV('wal'))P.rooms.forEach(function(rm){var s=selId===rm.id||SELS[rm.id];h+='<g data-room="'+rm.id+'"'+PE('wal')+'><rect x="'+rm.x+'" y="'+rm.y+'" width="'+rm.w+'" height="'+rm.h+'" fill="'+(rm.type==='חדר רחצה'||rm.type==='שירותים'?'#eaf6ff':rm.type==='מטבח'?'#fff8e6':'#ffffff')+'" fill-opacity="'+(P.under||P.dxf?.55:.85)+'" stroke="'+(s?'#1e88e5':'#2b3b55')+'" stroke-width="'+(s?10:8)+'"/>'+
     '<text x="'+(rm.x+rm.w-14)+'" y="'+(rm.y+30)+'" text-anchor="start" font-family="Heebo,sans-serif" font-weight="800" font-size="20" fill="#5b6f8a">'+esc(rm.name)+'</text><text x="'+(rm.x+rm.w-14)+'" y="'+(rm.y+50)+'" text-anchor="start" font-family="Rubik,sans-serif" font-size="14" fill="#8aa0bb">'+(rm.w*rm.h/1e4).toFixed(1)+' מ״ר</text>'+
-    (s?'<rect data-rh="'+rm.id+'" x="'+(rm.x+rm.w-14)+'" y="'+(rm.y+rm.h-14)+'" width="28" height="28" rx="6" fill="#1e88e5"/>':'')+'</g>'});
+    (selId===rm.id&&!MSEL?'<rect data-rh="'+rm.id+'" x="'+(rm.x+rm.w-14)+'" y="'+(rm.y+rm.h-14)+'" width="28" height="28" rx="6" fill="#1e88e5"/>':'')+'</g>'});
+  /* קירות */
+  if(LV('wal'))(P.walls||[]).forEach(function(w){var s=selId===w.id||SELS[w.id],pts=w.pts.map(function(p){return p[0]+','+p[1]}).join(' ');
+    h+='<g data-wall="'+w.id+'"'+PE('wal')+'><'+(w.cl?'polygon':'polyline')+' points="'+pts+'" fill="none" stroke="'+(s?'#1e88e5':'#22324d')+'" stroke-width="'+(w.t||15)+'" stroke-linejoin="miter" stroke-linecap="square"/>'+(s?w.pts.map(function(p){return '<circle cx="'+p[0]+'" cy="'+p[1]+'" r="7" fill="#fff" stroke="#1e88e5" stroke-width="3"/>'}).join(''):'')+'</g>'});
+  if(LV('dim'))(P.dims||[]).forEach(function(d){h+=dimSvg(d)});
+  if(LV('txt'))(P.texts||[]).forEach(function(t){var s=selId===t.id||SELS[t.id];h+='<text data-txt="'+t.id+'"'+PE('txt')+' x="'+t.x+'" y="'+t.y+'" text-anchor="middle" dominant-baseline="middle" font-family="Heebo,sans-serif" font-weight="700" font-size="'+(t.s||20)+'" fill="'+(s?'#1e88e5':'#1e293b')+'"'+(t.r?' transform="rotate('+t.r+' '+t.x+' '+t.y+')"':'')+(s?' text-decoration="underline"':'')+'>'+esc(t.t)+'</text>'});
   /* כבלים */
-  P.cables.forEach(function(c){var a=I(c.a),b=I(c.b);if(!a||!b)return;var cc=C(c.c),col=cc?cc.col:'#888',q=bez(a,b),live=SIM&&SIM.live[c.id];
-    h+='<path data-cab="'+c.id+'" d="M'+a.x+' '+a.y+'Q'+q.cx+' '+q.cy+' '+b.x+' '+b.y+'" fill="none" stroke="'+col+'" stroke-width="'+(live?6:4)+'" stroke-dasharray="'+(SIM&&!live?'6 6':'none')+'" stroke-linecap="round" opacity="'+(SIM&&!live?.45:.9)+'"/>'});
+  if(LV('cab'))P.cables.forEach(function(c){var a=I(c.a),b=I(c.b);if(!a||!b)return;var cc=C(c.c),col=cc?cc.col:'#888',q=bez(a,b),live=SIM&&SIM.live[c.id];
+    h+='<path data-cab="'+c.id+'"'+PE('cab')+' d="M'+a.x+' '+a.y+'Q'+q.cx+' '+q.cy+' '+b.x+' '+b.y+'" fill="none" stroke="'+col+'" stroke-width="'+(live?6:4)+'" stroke-dasharray="'+(SIM&&!live?'6 6':'none')+'" stroke-linecap="round" opacity="'+(SIM&&!live?.45:.9)+'"/>'});
   if(mode==='wire'&&wireA){var a0=I(wireA);if(a0)h+='<circle cx="'+a0.x+'" cy="'+a0.y+'" r="34" fill="none" stroke="#1e88e5" stroke-width="4" stroke-dasharray="6 5"/>'}
   /* סמלים */
   var sc=P.scale||1;
-  P.items.forEach(function(it){var s=SM[it.t];if(!s)return;var cc=C(it.c),on=SIM&&SIM.lit[it.id],isSel=selId===it.id;
-    h+='<g data-it="'+it.id+'" transform="translate('+it.x+' '+it.y+') rotate('+(it.rot||0)+') scale('+(s.big?1:sc)+')">'+
-      '<circle r="'+(s.big?50:30)+'" fill="'+(isSel?'rgba(30,136,229,.15)':'transparent')+'" stroke="'+(isSel?'#1e88e5':'none')+'" stroke-width="2"/>'+
+  P.items.forEach(function(it){var s=SM[it.t];if(!s)return;var ly=layIt(it);if(!LV(ly))return;var cc=C(it.c),on=SIM&&SIM.lit[it.id],isSel=selId===it.id||SELS[it.id];
+    h+='<g data-it="'+it.id+'"'+PE(ly)+' transform="translate('+it.x+' '+it.y+') rotate('+(it.rot||0)+') scale('+(s.big?1:sc)+')">'+
+      '<circle r="'+(s.big?50:30)+'" fill="'+(isSel?'rgba(30,136,229,.15)':'transparent')+'" stroke="'+(isSel?'#1e88e5':'none')+'" stroke-width="2"'+(SELS[it.id]?' stroke-dasharray="6 4"':'')+'/>'+
       (on&&s.k==='light'?'<circle r="34" fill="#FFE45C" opacity=".55"/><circle r="20" fill="#FFF59D"/>':'')+s.d+
       (cc&&s.k!=='arch'&&s.k!=='panel'?'<circle cx="18" cy="-18" r="6" fill="'+cc.col+'" stroke="#fff" stroke-width="2"/>':'')+
       (s.k==='switch'&&SIM?'<g transform="translate(-20,-22)"><rect x="-12" y="-8" width="24" height="16" rx="8" fill="'+(it.on?'#3DDC84':'#94a3b8')+'"/><circle cx="'+(it.on?6:-6)+'" r="6" fill="#fff"/></g>':'')+
       (it.label?'<text x="0" y="'+(s.big?62:40)+'" text-anchor="middle" font-family="Heebo,sans-serif" font-weight="700" font-size="13" fill="#1e3a5f" transform="rotate('+(-(it.rot||0))+')">'+esc(it.label)+'</text>':'')+'</g>'});
+  /* תצוגות זמניות */
+  var Y='#e11d48';
   if(drag&&drag.kind==='newroom'){var d=drag;h+='<rect x="'+Math.min(d.x0,d.x1)+'" y="'+Math.min(d.y0,d.y1)+'" width="'+Math.abs(d.x1-d.x0)+'" height="'+Math.abs(d.y1-d.y0)+'" fill="rgba(30,136,229,.12)" stroke="#1e88e5" stroke-width="4" stroke-dasharray="10 6"/>'}
-  sv.innerHTML=h;hint()}
-function hint(){var t={sel:'גוררים סמל או חדר כדי להזיז. הקשה על פריט פותחת את המאפיינים',room:'גוררים על השרטוט כדי לצייר חדר',sym:pick?'מקישים על השרטוט כדי למקם: '+SM[pick].n:'בוחרים סמל מהרשימה',wire:wireA?'עכשיו מקישים על הנקודה השנייה':'מקישים על הלוח או על נקודה, ואז על הנקודה הבאה במעגל',sim:'מקישים על מפסקים כדי להדליק ולכבות. הנורות נדלקות לפי החיווט',del:'מקישים על סמל, כבל או חדר כדי למחוק'}[mode];$('#hint').textContent=t||'';$('#hint').hidden=!t}
+  if(BOX){h+='<rect x="'+Math.min(BOX.x0,BOX.x1)+'" y="'+Math.min(BOX.y0,BOX.y1)+'" width="'+Math.abs(BOX.x1-BOX.x0)+'" height="'+Math.abs(BOX.y1-BOX.y0)+'" fill="rgba(255,210,63,.12)" stroke="#d97706" stroke-width="'+(2/view.s)+'" stroke-dasharray="8 5"/>'}
+  if(mode==='wall'&&WD&&WD.pts.length){var pp=WD.pts.slice();if(HOV)pp.push(snapP(HOV,pp[pp.length-1]));h+='<polyline points="'+pp.map(function(p){return p[0]+','+p[1]}).join(' ')+'" fill="none" stroke="#1e88e5" stroke-opacity=".7" stroke-width="'+(P.set.wt||15)+'" stroke-linecap="square" stroke-linejoin="miter"/>';
+    WD.pts.forEach(function(p){h+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="'+(6/view.s+3)+'" fill="#fff" stroke="#1e88e5" stroke-width="2"/>'});if(HOV&&pp.length>1){var p1=pp[pp.length-2],p2=pp[pp.length-1];h+=lenTag(p1,p2)}}
+  var pend=(mode==='dim'&&DM&&DM.a)?DM.a:(mode==='meas'&&MEAS&&MEAS.a&&!MEAS.b)?MEAS.a:(mode==='cal'&&CAL&&CAL.a)?CAL.a:null;
+  if(pend){h+='<circle cx="'+pend[0]+'" cy="'+pend[1]+'" r="'+(5/view.s+3)+'" fill="'+Y+'"/>';if(HOV){var q2=snapP(HOV,pend);h+='<line x1="'+pend[0]+'" y1="'+pend[1]+'" x2="'+q2[0]+'" y2="'+q2[1]+'" stroke="'+Y+'" stroke-width="'+(2/view.s+1)+'" stroke-dasharray="8 5"/>'+lenTag(pend,q2)}}
+  if(mode==='meas'&&MEAS&&MEAS.b){h+='<line x1="'+MEAS.a[0]+'" y1="'+MEAS.a[1]+'" x2="'+MEAS.b[0]+'" y2="'+MEAS.b[1]+'" stroke="'+Y+'" stroke-width="'+(2/view.s+1)+'"/>'+lenTag(MEAS.a,MEAS.b)}
+  if(SNAPMARK&&(mode==='wall'||mode==='dim'||mode==='meas')){h+='<rect x="'+(SNAPMARK[0]-9/view.s-4)+'" y="'+(SNAPMARK[1]-9/view.s-4)+'" width="'+(18/view.s+8)+'" height="'+(18/view.s+8)+'" fill="none" stroke="#16a34a" stroke-width="'+(2/view.s+1)+'"/>'}
+  sv.innerHTML=h;hint();stat()}
+function lenTag(a,b){var L=Math.hypot(b[0]-a[0],b[1]-a[1]),mx=(a[0]+b[0])/2,my=(a[1]+b[1])/2,fs=13/view.s+4;return '<text x="'+mx+'" y="'+(my-fs)+'" text-anchor="middle" font-family="Rubik,sans-serif" font-weight="800" font-size="'+fs+'" fill="#e11d48" stroke="#fff" stroke-width="'+(fs/3)+'" paint-order="stroke">'+(L/100).toFixed(2)+' מ׳</text>'}
+function hint(){var t={sel:MSEL?'בחירה מרובה: מקישים על פריטים או גוררים מלבן סביבם':'גוררים סמל, חדר, קיר או טקסט כדי להזיז. הקשה פותחת מאפיינים',room:'גוררים על השרטוט כדי לצייר חדר',
+  wall:WD&&WD.pts.length?'מקישים על הנקודה הבאה. ✓ לסיום, או הקשה שוב על הנקודה האחרונה':'מקישים על נקודת ההתחלה של הקיר',dim:DM&&DM.a?'מקישים על נקודת הסיום של המידה':'מקישים על נקודת ההתחלה של המידה',
+  meas:'מקישים על שתי נקודות כדי למדוד מרחק',txt:'מקישים במקום שבו יופיע הטקסט',cal:CAL&&CAL.a?'מקישים על הנקודה השנייה שהמרחק אליה ידוע':'כיול קנ״מ: מקישים על נקודה ראשונה שהמרחק ממנה ידוע',
+  sym:pick?'מקישים על השרטוט כדי למקם: '+SM[pick].n:'בוחרים סמל מהרשימה',wire:wireA?'עכשיו מקישים על הנקודה השנייה':'מקישים על הלוח או על נקודה, ואז על הנקודה הבאה במעגל',sim:'מקישים על מפסקים כדי להדליק ולכבות. הנורות נדלקות לפי החיווט',del:'מקישים על סמל, כבל, קיר, מידה, טקסט או חדר כדי למחוק'}[mode];$('#hint').textContent=t||'';$('#hint').hidden=!t}
 
 /* ===================== מצבים וכלים ===================== */
-function setMode(m){mode=m;wireA=null;if(m!=='sim')SIM=null;else simRun();$$('#tools [data-m]').forEach(function(b){b.classList.toggle('on',b.dataset.m===m)});
-  $('#circBox').hidden=!(m==='wire'||m==='sym');if(m==='sym')openSyms();else if(m!=='sel')closeSheet();draw()}
-$('#tools').addEventListener('click',function(e){var b=e.target.closest('.tl');if(!b)return;if(b.dataset.m)setMode(b.dataset.m);else if(b.dataset.p){({circ:openCirc,load:openLoad,chk:openChk})[b.dataset.p]()}});
+/*setMode moved to CAD section*/
 function fillCirc(){var s=$('#circSel');s.innerHTML=P.circuits.map(function(c){return '<option value="'+c.id+'"'+(c.id===P.circ?' selected':'')+'>'+esc(c.name)+' · '+c.A+'A</option>'}).join('')+'<option value="__new">＋ מעגל חדש</option>';var c=C(P.circ);$('#circDot').style.background=c?c.col:'#888'}
 $('#circSel').onchange=function(){if(this.value==='__new'){var c=addCirc('socket');P.circ=c.id;fillCirc();openCirc();return}P.circ=this.value;fillCirc();persist()};
 function addCirc(type){snap();var n=P.circuits.filter(function(c){return c.type===type}).length+1,c={id:uid(),name:CTYPE[type]+' '+n,type:type,A:type==='light'?10:type==='ph3'?16:16,mm:type==='light'?1.5:2.5,rcd:1,col:COLS[P.circuits.length%COLS.length]};P.circuits.push(c);persist();return c}
@@ -439,16 +515,15 @@ function panel(){return P.items.find(function(x){return x.t==='panel'})}
 function graph(){var G={};P.cables.forEach(function(c){(G[c.a]=G[c.a]||[]).push({to:c.b,c:c});(G[c.b]=G[c.b]||[]).push({to:c.a,c:c})});return G}
 /* אורך הכבל מהלוח לכל נקודה (במטרים), לאורך החיווט */
 function dist(){var p=panel(),G=graph(),d={};if(!p)return d;d[p.id]=0;var q=[p.id];while(q.length){var u=q.shift(),a=I(u);(G[u]||[]).forEach(function(e){if(d[e.to]!=null)return;var b=I(e.to);if(!b)return;d[e.to]=d[u]+Math.hypot(a.x-b.x,a.y-b.y)/100*1.15;q.push(e.to)})}return d}
-function simRun(){var p=panel(),G=graph(),lit={},live={};if(!p){SIM={lit:lit,live:live};return}
-  /* חיפוש לרוחב על (נקודה, זוגיות מחליפים): מפסק רגיל עובר רק כשהוא מופעל; מחליף תמיד עובר והופך זוגיות */
-  var seen={},q=[[p.id,0,[]]];seen[p.id+'|0']=1;
-  while(q.length){var cur=q.shift(),u=cur[0],par=cur[1],path=cur[2],it=I(u),s=it&&SM[it.t];
-    if(s&&(s.k==='light'||s.k==='load'||s.k==='socket'||s.k==='sensor')){var hasX=cur[3];if(!hasX||par===1){lit[u]=1;path.forEach(function(cid){live[cid]=1})}}
-    (G[u]||[]).forEach(function(e){var b=I(e.to);if(!b)return;var sb=SM[b.t],np=par,hx=cur[3];
-      if(sb&&sb.k==='switch'&&!sb.x2&&!b.on)return;
-      if(sb&&sb.x2){np=par^(b.on?1:0);hx=true}
-      var key=e.to+'|'+np+'|'+(hx?1:0);if(seen[key])return;seen[key]=1;q.push([e.to,np,path.concat([e.c.id]),hx])})}
-  SIM={lit:lit,live:live}}
+function simRun(){var p=panel(),G=graph(),lit={},live={},steps=0;SIM={lit:lit,live:live};if(!p)return;
+  /* חיפוש לעומק על מסלולים פשוטים מהלוח (בלי לחזור דרך נקודה שכבר עברנו). מפסק רגיל: עובר רק כשהוא מופעל.
+     מפסקים מחליפים (חדר מדרגות): הנורה דולקת כשמספר המחליפים המופעלים במסלול אי־זוגי */
+  var vis={};vis[p.id]=1;
+  (function dfs(u,par,hx,path){if(++steps>60000)return;var it=I(u),s=it&&SM[it.t];
+    if(s&&(s.k==='light'||s.k==='load'||s.k==='socket'||s.k==='sensor')&&(!hx||par===1)){lit[u]=1;path.forEach(function(c){live[c]=1})}
+    (G[u]||[]).forEach(function(e){if(vis[e.to])return;var b=I(e.to);if(!b)return;var sb=SM[b.t],np=par,h2=hx;
+      if(sb&&sb.k==='switch'&&!sb.x2&&!b.on)return;if(sb&&sb.x2){np=par^(b.on?1:0);h2=true}
+      vis[e.to]=1;path.push(e.c.id);dfs(e.to,np,h2,path);path.pop();delete vis[e.to]})})(p.id,0,false,[])}
 
 /* ===================== עומסים ===================== */
 function openLoad(){var L=loads(),tot=0,rows=P.circuits.map(function(c){var l=L[c.id],I0=c.type==='ph3'?l.va/(Math.sqrt(3)*400):l.va/230;tot+=l.va;
@@ -490,15 +565,15 @@ function checks(){var R=[],L=loads(),p=panel(),d=dist();
   /* חדרים */
   var lightCircs={};P.items.forEach(function(it){if(SM[it.t]&&SM[it.t].k==='light'&&it.c)lightCircs[it.c]=1});
   if(P.items.filter(function(x){return SM[x.t]&&SM[x.t].k==='light'}).length>1&&Object.keys(lightCircs).length<2)add('e','כל נקודות המאור מוזנות ממעגל אחד. זינת נקודות המאור צריכה להתחלק בין שני מעגלים סופיים לפחות.',REF.b+', תקנה 11(א)');
-  P.rooms.forEach(function(rm){var its=P.items.filter(function(it){return roomOf(it)===rm}),sk=its.filter(function(x){return SM[x.t].k==='socket'}),lt=its.filter(function(x){return SM[x.t].k==='light'}),A=rm.w*rm.h/1e4,need=Math.max(1,Math.ceil(A/40));
+  P.rooms.forEach(function(rm){var its=P.items.filter(function(it){return roomOf(it)===rm}),skA=its.filter(function(x){return SM[x.t].k==='socket'}),sk=skA.filter(function(x){return !SM[x.t].ded}),lt=its.filter(function(x){return SM[x.t].k==='light'}),A=rm.w*rm.h/1e4,need=Math.max(1,Math.ceil(A/40));
     if(LIVING[rm.type]){if(lt.length<need)add('e',rm.name+': חסרה נקודת מאור. בכל חדר נדרשת לפחות נקודה אחת (לכל 40 מ״ר).',REF.b+', תקנה 11(א)',rm.id);
       var nsk=sk.reduce(function(a,x){return a+(x.t==='so2'?2:1)},0);if(nsk<2*need)add('e',rm.name+': יש '+nsk+' בתי תקע. בכל חדר נדרשים לפחות שניים (לכל 40 מ״ר).',REF.b+', תקנה 11(א)',rm.id);
       else{var far=sk.some(function(a){return sk.some(function(b){return a!==b&&Math.hypot(a.x-b.x,a.y-b.y)>200})})||sk.some(function(x){return x.t==='so2'})&&sk.length>1;if(sk.length>1&&!far)add('w',rm.name+': בתי התקע קרובים מדי. שניים מהם צריכים להיות במרחק של יותר מ־2 מ׳ זה מזה.',REF.b+', תקנה 11(א)',rm.id)}}
-    if(rm.type==='מטבח'){var k=sk.reduce(function(a,x){return a+(x.t==='so2'?2:1)},0);if(k<3)add('e',rm.name+': במטבח נדרשים לפחות 3 בתי תקע (יש '+k+').',REF.b+', תקנה 11(ב)',rm.id);
+    if(rm.type==='מטבח'){var k=sk.reduce(function(a,x){return a+(x.t==='so2'?2:1)},0);if(k<3)add('e',rm.name+': במטבח נדרשים לפחות 3 בתי תקע כלליים, בלי שקעים ייעודיים (יש '+k+').',REF.b+', תקנה 11(ב)',rm.id);
       if(!its.some(function(x){return x.t==='soov'||x.t==='cook'}))add('w',rm.name+': אין נקודה לתנור או לכיריים. אחד מבתי התקע במטבח מיועד לתנור, על מעגל מיוחד 2.5 ממ״ר.',REF.b+', תקנה 11(ב)',rm.id)}
-    if(rm.type==='חדר רחצה'||rm.type==='שירותים'){sk.forEach(function(x){var cc=C(x.c);if(x.t!=='soip')add('w',rm.name+': בית תקע רגיל בחדר רטוב. משתמשים בבית תקע מוגן מים, מחוץ לאזורים 1 ו־2.',REF.b+', אזורים בחדר רחצה',x.id);
+    if(rm.type==='חדר רחצה'||rm.type==='שירותים'){skA.forEach(function(x){var cc=C(x.c);if(x.t!=='soip')add('w',rm.name+': בית תקע רגיל בחדר רטוב. משתמשים בבית תקע מוגן מים, מחוץ לאזורים 1 ו־2.',REF.b+', אזורים בחדר רחצה',x.id);
         if(cc&&!cc.rcd)add('e',rm.name+': בית תקע בחדר רחצה חייב הגנה של מפסק מגן (פחת) עד 30mA.',REF.b+', אזור 3',x.id)});
-      if(sk.length)add('i',rm.name+': ודאו שבתי התקע מחוץ לאזורים 1 ו־2 (סביב האמבטיה והמקלחת). שם אסור להתקין בתי תקע.',REF.b,rm.id)}});
+      if(skA.length)add('i',rm.name+': ודאו שבתי התקע מחוץ לאזורים 1 ו־2 (סביב האמבטיה והמקלחת). שם אסור להתקין בתי תקע.',REF.b,rm.id)}});
   var smk=P.items.some(function(x){return x.t==='smk'||x.t==='heat'});if(!smk&&P.rooms.length>2)add('i','מומלץ להוסיף גלאי עשן במסדרון ובאזור השינה.','');
   if(!R.filter(function(r){return r.lv==='e'||r.lv==='w'}).length)add('ok','לא נמצאו בעיות בבדיקות שהכלי יודע לבצע. 👏','');
   return R}
@@ -512,26 +587,26 @@ function openChk(){var R=checks(),ne=R.filter(function(r){return r.lv==='e'}).le
 
 /* ===================== תפריט: ייצוא ===================== */
 function legendRows(){var used={};P.items.forEach(function(x){if(SM[x.t]&&SM[x.t].k!=='arch')used[x.t]=(used[x.t]||0)+1});return Object.keys(used).map(function(k){return [SM[k],used[k]]})}
-function exportSvg(){var xs=[],ys=[];P.rooms.forEach(function(r){xs.push(r.x,r.x+r.w);ys.push(r.y,r.y+r.h)});P.items.forEach(function(i){xs.push(i.x-50,i.x+50);ys.push(i.y-50,i.y+50)});if(!xs.length)return null;
-  var x0=Math.min.apply(null,xs)-40,y0=Math.min.apply(null,ys)-40,w=Math.max.apply(null,xs)+40-x0,h=Math.max.apply(null,ys)+40-y0,sel0=selId,sim0=SIM;selId=null;SIM=null;var v0=view;
-  view={x:x0,y:y0,s:1};var r=sv.getBoundingClientRect();draw();var inner=sv.innerHTML;view=v0;selId=sel0;SIM=sim0;draw();
+function exportSvg(){var xs=[],ys=[];P.rooms.forEach(function(r){xs.push(r.x,r.x+r.w);ys.push(r.y,r.y+r.h)});P.items.forEach(function(i){xs.push(i.x-50,i.x+50);ys.push(i.y-50,i.y+50)});(P.walls||[]).forEach(function(w){w.pts.forEach(function(p){xs.push(p[0]-20,p[0]+20);ys.push(p[1]-20,p[1]+20)})});(P.dims||[]).forEach(function(d){xs.push(d.a[0],d.b[0]);ys.push(d.a[1]-60,d.b[1]+60)});(P.texts||[]).forEach(function(t){xs.push(t.x-80,t.x+80);ys.push(t.y-30,t.y+30)});if(P.under){xs.push(P.under.x,P.under.x+P.under.w);ys.push(P.under.y,P.under.y+P.under.h)}if(!xs.length)return null;
+  var x0=Math.min.apply(null,xs)-40,y0=Math.min.apply(null,ys)-40,w=Math.max.apply(null,xs)+40-x0,h=Math.max.apply(null,ys)+40-y0,sel0=selId,sim0=SIM,sels0=SELS;selId=null;SIM=null;SELS={};var v0=view;
+  view={x:x0,y:y0,s:1};var r=sv.getBoundingClientRect();draw();var inner=sv.innerHTML;view=v0;selId=sel0;SIM=sim0;SELS=sels0;draw();
   inner=inner.replace(/<rect x="[^"]*" y="[^"]*" width="[^"]*" height="[^"]*" fill="url\(#g2\)"\/>/,'<rect x="'+x0+'" y="'+y0+'" width="'+w+'" height="'+h+'" fill="#fff"/>');
   return {svg:'<svg xmlns="http://www.w3.org/2000/svg" viewBox="'+x0+' '+y0+' '+w+' '+h+'" width="'+w+'" height="'+h+'">'+inner+'</svg>',w:w,h:h}}
-function openMenu(){openSheet('ייצוא ועוד','<div class="cl"><button class="btn" type="button" id="mPdf">🖨️ הדפסה / שמירה כ־PDF (עם מקרא וטבלת מעגלים)</button><button class="btn sec" type="button" id="mPng">🖼️ שמירה כתמונה</button>'+
+function openMenu(){openSheet('ייצוא ועוד','<div class="cl"><button class="btn" type="button" id="mPdf">🖨️ הדפסה / שמירה כ־PDF (עם מקרא וטבלת מעגלים)</button><button class="btn sec" type="button" id="mPng">🖼️ שמירה כתמונה</button>'+cadMenuHtml()+
   '<div class="ci"><b>גודל הסמלים</b><input id="mSc" type="range" min="0.6" max="1.8" step="0.1" value="'+(P.scale||1)+'" style="width:100%"></div>'+
   '<button class="btn y" type="button" id="mTour">▶ הדרכה מודרכת</button><button class="btn sec" type="button" id="mHelp">❓ סיכום הכלים</button></div>');
   $('#mTour').onclick=function(){closeSheet();setTimeout(startTour,250)};
   $('#mSc').oninput=function(){P.scale=+this.value;changed()};
-  $('#mHelp').onclick=function(){openSheet('איך משתמשים','<div class="chk">'+[['⬜','<b>חדר:</b> גוררים על השרטוט כדי לצייר חדר. אחר כך בוחרים את סוג החדר במאפיינים (מטבח, חדר רחצה...).'],['🔌','<b>סמלים:</b> בוחרים סמל ומקישים על השרטוט כדי למקם אותו. הוא משויך למעגל שנבחר למטה.'],['〰️','<b>חיווט:</b> מקישים על הלוח, ואז על כל נקודה לפי הסדר. כל כבל מקבל את צבע המעגל.'],['💡','<b>הדמיה:</b> מקישים על מפסקים ורואים אילו נורות נדלקות. מפסק צריך להיות בין הלוח לנורה בחיווט.'],['🎨','<b>מעגלים:</b> קובעים לכל מעגל מאמ״ת, חתך מוליך והגנת פחת.'],['✅','<b>בדיקה:</b> מקבלים רשימת שגיאות ואזהרות מול תקנות החשמל, עם הפניה לתקנה.']].map(function(x){return '<div class="ck"><i>'+x[0]+'</i><div>'+x[1]+'</div></div>'}).join('')+'</div>')};
+  cadMenu();$('#mHelp').onclick=function(){openSheet('איך משתמשים','<div class="chk">'+[['⬜','<b>חדר:</b> גוררים על השרטוט כדי לצייר חדר. אחר כך בוחרים את סוג החדר במאפיינים (מטבח, חדר רחצה...).'],['🔌','<b>סמלים:</b> בוחרים סמל ומקישים על השרטוט כדי למקם אותו. הוא משויך למעגל שנבחר למטה.'],['〰️','<b>חיווט:</b> מקישים על הלוח, ואז על כל נקודה לפי הסדר. כל כבל מקבל את צבע המעגל.'],['💡','<b>הדמיה:</b> מקישים על מפסקים ורואים אילו נורות נדלקות. מפסק צריך להיות בין הלוח לנורה בחיווט.'],['🎨','<b>מעגלים:</b> קובעים לכל מעגל מאמ״ת, חתך מוליך והגנת פחת.'],['✅','<b>בדיקה:</b> מקבלים רשימת שגיאות ואזהרות מול תקנות החשמל, עם הפניה לתקנה.']].map(function(x){return '<div class="ck"><i>'+x[0]+'</i><div>'+x[1]+'</div></div>'}).join('')+'</div>')};
   $('#mPng').onclick=function(){var e=exportSvg();if(!e){toast('השרטוט ריק');return}var img=new Image(),k=Math.min(2,2400/Math.max(e.w,e.h)*1.5);img.onload=function(){var c=document.createElement('canvas');c.width=e.w*k;c.height=e.h*k;var x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(img,0,0,c.width,c.height);
       c.toBlob(function(b){var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=(P.name||'plan')+'.png';document.body.appendChild(a);a.click();setTimeout(function(){a.remove()},500);toast('התמונה נשמרה')})};img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(e.svg)};
   $('#mPdf').onclick=function(){var e=exportSvg();if(!e){toast('השרטוט ריק');return}var L=loads(),R=checks(),w=window.open('','_blank');if(!w){toast('הדפדפן חסם חלון חדש');return}
     w.document.write('<!DOCTYPE html><html dir="rtl" lang="he"><head><meta charset="utf-8"><title>'+esc(P.name)+'</title><style>body{font-family:Heebo,Arial,sans-serif;color:#13233d;margin:18px}h1{margin:0 0 4px;font-size:22px}.m{color:#5b6f8a;font-size:12px;margin-bottom:10px}.pl{border:1px solid #c3d4ea;border-radius:8px;padding:6px}.pl svg{width:100%;height:auto;max-height:62vh}h2{font-size:15px;margin:14px 0 6px}table{border-collapse:collapse;width:100%;font-size:12px}td,th{border:1px solid #c3d4ea;padding:4px 6px;text-align:right}.lg{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;font-size:11.5px}.lg div{display:flex;align-items:center;gap:6px}.lg svg{width:30px;height:30px}.ft{margin-top:12px;font-size:10.5px;color:#5b6f8a}@media print{button{display:none}}</style></head><body><button onclick="print()" style="float:left;padding:8px 14px">הדפסה / PDF</button>'+
-      '<h1>'+esc(P.name)+'</h1><div class="m">תוכנית חשמל · נוצרה במתכנן החשמל, קמפוס חממ״ה · '+new Date().toLocaleDateString('he-IL')+'</div><div class="pl">'+e.svg+'</div>'+
+      '<h1>'+esc(P.name)+'</h1><div class="m">תוכנית חשמל'+(P.meta&&P.meta.addr?' · '+esc(P.meta.addr):'')+(P.meta&&P.meta.des?' · מתכנן/ת: '+esc(P.meta.des):'')+' · נוצרה במתכנן החשמל, קמפוס חממ״ה · '+new Date().toLocaleDateString('he-IL')+'</div><div class="pl">'+e.svg+'</div>'+
       '<h2>מקרא</h2><div class="lg">'+legendRows().map(function(x){return '<div><svg viewBox="-30 -30 60 60">'+x[0].d+'</svg>'+esc(x[0].n)+' ×'+x[1]+'</div>'}).join('')+'</div>'+
       '<h2>מעגלים</h2><table><tr><th>מעגל</th><th>סוג</th><th>מאמ״ת</th><th>חתך</th><th>פחת</th><th>נקודות</th><th>VA</th></tr>'+P.circuits.map(function(c){var l=L[c.id];return '<tr><td><span style="display:inline-block;width:10px;height:10px;background:'+c.col+'"></span> '+esc(c.name)+'</td><td>'+CTYPE[c.type]+'</td><td>'+c.A+'A</td><td>'+c.mm+' ממ״ר</td><td>'+(c.rcd?'✓':'—')+'</td><td>'+l.n+'</td><td>'+l.va+'</td></tr>'}).join('')+'</table>'+
       '<h2>תוצאות בדיקה</h2><table>'+R.map(function(r){return '<tr><td>'+({e:'⛔ שגיאה',w:'⚠️ אזהרה',i:'ℹ️ הערה',ok:'✅'})[r.lv]+'</td><td>'+esc(r.t)+(r.ref?'<br><small>'+esc(r.ref)+'</small>':'')+'</td></tr>'}).join('')+'</table>'+
-      '<div class="ft">כלי לימוד בלבד. אינו תכנון מאושר ואינו מחליף חישוב, בדיקה ואישור של חשמלאי בעל רישיון מתאים לפי תקנות החשמל.</div></body></html>');w.document.close()}}
+      (function(){var B=bom(),tt=0;B.circ.forEach(function(x){tt+=x.L});return '<h2>סכמה חד־קווית</h2><div style="overflow:hidden">'+sldSvg().replace('<svg ','<svg style="max-width:100%;height:auto" ')+'</div><h2>כתב כמויות</h2><table><tr><th>פריט</th><th>כמות</th></tr>'+Object.keys(B.items).map(function(k){return '<tr><td>'+esc(k)+'</td><td>'+B.items[k]+'</td></tr>'}).join('')+B.circ.map(function(x){return '<tr><td>כבל '+esc(x.c.name)+' · '+x.cond+' ממ״ר</td><td>'+x.L.toFixed(1)+' מ׳</td></tr>'}).join('')+'<tr><td><b>סה״כ כבלים</b></td><td><b>'+tt.toFixed(0)+' מ׳</b></td></tr></table><table style="margin-top:14px"><tr><td><b>פרויקט</b><br>'+esc(P.name)+'</td><td><b>כתובת</b><br>'+esc(P.meta&&P.meta.addr||'—')+'</td><td><b>מתכנן/ת</b><br>'+esc(P.meta&&P.meta.des||'—')+'</td><td><b>תאריך</b><br>'+new Date().toLocaleDateString('he-IL')+'</td><td><b>יחידות</b><br>ס״מ · ללא קנ״מ</td></tr></table>'})()+'<div class="ft">כלי לימוד בלבד. אינו תכנון מאושר ואינו מחליף חישוב, בדיקה ואישור של חשמלאי בעל רישיון מתאים לפי תקנות החשמל.</div></body></html>');w.document.close()}}
 $('#bMenu').onclick=openMenu;
 $('#bBack').onclick=function(){persist();P=null;renderHome()};
 $('#bUndo').onclick=function(){if(!hist.length)return;fut.push(JSON.stringify(P));var o=JSON.parse(hist.pop());P=o;selId=null;ub();changed();fillCirc()};
@@ -541,44 +616,298 @@ function zoom(f,cx,cy){var r=sv.getBoundingClientRect();cx=cx==null?r.left+r.wid
 addEventListener('resize',function(){if(P)draw()});
 
 /* ===================== מגע ועכבר ===================== */
+function setMode(m){if(mode==='wall'&&m!=='wall')wallEnd();mode=m;wireA=null;DM=null;CAL=m==='cal'?(CAL||{}):null;if(m!=='meas')MEAS=null;if(m!=='sel'){MSEL=false;SELS={}}if(m!=='sim')SIM=null;else simRun();
+  $$('#tools [data-m]').forEach(function(b){b.classList.toggle('on',b.dataset.m===m)});
+  $('#circBox').hidden=!(m==='wire'||m==='sym');if(m==='sym')openSyms();else if(m!=='sel')closeSheet();cadUI();draw()}
+$('#tools').addEventListener('click',function(e){var b=e.target.closest('.tl');if(!b)return;if(b.dataset.m)setMode(b.dataset.m);else if(b.dataset.p){({circ:openCirc,load:openLoad,chk:openChk,lay:openLayers,v3:open3D,more:openMenu})[b.dataset.p]()}});
+/* הצמדה: לנקודות קיימות (קודקודי קירות, פינות חדרים, סמלים, קצות מידות), לרשת, ואורתו ביחס לנקודת בסיס */
+var SNAPMARK=null;
+function snapPts(){var o=[];(P.walls||[]).forEach(function(w){w.pts.forEach(function(p){o.push(p)})});P.rooms.forEach(function(r){o.push([r.x,r.y],[r.x+r.w,r.y],[r.x,r.y+r.h],[r.x+r.w,r.y+r.h])});P.items.forEach(function(i){o.push([i.x,i.y])});(P.dims||[]).forEach(function(d){o.push(d.a,d.b)});return o}
+function snapP(w,base){var st=P.set||{},x=w.x!=null?w.x:w[0],y=w.y!=null?w.y:w[1];SNAPMARK=null;
+  if(base&&st.ortho){if(Math.abs(x-base[0])>Math.abs(y-base[1]))y=base[1];else x=base[0]}
+  if(st.osnap!==0){var tol=16/view.s,best=null,bd=tol;snapPts().forEach(function(p){var d=Math.hypot(p[0]-x,p[1]-y);if(d<bd){bd=d;best=p}});if(best){SNAPMARK=best;var bx=best[0],by=best[1];if(base&&st.ortho){if(Math.abs(bx-base[0])>Math.abs(by-base[1]))return [bx,base[1]];return [base[0],by]}return [bx,by]}}
+  if(st.snap!==0){var g=10;x=Math.round(x/g)*g;y=Math.round(y/g)*g}return [Math.round(x),Math.round(y)]}
+function sn(v){return (P.set&&P.set.snap===0)?Math.round(v):Math.round(v/10)*10}
 var ptrs={},drag=null,pinch=null,moved=false,downT=null;
-function hitIt(t){var g=t.closest&&t.closest('[data-it]');return g?g.dataset.it:null}
-function hitRoom(t){var g=t.closest&&t.closest('[data-room]');return g?g.dataset.room:null}
+function hitA(t,a){var g=t&&t.closest&&t.closest('[data-'+a+']');return g?g.getAttribute('data-'+a):null}
+function hitIt(t){return hitA(t,'it')}function hitRoom(t){return hitA(t,'room')}
+function entOf(t){var k;if((k=hitA(t,'it')))return ['it',k];if((k=hitA(t,'txt')))return ['tx',k];if((k=hitA(t,'dim')))return ['dm',k];if((k=hitA(t,'wall')))return ['wl',k];if((k=hitA(t,'room')))return ['rm',k];return null}
+function entObj(tp,id){var L={it:P.items,tx:P.texts,dm:P.dims,wl:P.walls,rm:P.rooms}[tp]||[];return L.find(function(o){return o.id===id})}
+function entPts(tp,o){return tp==='it'||tp==='tx'?[[o.x,o.y]]:tp==='dm'?[o.a,o.b]:tp==='wl'?o.pts:tp==='rm'?[[o.x,o.y],[o.x+o.w,o.y+o.h]]:[]}
+function moveEnt(tp,o,org,dx,dy){if(tp==='it'||tp==='tx'){o.x=org[0]+dx;o.y=org[1]+dy}else if(tp==='rm'){o.x=org[0]+dx;o.y=org[1]+dy}else if(tp==='dm'){o.a=[org[0][0]+dx,org[0][1]+dy];o.b=[org[1][0]+dx,org[1][1]+dy]}else if(tp==='wl'){o.pts=org.map(function(p){return [p[0]+dx,p[1]+dy]})}}
+function orgOf(tp,o){return tp==='it'||tp==='tx'||tp==='rm'?[o.x,o.y]:tp==='dm'?[o.a.slice(),o.b.slice()]:tp==='wl'?o.pts.map(function(p){return p.slice()}):null}
 sv.addEventListener('pointerdown',function(e){if(!P)return;downT=e.target;sv.setPointerCapture(e.pointerId);ptrs[e.pointerId]={x:e.clientX,y:e.clientY};moved=false;
-  if(Object.keys(ptrs).length===2){var k=Object.keys(ptrs),a=ptrs[k[0]],b=ptrs[k[1]];pinch={d:Math.hypot(a.x-b.x,a.y-b.y),cx:(a.x+b.x)/2,cy:(a.y+b.y)/2,v:JSON.parse(JSON.stringify(view))};drag=null;return}
-  var w=toW(e.clientX,e.clientY),it=hitIt(e.target),rh=e.target.dataset&&e.target.dataset.rh,rm=hitRoom(e.target);
-  if(mode==='sel'&&rh){var R0=P.rooms.find(function(r){return r.id===rh});snap();drag={kind:'resize',r:R0,w0:w};return}
-  if(mode==='sel'&&it){var o=I(it);snap();drag={kind:'item',o:o,dx:w.x-o.x,dy:w.y-o.y};return}
-  if(mode==='sel'&&rm){var r1=P.rooms.find(function(r){return r.id===rm});snap();drag={kind:'room',r:r1,dx:w.x-r1.x,dy:w.y-r1.y,its:P.items.filter(function(x){return roomOf(x)===r1}).map(function(x){return [x,x.x-r1.x,x.y-r1.y]})};return}
-  if(mode==='room'){var sx=Math.round(w.x/50)*50,sy=Math.round(w.y/50)*50;drag={kind:'newroom',x0:sx,y0:sy,x1:sx,y1:sy};return}
+  if(Object.keys(ptrs).length===2){var k=Object.keys(ptrs),a=ptrs[k[0]],b=ptrs[k[1]];pinch={d:Math.hypot(a.x-b.x,a.y-b.y),cx:(a.x+b.x)/2,cy:(a.y+b.y)/2,v:JSON.parse(JSON.stringify(view))};drag=null;BOX=null;return}
+  var w=toW(e.clientX,e.clientY),en=entOf(e.target),rh=e.target.dataset&&e.target.dataset.rh;
+  if(mode==='sel'){
+    if(rh&&!MSEL){var R0=P.rooms.find(function(r){return r.id===rh});snap();drag={kind:'resize',r:R0,w0:w};return}
+    if(en&&(SELS[en[1]]&&Object.keys(SELS).length)){snap();var G=Object.keys(SELS).map(function(id){var tp=SELS[id],o=entObj(tp,id);return o?[tp,o,orgOf(tp,o)]:null}).filter(Boolean);
+      if(!MSEL)G.forEach(function(g){if(g[0]==='rm')P.items.forEach(function(x){if(roomOf(x)===g[1]&&!SELS[x.id])G.push(['it',x,orgOf('it',x)])})});drag={kind:'group',w0:w,G:G};return}
+    if(MSEL){if(!en){BOX={x0:w.x,y0:w.y,x1:w.x,y1:w.y};drag={kind:'box'}}else drag={kind:'none'};return}
+    if(en){var tp=en[0],o=entObj(tp,en[1]);if(!o){drag={kind:'pan',sx:e.clientX,sy:e.clientY,v:{x:view.x,y:view.y}};return}snap();
+      var G2=[[tp,o,orgOf(tp,o)]];if(tp==='rm')P.items.forEach(function(x){if(roomOf(x)===o)G2.push(['it',x,orgOf('it',x)])});drag={kind:'group',w0:w,G:G2,single:1};return}}
+  if(mode==='room'){var g=(P.set&&P.set.snap===0)?10:50,sx=Math.round(w.x/g)*g,sy=Math.round(w.y/g)*g;drag={kind:'newroom',x0:sx,y0:sy,x1:sx,y1:sy,g:g};return}
   drag={kind:'pan',sx:e.clientX,sy:e.clientY,v:{x:view.x,y:view.y}}});
-sv.addEventListener('pointermove',function(e){if(!ptrs[e.pointerId])return;var p0=ptrs[e.pointerId];if(Math.hypot(e.clientX-p0.x,e.clientY-p0.y)>6)moved=true;ptrs[e.pointerId]={x:e.clientX,y:e.clientY};
+sv.addEventListener('pointermove',function(e){var w0=toW(e.clientX,e.clientY);setXY(w0);
+  if(!ptrs[e.pointerId]){if(mode==='wall'||mode==='dim'||mode==='meas'||mode==='cal'){HOV=w0;draw()}return}
+  var p0=ptrs[e.pointerId];if(Math.hypot(e.clientX-p0.x,e.clientY-p0.y)>6)moved=true;ptrs[e.pointerId]={x:e.clientX,y:e.clientY};
   if(pinch&&Object.keys(ptrs).length===2){var k=Object.keys(ptrs),a=ptrs[k[0]],b=ptrs[k[1]],d=Math.hypot(a.x-b.x,a.y-b.y),r=sv.getBoundingClientRect();
-    view.s=Math.max(.15,Math.min(5,pinch.v.s*d/pinch.d));var wc={x:pinch.v.x+(pinch.cx-r.left)/pinch.v.s,y:pinch.v.y+(pinch.cy-r.top)/pinch.v.s},cx=(a.x+b.x)/2,cy=(a.y+b.y)/2;view.x=wc.x-(cx-r.left)/view.s;view.y=wc.y-(cy-r.top)/view.s;draw();return}
-  if(!drag||!moved)return;var w=toW(e.clientX,e.clientY);
+    view.s=Math.max(.05,Math.min(6,pinch.v.s*d/pinch.d));var wc={x:pinch.v.x+(pinch.cx-r.left)/pinch.v.s,y:pinch.v.y+(pinch.cy-r.top)/pinch.v.s},cx=(a.x+b.x)/2,cy=(a.y+b.y)/2;view.x=wc.x-(cx-r.left)/view.s;view.y=wc.y-(cy-r.top)/view.s;draw();return}
+  if(!drag||!moved)return;var w=w0;
   if(drag.kind==='pan'){view.x=drag.v.x-(e.clientX-drag.sx)/view.s;view.y=drag.v.y-(e.clientY-drag.sy)/view.s;draw()}
-  else if(drag.kind==='item'){drag.o.x=Math.round((w.x-drag.dx)/10)*10;drag.o.y=Math.round((w.y-drag.dy)/10)*10;draw()}
-  else if(drag.kind==='room'){var nx=Math.round((w.x-drag.dx)/10)*10,ny=Math.round((w.y-drag.dy)/10)*10;drag.r.x=nx;drag.r.y=ny;drag.its.forEach(function(q){q[0].x=nx+q[1];q[0].y=ny+q[2]});draw()}
-  else if(drag.kind==='resize'){drag.r.w=Math.max(50,Math.round((w.x-drag.r.x)/10)*10);drag.r.h=Math.max(50,Math.round((w.y-drag.r.y)/10)*10);draw()}
-  else if(drag.kind==='newroom'){drag.x1=Math.round(w.x/50)*50;drag.y1=Math.round(w.y/50)*50;draw()}});
+  else if(drag.kind==='group'){var dx=sn(w.x-drag.w0.x),dy=sn(w.y-drag.w0.y);if(P.set&&P.set.ortho){if(Math.abs(dx)>Math.abs(dy))dy=0;else dx=0}drag.G.forEach(function(g){moveEnt(g[0],g[1],g[2],dx,dy)});draw()}
+  else if(drag.kind==='resize'){drag.r.w=Math.max(50,sn(w.x-drag.r.x));drag.r.h=Math.max(50,sn(w.y-drag.r.y));draw()}
+  else if(drag.kind==='newroom'){drag.x1=Math.round(w.x/drag.g)*drag.g;drag.y1=Math.round(w.y/drag.g)*drag.g;draw()}
+  else if(drag.kind==='box'){BOX.x1=w.x;BOX.y1=w.y;draw()}});
+sv.addEventListener('pointerleave',function(){if(HOV){HOV=null;draw()}});
 function up(e){var had=!!ptrs[e.pointerId];delete ptrs[e.pointerId];if(pinch){if(Object.keys(ptrs).length<2)pinch=null;drag=null;return}if(!had)return;
   var d=drag;drag=null;
   if(d&&d.kind==='newroom'){var w=Math.abs(d.x1-d.x0),h=Math.abs(d.y1-d.y0);if(w>=100&&h>=100){snap();var rm={id:uid(),x:Math.min(d.x0,d.x1),y:Math.min(d.y0,d.y1),w:w,h:h,name:'חדר '+(P.rooms.length+1),type:'חדר'};P.rooms.push(rm);selId=rm.id;changed();openProps()}else draw();return}
-  if(d&&moved&&(d.kind==='item'||d.kind==='room'||d.kind==='resize')){changed();return}
-  if(d&&d.kind==='item'&&!moved)hist.pop();if(d&&(d.kind==='room'||d.kind==='resize')&&!moved)hist.pop();ub();
+  if(d&&d.kind==='box'){var b=BOX;BOX=null;if(moved&&b){boxSelect(b)}draw();grpUI();return}
+  if(d&&moved&&(d.kind==='group'||d.kind==='resize')){changed();return}
+  if(d&&(d.kind==='group'||d.kind==='resize')&&!moved){hist.pop();ub()}
   if(moved)return;tap(e)}
 sv.addEventListener('pointerup',up);sv.addEventListener('pointercancel',up);
 sv.addEventListener('wheel',function(e){e.preventDefault();zoom(e.deltaY<0?1.12:.89,e.clientX,e.clientY)},{passive:false});
-function tap(e){var tg=downT||e.target,w=toW(e.clientX,e.clientY),it=hitIt(tg),rm=hitRoom(tg),cab=tg.dataset&&tg.dataset.cab;
-  if(mode==='sel'){selId=it||rm||null;draw();if(selId)openProps();else closeSheet();return}
-  if(mode==='sym'){if(!pick){openSyms();return}snap();var s=SM[pick],n={id:uid(),t:pick,x:Math.round(w.x/10)*10,y:Math.round(w.y/10)*10,rot:0};if(s.k!=='arch'&&s.k!=='panel'&&s.k!=='comm')n.c=P.circ;P.items.push(n);changed();return}
+function boxSelect(b){var x0=Math.min(b.x0,b.x1),x1=Math.max(b.x0,b.x1),y0=Math.min(b.y0,b.y1),y1=Math.max(b.y0,b.y1),inb=function(p){return p[0]>=x0&&p[0]<=x1&&p[1]>=y0&&p[1]<=y1};
+  [['it',P.items],['tx',P.texts],['dm',P.dims],['wl',P.walls],['rm',P.rooms]].forEach(function(z){z[1].forEach(function(o){if(z[0]==='it'&&(!LV(layIt(o))||LK(layIt(o))))return;var pts=entPts(z[0],o);if(pts.length&&pts.every(inb))SELS[o.id]=z[0]})})}
+function tap(e){var tg=downT||e.target,w=toW(e.clientX,e.clientY),en=entOf(tg),it=hitIt(tg),rm=hitRoom(tg),cab=tg.dataset&&tg.dataset.cab;
+  if(mode==='sel'){if(MSEL){if(en){if(SELS[en[1]])delete SELS[en[1]];else SELS[en[1]]=en[0]}draw();grpUI();return}
+    if(Object.keys(SELS).length){SELS={};grpUI()}selId=en?en[1]:null;draw();if(selId)openProps();else closeSheet();return}
+  if(mode==='wall'){var last=WD&&WD.pts.length?WD.pts[WD.pts.length-1]:null,p=snapP(w,last);WD=WD||{pts:[]};
+    if(last&&Math.hypot(p[0]-last[0],p[1]-last[1])<4){wallEnd();return}
+    if(WD.pts.length>=3&&Math.hypot(p[0]-WD.pts[0][0],p[1]-WD.pts[0][1])<4){wallEnd(true);return}
+    WD.pts.push(p);draw();cadUI();return}
+  if(mode==='dim'){if(!DM||!DM.a){DM={a:snapP(w)};draw();return}var b2=snapP(w,DM.a);if(Math.hypot(b2[0]-DM.a[0],b2[1]-DM.a[1])<5){DM=null;draw();return}snap();P.dims.push({id:uid(),a:DM.a,b:b2,o:40});DM=null;changed();return}
+  if(mode==='meas'){if(!MEAS||MEAS.b){MEAS={a:snapP(w)};draw();return}MEAS.b=snapP(w,MEAS.a);var L=Math.hypot(MEAS.b[0]-MEAS.a[0],MEAS.b[1]-MEAS.a[1]);toast('מרחק: '+(L/100).toFixed(2)+' מ׳ · ΔX '+(Math.abs(MEAS.b[0]-MEAS.a[0])/100).toFixed(2)+' · ΔY '+(Math.abs(MEAS.b[1]-MEAS.a[1])/100).toFixed(2));draw();return}
+  if(mode==='txt'){var tp=snapP(w);askText('',function(t){if(!t)return;snap();P.texts.push({id:uid(),x:tp[0],y:tp[1],t:t,s:P.set.ts||20});changed()});return}
+  if(mode==='cal'){var cp=[Math.round(w.x),Math.round(w.y)];if(!CAL||!CAL.a){CAL={a:cp};draw();return}CAL.b=cp;calDone();return}
+  if(mode==='sym'){if(!pick){openSyms();return}snap();var s=SM[pick],sp=snapP(w),n={id:uid(),t:pick,x:sp[0],y:sp[1],rot:0};if(s.k!=='arch'&&s.k!=='panel'&&s.k!=='comm')n.c=P.circ;P.items.push(n);changed();return}
   if(mode==='wire'){if(!it){wireA=null;draw();return}var s2=SM[I(it).t];if(s2.k==='arch'){toast('אי אפשר לחווט סמל אדריכלי');return}
     if(!wireA){wireA=it;draw();return}if(wireA===it){wireA=null;draw();return}
     var a=I(wireA),b=I(it);if(P.cables.some(function(c){return (c.a===a.id&&c.b===b.id)||(c.a===b.id&&c.b===a.id)})){wireA=it;draw();return}
     snap();P.cables.push({id:uid(),a:a.id,b:b.id,c:P.circ});[a,b].forEach(function(x){var sx=SM[x.t];if(sx.k!=='panel'&&sx.k!=='arch'&&sx.k!=='jb')x.c=P.circ});wireA=it;changed();return}
   if(mode==='sim'){if(it){var o=I(it);if(SM[o.t].k==='switch'){o.on=!o.on;simRun();persist();draw();try{navigator.vibrate&&navigator.vibrate(10)}catch(x){}}}return}
-  if(mode==='del'){if(it){delItem(it);return}if(cab){snap();P.cables=P.cables.filter(function(c){return c.id!==cab});changed();return}if(rm){if(!confirm('למחוק את החדר? הסמלים שבתוכו יישארו.'))return;snap();P.rooms=P.rooms.filter(function(r){return r.id!==rm});changed()}}}
-
+  if(mode==='del'){if(it){delItem(it);return}if(cab){snap();P.cables=P.cables.filter(function(c){return c.id!==cab});changed();return}
+    if(en&&en[0]==='tx'){snap();P.texts=P.texts.filter(function(x){return x.id!==en[1]});changed();return}
+    if(en&&en[0]==='dm'){snap();P.dims=P.dims.filter(function(x){return x.id!==en[1]});changed();return}
+    if(en&&en[0]==='wl'){snap();P.walls=P.walls.filter(function(x){return x.id!==en[1]});changed();return}
+    if(rm){if(!confirm('למחוק את החדר? הסמלים שבתוכו יישארו.'))return;snap();P.rooms=P.rooms.filter(function(r){return r.id!==rm});changed()}}}
+/* ===================== מודול CAD: כלים בהשראת AutoCAD ===================== */
+function cadInit(p){p.walls=p.walls||[];p.dims=p.dims||[];p.texts=p.texts||[];p.layers=p.layers||{};p.set=p.set||{};var s=p.set;if(s.grid==null)s.grid=1;if(s.snap==null)s.snap=1;if(s.ortho==null)s.ortho=0;if(s.osnap==null)s.osnap=1;if(!s.wt)s.wt=15;if(!s.wh)s.wh=270;if(!s.ts)s.ts=20;p.meta=p.meta||{};return p}
+function stat(){var b=$('#cst');if(!b||!P)return;$$('#cst [data-st]').forEach(function(x){x.classList.toggle('on',P.set[x.dataset.st]!==0&&!!P.set[x.dataset.st])})}
+function setXY(w){var e=$('#cxy');if(e)e.textContent='X '+(w.x/100).toFixed(2)+'  Y '+(w.y/100).toFixed(2)+' מ׳'}
+function togSet(k,lab){snapless();P.set[k]=P.set[k]?0:1;persist();stat();draw();cmdLog(lab+': '+(P.set[k]?'פעיל':'כבוי'))}
+function snapless(){}
+$('#cst').addEventListener('click',function(e){var b=e.target.closest('[data-st]');if(b)togSet(b.dataset.st,b.textContent.trim())});
+function cadUI(){var cb=$('#cadBar'),h='';
+  if(mode==='wall')h='<button type="button" class="p" data-ca="wend">✓ סיום</button><button type="button" data-ca="wclose">⬠ סגירה</button><button type="button" data-ca="wback">↶ נקודה</button><select data-ca="wt" aria-label="עובי קיר">'+[10,15,20,25,30].map(function(t){return '<option value="'+t+'"'+(t===(P.set.wt||15)?' selected':'')+'>עובי '+t+' ס״מ</option>'}).join('')+'</select>';
+  else if(mode==='dim')h='<button type="button" data-ca="cancel">✕ ביטול</button>';
+  else if(mode==='meas')h='<button type="button" data-ca="cancel">✕ ניקוי</button>';
+  else if(mode==='cal')h='<button type="button" data-ca="calx">✕ ביטול כיול</button>';
+  cb.innerHTML=h;cb.hidden=!h;$('#bMS').hidden=mode!=='sel';$('#bMS').classList.toggle('on',MSEL);grpUI()}
+$('#cadBar').addEventListener('click',function(e){var b=e.target.closest('[data-ca]');if(!b)return;var a=b.dataset.ca;
+  if(a==='wend')wallEnd();else if(a==='wclose')wallEnd(true);else if(a==='wback'){if(WD&&WD.pts.length){WD.pts.pop();draw()}}else if(a==='cancel'){DM=null;MEAS=null;draw()}else if(a==='calx'){setMode('sel')}});
+$('#cadBar').addEventListener('change',function(e){if(e.target.dataset.ca==='wt'){P.set.wt=+e.target.value;persist();draw()}});
+$('#bMS').onclick=function(){MSEL=!MSEL;if(!MSEL)SELS={};selId=null;closeSheet();cadUI();draw()};
+function wallEnd(close){if(WD&&WD.pts.length>=2){snap();P.walls.push({id:uid(),pts:WD.pts,t:P.set.wt||15,cl:!!close&&WD.pts.length>=3});WD=null;changed();cmdLog('קיר נוסף')}else WD=null;HOV=null;if(mode==='wall'){draw();cadUI()}}
+function grpUI(){var g=$('#grp'),n=Object.keys(SELS).length;if(!g)return;g.hidden=!(mode==='sel'&&n);if(!n)return;
+  g.innerHTML='<b>'+n+' נבחרו</b><button type="button" data-g="copy">⧉ העתקה</button><button type="button" data-g="rot">⟳ 90°</button><button type="button" data-g="mir">⇋ שיקוף</button><button type="button" data-g="arr">▦ מערך</button><button type="button" data-g="del">🗑️</button><button type="button" class="p" data-g="x">✕</button>'}
+$('#grp').addEventListener('click',function(e){var b=e.target.closest('[data-g]');if(b)grpOp(b.dataset.g)});
+function selList(){return Object.keys(SELS).map(function(id){var tp=SELS[id];return [tp,entObj(tp,id)]}).filter(function(x){return x[1]})}
+function cloneEnt(tp,o,dx,dy){var n=JSON.parse(JSON.stringify(o));n.id=uid();moveEnt(tp,n,orgOf(tp,o),dx,dy);if(tp==='it'){delete n.on}({it:P.items,tx:P.texts,dm:P.dims,wl:P.walls,rm:P.rooms}[tp]).push(n);return n}
+function centroid(L){var xs=[],ys=[];L.forEach(function(x){entPts(x[0],x[1]).forEach(function(p){xs.push(p[0]);ys.push(p[1])})});return [(Math.min.apply(null,xs)+Math.max.apply(null,xs))/2,(Math.min.apply(null,ys)+Math.max.apply(null,ys))/2]}
+function xf(L,fn){L.forEach(function(x){var tp=x[0],o=x[1];if(tp==='it'||tp==='tx'){var q=fn([o.x,o.y]);o.x=Math.round(q[0]);o.y=Math.round(q[1])}else if(tp==='dm'){o.a=fn(o.a).map(Math.round);o.b=fn(o.b).map(Math.round)}else if(tp==='wl'){o.pts=o.pts.map(function(p){return fn(p).map(Math.round)})}
+  else if(tp==='rm'){var a=fn([o.x,o.y]),b=fn([o.x+o.w,o.y+o.h]);o.x=Math.round(Math.min(a[0],b[0]));o.y=Math.round(Math.min(a[1],b[1]));o.w=Math.round(Math.abs(b[0]-a[0]));o.h=Math.round(Math.abs(b[1]-a[1]))}})}
+function grpOp(op){var L=selList();if(op==='x'){SELS={};MSEL=false;cadUI();draw();return}if(!L.length)return;
+  if(op==='del'){snap();var ids={};L.forEach(function(x){ids[x[1].id]=1});P.items=P.items.filter(function(o){return !ids[o.id]});P.cables=P.cables.filter(function(c){return !ids[c.a]&&!ids[c.b]});P.texts=P.texts.filter(function(o){return !ids[o.id]});P.dims=P.dims.filter(function(o){return !ids[o.id]});P.walls=P.walls.filter(function(o){return !ids[o.id]});P.rooms=P.rooms.filter(function(o){return !ids[o.id]});SELS={};changed();grpUI();cmdLog(L.length+' פריטים נמחקו');return}
+  if(op==='copy'){snap();var ns={};L.forEach(function(x){var n=cloneEnt(x[0],x[1],50,50);ns[n.id]=x[0]});SELS=ns;changed();grpUI();cmdLog(L.length+' פריטים הועתקו. גוררים אותם למקום');return}
+  if(op==='rot'){snap();var c=centroid(L);xf(L,function(p){return [c[0]-(p[1]-c[1]),c[1]+(p[0]-c[0])]});L.forEach(function(x){if(x[0]==='it')x[1].rot=((x[1].rot||0)+90)%360;if(x[0]==='tx')x[1].r=((x[1].r||0)+90)%360});changed();return}
+  if(op==='mir'){snap();var c2=centroid(L);xf(L,function(p){return [2*c2[0]-p[0],p[1]]});L.forEach(function(x){if(x[0]==='it'&&x[1].rot)x[1].rot=(360-x[1].rot)%360});changed();return}
+  if(op==='arr'){openSheet('מערך (Array)','<div class="fr"><label>מספר עותקים</label><input id="arN" type="number" value="3" min="1" max="50"><label>הפרש X (ס״מ)</label><input id="arX" type="number" value="100"><label>הפרש Y (ס״מ)</label><input id="arY" type="number" value="0"></div><div class="row"><button class="btn" type="button" id="arGo">יצירת המערך</button></div><p class="ci"><small>שימושי לשורת ספוטים, שקעים לאורך קיר או גופי תאורה במשרד.</small></p>');
+    $('#arGo').onclick=function(){var n=Math.max(1,Math.min(50,+$('#arN').value||1)),dx=+$('#arX').value||0,dy=+$('#arY').value||0;snap();var ns={};L.forEach(function(x){ns[x[1].id]=x[0];for(var k=1;k<=n;k++){var c=cloneEnt(x[0],x[1],dx*k,dy*k);ns[c.id]=x[0]}});SELS=ns;closeSheet();changed();grpUI();cmdLog('מערך: '+n+' עותקים')};return}}
+function askText(v,cb){openSheet('טקסט','<div class="fr"><label>טקסט</label><input id="atT" value="'+esc(v||'')+'" placeholder="למשל: גובה שקעים 1.10 מ׳"><label>גודל</label><select id="atS">'+[14,20,28,40,60].map(function(s){return '<option'+(s===(P.set.ts||20)?' selected':'')+'>'+s+'</option>'}).join('')+'</select></div><div class="row"><button class="btn" type="button" id="atGo">אישור</button></div>');
+  var i=$('#atT');setTimeout(function(){i.focus()},80);var go=function(){P.set.ts=+$('#atS').value;closeSheet();cb(i.value.trim())};$('#atGo').onclick=go;i.onkeydown=function(e){if(e.key==='Enter')go()}}
+/* מאפיינים לקירות, מידות וטקסט */
+var openProps0=openProps;
+openProps=function(){var w=(P.walls||[]).find(function(x){return x.id===selId}),d=(P.dims||[]).find(function(x){return x.id===selId}),t=(P.texts||[]).find(function(x){return x.id===selId});
+  if(w){var L=0;for(var i=1;i<w.pts.length;i++)L+=Math.hypot(w.pts[i][0]-w.pts[i-1][0],w.pts[i][1]-w.pts[i-1][1]);if(w.cl)L+=Math.hypot(w.pts[0][0]-w.pts[w.pts.length-1][0],w.pts[0][1]-w.pts[w.pts.length-1][1]);
+    openSheet('קיר','<div class="fr"><label>עובי</label><select id="pwT">'+[10,15,20,25,30,40].map(function(x){return '<option'+(x===(w.t||15)?' selected':'')+'>'+x+'</option>'}).join('')+'</select><label>סגור</label><select id="pwC"><option value="0">פתוח</option><option value="1"'+(w.cl?' selected':'')+'>סגור (מצולע)</option></select></div><p class="ci"><small>אורך כולל: '+(L/100).toFixed(2)+' מ׳ · '+w.pts.length+' נקודות. גוררים את הקיר כדי להזיז אותו.</small></p><div class="row"><button class="btn sec sm" type="button" id="pwD" style="color:var(--r)">🗑️ מחיקה</button></div>');
+    $('#pwT').onchange=function(){snap();w.t=+this.value;changed()};$('#pwC').onchange=function(){snap();w.cl=this.value==='1';changed()};$('#pwD').onclick=function(){snap();P.walls=P.walls.filter(function(x){return x!==w});selId=null;closeSheet();changed()};return}
+  if(d){openSheet('מידה','<p class="ci"><small>אורך: <b>'+(Math.hypot(d.b[0]-d.a[0],d.b[1]-d.a[1])/100).toFixed(2)+' מ׳</b></small></p><div class="row"><button class="btn sec sm" type="button" id="pdF">⇅ הצד השני</button><button class="btn sec sm" type="button" id="pdO">↔ רחוק יותר</button><button class="btn sec sm" type="button" id="pdD" style="color:var(--r)">🗑️ מחיקה</button></div>');
+    $('#pdF').onclick=function(){snap();d.o=-(d.o==null?40:d.o);changed()};$('#pdO').onclick=function(){snap();var o=d.o==null?40:d.o;d.o=o+(o>=0?30:-30);if(Math.abs(d.o)>200)d.o=o>=0?40:-40;changed()};$('#pdD').onclick=function(){snap();P.dims=P.dims.filter(function(x){return x!==d});selId=null;closeSheet();changed()};return}
+  if(t){openSheet('טקסט','<div class="fr"><label>טקסט</label><input id="ptT" value="'+esc(t.t)+'"><label>גודל</label><select id="ptS">'+[14,20,28,40,60].map(function(s){return '<option'+(s===(t.s||20)?' selected':'')+'>'+s+'</option>'}).join('')+'</select></div><div class="row"><button class="btn sec sm" type="button" id="ptR">⟳ 90°</button><button class="btn sec sm" type="button" id="ptD" style="color:var(--r)">🗑️ מחיקה</button></div>');
+    $('#ptT').oninput=function(){t.t=this.value;changed()};$('#ptS').onchange=function(){snap();t.s=+this.value;changed()};$('#ptR').onclick=function(){snap();t.r=((t.r||0)+90)%360;changed()};$('#ptD').onclick=function(){snap();P.texts=P.texts.filter(function(x){return x!==t});selId=null;closeSheet();changed()};return}
+  return openProps0()};
+/* שכבות */
+function openLayers(){openSheet('שכבות (Layers)','<p class="ci" style="margin:0 0 8px"><small>👁 הצגה / הסתרה · 🔒 נעילה (רואים אבל אי אפשר לבחור או להזיז). כמו ב־AutoCAD.</small></p>'+LAYERS.map(function(l){var o=P.layers[l[0]]||{};return '<div class="lay"><i style="background:'+l[2]+'"></i><b>'+l[1]+'</b><button type="button" data-lv="'+l[0]+'" class="'+(o.off?'off':'')+'" aria-label="הצגה">👁</button><button type="button" data-lk="'+l[0]+'" class="'+(o.lock?'':'off')+'" aria-label="נעילה">🔒</button></div>'}).join('')+
+  '<div class="row"><button class="btn sec sm" type="button" id="lyAll">הצגת הכול</button><button class="btn sec sm" type="button" id="lyEl">רק חשמל</button></div>');
+  $('#shB').onclick=function(e){var v=e.target.closest('[data-lv]'),k=e.target.closest('[data-lk]');if(v){var o=P.layers[v.dataset.lv]=P.layers[v.dataset.lv]||{};o.off=o.off?0:1;persist();draw();openLayers()}else if(k){var o2=P.layers[k.dataset.lk]=P.layers[k.dataset.lk]||{};o2.lock=o2.lock?0:1;persist();draw();openLayers()}
+    else if(e.target.id==='lyAll'){P.layers={};persist();draw();openLayers()}else if(e.target.id==='lyEl'){P.layers={arc:{off:1},und:{off:1},dim:{off:1},txt:{off:1}};persist();draw();openLayers()}}}
+/* שורת פקודות בסגנון AutoCAD */
+var CMDS={l:'wall',line:'wall',wall:'wall',pl:'wall',pline:'wall','קיר':'wall',rec:'room',rectang:'room','חדר':'room',dim:'dim',dli:'dim',dimlinear:'dim','מידה':'dim',di:'meas',dist:'meas','מדידה':'meas',t:'txt',text:'txt',mtext:'txt','טקסט':'txt',
+  i:'sym',insert:'sym','סמל':'sym',e:'erase',erase:'erase',del:'erase','מחיקה':'erase',m:'move',move:'move',co:'copy',cp:'copy',copy:'copy','העתקה':'copy',ro:'rotate',rotate:'rotate','סיבוב':'rotate',mi:'mirror',mirror:'mirror','שיקוף':'mirror',ar:'array',array:'array','מערך':'array',
+  z:'zoome',ze:'zoome','zoom e':'zoome','z e':'zoome',zoom:'zoome','zoom extents':'zoome',la:'layer',layer:'layer','שכבות':'layer',u:'undo',undo:'undo',redo:'redo',grid:'grid',f7:'grid',snap:'snap',f9:'snap',ortho:'ortho',f8:'ortho',osnap:'osnap',f3:'osnap',
+  '3d':'v3','3dorbit':'v3',orbit:'v3','תלת':'v3',dxfout:'dxfout',saveas:'dxfout',export:'dxfout',dxfin:'dxfin',import:'dxfin',open:'dxfin',imageattach:'img',image:'img',attach:'img',plot:'plot',print:'plot',bom:'bom','כמויות':'bom',sld:'sld','לוח':'sld',
+  audit:'chk',check:'chk','בדיקה':'chk',wire:'wire','חיווט':'wire',sim:'sim','הדמיה':'sim',select:'sel',esc:'esc',help:'help','?':'help',ms:'msel',fence:'msel',all:'all','ctrl+a':'all'};
+var CMDSUG=['LINE','DIM','DIST','TEXT','MOVE','COPY','ROTATE','MIRROR','ARRAY','ERASE','ZOOM E','LAYER','GRID','SNAP','ORTHO','OSNAP','UNDO','3D','DXFOUT','DXFIN','IMAGE','BOM','SLD','PLOT','HELP'];
+function cmdLog(t){var e=$('#cmdLog');if(e)e.textContent='› '+t}
+function runCmd(s){var c=String(s||'').trim().toLowerCase();if(!c)return;var a=CMDS[c];cmdLog(s.toUpperCase());if(!a){cmdLog('פקודה לא מוכרת: '+s+' · HELP לרשימה');return}
+  var needSel=function(){if(!Object.keys(SELS).length){setMode('sel');MSEL=true;cadUI();draw();toast('בחרו פריטים ואז הריצו שוב');return true}};
+  ({wall:function(){setMode('wall')},room:function(){setMode('room')},dim:function(){setMode('dim')},meas:function(){setMode('meas')},txt:function(){setMode('txt')},sym:function(){setMode('sym')},wire:function(){setMode('wire')},sim:function(){setMode('sim')},sel:function(){setMode('sel')},chk:openChk,
+    erase:function(){if(!needSel())grpOp('del')},move:function(){if(!needSel())toast('גוררים את אחד הפריטים שנבחרו')},copy:function(){if(!needSel())grpOp('copy')},rotate:function(){if(!needSel())grpOp('rot')},mirror:function(){if(!needSel())grpOp('mir')},array:function(){if(!needSel())grpOp('arr')},
+    zoome:fit,layer:openLayers,undo:function(){$('#bUndo').click()},redo:function(){$('#bRedo').click()},grid:function(){togSet('grid','רשת')},snap:function(){togSet('snap','הצמדה לרשת')},ortho:function(){togSet('ortho','אורתו')},osnap:function(){togSet('osnap','הצמדה לנקודות')},
+    v3:open3D,dxfout:dxfOut,dxfin:function(){openMenu();toast('בחרו "ייבוא DXF" בתפריט')},img:function(){openMenu()},plot:function(){openMenu()},bom:openBOM,sld:openSLD,esc:cadEsc,msel:function(){setMode('sel');MSEL=true;cadUI();draw()},
+    all:function(){setMode('sel');MSEL=true;SELS={};P.items.forEach(function(o){SELS[o.id]='it'});P.texts.forEach(function(o){SELS[o.id]='tx'});P.dims.forEach(function(o){SELS[o.id]='dm'});P.walls.forEach(function(o){SELS[o.id]='wl'});cadUI();draw()},
+    help:function(){openSheet('פקודות (כמו ב־AutoCAD)','<table class="lt">'+[['LINE / L / קיר','ציור קיר בנקודות'],['RECTANG / REC','חדר מלבני'],['DIM / DLI','מידה בין שתי נקודות'],['DIST / DI','מדידת מרחק'],['TEXT / T','טקסט'],['INSERT / I','הוספת סמל'],['MOVE / M · COPY / CO','הזזה · העתקה'],['ROTATE / RO · MIRROR / MI','סיבוב 90° · שיקוף'],['ARRAY / AR','מערך עותקים'],['ERASE / E','מחיקה'],['ALL','בחירת הכול'],['ZOOM E / Z','התאמה למסך'],['LAYER / LA','שכבות'],['GRID F7 · ORTHO F8 · SNAP F9 · OSNAP F3','מצבי שרטוט'],['UNDO / U · REDO','ביטול · חזרה'],['3D / ORBIT','תצוגת תלת־ממד'],['DXFOUT · DXFIN','ייצוא וייבוא DXF ל־AutoCAD'],['IMAGE','תוכנית רקע מתמונה'],['BOM','כתב כמויות'],['SLD','סכמה חד־קווית של הלוח'],['PLOT','הדפסה ו־PDF'],['ESC','ביטול הפעולה הנוכחית']].map(function(r){return '<tr><td class="ltr" style="font-weight:800">'+r[0]+'</td><td>'+r[1]+'</td></tr>'}).join('')+'</table><p class="ci"><small>במחשב: Ctrl+Z / Ctrl+Y, Delete למחיקה, Esc לביטול, F3/F7/F8/F9 למצבים.</small></p>')}})[a]()}
+function cadEsc(){if(SELS&&Object.keys(SELS).length){SELS={};grpUI()}WD=null;DM=null;MEAS=null;BOX=null;wireA=null;if(mode==='cal')setMode('sel');closeSheet();draw()}
+$('#bCmd').onclick=function(){var b=$('#cmdBar');b.hidden=!b.hidden;this.classList.toggle('on',!b.hidden);if(!b.hidden){$('#cmdSug').innerHTML=CMDSUG.map(function(c){return '<button type="button" data-cmd="'+c+'">'+c+'</button>'}).join('');setTimeout(function(){$('#cmdIn').focus()},50)}requestAnimationFrame(draw)};
+$('#cmdIn').addEventListener('keydown',function(e){if(e.key==='Enter'){runCmd(this.value);this.value='';e.preventDefault()}else if(e.key==='Escape'){this.value='';cadEsc()}});
+$('#cmdSug').addEventListener('click',function(e){var b=e.target.closest('[data-cmd]');if(b)runCmd(b.dataset.cmd)});
+document.addEventListener('keydown',function(e){if(!P||$('#ed').hidden)return;var tg=e.target,typing=tg&&(tg.tagName==='INPUT'||tg.tagName==='TEXTAREA'||tg.tagName==='SELECT'||tg.isContentEditable);
+  if((e.ctrlKey||e.metaKey)&&!typing){var k=e.key.toLowerCase();if(k==='z'){e.preventDefault();$(e.shiftKey?'#bRedo':'#bUndo').click()}else if(k==='y'){e.preventDefault();$('#bRedo').click()}else if(k==='a'){e.preventDefault();runCmd('all')}return}
+  if(e.key==='F3'){e.preventDefault();togSet('osnap','הצמדה לנקודות')}else if(e.key==='F7'){e.preventDefault();togSet('grid','רשת')}else if(e.key==='F8'){e.preventDefault();togSet('ortho','אורתו')}else if(e.key==='F9'){e.preventDefault();togSet('snap','הצמדה לרשת')}
+  if(typing)return;
+  if(e.key==='Escape'){cadEsc()}else if(e.key==='Enter'&&mode==='wall'){wallEnd()}else if((e.key==='Delete'||e.key==='Backspace')){if(Object.keys(SELS).length)grpOp('del');else if(selId){var en=['it','tx','dm','wl'].map(function(tp){return entObj(tp,selId)?tp:null}).filter(Boolean)[0];if(en==='it')delItem(selId);else if(en){snap();P[{tx:'texts',dm:'dims',wl:'walls'}[en]]=P[{tx:'texts',dm:'dims',wl:'walls'}[en]].filter(function(o){return o.id!==selId});selId=null;closeSheet();changed()}}}
+  else if(!e.altKey&&/^[a-z]$/i.test(e.key)&&$('#cmdBar').hidden){$('#bCmd').click();$('#cmdIn').value=e.key;e.preventDefault()}});
+/* ---------- DXF (AutoCAD R12, ASCII). יחידות: ס״מ. ציר Y הפוך ---------- */
+var DXL={wal:['E-WALL',7],arc:['E-ARCH',8],lgt:['E-LIGHT',30],skt:['E-POWER',5],swt:['E-SWITCH',6],dev:['E-EQUIP',4],com:['E-COMM',34],pnl:['E-PANEL',1],cab:['E-CABLE',3],dim:['E-DIM',2],txt:['E-TEXT',7],und:['E-UNDERLAY',9]};
+function aci(hex){var m={'#e53935':1,'#1e88e5':5,'#43a047':3,'#fb8c00':30,'#8e24aa':6,'#00897b':4,'#d81b60':221,'#6d4c41':32,'#3949ab':170,'#c0ca33':52,'#00acc1':130,'#f4511e':20};return m[hex]||7}
+function dxfStr(s){s=String(s==null?'':s);if(/[֐-׿]/.test(s)){var tk=s.match(/[A-Za-z0-9.,:\/\-+×=%()]+|[^A-Za-z0-9.,:\/\-+×=%()]+/g)||[];s=tk.reverse().map(function(t){return /[֐-׿]/.test(t)?t.split('').reverse().join('').replace(/[()]/g,function(c){return c==='('?')':'('}):t}).join('')}
+  return s.replace(/[^\x20-\x7E]/g,function(c){return '\\U+'+('0000'+c.charCodeAt(0).toString(16).toUpperCase()).slice(-4)})}
+function dxfOut(){var o=[],f=function(n){return (Math.round(n*100)/100).toString()},Y=function(y){return f(-y)},E=function(){for(var i=0;i<arguments.length;i+=2)o.push(arguments[i],arguments[i+1])};
+  var line=function(L,x1,y1,x2,y2,col){E(0,'LINE',8,L);if(col)E(62,col);E(10,f(x1),20,Y(y1),30,0,11,f(x2),21,Y(y2),31,0)};
+  var pl=function(L,pts,closed,w,col){E(0,'POLYLINE',8,L);if(col)E(62,col);E(66,1,70,closed?1:0,10,0,20,0,30,0);if(w)E(40,f(w),41,f(w));pts.forEach(function(p){E(0,'VERTEX',8,L,10,f(p[0]),20,Y(p[1]),30,0)});E(0,'SEQEND',8,L)};
+  var circ=function(L,x,y,r){E(0,'CIRCLE',8,L,10,f(x),20,Y(y),30,0,40,f(r))};
+  var arc=function(L,x,y,r,a0,a1){E(0,'ARC',8,L,10,f(x),20,Y(y),30,0,40,f(r),50,a0,51,a1)};
+  var text=function(L,x,y,hh,s,rot){E(0,'TEXT',8,L,10,f(x),20,Y(y),30,0,40,f(hh),1,dxfStr(s));if(rot)E(50,rot);E(72,1,11,f(x),21,Y(y),31,0)};
+  var xs=[0],ys=[0];P.rooms.forEach(function(r){xs.push(r.x,r.x+r.w);ys.push(r.y,r.y+r.h)});P.items.forEach(function(i){xs.push(i.x);ys.push(i.y)});P.walls.forEach(function(w){w.pts.forEach(function(p){xs.push(p[0]);ys.push(p[1])})});
+  E(0,'SECTION',2,'HEADER',9,'$ACADVER',1,'AC1009',9,'$INSUNITS',70,5,9,'$EXTMIN',10,f(Math.min.apply(null,xs)),20,Y(Math.max.apply(null,ys)),9,'$EXTMAX',10,f(Math.max.apply(null,xs)),20,Y(Math.min.apply(null,ys)),0,'ENDSEC');
+  E(0,'SECTION',2,'TABLES',0,'TABLE',2,'LTYPE',70,1,0,'LTYPE',2,'CONTINUOUS',70,0,3,'Solid line',72,65,73,0,40,0,0,'ENDTAB',0,'TABLE',2,'LAYER',70,Object.keys(DXL).length+1,0,'LAYER',2,'0',70,0,62,7,6,'CONTINUOUS');
+  Object.keys(DXL).forEach(function(k){E(0,'LAYER',2,DXL[k][0],70,0,62,DXL[k][1],6,'CONTINUOUS')});E(0,'ENDTAB',0,'ENDSEC',0,'SECTION',2,'ENTITIES');
+  P.rooms.forEach(function(r){pl('E-WALL',[[r.x,r.y],[r.x+r.w,r.y],[r.x+r.w,r.y+r.h],[r.x,r.y+r.h]],true,8);text('E-TEXT',r.x+r.w/2,r.y+r.h/2,18,r.name+' · '+(r.w*r.h/1e4).toFixed(1)+' מ״ר')});
+  P.walls.forEach(function(w){pl('E-WALL',w.pts,w.cl,w.t||15)});
+  P.items.forEach(function(it){var s=SM[it.t];if(!s)return;var L=DXL[layIt(it)][0],x=it.x,y=it.y;
+    if(s.k==='light'){circ(L,x,y,14);line(L,x-10,y-10,x+10,y+10);line(L,x-10,y+10,x+10,y-10)}
+    else if(s.k==='socket'){arc(L,x,y-4,16,0,180);line(L,x-16,y-4,x+16,y-4);line(L,x,y-4,x,y-18);if(s.ded)text(L,x,y+14,8,s.id.toUpperCase())}
+    else if(s.k==='switch'){circ(L,x,y,6);line(L,x+4,y-4,x+16,y-18)}
+    else if(s.k==='panel'){pl(L,[[x-22,y-14],[x+22,y-14],[x+22,y+14],[x-22,y+14]],true);line(L,x-22,y+14,x+22,y-14)}
+    else if(s.k==='arch'){if(it.t==='door'){line(L,x-30,y+20,x-30,y-40);arc(L,x-30,y+20,60,0,90)}else if(it.t==='win')pl(L,[[x-40,y-6],[x+40,y-6],[x+40,y+6],[x-40,y+6]],true);else circ(L,x,y,20)}
+    else{pl(L,[[x-20,y-16],[x+20,y-16],[x+20,y+16],[x-20,y+16]],true);text(L,x,y,9,s.n.split(' ')[0])}
+    if(it.label)text('E-TEXT',x,y+36,9,it.label)});
+  P.cables.forEach(function(c){var a=I(c.a),b=I(c.b);if(!a||!b)return;var q=bez(a,b),pts=[];for(var k=0;k<=10;k++){var t=k/10;pts.push([(1-t)*(1-t)*a.x+2*(1-t)*t*q.cx+t*t*b.x,(1-t)*(1-t)*a.y+2*(1-t)*t*q.cy+t*t*b.y])}var cc=C(c.c);pl('E-CABLE',pts,false,0,cc?aci(cc.col):7)});
+  P.dims.forEach(function(d){var dx=d.b[0]-d.a[0],dy=d.b[1]-d.a[1],L=Math.hypot(dx,dy)||1,nx=-dy/L,ny=dx/L,o=d.o==null?40:d.o,A=[d.a[0]+nx*o,d.a[1]+ny*o],B=[d.b[0]+nx*o,d.b[1]+ny*o];
+    line('E-DIM',d.a[0],d.a[1],A[0],A[1]);line('E-DIM',d.b[0],d.b[1],B[0],B[1]);line('E-DIM',A[0],A[1],B[0],B[1]);var ang=-Math.atan2(dy,dx)*180/Math.PI;if(ang>90)ang-=180;if(ang<-90)ang+=180;text('E-DIM',(A[0]+B[0])/2+nx*12,(A[1]+B[1])/2+ny*12,12,(L/100).toFixed(2)+' m',Math.round(ang))});
+  P.texts.forEach(function(t){text('E-TEXT',t.x,t.y,t.s||20,t.t,t.r?-t.r:0)});
+  if(P.dxf)for(var i=0;i+3<P.dxf.length;i+=4)line('E-UNDERLAY',P.dxf[i],P.dxf[i+1],P.dxf[i+2],P.dxf[i+3]);
+  E(0,'ENDSEC',0,'EOF');var txt=o.join('\r\n')+'\r\n';dl(new Blob([txt],{type:'application/dxf'}),(P.name||'plan').replace(/[\\\/:*?"<>|]/g,'_')+'.dxf');cmdLog('DXF נשמר: '+P.items.length+' סמלים, '+P.walls.length+' קירות');toast('קובץ DXF נשמר. אפשר לפתוח אותו ב־AutoCAD')}
+function dl(blob,name){var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},1500)}
+function dxfIn(text){var L=text.split(/\r?\n/),segs=[],i=0,ent=null,pts=[],cur={},inEnt=false,poly=null,max=60000;
+  var flush=function(){if(!ent)return;var g=cur;
+    if(ent==='LINE'&&g[10]!=null)segs.push([+g[10],+g[20],+g[11],+g[21]]);
+    else if(ent==='LWPOLYLINE'&&g.pts&&g.pts.length>1){for(var k=1;k<g.pts.length;k++)segs.push([g.pts[k-1][0],g.pts[k-1][1],g.pts[k][0],g.pts[k][1]]);if((+g[70]||0)&1)segs.push([g.pts[g.pts.length-1][0],g.pts[g.pts.length-1][1],g.pts[0][0],g.pts[0][1]])}
+    else if((ent==='CIRCLE'||ent==='ARC')&&g[40]){var r=+g[40],a0=ent==='ARC'?(+g[50]||0):0,a1=ent==='ARC'?(+g[51]||360):360;if(a1<=a0)a1+=360;var n=Math.max(6,Math.round((a1-a0)/15)),px=null;for(var k2=0;k2<=n;k2++){var a=(a0+(a1-a0)*k2/n)*Math.PI/180,x=+g[10]+r*Math.cos(a),y=+g[20]+r*Math.sin(a);if(px)segs.push([px[0],px[1],x,y]);px=[x,y]}}
+    else if(ent==='VERTEX'&&poly){poly.push([+g[10],+g[20]])}
+    ent=null;cur={}};
+  for(i=0;i+1<L.length;i+=2){var code=+L[i].trim(),val=L[i+1].trim();
+    if(code===0){flush();if(val==='POLYLINE'){poly=[];poly.cl=0;ent='POLYHEAD'}else if(val==='SEQEND'){if(poly&&poly.length>1){for(var k=1;k<poly.length;k++)segs.push([poly[k-1][0],poly[k-1][1],poly[k][0],poly[k][1]]);if(poly.cl&1)segs.push([poly[poly.length-1][0],poly[poly.length-1][1],poly[0][0],poly[0][1]])}poly=null}else ent=val;cur={};if(segs.length>max)break;continue}
+    if(ent==='POLYHEAD'&&code===70&&poly){poly.cl=+val}
+    if(ent==='LWPOLYLINE'&&(code===10||code===20)){cur.pts=cur.pts||[];if(code===10)cur.pts.push([+val,0]);else if(cur.pts.length)cur.pts[cur.pts.length-1][1]=+val;continue}
+    cur[code]=val}
+  flush();if(!segs.length)return 0;
+  var xs=[],ys=[];segs.forEach(function(s){xs.push(s[0],s[2]);ys.push(s[1],s[3])});var x0=Math.min.apply(null,xs),x1=Math.max.apply(null,xs),y0=Math.min.apply(null,ys),y1=Math.max.apply(null,ys),D=Math.max(x1-x0,y1-y0);
+  var k=D<300?100:D>30000?0.1:1;/* מטרים / מילימטרים / ס״מ */
+  var out=[];segs.forEach(function(s){out.push(Math.round((s[0]-x0)*k*10)/10,Math.round((y1-s[1])*k*10)/10,Math.round((s[2]-x0)*k*10)/10,Math.round((y1-s[3])*k*10)/10)});
+  snap();P.dxf=out;P.dxfK=k;changed();fit();return {n:segs.length,k:k,w:((x1-x0)*k/100).toFixed(1),h:((y1-y0)*k/100).toFixed(1)}}
+function scaleUnder(f,ax,ay){if(P.under){P.under.x=ax+(P.under.x-ax)*f;P.under.y=ay+(P.under.y-ay)*f;P.under.w*=f;P.under.h*=f}if(P.dxf)P.dxf=P.dxf.map(function(v,i){return Math.round(((i%2===0?ax:ay)+(v-(i%2===0?ax:ay))*f)*10)/10})}
+function calDone(){var a=CAL.a,b=CAL.b,d=Math.hypot(b[0]-a[0],b[1]-a[1]);openSheet('כיול קנ״מ','<div class="fr"><label>המרחק האמיתי (מ׳)</label><input id="clD" type="number" step="0.01" inputmode="decimal" placeholder="למשל 4.20"></div><p class="ci"><small>המרחק בשרטוט כרגע: '+(d/100).toFixed(2)+' מ׳. הרקע (תמונה ו־DXF) יוגדל או יוקטן כך שהמרחק יתאים.</small></p><div class="row"><button class="btn" type="button" id="clGo">כיול</button></div>');
+  setTimeout(function(){$('#clD').focus()},80);$('#clGo').onclick=function(){var r=parseFloat($('#clD').value);if(!(r>0)||d<1){toast('מרחק לא תקין');return}snap();scaleUnder(r*100/d,a[0],a[1]);CAL=null;closeSheet();setMode('sel');changed();toast('הקנ״מ כויל ✓')}}
+function imgIn(file){var fr=new FileReader();fr.onload=function(){var im=new Image();im.onload=function(){var M=1800,k=Math.min(1,M/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);var x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);
+    snap();var w=1000;P.under={src:c.toDataURL('image/jpeg',.72),x:0,y:0,w:w,h:Math.round(w*c.height/c.width),op:.5};changed();fit();closeSheet();toast('התוכנית נטענה. עכשיו כיול קנ״מ: מקישים על שתי נקודות שהמרחק ביניהן ידוע');setMode('cal')};im.src=fr.result};fr.readAsDataURL(file)}
+/* ---------- כתב כמויות ---------- */
+var HGT={lc:265,lspot:268,lled:265,lem:265,fan:265,smk:268,heat:268,co:150,lw:200,lout:220,ac:230,boil:200,cook:90,dw:40,dry:90,panel:150,meter:150,pv:150,jb:250,rj:30,tv:30,cam:240,intc:150,bell:200,ev:120,so16:60,sowm:60,soov:60,so3:60,door:0,win:100,bath:55,sink:85};
+function hgt(it){var s=SM[it.t];if(!s)return 50;if(HGT[it.t]!=null)return HGT[it.t];if(s.k==='switch')return 110;if(s.k==='socket'){var r=roomOf(it);return r&&r.type==='מטבח'?110:30}return 100}
+function cabLen(c){var a=I(c.a),b=I(c.b);if(!a||!b)return 0;var Hc=(P.set.wh||270)-20,flat=Math.hypot(a.x-b.x,a.y-b.y)*1.08;return (flat+Math.max(0,Hc-hgt(a))+Math.max(0,Hc-hgt(b)))/100*1.1}
+function bom(){var R={items:{},circ:[],mm:{},mcb:{},pts:0};P.items.forEach(function(it){var s=SM[it.t];if(!s||s.k==='arch')return;R.items[s.n]=(R.items[s.n]||0)+1;if(s.k!=='panel')R.pts++});
+  P.circuits.forEach(function(c){var L=0,n=0;P.cables.forEach(function(k){if(k.c===c.id){L+=cabLen(k);n++}});var cond=(c.type==='ph3'?'5×':'3×')+c.mm;R.circ.push({c:c,L:L,n:n,cond:cond});if(L)R.mm[cond]=(R.mm[cond]||0)+L;var mk=(c.type==='ph3'?'3P ':'1P ')+c.A+'A';R.mcb[mk]=(R.mcb[mk]||0)+1});return R}
+function openBOM(){var R=bom(),tot=0;R.circ.forEach(function(x){tot+=x.L});
+  openSheet('כתב כמויות (BOM)','<h4 style="margin:0 0 6px">אביזרים ונקודות</h4><table class="lt"><tr><th>פריט</th><th>כמות</th></tr>'+Object.keys(R.items).map(function(k){return '<tr><td>'+esc(k)+'</td><td>'+R.items[k]+'</td></tr>'}).join('')+'<tr><td>קופסאות התקנה (משוער)</td><td>'+R.pts+'</td></tr></table>'+
+   '<h4 style="margin:14px 0 6px">כבלים לפי מעגל</h4><table class="lt"><tr><th>מעגל</th><th>מוליכים</th><th>מקטעים</th><th>אורך (מ׳)</th></tr>'+R.circ.map(function(x){return '<tr><td><span style="display:inline-block;width:10px;height:10px;border-radius:3px;background:'+x.c.col+'"></span> '+esc(x.c.name)+'</td><td class="ltr">'+x.cond+' mm²</td><td>'+x.n+'</td><td class="ltr">'+x.L.toFixed(1)+'</td></tr>'}).join('')+'</table>'+
+   '<h4 style="margin:14px 0 6px">סיכום כבלים</h4><table class="lt">'+Object.keys(R.mm).map(function(k){return '<tr><td class="ltr">'+k+' mm²</td><td class="ltr">'+R.mm[k].toFixed(0)+' מ׳</td></tr>'}).join('')+'<tr><td><b>סה״כ</b></td><td class="ltr"><b>'+tot.toFixed(0)+' מ׳</b></td></tr></table>'+
+   '<h4 style="margin:14px 0 6px">מאמ״תים ופחת</h4><table class="lt">'+Object.keys(R.mcb).map(function(k){return '<tr><td class="ltr">MCB '+k+'</td><td>'+R.mcb[k]+'</td></tr>'}).join('')+'<tr><td>ממסר פחת 30mA</td><td>'+(P.rcd===0?0:1)+'</td></tr></table>'+
+   '<div class="row"><button class="btn sm" type="button" id="bomCsv">⬇️ CSV לאקסל</button></div><p class="ci"><small>אורך כבל = מרחק בתוכנית ×1.08 + ירידות מהתקרה לכל נקודה + 10% רזרבה. זו הערכה לתכנון ולהצעת מחיר, לא מדידה בשטח.</small></p>');
+  $('#bomCsv').onclick=function(){var rows=[['סוג','פריט','כמות / אורך']];Object.keys(R.items).forEach(function(k){rows.push(['אביזר',k,R.items[k]])});R.circ.forEach(function(x){rows.push(['כבל',x.c.name+' '+x.cond+' mm2',x.L.toFixed(1)+' m'])});Object.keys(R.mcb).forEach(function(k){rows.push(['מאמ״ת',k,R.mcb[k]])});
+    dl(new Blob(['﻿'+rows.map(function(r){return r.map(function(v){return '"'+String(v).replace(/"/g,'""')+'"'}).join(',')}).join('\r\n')],{type:'text/csv'}),(P.name||'plan')+' - כתב כמויות.csv')}}
+/* ---------- סכמה חד־קווית ---------- */
+function sldSvg(){var L=loads(),C0=P.circuits,n=C0.length,W=Math.max(420,110*n+80),tot=0,ph3=C0.some(function(c){return c.type==='ph3'});C0.forEach(function(c){tot+=L[c.id].va});var I1=tot/230,I3=tot/(Math.sqrt(3)*400);
+  var main=(ph3||I1>40)?'3×'+(I3<=25?25:I3<=40?40:63)+'A':'1×'+(I1<=25?25:40)+'A',K='#13233d',s='<svg xmlns="http://www.w3.org/2000/svg" width="'+W+'" height="400" viewBox="0 0 '+W+' 400" font-family="Heebo,Arial,sans-serif" font-size="12" fill="'+K+'">';
+  s+='<text x="'+(W/2)+'" y="18" text-anchor="middle" font-weight="800" font-size="15">סכמה חד־קווית · '+esc(P.name)+'</text><line x1="'+(W/2)+'" y1="28" x2="'+(W/2)+'" y2="60" stroke="'+K+'" stroke-width="3"/><text x="'+(W/2+8)+'" y="44" font-size="11">הזנה</text>';
+  s+='<rect x="'+(W/2-40)+'" y="60" width="80" height="34" rx="5" fill="#fff" stroke="'+K+'" stroke-width="2.5"/><text x="'+(W/2)+'" y="76" text-anchor="middle" font-weight="800">מפסק ראשי</text><text x="'+(W/2)+'" y="89" text-anchor="middle" direction="ltr">'+main+'</text>';
+  var y=94;if(P.rcd!==0){s+='<line x1="'+(W/2)+'" y1="94" x2="'+(W/2)+'" y2="112" stroke="'+K+'" stroke-width="3"/><rect x="'+(W/2-40)+'" y="112" width="80" height="34" rx="5" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2.5"/><text x="'+(W/2)+'" y="128" text-anchor="middle" font-weight="800">ממסר פחת</text><text x="'+(W/2)+'" y="141" text-anchor="middle" direction="ltr">30mA '+(ph3?'4P':'2P')+'</text>';y=146}
+  s+='<line x1="'+(W/2)+'" y1="'+y+'" x2="'+(W/2)+'" y2="170" stroke="'+K+'" stroke-width="3"/><line x1="40" y1="170" x2="'+(W-40)+'" y2="170" stroke="'+K+'" stroke-width="6"/><text x="44" y="164" font-size="11">פס צבירה</text>';
+  C0.forEach(function(c,i){var x=40+(W-80)*(n===1?.5:(i/(n-1||1))),l=L[c.id];if(n>1)x=60+i*((W-120)/(n-1));s+='<line x1="'+x+'" y1="170" x2="'+x+'" y2="200" stroke="'+K+'" stroke-width="2.5"/><rect x="'+(x-22)+'" y="200" width="44" height="38" rx="5" fill="#fff" stroke="'+c.col+'" stroke-width="3"/><text x="'+x+'" y="216" text-anchor="middle" font-weight="800" direction="ltr">'+c.A+'A</text><text x="'+x+'" y="231" text-anchor="middle" font-size="10" direction="ltr">'+(c.type==='ph3'?'3P':'1P')+'</text>'+
+    '<line x1="'+x+'" y1="238" x2="'+x+'" y2="300" stroke="'+c.col+'" stroke-width="3"/><text x="'+(x+4)+'" y="270" font-size="10" direction="ltr">'+(c.type==='ph3'?'5×':'3×')+c.mm+'</text><text x="'+x+'" y="318" text-anchor="middle" font-weight="800">'+esc(c.name)+'</text><text x="'+x+'" y="334" text-anchor="middle" font-size="11">'+l.n+' נק׳ · '+l.va+'VA</text><text x="'+x+'" y="349" text-anchor="middle" font-size="11" direction="ltr">'+(c.type==='ph3'?(l.va/(Math.sqrt(3)*400)):(l.va/230)).toFixed(1)+'A</text>'});
+  s+='<text x="'+(W/2)+'" y="388" text-anchor="middle" font-size="11" fill="#5b6f8a">סה״כ מותקן '+(tot/1000).toFixed(1)+' kVA · כלי לימוד, לא תכנון מאושר</text></svg>';return s}
+function openSLD(){openSheet('סכמה חד־קווית של הלוח','<div class="sld">'+sldSvg()+'</div><div class="row"><button class="btn sm" type="button" id="sldDl">⬇️ שמירת הסכמה (SVG)</button></div><p class="ci"><small>נבנית אוטומטית מהמעגלים: מפסק ראשי, ממסר פחת ומאמ״ת לכל מעגל עם חתך הכבל והעומס.</small></p>');
+  $('#sldDl').onclick=function(){dl(new Blob([sldSvg()],{type:'image/svg+xml'}),(P.name||'plan')+' - סכמה.svg')}}
+/* ---------- תצוגת תלת־ממד (Canvas, בלי ספריות, עובד גם בלי אינטרנט) ---------- */
+var V3=null;
+function open3D(){if(!P)return;closeSheet();simRun();V3={yaw:-0.62,pitch:0.82,zoom:1,low:false,cab:true,auto:true,raf:0};var o=$('#v3');o.hidden=false;
+  $$('#v3 [data-v]').forEach(function(b){b.classList.toggle('on',b.dataset.v==='cab')});build3D();loop3D()}
+function close3D(){if(!V3)return;cancelAnimationFrame(V3.raf);V3=null;$('#v3').hidden=true;if(mode!=='sim')SIM=null;draw()}
+function build3D(){var WH=P.set.wh||270,hw=V3.low?110:WH,G={floor:[],faces:[],sprites:[],lines:[],labels:[]},seen={};
+  var wall=function(x1,y1,x2,y2,t,dark){var k=[Math.round(x1),Math.round(y1),Math.round(x2),Math.round(y2)],kk=(k[0]<k[2]||(k[0]===k[2]&&k[1]<k[3]))?k.join():[k[2],k[3],k[0],k[1]].join();if(seen[kk])return;seen[kk]=1;
+    G.faces.push({p:[[x1,y1,0],[x2,y2,0],[x2,y2,hw],[x1,y1,hw]],ang:Math.atan2(y2-y1,x2-x1),dark:dark});G.lines.push({p:[[x1,y1,hw],[x2,y2,hw]],col:'rgba(40,55,80,.9)',w:Math.max(2,(t||10)/6)})};
+  P.rooms.forEach(function(r){G.floor.push({p:[[r.x,r.y,0],[r.x+r.w,r.y,0],[r.x+r.w,r.y+r.h,0],[r.x,r.y+r.h,0]],fill:r.type==='מטבח'?'#f3e2bd':(r.type==='חדר רחצה'||r.type==='שירותים')?'#c9e3f7':r.type==='מרפסת'?'#d9e7d0':'#e6eaf0'});G.labels.push({p:[r.x+r.w/2,r.y+r.h/2,2],t:r.name});
+    wall(r.x,r.y,r.x+r.w,r.y,10);wall(r.x+r.w,r.y,r.x+r.w,r.y+r.h,10);wall(r.x+r.w,r.y+r.h,r.x,r.y+r.h,10);wall(r.x,r.y+r.h,r.x,r.y,10)});
+  (P.walls||[]).forEach(function(w){for(var i=1;i<w.pts.length;i++)wall(w.pts[i-1][0],w.pts[i-1][1],w.pts[i][0],w.pts[i][1],w.t,1);if(w.cl&&w.pts.length>2)wall(w.pts[w.pts.length-1][0],w.pts[w.pts.length-1][1],w.pts[0][0],w.pts[0][1],w.t,1)});
+  P.items.forEach(function(it){var s=SM[it.t];if(!s||!LV(layIt(it)))return;var cc=C(it.c),h=Math.min(hgt(it),hw-4);if(s.k==='arch'&&(it.t==='door'||it.t==='win'))return;
+    G.sprites.push({p:[it.x,it.y,h],col:s.k==='arch'?'#cbd5e1':s.k==='panel'?'#e53935':cc?cc.col:'#64748b',k:s.k,lit:!!(SIM&&SIM.lit[it.id]),big:s.k==='arch'})});
+  if(V3.cab)P.cables.forEach(function(c){var a=I(c.a),b=I(c.b);if(!a||!b)return;var cc=C(c.c),Hc=hw-15,ha=Math.min(hgt(a),hw-4),hb=Math.min(hgt(b),hw-4);G.lines.push({p:[[a.x,a.y,ha],[a.x,a.y,Hc],[b.x,b.y,Hc],[b.x,b.y,hb]],col:cc?cc.col:'#888',w:3,live:!!(SIM&&SIM.live[c.id])})});
+  var xs=[],ys=[];G.floor.concat(G.faces).forEach(function(f){f.p.forEach(function(q){xs.push(q[0]);ys.push(q[1])})});G.sprites.forEach(function(s){xs.push(s.p[0]);ys.push(s.p[1])});if(!xs.length){xs=[0,500];ys=[0,500]}
+  var x0=Math.min.apply(null,xs),x1=Math.max.apply(null,xs),y0=Math.min.apply(null,ys),y1=Math.max.apply(null,ys);G.c=[(x0+x1)/2,(y0+y1)/2,hw/3];G.size=Math.max(x1-x0,y1-y0,300);G.box=[x0,y0,x1,y1];V3.G=G}
+function loop3D(){if(!V3)return;if(V3.auto)V3.yaw+=0.0035;draw3D();V3.raf=requestAnimationFrame(loop3D)}
+function draw3D(){var cv=$('#v3c'),G=V3.G,dpr=Math.min(2,window.devicePixelRatio||1),W=cv.clientWidth,H=cv.clientHeight;if(cv.width!==Math.round(W*dpr)||cv.height!==Math.round(H*dpr)){cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr)}
+  var x=cv.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);x.clearRect(0,0,W,H);
+  var cy=Math.cos(V3.yaw),sy=Math.sin(V3.yaw),cp=Math.cos(V3.pitch),sp=Math.sin(V3.pitch),dist=G.size*1.55,F=Math.min(W,H)*1.05*V3.zoom;
+  var pr=function(q){var rx=q[0]-G.c[0],ry=q[1]-G.c[1],rz=q[2]-G.c[2],x1=rx*cy-ry*sy,y1=rx*sy+ry*cy,up=-y1*sp+rz*cp,zc=dist-y1*cp-rz*sp;if(zc<20)zc=20;return [W/2+x1*F/zc,H/2-up*F/zc+H*0.05,zc]};
+  /* צל בסיס */
+  var b=G.box,m=40,bp=[[b[0]-m,b[1]-m,0],[b[2]+m,b[1]-m,0],[b[2]+m,b[3]+m,0],[b[0]-m,b[3]+m,0]].map(pr);x.beginPath();bp.forEach(function(q,i){i?x.lineTo(q[0],q[1]):x.moveTo(q[0],q[1])});x.closePath();x.fillStyle='rgba(4,10,20,.45)';x.fill();
+  var poly=function(pts,fill,stroke,lw){x.beginPath();pts.forEach(function(q,i){i?x.lineTo(q[0],q[1]):x.moveTo(q[0],q[1])});x.closePath();if(fill){x.fillStyle=fill;x.fill()}if(stroke){x.strokeStyle=stroke;x.lineWidth=lw||1;x.stroke()}};
+  G.floor.map(function(f){var P2=f.p.map(pr);return {P:P2,d:P2.reduce(function(a,q){return a+q[2]},0)/P2.length,f:f}}).sort(function(a,b){return b.d-a.d}).forEach(function(o){poly(o.P,o.f.fill,'rgba(90,110,140,.5)',1)});
+  G.labels.forEach(function(l){var q=pr(l.p);x.font='800 '+Math.max(10,Math.min(16,F/q[2]*22))+'px Heebo,sans-serif';x.textAlign='center';x.fillStyle='rgba(60,80,110,.75)';x.fillText(l.t,q[0],q[1])});
+  var D=[];G.faces.forEach(function(f){var P2=f.p.map(pr);var sh=0.72+0.28*Math.abs(Math.cos(f.ang-V3.yaw-0.6));D.push({k:'f',P:P2,d:P2.reduce(function(a,q){return a+q[2]},0)/4,sh:sh,dark:f.dark})});
+  G.sprites.forEach(function(s){var q=pr(s.p);D.push({k:'s',q:q,d:q[2]-1,s:s})});
+  G.lines.forEach(function(l){var P2=l.p.map(pr);for(var i=1;i<P2.length;i++)D.push({k:'l',a:P2[i-1],b:P2[i],d:(P2[i-1][2]+P2[i][2])/2-.5,l:l})});
+  D.sort(function(a,b){return b.d-a.d}).forEach(function(o){
+    if(o.k==='f'){var c=Math.round(225*o.sh),c2=Math.round(232*o.sh),c3=Math.round(244*o.sh);poly(o.P,o.dark?'rgba('+Math.round(c*.86)+','+Math.round(c2*.88)+','+Math.round(c3*.92)+',.86)':'rgba('+c+','+c2+','+c3+','+(V3.low?.9:.62)+')','rgba(70,90,125,.55)',1)}
+    else if(o.k==='l'){x.beginPath();x.moveTo(o.a[0],o.a[1]);x.lineTo(o.b[0],o.b[1]);x.strokeStyle=o.l.col;x.lineWidth=o.l.live?o.l.w+2:o.l.w;x.globalAlpha=o.l.live===false&&SIM&&V3.simOn?.35:1;x.lineCap='round';x.stroke();x.globalAlpha=1}
+    else{var s=o.s,r=Math.max(2.5,F/o.q[2]*(s.big?26:9));if(s.lit){var g=x.createRadialGradient(o.q[0],o.q[1],0,o.q[0],o.q[1],r*6);g.addColorStop(0,'rgba(255,240,150,.95)');g.addColorStop(.25,'rgba(255,220,90,.45)');g.addColorStop(1,'rgba(255,210,60,0)');x.fillStyle=g;x.beginPath();x.arc(o.q[0],o.q[1],r*6,0,7);x.fill()}
+      x.beginPath();if(s.big)x.rect(o.q[0]-r,o.q[1]-r*.5,r*2,r);else x.arc(o.q[0],o.q[1],r,0,7);x.fillStyle=s.lit?'#FFF59D':s.col;x.fill();x.lineWidth=1.5;x.strokeStyle='rgba(255,255,255,.85)';x.stroke()}})}
+(function(){var cv=$('#v3c'),pts={},pin=null,last=null,lt=0;
+  cv.addEventListener('pointerdown',function(e){if(!V3)return;V3.auto=false;cv.setPointerCapture(e.pointerId);pts[e.pointerId]=[e.clientX,e.clientY];var k=Object.keys(pts);if(k.length===2){var a=pts[k[0]],b=pts[k[1]];pin={d:Math.hypot(a[0]-b[0],a[1]-b[1]),z:V3.zoom}}last=[e.clientX,e.clientY];var n=Date.now();if(n-lt<300){V3.yaw=-0.62;V3.pitch=0.82;V3.zoom=1}lt=n});
+  cv.addEventListener('pointermove',function(e){if(!V3||!pts[e.pointerId])return;pts[e.pointerId]=[e.clientX,e.clientY];var k=Object.keys(pts);
+    if(k.length===2&&pin){var a=pts[k[0]],b=pts[k[1]];V3.zoom=Math.max(.35,Math.min(4,pin.z*Math.hypot(a[0]-b[0],a[1]-b[1])/pin.d));return}
+    if(last){V3.yaw+=(e.clientX-last[0])*0.008;V3.pitch=Math.max(0.12,Math.min(1.52,V3.pitch+(e.clientY-last[1])*0.006));last=[e.clientX,e.clientY]}});
+  var up=function(e){delete pts[e.pointerId];if(Object.keys(pts).length<2)pin=null;last=null};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+  cv.addEventListener('wheel',function(e){if(!V3)return;e.preventDefault();V3.auto=false;V3.zoom=Math.max(.35,Math.min(4,V3.zoom*(e.deltaY<0?1.1:.9)))},{passive:false});
+  $('#v3').addEventListener('click',function(e){var b=e.target.closest('[data-v]');if(!b||!V3)return;var v=b.dataset.v;
+    if(v==='x'){close3D();return}if(v==='low'){V3.low=!V3.low;b.classList.toggle('on',V3.low)}else if(v==='cab'){V3.cab=!V3.cab;b.classList.toggle('on',V3.cab)}else if(v==='top'){V3.pitch=1.52;V3.auto=false}else if(v==='rot'){V3.auto=!V3.auto}
+    else if(v==='sim'){V3.simOn=!V3.simOn;b.classList.toggle('on',V3.simOn);if(V3.simOn){P.items.forEach(function(it){if(SM[it.t]&&SM[it.t].k==='switch')it.on=true})}else P.items.forEach(function(it){if(SM[it.t]&&SM[it.t].k==='switch')it.on=false});simRun();persist()}
+    build3D()})})();
+/* ---------- תפריט: פריטים נוספים ---------- */
+function cadMenuHtml(){var u=P.under||P.dxf;return '<div class="ci"><b>🧊 תלת־ממד ו־AutoCAD</b><div class="row"><button class="btn sm" type="button" id="m3d">🧊 תצוגת תלת־ממד</button><button class="btn sm" type="button" id="mDxf">📐 ייצוא DXF ל־AutoCAD</button>'+
+  '<label class="btn sm sec" style="position:relative;overflow:hidden">📂 ייבוא DXF<input type="file" id="mDxfIn" accept=".dxf" style="position:absolute;inset:0;opacity:0"></label>'+
+  '<label class="btn sm sec" style="position:relative;overflow:hidden">🖼️ תוכנית רקע מתמונה<input type="file" id="mImg" accept="image/*" style="position:absolute;inset:0;opacity:0"></label></div>'+
+  (u?'<div class="row"><button class="btn sm sec" type="button" id="mCal">📏 כיול קנ״מ</button><button class="btn sm sec" type="button" id="mUx10">×10</button><button class="btn sm sec" type="button" id="mUd10">÷10</button><button class="btn sm sec" type="button" id="mUdel" style="color:var(--r)">🗑️ הסרת הרקע</button></div>'+(P.under?'<label style="display:block;margin-top:8px;font-size:13px">שקיפות תמונת הרקע<input type="range" id="mUop" min="0.1" max="1" step="0.05" value="'+(P.under.op==null?.5:P.under.op)+'" style="width:100%"></label>':''):'')+'</div>'+
+  '<div class="ci"><b>📋 מסמכים</b><div class="row"><button class="btn sm sec" type="button" id="mBom">📋 כתב כמויות</button><button class="btn sm sec" type="button" id="mSld">⚡ סכמה חד־קווית</button><button class="btn sm sec" type="button" id="mLay">🗂️ שכבות</button><button class="btn sm sec" type="button" id="mCmdH">⌨️ פקודות</button></div></div>'+
+  '<div class="ci"><b>🏷️ טבלת כותרת להדפסה</b><div class="fr"><label>כתובת</label><input id="mtA" value="'+esc(P.meta.addr||'')+'" placeholder="רחוב, עיר"><label>מתכנן/ת</label><input id="mtD" value="'+esc(P.meta.des||'')+'" placeholder="שם החניך/ה"><label>גובה קיר (ס״מ)</label><input id="mtH" type="number" value="'+(P.set.wh||270)+'"></div></div>'}
+function cadMenu(){var on=function(id,f){var e=$(id);if(e)e.onclick=f};on('#m3d',open3D);on('#mDxf',dxfOut);on('#mBom',openBOM);on('#mSld',openSLD);on('#mLay',openLayers);on('#mCmdH',function(){runCmd('help')});
+  on('#mCal',function(){closeSheet();CAL=null;setMode('cal')});on('#mUx10',function(){snap();scaleUnder(10,0,0);changed();fit()});on('#mUd10',function(){snap();scaleUnder(.1,0,0);changed();fit()});on('#mUdel',function(){if(!confirm('להסיר את תוכנית הרקע?'))return;snap();delete P.under;delete P.dxf;changed();openMenu()});
+  var op=$('#mUop');if(op)op.oninput=function(){P.under.op=+this.value;persist();draw()};
+  var di=$('#mDxfIn');if(di)di.onchange=function(){var f=this.files[0];if(!f)return;var fr=new FileReader();fr.onload=function(){var r=dxfIn(String(fr.result||''));closeSheet();if(!r){toast('לא נמצאו קווים בקובץ (נתמכים LINE, POLYLINE, LWPOLYLINE, ARC, CIRCLE)');return}toast('יובאו '+r.n+' קווים · '+r.w+'×'+r.h+' מ׳'+(r.k!==1?' (הומר מ־'+(r.k===100?'מטרים':'מילימטרים')+')':''));cmdLog('DXFIN: '+r.n+' קווים')};fr.readAsText(f)};
+  var ii=$('#mImg');if(ii)ii.onchange=function(){var f=this.files[0];if(f)imgIn(f)};
+  [['#mtA','addr'],['#mtD','des']].forEach(function(x){var e=$(x[0]);if(e)e.oninput=function(){P.meta[x[1]]=this.value;persist()}});var hh=$('#mtH');if(hh)hh.onchange=function(){P.set.wh=Math.max(200,Math.min(500,+this.value||270));persist()}}
 
 /* ===================== פתיח ===================== */
 (function(){var el=$('#intro'),done=false;function end(){if(done)return;done=true;el.classList.add('out');setTimeout(function(){el.remove()},600)}
@@ -593,11 +922,14 @@ var TS=[
  {sel:'#cv',ic:'✋',t:'השרטוט',p:'גוררים עם אצבע אחת כדי לזוז, וצובטים בשתי אצבעות כדי להגדיל ולהקטין. הכפתור ⤢ מחזיר את כל התוכנית למסך.',hand:1},
  {sel:'[data-m="room"]',ic:'⬜',t:'חדרים',p:'בוחרים "חדר" וגוררים על השרטוט. אחר כך מקישים על החדר וקובעים את הסוג שלו (מטבח, חדר רחצה…). הסוג קובע אילו תקנות חלות עליו.'},
  {sel:'[data-m="sym"]',ic:'🔌',t:'סמלים',p:'שקעים, מפסקים, תאורה ומכשירים בסמלים תקניים. בוחרים סמל, ואז כל הקשה על השרטוט ממקמת עוד אחד. הקשה על סמל במצב "בחירה" פותחת את המאפיינים שלו.'},
+ {sel:'[data-m="wall"]',ic:'🧱',t:'קירות, מידות וטקסט',p:'כמו ב־AutoCAD: "קיר" מצייר קירות בנקודות (עם הצמדה לרשת, לנקודות ולאורתו), "מידה" מוסיף קו מידה, "מדידה" מודד מרחק ו"טקסט" מוסיף הערה. "שכבות" מסתיר או נועל קבוצות.'},
  {sel:'[data-m="wire"]',ic:'〰️',t:'חיווט',p:'מקישים על הלוח ואז על הנקודות לפי הסדר. כל כבל נצבע בצבע המעגל. בתאורה החיבור הוא לוח ← מפסק ← נורה.'},
  {sel:'[data-p="circ"]',ic:'🎨',t:'מעגלים',p:'לכל מעגל קובעים מאמ״ת, חתך מוליך והגנת פחת. את המעגל הפעיל בוחרים בתחתית השרטוט, לפני שממקמים סמלים או מחווטים.'},
  {sel:'[data-m="sim"]',ic:'💡',t:'הדמיה',p:'מקישים על מפסק ורואים אם הנורה נדלקת. אם היא לא נדלקת, יש טעות בחיווט.'},
  {sel:'[data-p="load"]',ic:'📊',t:'עומסים',p:'כמה הספק וזרם יש בכל מעגל, וכמה אחוז מהמאמ״ת הוא מנצל.'},
  {sel:'[data-p="chk"]',ic:'✅',t:'בדיקה מול התקנות',p:'רשימת שגיאות ואזהרות, כל אחת עם הפניה לתקנה. "להצגה בשרטוט" לוקח אתכם ישר לבעיה.'},
+ {sel:'[data-p="v3"]',ic:'🧊',t:'תלת־ממד',p:'רואים את הדירה בתלת־ממד: קירות, נקודות בגובה האמיתי ותוואי הכבלים. "להדליק" מדליק את כל המפסקים ומראה אילו נורות נדלקות.'},
+ {sel:'#bCmd',ic:'⌨️',t:'שורת פקודות',p:'מקלידים פקודות של AutoCAD: LINE, DIM, MOVE, COPY, ROTATE, ARRAY, ZOOM E, LAYER, 3D, DXFOUT ועוד. HELP מציג את כל הרשימה.'},
  {sel:'#bMenu',ic:'⋯',t:'ביטול, ייצוא ועוד',p:'↶ ↷ מבטלים ומחזירים פעולה. בתפריט ⋯ יש הדפסה ו־PDF עם מקרא, שמירה כתמונה, גודל סמלים, וגם את ההדרכה הזו שוב.'},
  {ic:'🏁',t:'מוכנים!',p:'טיפ: מוסיפים נקודות מאור ושקעים לכל חדר, מחווטים, ולוחצים "בדיקה" שוב ושוב עד שאין שגיאות. בהצלחה! ⚡'}];
 var TI=0;
@@ -621,7 +953,7 @@ $('#hTour').onclick=function(){try{localStorage.removeItem(TK)}catch(e){}if(D.li
 
 /* פתיחה */
 renderHome();
-window.hamamaBack=function(){if(!$('#tour').hidden){endTour();return true}if($('#sh').classList.contains('on')){closeSheet();return true}if(!$('#ed').hidden){persist();P=null;renderHome();return true}return false};
+window.hamamaBack=function(){if(V3){close3D();return true}if(!$('#tour').hidden){endTour();return true}if(!$('#cmdBar').hidden){$('#bCmd').click();return true}if(mode==='wall'&&WD){wallEnd();return true}if($('#sh').classList.contains('on')){closeSheet();return true}if(!$('#ed').hidden){persist();P=null;renderHome();return true}return false};
 })();
 </script>
 </body>
