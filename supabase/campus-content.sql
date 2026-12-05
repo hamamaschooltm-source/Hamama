@@ -23,3 +23,11 @@ create trigger campus_content_keep before update on public.campus_content for ea
 create trigger audit_campus_content after insert or update on public.campus_content for each row execute function public.audit_content();
 insert into public.campus_content(k, v) values ('campus', '{}'::jsonb) on conflict (k) do nothing;
 alter publication supabase_realtime add table public.campus_content;
+
+-- מאגר תמונות וסרטונים לעריכה החיה (migration בשם campus_media_bucket)
+insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
+values ('campus-media', 'campus-media', true, 52428800, array['image/png','image/jpeg','image/webp','image/gif','image/svg+xml','video/mp4','video/webm','video/quicktime'])
+on conflict (id) do update set public = true, file_size_limit = excluded.file_size_limit, allowed_mime_types = excluded.allowed_mime_types;
+create policy "campus media: admin insert" on storage.objects for insert to authenticated with check (bucket_id = 'campus-media' and public.is_admin());
+create policy "campus media: admin update" on storage.objects for update to authenticated using (bucket_id = 'campus-media' and public.is_admin());
+create policy "campus media: admin delete" on storage.objects for delete to authenticated using (bucket_id = 'campus-media' and public.is_admin());

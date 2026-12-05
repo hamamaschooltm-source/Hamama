@@ -809,7 +809,7 @@ function esc(x){return String(x==null?'':x).replace(/[&<>"']/g,function(m){retur
 function dg(p){return String(p||'').replace(/[^\d+]/g,'')}
 function apply(){var box=document.querySelector('#s-emerg .emerg'),note=document.querySelector('#s-emerg .emnote');if(!box)return;
   if(box.dataset.o==null){box.dataset.o=box.innerHTML;if(note)note.dataset.o=note.innerHTML;document.querySelectorAll('a.tl[href^="tel:"]').forEach(function(a){a.dataset.oh=a.getAttribute('href')})}
-  var c=null;try{c=JSON.parse(localStorage.getItem('hamama-content')||'null')}catch(e){}var E=c&&c.v&&c.v.emerg;
+  var c=null;try{if(parent!==window&&parent.__hmPreview)c={v:parent.__hmPreview}}catch(e){}if(!c)try{c=JSON.parse(localStorage.getItem('hamama-content')||'null')}catch(e){}var E=c&&c.v&&c.v.emerg;
   document.querySelectorAll('a.tl[data-oh]').forEach(function(a){a.setAttribute('href',a.dataset.oh)});
   if(!E||!Array.isArray(E.list)||!E.list.length){box.innerHTML=box.dataset.o;if(note)note.innerHTML=note.dataset.o;return}
   box.innerHTML=E.list.filter(function(x){return x&&x.name&&x.phone}).map(function(x){var d=dg(x.phone),w=d.replace(/^\+/,'').replace(/^0/,'972'),
@@ -818,7 +818,7 @@ function apply(){var box=document.querySelector('#s-emerg .emerg'),note=document
   if(note){if(E.note!=null&&String(E.note).trim()){note.hidden=false;note.innerHTML=esc(E.note).replace(/\n/g,'<br>')}else if(E.note!=null){note.hidden=true}else{note.hidden=false;note.innerHTML=note.dataset.o}}
   /* מספרים שהשתנו מתעדכנים גם בהוראות העזרה הראשונה */
   E.list.forEach(function(x){if(!x||!x.id||!DEF[x.id])return;var nd=dg(x.phone);if(!nd||nd===DEF[x.id])return;document.querySelectorAll('a.tl[data-oh="tel:'+DEF[x.id]+'"]').forEach(function(a){a.setAttribute('href','tel:'+nd)})})}
-apply();addEventListener('storage',function(e){if(e.key==='hamama-content')apply()});addEventListener('message',function(e){if(e.data&&e.data.hamama==='resume')apply()});
+apply();addEventListener('storage',function(e){if(e.key==='hamama-content')apply()});addEventListener('hamama-content',apply);addEventListener('message',function(e){if(e.data&&e.data.hamama==='resume')apply()});
 })();
 </script>
 </body>
