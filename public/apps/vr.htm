@@ -831,18 +831,31 @@ plantFaults();simDraw();ref();
 /* =====================================================================
    11. אנשים באים אליך: שליח, אדריכלית, מדריך ולקוח + זרימה נוחה
    ===================================================================== */
-const GR=.5,GX0=-56,GZ0=-62,GW=172,GH=176;
+const GR=.5,GX0=-60,GZ0=-84,GW=310,GH=232;
 function blockedAt(x,z){for(let i=0;i<COL.length;i++){const c=COL[i];if(c.s&&c.s.indexOf(stage)<0)continue;if(Math.abs(x-c.x)<c.w/2+.35&&Math.abs(z-c.z)<c.d/2+.35)return true}return false}
 const cell=(x,z)=>[Math.max(0,Math.min(GW-1,Math.round((x-GX0)/GR))),Math.max(0,Math.min(GH-1,Math.round((z-GZ0)/GR)))];
 const wp=(i,j)=>[GX0+i*GR,0,GZ0+j*GR];
-function freeNear(i,j){for(let r=0;r<12;r++)for(let a=-r;a<=r;a++)for(let b=-r;b<=r;b++){if(Math.max(Math.abs(a),Math.abs(b))!==r)continue;const ii=i+a,jj=j+b;if(ii<0||jj<0||ii>=GW||jj>=GH)continue;const w=wp(ii,jj);if(!blockedAt(w[0],w[2]))return[ii,jj]}return[i,j]}
-function los(a,b){const d=Math.hypot(b[0]-a[0],b[2]-a[2]),n=Math.ceil(d/.25);for(let k=0;k<=n;k++){const x=a[0]+(b[0]-a[0])*k/n,z=a[2]+(b[2]-a[2])*k/n;if(blockedAt(x,z))return false}return true}
-function route(a,b){const s=freeNear.apply(null,cell(a[0],a[2])),g=freeNear.apply(null,cell(b[0],b[2])),key=(i,j)=>j*GW+i,open=[[0,s[0],s[1]]],came={},gs={};gs[key(s[0],s[1])]=0;let found=false,it=0;
-while(open.length&&it++<30000){let bi=0;for(let k=1;k<open.length;k++)if(open[k][0]<open[bi][0])bi=k;const cur=open.splice(bi,1)[0],ci=cur[1],cj=cur[2];if(ci===g[0]&&cj===g[1]){found=true;break}
-for(let dx=-1;dx<=1;dx++)for(let dz=-1;dz<=1;dz++){if(!dx&&!dz)continue;const ni=ci+dx,nj=cj+dz;if(ni<0||nj<0||ni>=GW||nj>=GH)continue;const w=wp(ni,nj);if(blockedAt(w[0],w[2]))continue;
-const ng=gs[key(ci,cj)]+(dx&&dz?1.41:1),k2=key(ni,nj);if(gs[k2]===undefined||ng<gs[k2]){gs[k2]=ng;came[k2]=[ci,cj];open.push([ng+Math.hypot(g[0]-ni,g[1]-nj),ni,nj])}}}
-if(!found)return[[a[0],0,a[2]],[b[0],0,b[2]]];let pth=[],c=g;while(c&&!(c[0]===s[0]&&c[1]===s[1])){pth.push(wp(c[0],c[1]));c=came[key(c[0],c[1])]}pth.push([a[0],0,a[2]]);pth.reverse();
-const out=[pth[0]];let k=0;while(k<pth.length-1){let j=pth.length-1;while(j>k+1&&!los(pth[k],pth[j]))j--;out.push(pth[j]);k=j}return out}
+/* מפת תפוסה מהירה: קירות, חפצים ומים. נבנית מחדש כשמשהו השתנה */
+let OCC=null,OCCk='',OCCt=0;
+function occ(){const now=performance.now(),k=COL.length+':'+stage;if(OCC&&k===OCCk&&now-OCCt<5000)return OCC;OCCk=k;OCCt=now;const O=new Uint8Array(GW*GH);
+ const W=window.__walk;if(W)for(let j=0;j<GH;j++)for(let i=0;i<GW;i++){const x=GX0+i*GR,z=GZ0+j*GR,q=W(x,z,-999,-999);if(!(q[0]===x&&q[1]===z))O[j*GW+i]=1}
+ for(let n=0;n<COL.length;n++){const c=COL[n];if(!c.w||!c.d)continue;if(c.s&&c.s.indexOf(stage)<0)continue;const i0=Math.max(0,Math.ceil((c.x-c.w/2-.35-GX0)/GR)),i1=Math.min(GW-1,Math.floor((c.x+c.w/2+.35-GX0)/GR)),j0=Math.max(0,Math.ceil((c.z-c.d/2-.35-GZ0)/GR)),j1=Math.min(GH-1,Math.floor((c.z+c.d/2+.35-GZ0)/GR));for(let j=j0;j<=j1;j++)for(let i=i0;i<=i1;i++)O[j*GW+i]=1}
+ return OCC=O}
+const occAt=(i,j)=>occ()[j*GW+i]===1;
+function freeNear(i,j){const O=occ();for(let r=0;r<16;r++)for(let a=-r;a<=r;a++)for(let b=-r;b<=r;b++){if(Math.max(Math.abs(a),Math.abs(b))!==r)continue;const ii=i+a,jj=j+b;if(ii<0||jj<0||ii>=GW||jj>=GH)continue;if(!O[jj*GW+ii])return[ii,jj]}return[i,j]}
+function los(a,b){const d=Math.hypot(b[0]-a[0],b[2]-a[2]),n=Math.ceil(d/.25);for(let k=0;k<=n;k++){const x=a[0]+(b[0]-a[0])*k/n,z=a[2]+(b[2]-a[2])*k/n;const c=cell(x,z);if(occAt(c[0],c[1]))return false}return true}
+function route(a,b){const O=occ(),s=freeNear.apply(null,cell(a[0],a[2])),g=freeNear.apply(null,cell(b[0],b[2])),N=GW*GH,sk=s[1]*GW+s[0],gk=g[1]*GW+g[0];
+ const gs=new Float32Array(N).fill(1e9),came=new Int32Array(N).fill(-1),cl=new Uint8Array(N),H=[],hv=[];
+ const push=(k,f)=>{H.push(k);hv.push(f);let i=H.length-1;while(i>0){const p=(i-1)>>1;if(hv[p]<=hv[i])break;[H[p],H[i]]=[H[i],H[p]];[hv[p],hv[i]]=[hv[i],hv[p]];i=p}};
+ const pop=()=>{const k=H[0],L=H.length-1;H[0]=H[L];hv[0]=hv[L];H.pop();hv.pop();let i=0;for(;;){const l=2*i+1,r=l+1;let m=i;if(l<H.length&&hv[l]<hv[m])m=l;if(r<H.length&&hv[r]<hv[m])m=r;if(m===i)break;[H[m],H[i]]=[H[i],H[m]];[hv[m],hv[i]]=[hv[i],hv[m]];i=m}return k};
+ gs[sk]=0;push(sk,0);let found=false,it=0;const gi=g[0],gj=g[1];
+ while(H.length&&it++<45000){const k=pop();if(cl[k])continue;cl[k]=1;if(k===gk){found=true;break}const ci=k%GW,cj=(k/GW)|0;
+  for(let dz=-1;dz<=1;dz++)for(let dx=-1;dx<=1;dx++){if(!dx&&!dz)continue;const ni=ci+dx,nj=cj+dz;if(ni<0||nj<0||ni>=GW||nj>=GH)continue;const k2=nj*GW+ni;if(O[k2]||cl[k2])continue;
+   if(dx&&dz&&(O[cj*GW+ni]||O[nj*GW+ci]))continue;const ng=gs[k]+(dx&&dz?1.414:1);if(ng<gs[k2]){gs[k2]=ng;came[k2]=k;push(k2,ng+Math.hypot(gi-ni,gj-nj))}}}
+ if(!found)return[[a[0],0,a[2]],[b[0],0,b[2]]];const pth=[];let c=gk;while(c!==-1&&c!==sk){pth.push(wp(c%GW,(c/GW)|0));c=came[c]}pth.push([a[0],0,a[2]]);pth.reverse();
+ if(pth.length)pth[pth.length-1]=[b[0],0,b[2]];
+ const out=[pth[0]];let k=0;while(k<pth.length-1){let j=pth.length-1;while(j>k+1&&!los(pth[k],pth[j]))j--;out.push(pth[j]);k=j}return out}
+window.__route=route;
 const _pv=new THREE.Vector3();
 function plr(){try{cam.object3D.getWorldPosition(_pv);return{x:_pv.x,z:_pv.z}}catch(e){return{x:0,z:0}}}
 /* משימות הליכה: ניגש אל השחקן, מוסר, וחוזר */
@@ -1386,6 +1399,14 @@ const YAW5=t=>{const id=t.id,x=t.p[0];if(['ms','tp','pn','rc','ev2','ev3','ge4',
  if(id==='s2'||id==='s3')return-Math.PI/2;if(id==='fn')return x<0?Math.PI/2:x>8?Math.PI/2:-Math.PI/2;if(/^up/.test(id))return-Math.PI/2;return 0};
 const MODEL_OF={g1:'cablebox',g2:'meter',pn:'board',l1:'lamp',l2:'lamp',l3:'lamp',s1:'socket',s2:'socket',s3:'socket',el:'liftbox',y1:'bollard',y2:'bollard',pp:'pump',rc:'rcd',gr:'earth',fn:'fluke',
  ev1:'coil',ev2:'mcb',ev3:'rcd',ev4:'evse',ev5:'earth',ge1:'engine',ge2:'alternator',ge3:'battery',ge6:'earth',ge4:'ats',ge5:'coil',up1:'ups',up2:'batteries',up3:'mcb',up4:'socketred'};
+Object.assign(MODEL_OF,{f2c:'coil',f2p:'board',f2l1:'lamp',f2l2:'lamp',f2s1:'socket',f2ac:'ac',f2sd:'smoke'});
+MD.ac=function(g,t){ /* מזגן מפוצל (יחידה פנימית) על מעגל ייעודי */
+ B5(g,.82,.26,.2,0,0,0,'#f4f4f2',{r:.35});B5(g,.8,.05,.03,0,-.1,.09,'#dfe3e6',{r:.3});for(let i=0;i<4;i++)B5(g,.74,.006,.02,0,-.115+i*.012,.105,'#9aa3ab');
+ TX5(g,'מזגן',.12,.035,-.3,.06,.101,'#7b8a96',null);const led=S5(g,.009,.33,-.04,.102,'#555');
+ return{upd(s){const on=s.done&&s.mainOn;led.material=mt5(on?'#2ecc71':'#555',{e:on?'#2ecc71':null})},w:.84,h:.3,d:.22}};
+MD.smoke=function(g,t){ /* גלאי עשן בתקרה */
+ C5(g,.075,.035,0,0,0,'#f8f8f6',{r:.4});C5(g,.05,.012,0,-.022,0,'#e6e6e2',{r:.4});const led=S5(g,.008,.03,-.03,0,'#555');for(let i=0;i<6;i++)B5(g,.004,.01,.03,Math.cos(i)*.06,-.02,Math.sin(i)*.06,'#ccc');
+ return{upd(s){const on=s.done&&s.mainOn;led.material=mt5(on?'#e74c3c':'#555',{e:on?'#e74c3c':null})},w:.18,h:.08,d:.18}};
 const RATE={ev2:'C32',up3:'C16'},RCDT={rc:['30mA','RCD 40A'],ev3:['30mA','RCD 40A A']};
 /* הסתרת הריבוע: נשאר כאזור פגיעה בלתי נראה (גם גדול יותר, להקל על הכוונה) */
 function ghost(box,w,h,d){try{box.setAttribute('material',{opacity:0,transparent:true,depthWrite:false});if(w){box.setAttribute('width',w);box.setAttribute('height',h);box.setAttribute('depth',d)}}catch(e){}}
@@ -2636,7 +2657,7 @@ setTimeout(()=>{try{
  (function mkCells(){for(let x=-24;x<=24;x+=8){[-56.5,-69.5].forEach(z=>GOV.cells.push({land:'n',x:x,z:z,used:Math.abs(x)<3&&z===-56.5?'road':null}))}
   for(let z=-24;z<=4;z+=7){[63,77].forEach(x=>GOV.cells.push({land:'e',x:x,z:z,used:Math.abs(z+10)<3&&x===63?'road':null}))}})();
  const inR=(r,x,z)=>x>=r.x0&&x<=r.x1&&z>=r.z0&&z<=r.z1;
- window.__walk=(nx,nz,ox,oz)=>{const okp=(x,z)=>(x>=-49&&x<=30&&z>=-38&&z<=24)||Object.values(LAND).some(l=>l.on&&(inR(l.br,x,z)||inR(l.box,x,z)));
+ window.__walk=(nx,nz,ox,oz)=>{const inE=(x,z,cx,cz,rx,rz)=>((x-cx)/rx)*((x-cx)/rx)+((z-cz)/rz)*((z-cz)/rz)<=1;const okp=(x,z)=>inE(x,z,0,-12,55,37.2)||Object.values(LAND).some(l=>l.on&&(inR(l.br,x,z)||inR(l.box,x,z)||inE(x,z,l.cx,l.cz,l.rx+3.4,l.rz+3.4)))||(LAND.e.on&&inE(x,z,56.5,-10,8.6,8));
   if(okp(nx,nz))return[nx,nz];if(okp(nx,oz))return[nx,oz];if(okp(ox,nz))return[ox,nz];return[ox,oz]};
  const sand=()=>({shader:'standard',color:'#e8d6a2',roughness:1});
  /* עומק: היבשות החדשות יושבות מעל הים שאין בו חור, ובמרחק עלולות "לשקוע" בו. polygonOffset מקדם אותן, ו־renderOrder מוציא אותן מאיחוד הגאומטריה */
@@ -3357,7 +3378,7 @@ const STK17=new WeakMap();
 function stuckTick(){const t=performance.now();VIL.forEach(v=>{const h=v.h;if(!h||h.__pin||v.__pin||v.sl||v.sit||h.object3D.visible===false)return;const c=h.components&&h.components.walker;if(!c||!c.P||c.data.mode!=='walk'||!(c.data.sp>0)||(h.hold17&&h.hold17>t))return;
   const o=h.object3D.position,q=c.P[c.i];if(!q)return;const d=Math.hypot(q[0]-o.x,q[2]-o.z);let s=STK17.get(h);if(!s){s={x:o.x,z:o.z,t:t,n:0};STK17.set(h,s);return}
   if(d<.35||Math.hypot(o.x-s.x,o.z-s.z)>.25){s.x=o.x;s.z=o.z;s.t=t;s.n=0;return}
-  if(t-s.t>5000){s.t=t;s.n++;if(s.n===1&&v.last){RQ.push([v,v.last[0],v.last[1]])}else{const f=freeNear.apply(null,cell(o.x,o.z)),w=wp(f[0],f[1]);o.x=w[0];o.z=w[2];c.i=(c.i+1)%c.P.length;s.n=0}}})}
+  if(t-s.t>5000){s.t=t;s.n++;if(s.n===1&&v.last){RQ.push([v,v.last[0],v.last[1]])}else{try{const r=route([o.x,0,o.z],q);if(r.length>2){c.P.splice(c.i,0,...r.slice(1,-1));h.hold17=t+700}else c.i=(c.i+1)%c.P.length}catch(e){c.i=(c.i+1)%c.P.length}s.n=0}}})}
 setInterval(()=>{try{stuckTick()}catch(e){}},1500);
 /* ---- ה. שיחות בין דמויות: עצירה, פנייה זו לזו ודיאלוג מקצועי ---- */
 const WORK17={cop:'סיירתי בנמל ובשכונה, הכול שקט',fire:'בדקתי את מטפי הכיבוי ואת ברזי המים',doctor:'יש תור מסודר במרפאה והמכשירים עובדים',nurse:'הכנתי תרופות ובדקתי את הגיבוי של המרפאה',teacher:'הילדים למדו היום על בטיחות בחשמל',farm:'הירקות בחממה צומחים יפה',fisher:'הים רגוע ותפסתי דגים טריים',cook:'אני מכין מרק דגים וירקות למחנה',shop:'הבגדים החדשים הגיעו היום',trader:'הספינה מביאה סחורה מחר',sport:'יש אימון במגרש בערב',kid:'אנחנו משחקים כדורגל!',elder:'פעם לא היה כאן חשמל בכלל',generic:'קצת עובד וקצת נח, והאי מתפתח'};
@@ -5159,6 +5180,34 @@ GR.snap=()=>({hub:GR.hub,carport:GR.carport,v2h:GR.v2h,hubBat:Math.round(GR.hubB
 GR.load=o=>{if(!o)return;if(o.hub)buildHub();if(o.carport)buildCarport();GR.v2h=!!o.v2h;GR.hubBat=o.hubBat!=null?o.hubBat:70;GR.co2=o.co2||0;GR.tips=o.tips||{}};
 if(QA)window.__m26={GR,SIG,buildHub,buildCarport,hubGive,light,INFO};
 }catch(e){console.warn('mod26',e)}})();
+
+/* =====================================================================
+   mod27: עולם אמיתי יותר – משימות קומה 2 מופיעות רק כשיש קומה 2, ודמויות שנתקעות מוצאות דרך אחרת בעצמן
+   ===================================================================== */
+(function(){try{
+/* ---------- א. משימות הקומה השנייה: מוסתרות (ולא לחיצות) עד שהקבלן גומר לבנות ---------- */
+function f2Vis(){const show=!!(window.__F2&&window.__F2.built);(T||[]).forEach(t=>{if(!t.f2||!t.box)return;const g=t.box.parentNode;if(!g)return;if(g.object3D&&g.object3D.visible!==show){g.object3D.visible=show;g.setAttribute('visible',show)}if(g.__f2v===show)return;g.__f2v=show;
+ [g,...g.querySelectorAll('*')].forEach(el=>{if(!el.classList)return;if(show){if(el.__f2i){el.classList.add('interactive');el.__f2i=0}}else if(el.classList.contains('interactive')){el.__f2i=1;el.classList.remove('interactive')}})})}
+/* ---------- ב. דמויות שנתקעות: אחרי כמה שניות בלי התקדמות מחשבות מסלול עוקף ומתחילות ללכת בו ---------- */
+const WD=new WeakMap();let walkers=[],tScan=0;
+function scanW(){walkers=[...document.querySelectorAll('[walker]')]}
+function watch(){const t=performance.now();if(t-tScan>6000){tScan=t;scanW()}
+ const P=(typeof plr==='function')?plr():{x:0,z:0};
+ for(const h of walkers){const c=h.components&&h.components.walker;if(!c||!c.P||!c.P.length||c.data.mode!=='walk'||!(c.data.sp>0))continue;
+  if(h.object3D.visible===false||h.__pin||(h.hold17&&h.hold17>t))continue;
+  const o=h.object3D.position,q=c.P[c.i];if(!q)continue;const d=Math.hypot(q[0]-o.x,q[2]-o.z);
+  let s=WD.get(h);if(!s){WD.set(h,{x:o.x,z:o.z,t:t,n:0});continue}
+  if(d<.4||Math.hypot(o.x-s.x,o.z-s.z)>.3){s.x=o.x;s.z=o.z;s.t=t;continue}
+  if(t-s.t<3200)continue;s.t=t;s.n++;
+  if(Math.hypot(P.x-o.x,P.z-o.z)>60)continue; /* רחוק מהשחקן: לא חשוב, חוסכים חישוב */
+  try{const r=window.__route?window.__route([o.x,0,o.z],[q[0],0,q[2]]):null;
+   if(r&&r.length>2&&s.n<4){const mid=r.slice(1,-1);c.P.splice(c.i,0,...mid);h.hold17=t+500+Math.random()*500;
+    /* מבט קצר לכיוון החדש, כמו אדם שמחפש דרך */
+    try{h.look17=[mid[0][0],mid[0][2]];setTimeout(()=>{try{h.look17=null}catch(e){}},900)}catch(e){}}
+   else{/* אין דרך לנקודה הזו: מוותרים עליה וממשיכים לבאה */c.i=c.run?Math.min(c.P.length-1,c.i+1):(c.i+1)%c.P.length;s.n=0}}catch(e){}}}
+setInterval(()=>{try{f2Vis();watch()}catch(e){if(!watch.e){watch.e=1;console.warn('m27',e)}}},700);
+if(/[?&]qa=1/.test(location.search))window.__m27={watch,f2Vis,scanW};
+}catch(e){console.warn('mod27',e)}})();
 
 /* ===== שכבת תיקוני הקמפוס (מוזרקת בבנייה, בתוך סגירת המשחק). לא משנה את הלוגיקה המקורית ===== */
 try{(function(){
