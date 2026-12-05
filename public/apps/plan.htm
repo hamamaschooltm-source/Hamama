@@ -104,6 +104,62 @@ h2.s{margin:18px 0 8px;font:800 17px/1.2 'Rubik','Heebo',sans-serif}
 .lt th{color:var(--mute);font-weight:700}
 #toast{position:fixed;left:0;right:0;bottom:calc(env(safe-area-inset-bottom,0px) + 80px);margin:auto;width:max-content;max-width:calc(100% - 30px);padding:10px 16px;border-radius:12px;background:#0c1c33;border:1px solid var(--b);font-weight:700;z-index:40;opacity:0;transform:translateY(10px);transition:.22s;pointer-events:none}
 #toast.on{opacity:1;transform:none}
+
+/* פתיח */
+#intro{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:radial-gradient(600px 420px at 50% 40%,rgba(47,134,255,.35),transparent 70%),#050f22;overflow:hidden;transition:opacity .5s,visibility .5s}
+#intro.out{opacity:0;visibility:hidden}
+#intro::before{content:"";position:absolute;inset:-60px;background-image:linear-gradient(rgba(127,182,255,.10) 1px,transparent 1px),linear-gradient(90deg,rgba(127,182,255,.10) 1px,transparent 1px);background-size:30px 30px;animation:gdrift 6s linear infinite;transform:perspective(500px) rotateX(28deg) translateY(60px);transform-origin:50% 100%}
+@keyframes gdrift{to{background-position:0 30px}}
+#intro>*{position:relative}
+.ilogo{width:min(52vw,220px);height:auto;overflow:visible;filter:drop-shadow(0 18px 40px rgba(47,134,255,.5));animation:ilift .9s var(--ease) backwards}
+@keyframes ilift{from{transform:scale(.6) rotate(-8deg);opacity:0}}
+.ilogo .dr{stroke-dasharray:1;stroke-dashoffset:1;animation:idraw .9s var(--ease) forwards}
+@keyframes idraw{to{stroke-dashoffset:0}}
+.ilogo .pp{transform-box:fill-box;transform-origin:center;animation:ipop .45s cubic-bezier(.3,1.7,.5,1) backwards}
+@keyframes ipop{from{transform:scale(0);opacity:0}}
+.ilogo .fl{stroke-dasharray:8 6;animation:iflow .8s linear infinite,ifade .4s 1.15s backwards}
+@keyframes iflow{to{stroke-dashoffset:-28}}
+@keyframes ifade{from{opacity:0}}
+.ilogo .bo{animation:idrop .55s 1.25s cubic-bezier(.3,1.6,.5,1) backwards}
+@keyframes idrop{from{transform:translateY(-90px);opacity:0}}
+.ilogo .gl{animation:iglow 1.6s 1.4s ease-in-out infinite alternate backwards}
+@keyframes iglow{from{opacity:.15}to{opacity:.7}}
+.iflash{position:fixed!important;inset:0;background:radial-gradient(circle at 50% 40%,#fff6b0,rgba(255,210,63,0) 60%);opacity:0;animation:iflash .6s 1.5s ease-out;pointer-events:none}
+@keyframes iflash{30%{opacity:.85}}
+#intro h1{margin:14px 0 0;font:900 clamp(30px,9vw,44px)/1.1 'Rubik','Heebo',sans-serif;letter-spacing:-.5px;animation:iup .6s 1.35s var(--ease) backwards}
+#intro h1 b{color:var(--y);text-shadow:0 0 24px rgba(255,210,63,.5)}
+#intro p{margin:0;color:#a9c4e8;font-weight:600;font-size:15px;text-align:center;padding:0 20px;animation:iup .6s 1.55s var(--ease) backwards}
+@keyframes iup{from{transform:translateY(18px);opacity:0}}
+.ichips{display:flex;gap:8px;margin-top:14px;animation:iup .6s 1.75s var(--ease) backwards}
+.ichips span{padding:5px 12px;border-radius:99px;background:rgba(79,179,255,.14);border:1px solid rgba(79,179,255,.35);font-size:13px;font-weight:700}
+.ibar{width:min(60vw,240px);height:4px;border-radius:9px;background:rgba(255,255,255,.1);margin-top:26px;overflow:hidden}
+.ibar i{display:block;height:100%;width:0;border-radius:9px;background:linear-gradient(90deg,#4FB3FF,#FFD23F);animation:ibar 2.6s .2s var(--ease) forwards}
+@keyframes ibar{to{width:100%}}
+.iskip{position:absolute!important;top:calc(env(safe-area-inset-top,0px) + 14px);left:14px;padding:8px 16px;border-radius:99px;border:1px solid rgba(255,255,255,.25);color:#fff;font-weight:700;background:rgba(255,255,255,.06)}
+@media (prefers-reduced-motion:reduce){#intro *,#intro::before{animation-duration:.01s!important;animation-delay:0s!important}}
+/* הדרכה */
+#tour{position:fixed;inset:0;z-index:60}
+#tour .hole{position:absolute;border-radius:16px;box-shadow:0 0 0 9999px rgba(3,10,22,.74);transition:all .38s var(--ease);pointer-events:none}
+#tour .hole::after{content:"";position:absolute;inset:-6px;border-radius:20px;border:3px solid var(--y);animation:tpulse 1.4s ease-in-out infinite}
+#tour .hole.c::after{display:none}
+@keyframes tpulse{50%{transform:scale(1.05);opacity:.4}}
+#tour .bub{position:absolute;left:12px;right:12px;max-width:440px;margin:0 auto;background:#fff;color:#0b1b33;border-radius:20px;padding:16px 16px 14px;box-shadow:0 18px 50px rgba(0,0,0,.45);transition:top .38s var(--ease),bottom .38s var(--ease);animation:tin .35s var(--ease)}
+@keyframes tin{from{opacity:0;transform:translateY(10px)}}
+#tour .bub .hd{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+#tour .bub .ic{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-size:24px;background:linear-gradient(180deg,#e8f3ff,#cfe4ff);flex:none}
+#tour .bub h4{margin:0;font:900 18px/1.2 'Rubik','Heebo',sans-serif;flex:1}
+#tour .bub .x{color:#6b7f99;font-weight:700;font-size:13px;padding:6px}
+#tour .bub p{margin:0;font-size:15px;line-height:1.55;color:#22324d}
+#tour .ft{display:flex;align-items:center;gap:8px;margin-top:14px}
+#tour .dots{display:flex;gap:5px;flex:1}
+#tour .dots i{width:7px;height:7px;border-radius:9px;background:#cfd9e6;transition:.25s}
+#tour .dots i.on{width:20px;background:#2f86ff}
+#tour .ft button{min-height:40px;padding:0 16px;white-space:nowrap;border-radius:12px;font-weight:800}
+#tour .nx{background:linear-gradient(180deg,#5cc8ff,#2f86ff);color:#031025;box-shadow:0 3px 0 #1b56b0}
+#tour .pv{background:#eef3f9;color:#33465f}
+#tour .hand{position:absolute;font-size:40px;pointer-events:none;filter:drop-shadow(0 4px 8px rgba(0,0,0,.4));animation:thand 2.2s ease-in-out infinite}
+@keyframes thand{0%,100%{transform:translate(30px,0)}50%{transform:translate(-30px,-10px)}}
+.hbtn{display:inline-flex;align-items:center;gap:6px;margin-top:8px;padding:6px 12px;border-radius:99px;background:rgba(79,179,255,.14);border:1px solid rgba(79,179,255,.35);color:#cfe6ff;font-weight:700;font-size:13.5px}
 </style>
 </head>
 <body>
@@ -122,9 +178,30 @@ h2.s{margin:18px 0 8px;font:800 17px/1.2 'Rubik','Heebo',sans-serif}
 <path d="M128 22 104 66h18l-10 36 34-48h-20l14-32z" fill="url(#lpY)" stroke="#5a3200" stroke-width="4" stroke-linejoin="round"/></symbol>
 </defs></svg>
 
+
+<div id="intro" role="dialog" aria-label="פתיח: מתכנן החשמל">
+ <button class="iskip" type="button" id="iSkip">דלג</button>
+ <svg class="ilogo" viewBox="0 0 200 200" aria-hidden="true">
+  <rect class="pp" x="16" y="16" width="168" height="168" rx="38" fill="url(#lpB)" style="animation-delay:.05s"/>
+  <rect x="16" y="16" width="168" height="168" rx="38" fill="none" stroke="#fff" stroke-opacity=".3" stroke-width="5"/>
+  <path d="M40 40V160M60 40V160M80 40V160M100 40V160M120 40V160M140 40V160M160 40V160M40 40H160M40 60H160M40 80H160M40 100H160M40 120H160M40 140H160M40 160H160" stroke="#8fc3ff" stroke-opacity=".3" stroke-width="1.5"/>
+  <path class="dr" pathLength="1" d="M42 48h116v104H42z" fill="none" stroke="#fff" stroke-width="7" stroke-linejoin="round" style="animation-delay:.3s"/>
+  <path class="dr" pathLength="1" d="M100 48v44M100 116v36M42 100h34M118 100h40" stroke="#fff" stroke-width="6" fill="none" style="animation-delay:.65s"/>
+  <circle class="gl" cx="70" cy="74" r="18" fill="#FFE45C"/>
+  <g class="pp" style="animation-delay:.9s"><circle cx="70" cy="74" r="10" fill="#0b2f6b" stroke="#FFD23F" stroke-width="4"/><path d="M63 67l14 14M77 67l-14 14" stroke="#FFD23F" stroke-width="3"/></g>
+  <g class="pp" style="animation-delay:1s"><path d="M132 128a10 10 0 0 1 20 0z" fill="none" stroke="#FFD23F" stroke-width="4"/><path d="M142 128v8" stroke="#FFD23F" stroke-width="4"/></g>
+  <path class="fl" d="M70 84q30 30 62 44" fill="none" stroke="#3DDC84" stroke-width="4"/>
+  <g class="bo"><path d="M128 22 104 66h18l-10 36 34-48h-20l14-32z" fill="url(#lpY)" stroke="#5a3200" stroke-width="4" stroke-linejoin="round"/></g>
+ </svg>
+ <div class="iflash"></div>
+ <h1>מתכנן <b>החשמל</b></h1>
+ <p>שרטוט תוכניות חשמל לפי תקנות החשמל בישראל</p>
+ <div class="ichips"><span>📐 שרטוט</span><span>〰️ חיווט</span><span>✅ בדיקה</span></div>
+ <div class="ibar"><i></i></div>
+</div>
 <!-- מסך הבית -->
 <div id="home"><div class="hw">
- <div class="hero"><svg viewBox="0 0 200 200"><use href="#L-plan"/></svg><div><h1>מתכנן החשמל</h1><p>משרטטים תוכנית חשמל לדירה, מחברים מעגלים, ובודקים אותה מול תקנות החשמל בישראל.</p></div></div>
+ <div class="hero"><svg viewBox="0 0 200 200"><use href="#L-plan"/></svg><div><h1>מתכנן החשמל</h1><p>משרטטים תוכנית חשמל לדירה, מחברים מעגלים, ובודקים אותה מול תקנות החשמל בישראל.</p><button class="hbtn" type="button" id="hTour">▶ איך זה עובד? הדרכה קצרה</button></div></div>
  <button class="btn y" type="button" id="hNew" style="width:100%">＋ תוכנית חדשה</button>
  <h2 class="s">מתחילים מתבנית</h2>
  <div class="tpl" id="tpl"></div>
@@ -159,6 +236,7 @@ h2.s{margin:18px 0 8px;font:800 17px/1.2 'Rubik','Heebo',sans-serif}
  </div>
 </div>
 <div id="sh"><div class="grab"></div><div class="shh"><h3 id="shT"></h3><button class="ib" type="button" id="shX" aria-label="סגירה">✕</button></div><div class="shb" id="shB"></div></div>
+<div id="tour" hidden><div class="hole"></div><div class="bub" role="dialog" aria-live="polite"></div></div>
 <div id="toast" role="status"></div>
 
 <script>
@@ -263,7 +341,7 @@ $('#hNew').onclick=function(){newPlan('תוכנית חדשה',TPL[0].f)};
 
 /* ===================== עורך: ציור ===================== */
 var sv=$('#sv');
-function openEd(){$('#home').hidden=true;$('#ed').hidden=false;$('#pName').value=P.name;if(!P.circ&&P.circuits[0])P.circ=P.circuits[0].id;ub();setMode('sel');fillCirc();requestAnimationFrame(fit)}
+function openEd(){$('#home').hidden=true;$('#ed').hidden=false;$('#pName').value=P.name;if(!P.circ&&P.circuits[0])P.circ=P.circuits[0].id;ub();setMode('sel');fillCirc();requestAnimationFrame(fit);if(!tourDone())setTimeout(startTour,650)}
 $('#pName').addEventListener('input',function(){P.name=this.value||'תוכנית';persist()});
 function C(id){return P.circuits.find(function(c){return c.id===id})}
 function I(id){return P.items.find(function(x){return x.id===id})}
@@ -441,7 +519,8 @@ function exportSvg(){var xs=[],ys=[];P.rooms.forEach(function(r){xs.push(r.x,r.x
   return {svg:'<svg xmlns="http://www.w3.org/2000/svg" viewBox="'+x0+' '+y0+' '+w+' '+h+'" width="'+w+'" height="'+h+'">'+inner+'</svg>',w:w,h:h}}
 function openMenu(){openSheet('ייצוא ועוד','<div class="cl"><button class="btn" type="button" id="mPdf">🖨️ הדפסה / שמירה כ־PDF (עם מקרא וטבלת מעגלים)</button><button class="btn sec" type="button" id="mPng">🖼️ שמירה כתמונה</button>'+
   '<div class="ci"><b>גודל הסמלים</b><input id="mSc" type="range" min="0.6" max="1.8" step="0.1" value="'+(P.scale||1)+'" style="width:100%"></div>'+
-  '<button class="btn sec" type="button" id="mHelp">❓ איך משתמשים</button></div>');
+  '<button class="btn y" type="button" id="mTour">▶ הדרכה מודרכת</button><button class="btn sec" type="button" id="mHelp">❓ סיכום הכלים</button></div>');
+  $('#mTour').onclick=function(){closeSheet();setTimeout(startTour,250)};
   $('#mSc').oninput=function(){P.scale=+this.value;changed()};
   $('#mHelp').onclick=function(){openSheet('איך משתמשים','<div class="chk">'+[['⬜','<b>חדר:</b> גוררים על השרטוט כדי לצייר חדר. אחר כך בוחרים את סוג החדר במאפיינים (מטבח, חדר רחצה...).'],['🔌','<b>סמלים:</b> בוחרים סמל ומקישים על השרטוט כדי למקם אותו. הוא משויך למעגל שנבחר למטה.'],['〰️','<b>חיווט:</b> מקישים על הלוח, ואז על כל נקודה לפי הסדר. כל כבל מקבל את צבע המעגל.'],['💡','<b>הדמיה:</b> מקישים על מפסקים ורואים אילו נורות נדלקות. מפסק צריך להיות בין הלוח לנורה בחיווט.'],['🎨','<b>מעגלים:</b> קובעים לכל מעגל מאמ״ת, חתך מוליך והגנת פחת.'],['✅','<b>בדיקה:</b> מקבלים רשימת שגיאות ואזהרות מול תקנות החשמל, עם הפניה לתקנה.']].map(function(x){return '<div class="ck"><i>'+x[0]+'</i><div>'+x[1]+'</div></div>'}).join('')+'</div>')};
   $('#mPng').onclick=function(){var e=exportSvg();if(!e){toast('השרטוט ריק');return}var img=new Image(),k=Math.min(2,2400/Math.max(e.w,e.h)*1.5);img.onload=function(){var c=document.createElement('canvas');c.width=e.w*k;c.height=e.h*k;var x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(img,0,0,c.width,c.height);
@@ -500,9 +579,49 @@ function tap(e){var tg=downT||e.target,w=toW(e.clientX,e.clientY),it=hitIt(tg),r
   if(mode==='sim'){if(it){var o=I(it);if(SM[o.t].k==='switch'){o.on=!o.on;simRun();persist();draw();try{navigator.vibrate&&navigator.vibrate(10)}catch(x){}}}return}
   if(mode==='del'){if(it){delItem(it);return}if(cab){snap();P.cables=P.cables.filter(function(c){return c.id!==cab});changed();return}if(rm){if(!confirm('למחוק את החדר? הסמלים שבתוכו יישארו.'))return;snap();P.rooms=P.rooms.filter(function(r){return r.id!==rm});changed()}}}
 
+
+/* ===================== פתיח ===================== */
+(function(){var el=$('#intro'),done=false;function end(){if(done)return;done=true;el.classList.add('out');setTimeout(function(){el.remove()},600)}
+  var quick=false;try{quick=!!sessionStorage.getItem('hamama-plan-intro');sessionStorage.setItem('hamama-plan-intro','1')}catch(e){}
+  setTimeout(end,quick?1700:3000);el.addEventListener('click',end)})();
+
+/* ===================== הדרכה ===================== */
+var TK='hamama-plan-tour';
+function tourDone(){try{return !!localStorage.getItem(TK)}catch(e){return true}}
+var TS=[
+ {ic:'👋',t:'ברוכים הבאים למתכנן החשמל',p:'כאן משרטטים תוכנית חשמל לדירה, כמו שחשמלאי עושה לפני העבודה: מסמנים נקודות, מחלקים למעגלים ובודקים מול תקנות החשמל. בואו נכיר את הכלים בחצי דקה.'},
+ {sel:'#cv',ic:'✋',t:'השרטוט',p:'גוררים עם אצבע אחת כדי לזוז, וצובטים בשתי אצבעות כדי להגדיל ולהקטין. הכפתור ⤢ מחזיר את כל התוכנית למסך.',hand:1},
+ {sel:'[data-m="room"]',ic:'⬜',t:'חדרים',p:'בוחרים "חדר" וגוררים על השרטוט. אחר כך מקישים על החדר וקובעים את הסוג שלו (מטבח, חדר רחצה…). הסוג קובע אילו תקנות חלות עליו.'},
+ {sel:'[data-m="sym"]',ic:'🔌',t:'סמלים',p:'שקעים, מפסקים, תאורה ומכשירים בסמלים תקניים. בוחרים סמל, ואז כל הקשה על השרטוט ממקמת עוד אחד. הקשה על סמל במצב "בחירה" פותחת את המאפיינים שלו.'},
+ {sel:'[data-m="wire"]',ic:'〰️',t:'חיווט',p:'מקישים על הלוח ואז על הנקודות לפי הסדר. כל כבל נצבע בצבע המעגל. בתאורה החיבור הוא לוח ← מפסק ← נורה.'},
+ {sel:'[data-p="circ"]',ic:'🎨',t:'מעגלים',p:'לכל מעגל קובעים מאמ״ת, חתך מוליך והגנת פחת. את המעגל הפעיל בוחרים בתחתית השרטוט, לפני שממקמים סמלים או מחווטים.'},
+ {sel:'[data-m="sim"]',ic:'💡',t:'הדמיה',p:'מקישים על מפסק ורואים אם הנורה נדלקת. אם היא לא נדלקת, יש טעות בחיווט.'},
+ {sel:'[data-p="load"]',ic:'📊',t:'עומסים',p:'כמה הספק וזרם יש בכל מעגל, וכמה אחוז מהמאמ״ת הוא מנצל.'},
+ {sel:'[data-p="chk"]',ic:'✅',t:'בדיקה מול התקנות',p:'רשימת שגיאות ואזהרות, כל אחת עם הפניה לתקנה. "להצגה בשרטוט" לוקח אתכם ישר לבעיה.'},
+ {sel:'#bMenu',ic:'⋯',t:'ביטול, ייצוא ועוד',p:'↶ ↷ מבטלים ומחזירים פעולה. בתפריט ⋯ יש הדפסה ו־PDF עם מקרא, שמירה כתמונה, גודל סמלים, וגם את ההדרכה הזו שוב.'},
+ {ic:'🏁',t:'מוכנים!',p:'טיפ: מוסיפים נקודות מאור ושקעים לכל חדר, מחווטים, ולוחצים "בדיקה" שוב ושוב עד שאין שגיאות. בהצלחה! ⚡'}];
+var TI=0;
+function startTour(){if($('#ed').hidden)return;closeSheet();setMode('sel');TI=0;$('#tour').hidden=false;showStep()}
+function endTour(){$('#tour').hidden=true;try{localStorage.setItem(TK,'1')}catch(e){}}
+function showStep(){var st=TS[TI],tour=$('#tour'),bub=$('.bub',tour),el=st.sel?$(st.sel):null,inTools=el&&el.closest('.tools');
+  var old=$('.hand',tour);if(old)old.remove();
+  if(inTools)el.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'});
+  bub.innerHTML='<div class="hd"><span class="ic">'+st.ic+'</span><h4>'+esc(st.t)+'</h4><button class="x" type="button" data-tx>דילוג</button></div><p>'+esc(st.p)+'</p><div class="ft"><div class="dots">'+TS.map(function(_,i){return '<i class="'+(i===TI?'on':'')+'"></i>'}).join('')+'</div>'+(TI?'<button class="pv" type="button" data-tp>הקודם</button>':'')+'<button class="nx" type="button" data-tn>'+(TI===TS.length-1?'יאללה, מתחילים':TI?'הבא':'בואו נתחיל')+'</button></div>';
+  bub.style.animation='none';bub.offsetWidth;bub.style.animation='';
+  setTimeout(function(){place(st,el)},inTools?340:0)}
+function place(st,el){var tour=$('#tour'),hole=$('.hole',tour),bub=$('.bub',tour),H=innerHeight;
+  if(!el){hole.classList.add('c');hole.style.cssText='left:50%;top:50%;width:0;height:0';bub.style.bottom='auto';bub.style.top=Math.max(20,(H-bub.offsetHeight)/2)+'px';return}
+  hole.classList.remove('c');var r=el.getBoundingClientRect(),pad=st.hand?-8:6;
+  hole.style.cssText='left:'+(r.left-pad)+'px;top:'+(r.top-pad)+'px;width:'+(r.width+2*pad)+'px;height:'+(r.height+2*pad)+'px';
+  if(st.hand){var h=document.createElement('div');h.className='hand';h.textContent='👆';h.style.left=(r.left+r.width/2-20)+'px';h.style.top=(r.top+r.height*.62)+'px';tour.appendChild(h);bub.style.bottom='auto';bub.style.top=(r.top+16)+'px';return}
+  if(r.top+r.height/2>H/2){bub.style.top='auto';bub.style.bottom=(H-r.top+pad+16)+'px'}else{bub.style.bottom='auto';bub.style.top=(r.bottom+pad+16)+'px'}}
+$('#tour').addEventListener('click',function(e){if(e.target.closest('[data-tn]')){if(TI===TS.length-1){endTour();return}TI++;showStep()}else if(e.target.closest('[data-tp]')){TI=Math.max(0,TI-1);showStep()}else if(e.target.closest('[data-tx]'))endTour()});
+addEventListener('resize',function(){if(!$('#tour').hidden)place(TS[TI],TS[TI].sel?$(TS[TI].sel):null)});
+$('#hTour').onclick=function(){try{localStorage.removeItem(TK)}catch(e){}if(D.list.length){P=D.list[0];hist=[];fut=[];openEd()}else newPlan('תרגול: '+TPL[0].n,TPL[0].f)};
+
 /* פתיחה */
 renderHome();
-window.hamamaBack=function(){if($('#sh').classList.contains('on')){closeSheet();return true}if(!$('#ed').hidden){persist();P=null;renderHome();return true}return false};
+window.hamamaBack=function(){if(!$('#tour').hidden){endTour();return true}if($('#sh').classList.contains('on')){closeSheet();return true}if(!$('#ed').hidden){persist();P=null;renderHome();return true}return false};
 })();
 </script>
 </body>
