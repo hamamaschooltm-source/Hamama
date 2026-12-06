@@ -1171,7 +1171,7 @@ function pushWire(A){if(A&&!PST)sb.rpc('push_admin_stats').then(function(x){if(!
   var b=$('pushSave');if(!b)return;b.onclick=function(){var nv={};PUSHK.forEach(function(k){nv[k[0]]=!!document.querySelector('#pushF [name="'+k[0]+'"]').checked});setBusy(b,true,'שומר…');
     sb.from('app_settings').update({v:nv,updated_at:new Date().toISOString()}).eq('k','push').select('k').then(function(x){if(x.error)throw x.error;toast('הגדרות ההתראות נשמרו');return loadExtra(true)}).catch(function(e){toast(he(e),true)}).finally(function(){setBusy(b,false)})}}
 function renderSet(){var el=$('t-set'),A=isAdmin(),r=SET.remind||{};
-  el.innerHTML=pushSec(A)+'<div class="sec"><h3>✉️ תזכורות אוטומטיות</h3><div class="frm" id="remF">'+
+  el.innerHTML=yuvSec(A)+pushSec(A)+'<div class="sec"><h3>✉️ תזכורות אוטומטיות</h3><div class="frm" id="remF">'+
    '<label style="flex-direction:row;align-items:center;gap:8px"><input type="checkbox" name="enabled"'+(r.enabled?' checked':'')+(A?'':' disabled')+'> להפעיל תזכורת יומית (בבוקר, 08:35 בשעון חורף)</label>'+
    '<label>לשלוח למי שלא נכנס במשך (ימים)<input type="number" name="days" min="2" max="60" value="'+(r.days||7)+'"'+(A?'':' disabled')+'></label>'+
    '<label style="flex-direction:row;align-items:center;gap:8px"><input type="checkbox" name="students"'+(r.students!==false?' checked':'')+(A?'':' disabled')+'> מייל תזכורת לכל תלמיד</label>'+
@@ -1179,11 +1179,39 @@ function renderSet(){var el=$('t-set'),A=isAdmin(),r=SET.remind||{};
    (A?'<div class="acts2"><button class="btn sm" type="button" id="remSave">שמירה</button><button class="btn sec sm" type="button" id="remNow">שליחה עכשיו</button></div>':'')+'</div>'+
    '<p class="note">כל תלמיד מקבל לכל היותר תזכורת אחת בכל תקופה. שליחת מיילים לתלמידים דורשת דומיין מאומת ב־Resend; עד אז מגיע רק הסיכום למנהל.</p>'+
    (REMLOG.length?'<details><summary>תזכורות אחרונות ('+REMLOG.length+')</summary><div class="mods">'+REMLOG.map(function(x){var u=rowById(x.user_id);return '<span>'+esc(u?(u.full_name||u.email):'?')+'</span><span class="na">'+dt(x.sent_at)+'</span>'}).join('')+'</div></details>':'')+'</div>';
-  pushWire(A);if(!A)return;
+  pushWire(A);yuvWire(A);if(!A)return;
   $('remSave').onclick=function(){var b=this,v=frmVals('#remF'),nv={enabled:v.enabled.length>0,days:Math.max(2,Math.min(60,+v.days||7)),students:v.students.length>0,digest:v.digest.length>0};setBusy(b,true,'שומר…');
     sb.from('app_settings').update({v:nv,updated_at:new Date().toISOString()}).eq('k','remind').select('k').then(function(x){if(x.error)throw x.error;toast('ההגדרות נשמרו');return loadExtra(true)}).catch(function(e){toast(he(e),true)}).finally(function(){setBusy(b,false)})};
   $('remNow').onclick=function(){var b=this;if(!confirm('לשלוח עכשיו תזכורות לכל מי שלא נכנס בתקופה שנקבעה?'))return;setBusy(b,true,'שולח…');
     sb.rpc('run_reminders',{force:true}).then(function(x){if(x.error)throw x.error;toast(x.data?'נשלחו תזכורות ל־'+x.data+' תלמידים':'אין תלמידים שצריכים תזכורת כרגע');return loadExtra(true)}).catch(function(e){toast(he(e),true)}).finally(function(){setBusy(b,false)})}}
+
+/* ---------- יובל, העוזר החכם ---------- */
+var YV={key:null,use:null,at:0};
+function yuvSec(A){var c=SET.yuval||{},u=YV.use,k=YV.key;
+  var stat=k==null?'<span class="badge b-view">בודק…</span>':k?'<span class="badge b-ok">פעיל ✓</span>':'<span class="badge b-pend">חסר מפתח</span>';
+  var tot=u?u.reduce(function(a,x){return a+x.n},0):0,img=u?u.reduce(function(a,x){return a+x.img},0):0,up=u?u.reduce(function(a,x){return a+x.up},0):0,dn=u?u.reduce(function(a,x){return a+x.down},0):0;
+  return '<div class="sec"><h3>🤖 יובל · העוזר החכם '+stat+'</h3>'+
+   '<p class="note" style="margin:0 0 10px">יובל עונה לחניכים בקמפוס (כפתור צף בכל מסך וכרטיס בדף הבית). הוא מבוסס על Claude של Anthropic, ומשתמש בחומר של הקמפוס: תקנות החשמל, השיעורים ומאגרי השאלות עם התשובות. אפשר גם לצלם לו תרגיל.</p>'+
+   (u?'<div class="mods" style="margin-bottom:10px"><span>שאלות היום</span><span>'+tot+'</span><span>מתוכן עם תמונה</span><span>'+img+'</span><span>תלמידים ששאלו היום</span><span>'+u.filter(function(x){return x.n}).length+'</span><span>משוב 👍 / 👎</span><span>'+up+' / '+dn+'</span></div>':'')+
+   '<div class="frm" id="yvF">'+
+   '<label style="flex-direction:row;align-items:center;gap:8px"><input type="checkbox" name="enabled"'+(c.enabled!==false?' checked':'')+(A?'':' disabled')+'> יובל פעיל לתלמידים</label>'+
+   '<label>מכסה יומית לתלמיד (שאלות)<input type="number" name="daily" min="1" max="500" value="'+(c.daily||40)+'"'+(A?'':' disabled')+'></label>'+
+   '<label>מודל<select name="model"'+(A?'':' disabled')+'>'+[['claude-sonnet-5-5','Claude Sonnet 5.5 · מאוזן (מומלץ)'],['claude-opus-5-5','Claude Opus 5.5 · הכי חכם, יקר יותר'],['claude-haiku-5-5','Claude Haiku 5.5 · מהיר וזול']].map(function(o){return '<option value="'+o[0]+'"'+(o[0]===(c.model||'claude-sonnet-5-5')?' selected':'')+'>'+o[1]+'</option>'}).join('')+'</select></label>'+
+   (A?'<div class="acts2"><button class="btn sm" type="button" id="yvSave">שמירה</button><button class="btn sec sm" type="button" id="yvPing">בדיקת חיבור</button></div>'+
+   '<label style="margin-top:6px">מפתח API של Anthropic'+(k?' <small class="mute">(מוגדר. אפשר להחליף)</small>':'')+'<input type="password" id="yvKey" autocomplete="off" placeholder="sk-ant-…" dir="ltr"></label><div class="acts2"><button class="btn sm" type="button" id="yvKeySave">שמירת המפתח</button>'+(k?'<button class="btn danger sm" type="button" id="yvKeyDel">הסרת המפתח</button>':'')+'</div>'+
+   '<p class="note">המפתח נשמר מוצפן (Supabase Vault) ואי אפשר לקרוא אותו בחזרה, רק להחליף. יוצרים מפתח ב־console.anthropic.com ← API Keys. החיוב לפי שימוש: שאלה רגילה עולה בערך 1–3 סנט ב־Sonnet, ושאלה עם תמונה קצת יותר. המכסה היומית שומרת על התקציב. לסגל אין מכסה.</p>':'')+'</div></div>'}
+function yuvLoad(force){if(!force&&Date.now()-YV.at<60000)return;YV.at=Date.now();var d=new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Jerusalem'});
+  Promise.all([sb.rpc('yuval_has_key'),sb.from('yuval_usage').select('user_id,n,img,up,down').eq('day',d)]).then(function(R){YV.key=!!(R[0]&&R[0].data);YV.use=(R[1]&&R[1].data)||[];if(TAB==='set')renderSet()}).catch(function(){})}
+function yuvWire(A){yuvLoad();if(!A)return;var g=function(id){return document.getElementById(id)};
+  g('yvSave').onclick=function(){var b=this,f=g('yvF'),nv={enabled:f.querySelector('[name=enabled]').checked,daily:Math.max(1,Math.min(500,+f.querySelector('[name=daily]').value||40)),model:f.querySelector('[name=model]').value};setBusy(b,true,'שומר…');
+    var q=SET.yuval?sb.from('app_settings').update({v:nv,updated_at:new Date().toISOString()}).eq('k','yuval').select('k'):sb.from('app_settings').insert({k:'yuval',v:nv}).select('k');
+    q.then(function(x){if(x.error)throw x.error;toast('ההגדרות של יובל נשמרו');return loadExtra(true)}).catch(function(e){toast(he(e),true)}).finally(function(){setBusy(b,false)})};
+  g('yvKeySave').onclick=function(){var b=this,v=g('yvKey').value.trim();if(!v){toast('הדביקו את המפתח בשדה',true);return}setBusy(b,true,'שומר…');
+    sb.rpc('yuval_set_key',{k:v}).then(function(x){if(x.error)throw x.error;g('yvKey').value='';toast('המפתח נשמר. יובל פעיל 🎉');YV.key=true;yuvLoad(true)}).catch(function(e){toast(he(e),true)}).finally(function(){setBusy(b,false)})};
+  var del=g('yvKeyDel');if(del)del.onclick=function(){if(!confirm('להסיר את המפתח? יובל יפסיק לענות לתלמידים.'))return;sb.rpc('yuval_set_key',{k:''}).then(function(x){if(x.error)throw x.error;toast('המפתח הוסר');YV.key=false;yuvLoad(true)}).catch(function(e){toast(he(e),true)})};
+  g('yvPing').onclick=function(){var b=this;setBusy(b,true,'בודק…');sb.auth.getSession().then(function(r){var t=r.data&&r.data.session&&r.data.session.access_token;
+      return fetch('https://wyceomianzohukvsmgwz.supabase.co/functions/v1/yuval',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+t,apikey:SB_KEY},body:JSON.stringify({mode:'ping'})}).then(function(x){return x.json()})})
+    .then(function(j){toast(j.configured?(j.enabled?'✓ יובל מחובר ופעיל':'יובל מחובר אבל כבוי'):(j.msg||'חסר מפתח API'),!j.configured)}).catch(function(){toast('אין חיבור לשרת של יובל',true)}).finally(function(){setBusy(b,false)})}}
 /* ---------- 5+6. שיוך קורסים, מחזור ותוקף בכרטיס המשתמש ---------- */
 function accessHtml(r){var e=effCourses(r),u=effUntil(r);
   return '<div class="sec"><h3>🎓 מחזור, קורסים ותוקף</h3><div class="frm" id="accF">'+
